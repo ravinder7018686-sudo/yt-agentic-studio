@@ -1,6 +1,8 @@
 
 import os
 import json
+import re
+import time
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone
@@ -11,70 +13,8 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
 
-def generate_content():
 
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-    prompt = """
-You are an expert YouTube content strategist and scriptwriter.
-
-Create a daily YouTube content package for a Hindi + English audience.
-
-First suggest a promising niche based on:
-- Audience interest
-- Long-term content potential
-- Ability to produce original videos
-- Educational and entertainment value
-
-Create exactly:
-1. Two YouTube Shorts scripts, approximately 35-55 seconds each.
-2. One long-form YouTube script, approximately 5-7 minutes.
-
-For every video provide:
-- Topic
-- Catchy title
-- Opening hook
-- Complete narration script
-- Visual suggestions for each section
-- Description
-- Relevant hashtags
-- Thumbnail concept
-
-Important:
-- Use natural Hindi/Hinglish narration.
-- Make scripts engaging and original.
-- Do not invent statistics, facts, quotes or sources.
-- Mark claims that need verification.
-- Avoid copyrighted scripts and copied content.
-- Make all three video ideas meaningfully different.
-- Do not claim that a topic is trending without verified evidence.
-
-Return valid JSON only in this structure:
-
-{
-  "date": "YYYY-MM-DD",
-  "recommended_niche": "",
-  "reason": "",
-  "videos": [
-    {
-      "type": "short",
-      "topic": "",
-      "title": "",
-      "hook": "",
-      "script": "",
-      "visual_suggestions": [],
-      "description": "",
-      "hashtags": [],
-      "thumbnail_concept": "",
-      "claims_to_verify": []
-    }
-  ]
-}
-
-Include exactly 3 videos: two shorts and one long video.
-For the long video use type "long".
-"""
-
+def call_gemini(prompt, temperature=0.4):
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
         + MODEL
@@ -83,13 +23,9 @@ For the long video use type "long".
     )
 
     payload = {
-        "contents": [
-            {
-                "parts": [{"text": prompt}]
-            }
-        ],
+        "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.8,
+            "temperature": temperature,
             "responseMimeType": "application/json"
         }
     }
@@ -101,68 +37,235 @@ For the long video use type "long".
         method="POST"
     )
 
+    with urllib.request.urlopen(request, timeout=180) as response:
+        result = json.loads(response.read().decode("utf-8"))
+
+    candidates = result.get("candidates", [])
+    if not candidates:
+        raise RuntimeError("Gemini returned no content candidates")
+
+    parts = candidates[0].get("content", {}).get("parts", [])
+    text = "".join(p.get("text", "") for p in parts).strip()
+
+    if not text:
+        raise RuntimeError("Gemini returned an empty response")
+
+    return text
+
+
+def parse_json(text):
+    text = text.strip()
+
+    # Remove Markdown code fences if present.
+    text = re.sub(r"^```(?:json)?\s*", "", text)
+    text = re.sub(r"\s*```$", "", text)
+
+    # First try the complete response.
     try:
-        print("Connecting to Gemini AI...")
-        print("Selected model:", MODEL)
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
 
-        with urllib.request.urlopen(request, timeout=180) as response:
-            result = json.loads(response.read().decode("utf-8"))
+    # Try extracting the main JSON object.
+    start = text.find("{")
+    end = text.rfind("}")
 
-        candidates = result.get("candidates", [])
+    if start != -1 and end > start:
+        return json.loads(text[start:end + 1])
 
-        if not candidates:
-            raise RuntimeError("Gemini returned no content candidates")
+    raise ValueError("No valid JSON object found")
 
-        parts = candidates[0].get("content", {}).get("parts", [])
-        response_text = "".join(
-            part.get("text", "") for part in parts
-        ).strip()
 
-        if not response_text:
-            raise RuntimeError("Gemini returned an empty response")
+def validate_content(data):
+    if not isinstance(data, dict):
+        raise ValueError("AI output must be a JSON object")
 
-        data = json.loads(response_text)
+    videos = data.get("videos")
 
-        videos = data.get("videos", [])
-        shorts = [v for v in videos if v.get("type") == "short"]
-        long_videos = [v for v in videos if v.get("type") == "long"]
+    if not isinstance(videos, list):
+        raise ValueError("Videos must be a list")
 
-        if len(shorts) != 2 or len(long_videos) != 1:
-            raise RuntimeError(
-                "Invalid output: expected exactly 2 shorts and 1 long video"
-            )
+    shorts = [v for v in videos if v.get("type") == "short"]
+    longs = [v for v in videos if v.get("type") == "long"]
 
-        data["date"] = today
+    if len(shorts) != 2 or len(longs) != 1:
+        raise ValueError("Expected exactly 2 Shorts and 1 Long video")
 
-        os.makedirs("output", exist_ok=True)
+    for video in videos:
+        for field in ("title", "script"):
+            if not isinstance(video.get(field), str) or not video[field].strip():
+                raise ValueError(f"Missing or invalid field: {field}")
 
-        filename = "output/content_" + today + ".json"
+        if not isinstance(video.get("visual_suggestions", []), list):
+            raise ValueError("visual_suggestions must be a list")
 
-        with open(filename, "w", encoding="utf-8") as file:
-            json.dump(
-                data,
-                file,
-                ensure_ascii=False,
-                indent=2
-            )
+        if len(video["script"].split()) < 20:
+            raise ValueError("Video script is too short: " + video["title"])
 
-        print("--------------------------------")
-        print("AI CONTENT GENERATED SUCCESSFULLY")
-        print("--------------------------------")
-        print("Recommended niche:", data.get("recommended_niche"))
-        print("Short videos:", len(shorts))
-        print("Long videos:", len(long_videos))
-        print("Saved file:", filename)
+    if len(longs[0]["script"].split()) < 500:
+        raise ValueError("Long video script must contain at least 500 words")
 
+    return True
+
+
+def repair_json(bad_response):
+    repair_prompt = """
+You are a JSON repair system.
+
+Convert the supplied content into valid JSON.
+Do not invent new facts.
+Do not remove important content.
+Use double quotes for every JSON key and string.
+Escape quotation marks and newlines correctly.
+Remove trailing commas.
+Return JSON only, without Markdown fences or explanations.
+
+The required structure is:
+{
+  "date": "YYYY-MM-DD",
+  "recommended_niche": "text",
+  "reason": "text",
+  "videos": [
+    {
+      "type": "short",
+      "topic": "text",
+      "title": "text",
+      "hook": "text",
+      "script": "text",
+      "visual_suggestions": ["text"],
+      "description": "text",
+      "hashtags": ["text"],
+      "thumbnail_concept": "text",
+      "claims_to_verify": ["text"]
+    }
+  ]
+}
+
+The videos array must contain exactly two objects with type "short"
+and one object with type "long".
+
+CONTENT TO REPAIR:
+""" + bad_response
+
+    return call_gemini(repair_prompt, temperature=0.1)
+
+
+def generate_content():
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    prompt = """
+You are an expert YouTube content strategist and scriptwriter.
+
+Create a daily original YouTube content package for Hindi and Hinglish viewers.
+
+Choose one promising long-term niche based on audience interest,
+educational value, entertainment value and originality.
+
+Create exactly THREE videos:
+1. Two Shorts, each with approximately 70-110 Hindi/Hinglish words.
+2. One Long video with approximately 650-900 Hindi/Hinglish words.
+
+For every video provide:
+- type: short or long
+- topic
+- title
+- hook
+- complete narration script
+- visual_suggestions: an array of visual scene descriptions
+- description
+- hashtags: an array
+- thumbnail_concept
+- claims_to_verify: an array
+
+Rules:
+- Use natural spoken Hindi/Hinglish.
+- Make all three topics meaningfully different.
+- Do not invent statistics, scientific claims, studies or quotations.
+- Never present body-language myths or unsupported psychology claims as facts.
+- Mark uncertain factual claims in claims_to_verify.
+- Do not claim a topic is trending without evidence.
+- Create original scripts, not copied content.
+- Long script must be detailed enough for a 5-7 minute narration.
+- Do not use placeholder text.
+- Return valid JSON only.
+- All JSON keys and string values must use double quotes.
+- Do not add Markdown fences or explanations.
+
+Required JSON structure:
+{
+  "date": "YYYY-MM-DD",
+  "recommended_niche": "text",
+  "reason": "text",
+  "videos": [
+    {
+      "type": "short",
+      "topic": "text",
+      "title": "text",
+      "hook": "text",
+      "script": "text",
+      "visual_suggestions": ["scene 1", "scene 2"],
+      "description": "text",
+      "hashtags": ["tag1", "tag2"],
+      "thumbnail_concept": "text",
+      "claims_to_verify": []
+    }
+  ]
+}
+
+Include exactly two short objects and one long object.
+The long object's type must be "long".
+"""
+
+    print("Connecting to Gemini AI...")
+    print("Selected model:", MODEL)
+
+    response_text = None
+    data = None
+
+    for attempt in range(1, 3):
+        print("Generation attempt:", attempt)
+
+        response_text = call_gemini(prompt, temperature=0.5)
+
+        try:
+            data = parse_json(response_text)
+            validate_content(data)
+            break
+        except (ValueError, json.JSONDecodeError) as error:
+            print("Invalid AI output:", str(error))
+
+            if attempt == 2:
+                print("Trying automatic JSON repair...")
+                repaired = repair_json(response_text)
+                data = parse_json(repaired)
+                validate_content(data)
+
+        if data is None:
+            time.sleep(2)
+
+    data["date"] = today
+
+    os.makedirs("output", exist_ok=True)
+    filename = f"output/content_{today}.json"
+
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+
+    print("--------------------------------")
+    print("AI CONTENT GENERATED SUCCESSFULLY")
+    print("--------------------------------")
+    print("Recommended niche:", data.get("recommended_niche"))
+    print("Videos:", len(data["videos"]))
+    print("Saved:", filename)
+
+
+if __name__ == "__main__":
+    try:
+        generate_content()
     except urllib.error.HTTPError as error:
         print("Gemini API error:", error.code)
         print(error.read().decode("utf-8"))
         raise
-
     except Exception as error:
         print("Generation failed:", str(error))
         raise
-
-
-if __name__ == "__main__":
-    generate_content()
