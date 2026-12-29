@@ -26,7 +26,7 @@ jobs:
         working-directory: project
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.8-flash
+          GEMINI_MODELS: gemini-3.5-flash-lite,gemini-3.8-flash
         run: |
           python3 agent.py
 
