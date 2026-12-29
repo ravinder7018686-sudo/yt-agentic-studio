@@ -1,0 +1,38 @@
+name: Daily AI Content Generator
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" project
+          cd project
+          git config user.name "YouTube AI Agent"
+          git config user.email "actions@github.com"
+
+      - name: Generate AI content
+        working-directory: project
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 agent.py
+
+      - name: Save generated content
+        working-directory: project
+        run: |
+          git add output/
+          git diff --cached --quiet || git commit -m "Generate daily AI content"
+          git push
+          
