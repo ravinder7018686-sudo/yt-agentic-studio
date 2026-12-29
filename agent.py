@@ -1,3 +1,4 @@
+
 import os
 import json
 import re
@@ -7,23 +8,26 @@ import urllib.error
 from datetime import datetime, timezone
 
 API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
-# Automatic model fallback order
 MODEL_LIST = os.getenv(
     "GEMINI_MODELS",
-    "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+    os.getenv(
+        "GEMINI_MODEL",
+        "gemini-3.8-flash"
+    )
 )
 
 MODELS = list(dict.fromkeys(
-    [x.strip() for x in MODEL_LIST.split(",") if x.strip()]
+    x.strip()
+    for x in MODEL_LIST.split(",")
+    if x.strip()
 ))
 
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
 
 
-def call_gemini(prompt, temperature=0.4):
+def call_gemini(prompt, temperature=0.5):
 
     payload = {
         "contents": [
@@ -35,24 +39,24 @@ def call_gemini(prompt, temperature=0.4):
         }
     }
 
-    request_data = json.dumps(payload).encode("utf-8")
-
-    retry_delays = [10, 20, 35]
+    request_data = json.dumps(
+        payload,
+        ensure_ascii=False
+    ).encode("utf-8")
 
     last_error = None
 
-    for model_name in MODELS:
-
-        print("--------------------------------")
-        print("Trying Gemini model:", model_name)
-        print("--------------------------------")
+    for model in MODELS:
 
         url = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            + model_name
+            "https://generativelanguage.googleapis.com/"
+            "v1beta/models/"
+            + model
             + ":generateContent?key="
             + API_KEY
         )
+
+        print("Trying model:", model)
 
         for attempt in range(3):
 
@@ -67,11 +71,6 @@ def call_gemini(prompt, temperature=0.4):
 
             try:
 
-                print(
-                    f"API attempt {attempt + 1}/3 "
-                    f"for {model_name}"
-                )
-
                 with urllib.request.urlopen(
                     request,
                     timeout=180
@@ -81,79 +80,56 @@ def call_gemini(prompt, temperature=0.4):
                         response.read().decode("utf-8")
                     )
 
-                candidates = result.get("candidates", [])
+                candidates = result.get(
+                    "candidates", []
+                )
 
                 if not candidates:
                     raise RuntimeError(
-                        "Gemini returned no content candidates"
+                        "Gemini returned no candidates"
                     )
 
                 parts = candidates[0].get(
                     "content", {}
                 ).get("parts", [])
 
-                response_text = "".join(
+                answer = "".join(
                     part.get("text", "")
                     for part in parts
                 ).strip()
 
-                if not response_text:
+                if not answer:
                     raise RuntimeError(
-                        "Gemini returned empty response"
+                        "Gemini returned empty text"
                     )
 
-                print("SUCCESS: Model:", model_name)
+                print("Gemini success:", model)
 
-                return response_text
+                return answer
 
             except urllib.error.HTTPError as error:
 
-                error_body = error.read().decode(
+                last_error = error
+
+                details = error.read().decode(
                     "utf-8",
                     errors="replace"
                 )
 
-                last_error = error
-
-                print("Gemini HTTP error:", error.code)
-                print(error_body[:1500])
-
-                # Model unavailable or temporarily overloaded
-                retryable = error.code in (
-                    404, 429, 500, 502, 503, 504
+                print(
+                    "Gemini HTTP error:",
+                    error.code,
+                    details[:1000]
                 )
 
-                if not retryable:
+                if error.code not in (
+                    404, 429, 500, 502, 503, 504
+                ):
                     raise
 
                 if attempt < 2:
-
-                    wait = retry_delays[attempt]
-
-                    retry_after = error.headers.get(
-                        "Retry-After"
-                    )
-
-                    if retry_after:
-                        try:
-                            wait = max(
-                                wait,
-                                int(retry_after)
-                            )
-                        except ValueError:
-                            pass
-
-                    print(
-                        f"Waiting {wait} seconds..."
-                    )
-
-                    time.sleep(wait)
-
-                else:
-
-                    print(
-                        "Model unavailable. "
-                        "Trying next model..."
+                    time.sleep(
+                        [10, 20][attempt]
                     )
 
             except (
@@ -163,87 +139,59 @@ def call_gemini(prompt, temperature=0.4):
 
                 last_error = error
 
-                print("Network error:", str(error))
+                print("Network error:", error)
 
                 if attempt < 2:
-
-                    wait = retry_delays[attempt]
-
-                    print(
-                        f"Retrying after {wait} seconds..."
-                    )
-
-                    time.sleep(wait)
-
-                else:
-
-                    print(
-                        "Network retries exhausted. "
-                        "Trying next model..."
+                    time.sleep(
+                        [10, 20][attempt]
                     )
 
     raise RuntimeError(
-        "All Gemini models failed. Last error: "
+        "All Gemini models failed: "
         + str(last_error)
     )
 
 
-def parse_json(text):
+def parse_json(raw):
 
-    text = text.strip()
+    raw = raw.strip()
 
-    text = re.sub(
+    raw = re.sub(
         r"^```(?:json)?\s*",
         "",
-        text
+        raw
     )
 
-    text = re.sub(
+    raw = re.sub(
         r"\s*```$",
         "",
-        text
+        raw
     )
 
     try:
-        return json.loads(text)
+        return json.loads(raw)
 
     except json.JSONDecodeError:
-        pass
+        start = raw.find("{")
+        end = raw.rfind("}")
 
-    start = text.find("{")
-    end = text.rfind("}")
+        if start >= 0 and end > start:
+            return json.loads(
+                raw[start:end + 1]
+            )
 
-    if start != -1 and end > start:
-
-        return json.loads(
-            text[start:end + 1]
-        )
-
-    raise ValueError(
-        "No valid JSON object found"
-    )
+        raise
 
 
 def validate_content(data):
 
     if not isinstance(data, dict):
-        raise ValueError(
-            "AI output must be a JSON object"
-        )
+        raise ValueError("Output must be a JSON object")
 
     videos = data.get("videos")
 
     if not isinstance(videos, list):
-        raise ValueError(
-            "Videos must be a list"
-        )
-
-    if not all(
-        isinstance(v, dict) for v in videos
-    ):
-        raise ValueError(
-            "Every video must be a JSON object"
-        )
+        raise ValueError("videos must be a list")
 
     shorts = [
         v for v in videos
@@ -255,135 +203,241 @@ def validate_content(data):
         if v.get("type") == "long"
     ]
 
-    if (
-        len(videos) != 3
-        or len(shorts) != 2
-        or len(longs) != 1
-    ):
-
+    if len(videos) != 3 or len(shorts) != 2 or len(longs) != 1:
         raise ValueError(
             "Expected exactly 2 Shorts and 1 Long video"
         )
 
     for video in videos:
 
-        for field in ("title", "script"):
-
-            if (
-                not isinstance(video.get(field), str)
-                or not video[field].strip()
-            ):
-
-                raise ValueError(
-                    f"Missing or invalid field: {field}"
-                )
-
-        if not isinstance(
-            video.get("visual_suggestions", []),
-            list
+        for field in (
+            "title",
+            "script",
+            "category",
+            "visual_style"
         ):
 
+            if not isinstance(
+                video.get(field), str
+            ) or not video[field].strip():
+
+                raise ValueError(
+                    "Missing field: " + field
+                )
+
+        scenes = video.get("scene_plan")
+
+        if not isinstance(scenes, list) or len(scenes) < 4:
             raise ValueError(
-                "visual_suggestions must be a list"
+                "Every video needs at least 4 planned scenes"
             )
+
+        for scene in scenes:
+
+            required = (
+                "narration",
+                "visual",
+                "action",
+                "camera",
+                "on_screen_text",
+                "sound_effect",
+                "mood"
+            )
+
+            for field in required:
+
+                if not isinstance(
+                    scene.get(field), str
+                ) or not scene[field].strip():
+
+                    raise ValueError(
+                        "Scene is missing: " + field
+                    )
 
         if len(video["script"].split()) < 20:
-
             raise ValueError(
-                "Video script is too short: "
-                + video["title"]
+                "Video script is too short"
             )
 
-    if len(longs[0]["script"].split()) < 500:
-
-        raise ValueError(
-            "Long video script must contain at least 500 words"
-        )
+        if video["type"] == "long":
+            if len(video["script"].split()) < 500:
+                raise ValueError(
+                    "Long video needs at least 500 words"
+                )
 
     return True
 
 
-def repair_json(bad_response):
+def build_prompt():
 
-    repair_prompt = """
-You are a JSON repair system.
+    return """
+You are an expert YouTube creative director,
+animation director, storyteller and Hindi scriptwriter.
 
-Convert the supplied content into valid JSON.
-Preserve all useful content.
-Do not invent facts.
-Use double quotes for all keys and strings.
-Remove trailing commas.
-Escape quotation marks and newlines correctly.
-Return JSON only.
-
-The videos array must contain exactly:
-- Two videos with type "short"
-- One video with type "long"
-
-Each video must contain:
-type, topic, title, hook, script, visual_suggestions,
-description, hashtags, thumbnail_concept, claims_to_verify.
-
-The long script must contain at least 500 words.
-Do not shorten or remove its narration.
-
-CONTENT TO REPAIR:
-""" + bad_response
-
-    return call_gemini(
-        repair_prompt,
-        temperature=0.1
-    )
-
-
-def generate_content():
-
-    today = datetime.now(
-        timezone.utc
-    ).strftime("%Y-%m-%d")
-
-    prompt = """
-You are an expert YouTube content strategist and scriptwriter.
-
-Create a daily original YouTube content package
+Create an original daily YouTube production package
 for Hindi and Hinglish viewers.
 
-Choose one promising long-term niche based on
-audience interest, educational value,
-entertainment value and originality.
+IMPORTANT:
+Do not use one fixed visual template for all videos.
 
-Create exactly THREE videos:
+First choose suitable topics and categories.
+Then select the best visual style for each topic.
 
-1. Two Shorts, each with approximately 70-110 Hindi/Hinglish words.
-2. One Long video with approximately 650-900 Hindi/Hinglish words.
+SUPPORTED CATEGORIES:
+- Horror and mystery
+- Funny and comedy
+- Educational explainers
+- Science and space
+- Technology and AI
+- Psychology and human behaviour
+- History and mythology
+- Interesting facts
+- Documentary
+- Motivation and life lessons
+- Storytelling
+- Current affairs and trending subjects
+- Other suitable original topics
 
-For every video provide:
-- type: short or long
+SUPPORTED VISUAL STYLES:
+- 2D cartoon animation
+- 2D motion graphics
+- 3D animated scene
+- 3D cinematic environment
+- Infographic animation
+- Whiteboard explainer
+- Comic-book animation
+- Documentary visual style
+- Cinematic storytelling
+- Horror atmosphere
+- Funny character animation
+- Mixed animation
+
+Choose styles based on the topic.
+Do not force 3D style on every video.
+
+CREATE EXACTLY THREE VIDEOS:
+
+1. Two Shorts.
+   Each script approximately 70-110 Hindi/Hinglish words.
+
+2. One Long video.
+   Script approximately 650-900 Hindi/Hinglish words.
+
+FOR EVERY VIDEO INCLUDE:
+
+- type
 - topic
+- category
 - title
 - hook
-- complete narration script
-- visual_suggestions: an array of visual scene descriptions
+- script
+- visual_style
+- character_design
+- environment_design
+- scene_plan
 - description
-- hashtags: an array
+- hashtags
 - thumbnail_concept
-- claims_to_verify: an array
+- claims_to_verify
 
-Rules:
-- Use natural spoken Hindi/Hinglish.
-- Make all three topics meaningfully different.
-- Do not invent statistics, scientific claims, studies or quotations.
-- Never present body-language myths or unsupported psychology claims as facts.
-- Mark uncertain factual claims in claims_to_verify.
-- Do not claim a topic is trending without evidence.
-- Create original scripts, not copied content.
-- Long script must contain 650-900 words.
-- Do not use placeholder text.
-- Return valid JSON only.
-- Use double quotes for every JSON key and string.
-- Do not add Markdown fences or explanations.
+SCENE PLAN:
 
-Required JSON structure:
+Every scene must contain:
+
+- narration: the exact narration segment for this scene.
+- visual: a detailed description of what viewers see.
+- action: what the character, object or environment does.
+- camera: camera movement or framing.
+- on_screen_text: short readable text.
+- sound_effect: a suitable sound cue.
+- mood: emotional atmosphere.
+
+SHORTS:
+Create 4-6 scenes.
+
+LONG VIDEO:
+Create 8-12 scenes.
+
+VISUAL DIRECTOR RULES:
+
+1. Horror:
+Use suspense, shadows, fog, silhouettes,
+dramatic reveals and carefully timed sound cues.
+Do not use random comedy visuals.
+
+2. Funny:
+Use expressive characters, reactions,
+visual jokes and well-timed comic effects.
+
+3. Educational:
+Use diagrams, animated objects,
+labels, examples, demonstrations and visual explanations.
+
+4. Science:
+Use suitable scientific illustrations,
+space scenes, molecules, planets or experiments.
+
+5. Documentary:
+Use cinematic environments,
+maps, timelines, relevant images and explanatory graphics.
+
+6. Storytelling:
+Maintain consistent character appearance,
+clothing, colours and environment across scenes.
+
+7. 2D animation:
+Describe shapes, characters, expressions,
+poses and movement clearly.
+
+8. 3D animation:
+Describe depth, lighting, camera angle,
+environment and object movement.
+
+CHARACTER CONSISTENCY:
+
+If a video has a recurring character,
+give the character a consistent name,
+appearance, clothing and colour scheme.
+
+Do not randomly change character identity
+between scenes.
+
+SOUND DESIGN:
+
+Choose sound effects according to the scene:
+whoosh, impact, footsteps, ambience,
+wind, suspense riser, comic pop,
+notification, transition or silence.
+
+Do not put loud effects over narration.
+
+CONTENT QUALITY:
+
+- Natural spoken Hindi/Hinglish.
+- Strong opening hook.
+- Clear story or explanation.
+- No unnecessary repetition.
+- Original scripts.
+- No copied scripts.
+- No fake statistics.
+- No invented scientific studies.
+- No unsupported claims.
+- No false claim that a topic is trending.
+- Do not imitate copyrighted characters
+  or copy another creator's video.
+
+For current events or trending topics,
+do not invent current facts.
+Mark facts that need verification.
+
+The visual plan must describe actual visible actions,
+not vague phrases like "make it interesting".
+
+Return valid JSON only.
+No Markdown fences.
+No explanation outside JSON.
+
+REQUIRED STRUCTURE:
 
 {
   "date": "YYYY-MM-DD",
@@ -393,10 +447,24 @@ Required JSON structure:
     {
       "type": "short",
       "topic": "text",
+      "category": "educational",
       "title": "text",
       "hook": "text",
       "script": "text",
-      "visual_suggestions": ["scene 1", "scene 2"],
+      "visual_style": "2D motion graphics",
+      "character_design": "text",
+      "environment_design": "text",
+      "scene_plan": [
+        {
+          "narration": "text",
+          "visual": "text",
+          "action": "text",
+          "camera": "text",
+          "on_screen_text": "text",
+          "sound_effect": "text",
+          "mood": "text"
+        }
+      ],
       "description": "text",
       "hashtags": ["tag1", "tag2"],
       "thumbnail_concept": "text",
@@ -405,72 +473,72 @@ Required JSON structure:
   ]
 }
 
-Include exactly two short objects and one long object.
-The long object's type must be "long".
+Create exactly two short videos and one long video.
+The long video must have at least 500 words.
+Every video must have a complete scene_plan.
 """
 
-    print("Connecting to Gemini AI...")
 
+def generate_content():
+
+    today = datetime.now(
+        timezone.utc
+    ).strftime("%Y-%m-%d")
+
+    print("Starting AI Director...")
     print("Available models:", MODELS)
 
-    data = None
+    prompt = build_prompt()
 
-    for attempt in range(1, 4):
+    response = call_gemini(
+        prompt,
+        temperature=0.65
+    )
 
-        print(
-            f"Content generation attempt: {attempt}/3"
+    try:
+
+        data = parse_json(response)
+
+        validate_content(data)
+
+    except Exception as error:
+
+        print("Initial output validation failed:", error)
+        print("Requesting structured repair...")
+
+        repair_prompt = """
+Repair the supplied JSON to satisfy this exact structure.
+
+Preserve the original topic and useful script.
+Do not invent facts.
+Do not shorten the long narration.
+Add missing scene_plan fields using the existing narration.
+Return JSON only.
+
+Required video fields:
+type, topic, category, title, hook, script,
+visual_style, character_design, environment_design,
+scene_plan, description, hashtags,
+thumbnail_concept, claims_to_verify.
+
+Every scene requires:
+narration, visual, action, camera,
+on_screen_text, sound_effect, mood.
+
+Exactly two short videos and one long video.
+At least four scenes per video.
+Long script at least 500 words.
+
+CONTENT:
+""" + response
+
+        repaired = call_gemini(
+            repair_prompt,
+            temperature=0.2
         )
 
-        response_text = call_gemini(
-            prompt,
-            temperature=0.5
-        )
-
-        try:
-
-            data = parse_json(response_text)
-
-            validate_content(data)
-
-            print(
-                "AI content validation successful."
-            )
-
-            break
-
-        except (
-            ValueError,
-            json.JSONDecodeError
-        ) as error:
-
-            print(
-                "Invalid AI output:",
-                str(error)
-            )
-
-            if attempt == 3:
-
-                print(
-                    "Trying automatic JSON repair..."
-                )
-
-                repaired = repair_json(
-                    response_text
-                )
-
-                data = parse_json(repaired)
-
-                validate_content(data)
-
-                break
-
-            time.sleep(3)
-
-    if data is None:
-
-        raise RuntimeError(
-            "Content generation did not produce valid data"
-        )
+        data = parse_json(repaired)
+        validate_content(data)
 
     data["date"] = today
 
@@ -497,7 +565,7 @@ The long object's type must be "long".
         )
 
     print("--------------------------------")
-    print("AI CONTENT GENERATED SUCCESSFULLY")
+    print("AI DIRECTOR STORYBOARD CREATED")
     print("--------------------------------")
 
     print(
@@ -505,37 +573,30 @@ The long object's type must be "long".
         data.get("recommended_niche")
     )
 
-    print(
-        "Videos:",
-        len(data["videos"])
-    )
+    for index, video in enumerate(
+        data["videos"],
+        start=1
+    ):
 
-    print(
-        "Saved:",
-        filename
-    )
+        print(
+            index,
+            video["type"],
+            "|",
+            video["category"],
+            "|",
+            video["visual_style"],
+            "| scenes:",
+            len(video["scene_plan"])
+        )
+
+    print("Saved:", filename)
 
 
 if __name__ == "__main__":
 
     try:
-
         generate_content()
 
-    except urllib.error.HTTPError as error:
-
-        print(
-            "Gemini API error:",
-            error.code
-        )
-
-        raise
-
     except Exception as error:
-
-        print(
-            "Generation failed:",
-            str(error)
-        )
-
+        print("CONTENT GENERATION FAILED:", error)
         raise
