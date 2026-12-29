@@ -30,43 +30,107 @@ def call_gemini(prompt, temperature=0.4):
         }
     }
 
-    request = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
+    request_data = json.dumps(payload).encode("utf-8")
+    retry_delays = [10, 20, 40, 60]
 
-    with urllib.request.urlopen(request, timeout=180) as response:
-        result = json.loads(response.read().decode("utf-8"))
+    for attempt in range(5):
+        request = urllib.request.Request(
+            url,
+            data=request_data,
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
 
-    candidates = result.get("candidates", [])
-    if not candidates:
-        raise RuntimeError("Gemini returned no content candidates")
+        try:
+            print(f"Gemini API attempt {attempt + 1}/5")
 
-    parts = candidates[0].get("content", {}).get("parts", [])
-    text = "".join(p.get("text", "") for p in parts).strip()
+            with urllib.request.urlopen(
+                request, timeout=180
+            ) as response:
+                result = json.loads(
+                    response.read().decode("utf-8")
+                )
 
-    if not text:
-        raise RuntimeError("Gemini returned an empty response")
+            candidates = result.get("candidates", [])
 
-    return text
+            if not candidates:
+                raise RuntimeError(
+                    "Gemini returned no content candidates"
+                )
+
+            parts = candidates[0].get(
+                "content", {}
+            ).get("parts", [])
+
+            response_text = "".join(
+                part.get("text", "") for part in parts
+            ).strip()
+
+            if not response_text:
+                raise RuntimeError(
+                    "Gemini returned an empty response"
+                )
+
+            return response_text
+
+        except urllib.error.HTTPError as error:
+            error_body = error.read().decode(
+                "utf-8", errors="replace"
+            )
+
+            retryable = error.code in (
+                429, 500, 502, 503, 504
+            )
+
+            if not retryable or attempt == 4:
+                print("Gemini HTTP error:", error.code)
+                print(error_body)
+                raise
+
+            wait = retry_delays[attempt]
+
+            retry_after = error.headers.get("Retry-After")
+            if retry_after:
+                try:
+                    wait = max(wait, int(retry_after))
+                except ValueError:
+                    pass
+
+            print(
+                f"Gemini temporary error {error.code}. "
+                f"Waiting {wait} seconds before retry..."
+            )
+
+            time.sleep(wait)
+
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 4:
+                print("Network retries exhausted:", str(error))
+                raise
+
+            wait = retry_delays[attempt]
+
+            print(
+                f"Network error: {error}. "
+                f"Retrying after {wait} seconds..."
+            )
+
+            time.sleep(wait)
+
+    raise RuntimeError("Gemini request failed after all retries")
 
 
 def parse_json(text):
     text = text.strip()
 
-    # Remove Markdown code fences if present.
     text = re.sub(r"^```(?:json)?\s*", "", text)
     text = re.sub(r"\s*```$", "", text)
 
-    # First try the complete response.
     try:
         return json.loads(text)
     except json.JSONDecodeError:
         pass
 
-    # Try extracting the main JSON object.
     start = text.find("{")
     end = text.rfind("}")
 
@@ -85,25 +149,43 @@ def validate_content(data):
     if not isinstance(videos, list):
         raise ValueError("Videos must be a list")
 
+    if not all(isinstance(v, dict) for v in videos):
+        raise ValueError("Every video must be a JSON object")
+
     shorts = [v for v in videos if v.get("type") == "short"]
     longs = [v for v in videos if v.get("type") == "long"]
 
-    if len(shorts) != 2 or len(longs) != 1:
-        raise ValueError("Expected exactly 2 Shorts and 1 Long video")
+    if len(videos) != 3 or len(shorts) != 2 or len(longs) != 1:
+        raise ValueError(
+            "Expected exactly 2 Shorts and 1 Long video"
+        )
 
     for video in videos:
         for field in ("title", "script"):
-            if not isinstance(video.get(field), str) or not video[field].strip():
-                raise ValueError(f"Missing or invalid field: {field}")
+            if (
+                not isinstance(video.get(field), str)
+                or not video[field].strip()
+            ):
+                raise ValueError(
+                    f"Missing or invalid field: {field}"
+                )
 
-        if not isinstance(video.get("visual_suggestions", []), list):
-            raise ValueError("visual_suggestions must be a list")
+        if not isinstance(
+            video.get("visual_suggestions", []), list
+        ):
+            raise ValueError(
+                "visual_suggestions must be a list"
+            )
 
         if len(video["script"].split()) < 20:
-            raise ValueError("Video script is too short: " + video["title"])
+            raise ValueError(
+                "Video script is too short: " + video["title"]
+            )
 
     if len(longs[0]["script"].split()) < 500:
-        raise ValueError("Long video script must contain at least 500 words")
+        raise ValueError(
+            "Long video script must contain at least 500 words"
+        )
 
     return True
 
@@ -113,36 +195,23 @@ def repair_json(bad_response):
 You are a JSON repair system.
 
 Convert the supplied content into valid JSON.
-Do not invent new facts.
-Do not remove important content.
-Use double quotes for every JSON key and string.
-Escape quotation marks and newlines correctly.
+Preserve all useful content.
+Do not invent facts.
+Use double quotes for all keys and strings.
 Remove trailing commas.
-Return JSON only, without Markdown fences or explanations.
+Escape quotation marks and newlines correctly.
+Return JSON only.
 
-The required structure is:
-{
-  "date": "YYYY-MM-DD",
-  "recommended_niche": "text",
-  "reason": "text",
-  "videos": [
-    {
-      "type": "short",
-      "topic": "text",
-      "title": "text",
-      "hook": "text",
-      "script": "text",
-      "visual_suggestions": ["text"],
-      "description": "text",
-      "hashtags": ["text"],
-      "thumbnail_concept": "text",
-      "claims_to_verify": ["text"]
-    }
-  ]
-}
+The videos array must contain exactly:
+- Two videos with type "short"
+- One video with type "long"
 
-The videos array must contain exactly two objects with type "short"
-and one object with type "long".
+Each video must contain:
+type, topic, title, hook, script, visual_suggestions,
+description, hashtags, thumbnail_concept, claims_to_verify.
+
+The long script must contain at least 500 words.
+Do not shorten or remove its narration.
 
 CONTENT TO REPAIR:
 """ + bad_response
@@ -162,6 +231,7 @@ Choose one promising long-term niche based on audience interest,
 educational value, entertainment value and originality.
 
 Create exactly THREE videos:
+
 1. Two Shorts, each with approximately 70-110 Hindi/Hinglish words.
 2. One Long video with approximately 650-900 Hindi/Hinglish words.
 
@@ -185,10 +255,10 @@ Rules:
 - Mark uncertain factual claims in claims_to_verify.
 - Do not claim a topic is trending without evidence.
 - Create original scripts, not copied content.
-- Long script must be detailed enough for a 5-7 minute narration.
+- Long script must contain 650-900 words.
 - Do not use placeholder text.
 - Return valid JSON only.
-- All JSON keys and string values must use double quotes.
+- Use double quotes for every JSON key and string.
 - Do not add Markdown fences or explanations.
 
 Required JSON structure:
@@ -219,37 +289,50 @@ The long object's type must be "long".
     print("Connecting to Gemini AI...")
     print("Selected model:", MODEL)
 
-    response_text = None
     data = None
 
-    for attempt in range(1, 3):
-        print("Generation attempt:", attempt)
+    for attempt in range(1, 4):
+        print(f"Content generation attempt: {attempt}/3")
 
-        response_text = call_gemini(prompt, temperature=0.5)
+        response_text = call_gemini(
+            prompt, temperature=0.5
+        )
 
         try:
             data = parse_json(response_text)
             validate_content(data)
+            print("AI content validation successful.")
             break
+
         except (ValueError, json.JSONDecodeError) as error:
             print("Invalid AI output:", str(error))
 
-            if attempt == 2:
+            if attempt == 3:
                 print("Trying automatic JSON repair...")
+
                 repaired = repair_json(response_text)
                 data = parse_json(repaired)
                 validate_content(data)
+                break
 
-        if data is None:
-            time.sleep(2)
+            time.sleep(3)
+
+    if data is None:
+        raise RuntimeError("Content generation did not produce valid data")
 
     data["date"] = today
 
     os.makedirs("output", exist_ok=True)
+
     filename = f"output/content_{today}.json"
 
     with open(filename, "w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
+        json.dump(
+            data,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
 
     print("--------------------------------")
     print("AI CONTENT GENERATED SUCCESSFULLY")
@@ -262,10 +345,11 @@ The long object's type must be "long".
 if __name__ == "__main__":
     try:
         generate_content()
+
     except urllib.error.HTTPError as error:
         print("Gemini API error:", error.code)
-        print(error.read().decode("utf-8"))
         raise
+
     except Exception as error:
         print("Generation failed:", str(error))
         raise
