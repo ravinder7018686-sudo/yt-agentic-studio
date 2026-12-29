@@ -1,3 +1,4 @@
+
 import os
 import re
 import json
@@ -101,7 +102,12 @@ def cover_image(image, width, height):
 
 
 def find_commons_image(query, cache_dir):
-    query = re.sub(r"[^a-zA-Z0-9\u0900-\u097F ]", " ", str(query))
+    query = re.sub(
+        r"[^a-zA-Z0-9\u0900-\u097F ]",
+        " ",
+        str(query)
+    )
+
     query = " ".join(query.split())[:140]
 
     if not query:
@@ -191,7 +197,11 @@ def find_commons_image(query, cache_dir):
             artist = html.unescape(
                 metadata.get("Artist", {}).get("value", "Unknown")
             )
-            title = html.unescape(page.get("title", "Wikimedia image"))
+
+            title = html.unescape(
+                page.get("title", "Wikimedia image")
+            )
+
             license_url = metadata.get(
                 "LicenseUrl", {}
             ).get("value", "")
@@ -236,6 +246,7 @@ def make_scene(
 
         for y in range(height):
             ratio = y / max(1, height - 1)
+
             color = tuple(
                 int(top[c] * (1 - ratio) + bottom[c] * ratio)
                 for c in range(3)
@@ -248,14 +259,29 @@ def make_scene(
     image = ImageEnhance.Contrast(image).enhance(1.12)
     image = image.filter(ImageFilter.GaussianBlur(0.3))
 
-    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 95))
-    image = Image.alpha_composite(image.convert("RGBA"), overlay)
+    overlay = Image.new(
+        "RGBA",
+        (width, height),
+        (0, 0, 0, 95)
+    )
+
+    image = Image.alpha_composite(
+        image.convert("RGBA"),
+        overlay
+    )
 
     gradient = Image.new("RGBA", (1, height))
+
     gradient.putdata([
-        (0, 0, 0, int(35 + 150 * abs((y / height) - 0.5) * 1.4))
+        (
+            0,
+            0,
+            0,
+            int(35 + 150 * abs((y / height) - 0.5) * 1.4)
+        )
         for y in range(height)
     ])
+
     gradient = gradient.resize((width, height))
     image = Image.alpha_composite(image, gradient)
 
@@ -282,15 +308,22 @@ def make_scene(
     bbox = draw.textbbox((0, 0), label, font=label_font)
 
     draw.text(
-        ((width - (bbox[2] - bbox[0])) // 2, height // 13 + 15),
+        (
+            (width - (bbox[2] - bbox[0])) // 2,
+            height // 13 + 15
+        ),
         label,
         font=label_font,
         fill=(255, 255, 255, 255)
     )
 
     title_font = get_font(max(48, width // 18), True)
+
     title_lines = wrap_text(
-        draw, title, title_font, width - 2 * margin
+        draw,
+        title,
+        title_font,
+        width - 2 * margin
     )
 
     y = height // 4
@@ -345,7 +378,8 @@ def make_scene(
     text_height = len(lines) * (body_font.size + 18)
 
     text_y = panel_top + max(
-        25, (panel_bottom - panel_top - text_height) // 2
+        25,
+        (panel_bottom - panel_top - text_height) // 2
     )
 
     for line in lines:
@@ -362,10 +396,14 @@ def make_scene(
 
     footer_font = get_font(max(22, width // 45), True)
     footer = f"CHAPTER {index:02d} / {total:02d}"
+
     bbox = draw.textbbox((0, 0), footer, font=footer_font)
 
     draw.text(
-        ((width - (bbox[2] - bbox[0])) // 2, height - height // 9),
+        (
+            (width - (bbox[2] - bbox[0])) // 2,
+            height - height // 9
+        ),
         footer,
         font=footer_font,
         fill=accent_color
@@ -401,6 +439,7 @@ async def create_voice(script, audio_path, vtt_path):
 
             elif chunk["type"] == "WordBoundary":
                 start = chunk["offset"] / 10_000_000
+
                 end = (
                     chunk["offset"] + chunk["duration"]
                 ) / 10_000_000
@@ -437,7 +476,8 @@ async def create_voice(script, audio_path, vtt_path):
 def get_duration(path):
     result = subprocess.run(
         [
-            "ffprobe", "-v", "error",
+            "ffprobe",
+            "-v", "error",
             "-show_entries", "format=duration",
             "-of", "default=noprint_wrappers=1:nokey=1",
             str(path)
@@ -475,7 +515,8 @@ def create_whoosh(path):
     run([
         "ffmpeg", "-y",
         "-f", "lavfi",
-        "-i", "anoisesrc=color=pink:duration=0.65:sample_rate=44100",
+        "-i",
+        "anoisesrc=color=pink:duration=0.65:sample_rate=44100",
         "-af",
         "highpass=f=500,lowpass=f=5000,"
         "afade=t=in:st=0:d=0.08,"
@@ -485,7 +526,14 @@ def create_whoosh(path):
     ])
 
 
-def render_scene(image_path, output_path, width, height, duration, index):
+def render_scene(
+    image_path,
+    output_path,
+    width,
+    height,
+    duration,
+    index
+):
     zoom_direction = "1" if index % 2 else "-1"
 
     zoom_filter = (
@@ -556,7 +604,12 @@ def add_audio_and_captions(
     )
 
     subtitle_path = str(vtt_path.resolve())
-    subtitle_path = subtitle_path.replace("\\", "\\\\").replace(":", "\\:")
+
+    subtitle_path = (
+        subtitle_path
+        .replace("\\", "\\\\")
+        .replace(":", "\\:")
+    )
 
     subtitle_filter = (
         f"subtitles='{subtitle_path}':force_style='{style}'"
@@ -728,11 +781,20 @@ def main():
 
     videos = data.get("videos", [])
 
-    shorts = [v for v in videos if v.get("type") == "short"]
-    longs = [v for v in videos if v.get("type") == "long"]
+    shorts = [
+        v for v in videos
+        if v.get("type") == "short"
+    ]
+
+    longs = [
+        v for v in videos
+        if v.get("type") == "long"
+    ]
 
     if len(shorts) != 2 or len(longs) != 1:
-        raise ValueError("Expected exactly 2 Shorts and 1 Long video")
+        raise ValueError(
+            "Expected exactly 2 Shorts and 1 Long video"
+        )
 
     print("====================================")
     print("AI VIDEO PRODUCTION ENGINE V3")
@@ -748,9 +810,21 @@ def main():
         cache_dir = Path(cache)
 
         for index, video in enumerate(shorts, start=1):
-            render_video(video, today, index, cache_dir, credits)
+            render_video(
+                video,
+                today,
+                index,
+                cache_dir,
+                credits
+            )
 
-        render_video(longs[0], today, 1, cache_dir, credits)
+        render_video(
+            longs[0],
+            today,
+            1,
+            cache_dir,
+            credits
+        )
 
     credits_file = OUTPUT / today / "visual_credits.txt"
 
@@ -759,6 +833,7 @@ def main():
             "VISUAL ATTRIBUTION\n"
             "Check each source and license before public use.\n\n"
         )
+
         file.write(
             "\n".join(credits)
             if credits else
