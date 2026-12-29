@@ -3,10 +3,8 @@ import re
 import json
 import html
 import asyncio
-import random
-import shutil
-import tempfile
 import subprocess
+import tempfile
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -17,7 +15,6 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 ROOT = Path(__file__).parent
 OUTPUT = ROOT / "videos"
-
 VOICE = os.getenv("TTS_VOICE", "hi-IN-MadhurNeural")
 FPS = 25
 
@@ -33,6 +30,7 @@ PALETTES = [
     ((35, 12, 22), (90, 30, 45), (255, 110, 130)),
     ((12, 18, 45), (45, 35, 95), (175, 145, 255)),
 ]
+
 
 def get_font(size, bold=False):
     candidates = [
@@ -103,9 +101,7 @@ def cover_image(image, width, height):
 
 
 def find_commons_image(query, cache_dir):
-    """Find a reusable Wikimedia Commons image and retain its attribution."""
-
-    query = re.sub(r"[^a-zA-Z0-9 हिंदी]", " ", str(query))
+    query = re.sub(r"[^a-zA-Z0-9\u0900-\u097F ]", " ", str(query))
     query = " ".join(query.split())[:140]
 
     if not query:
@@ -130,7 +126,7 @@ def find_commons_image(query, cache_dir):
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "YouTubeAgenticStudio/3.0 (video creator)"}
+        headers={"User-Agent": "YouTubeAgenticStudio/3.0"}
     )
 
     try:
@@ -172,9 +168,7 @@ def find_commons_image(query, cache_dir):
             if not image_url:
                 continue
 
-            filename = (
-                str(abs(hash(image_url))) + ".jpg"
-            )
+            filename = str(abs(hash(image_url))) + ".jpg"
             image_path = cache_dir / filename
 
             download_request = urllib.request.Request(
@@ -250,7 +244,6 @@ def make_scene(
             for x in range(width):
                 pixels[x, y] = color
 
-    # Cinematic color treatment
     image = ImageEnhance.Color(image).enhance(0.8)
     image = ImageEnhance.Contrast(image).enhance(1.12)
     image = image.filter(ImageFilter.GaussianBlur(0.3))
@@ -258,7 +251,6 @@ def make_scene(
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 95))
     image = Image.alpha_composite(image.convert("RGBA"), overlay)
 
-    # Stronger dark gradient behind text
     gradient = Image.new("RGBA", (1, height))
     gradient.putdata([
         (0, 0, 0, int(35 + 150 * abs((y / height) - 0.5) * 1.4))
@@ -268,12 +260,11 @@ def make_scene(
     image = Image.alpha_composite(image, gradient)
 
     draw = ImageDraw.Draw(image, "RGBA")
-
     margin = width // 12
     accent_color = (*accent, 255)
 
-    # Top category label
     label_font = get_font(max(22, width // 48), True)
+
     draw.rounded_rectangle(
         (
             margin,
@@ -289,6 +280,7 @@ def make_scene(
 
     label = "THE HUMAN MIND  |  EXPLAINED"
     bbox = draw.textbbox((0, 0), label, font=label_font)
+
     draw.text(
         ((width - (bbox[2] - bbox[0])) // 2, height // 13 + 15),
         label,
@@ -296,7 +288,6 @@ def make_scene(
         fill=(255, 255, 255, 255)
     )
 
-    # Scene title
     title_font = get_font(max(48, width // 18), True)
     title_lines = wrap_text(
         draw, title, title_font, width - 2 * margin
@@ -306,6 +297,7 @@ def make_scene(
 
     for line in title_lines[:4]:
         bbox = draw.textbbox((0, 0), line, font=title_font)
+
         draw.text(
             ((width - (bbox[2] - bbox[0])) // 2, y),
             line,
@@ -314,9 +306,9 @@ def make_scene(
             stroke_width=2,
             stroke_fill=(0, 0, 0, 160)
         )
+
         y += title_font.size + 20
 
-    # Accent line
     line_y = height // 2 - height // 16
 
     draw.rounded_rectangle(
@@ -330,7 +322,6 @@ def make_scene(
         fill=accent_color
     )
 
-    # Scene description
     panel_top = height // 2
     panel_bottom = height * 3 // 4
 
@@ -343,32 +334,34 @@ def make_scene(
     )
 
     body_font = get_font(max(28, width // 31))
+
     lines = wrap_text(
         draw,
         description or "Understand the idea step by step",
         body_font,
         width - 2 * margin - 60
-    )
+    )[:6]
 
-    lines = lines[:6]
     text_height = len(lines) * (body_font.size + 18)
+
     text_y = panel_top + max(
         25, (panel_bottom - panel_top - text_height) // 2
     )
 
     for line in lines:
         bbox = draw.textbbox((0, 0), line, font=body_font)
+
         draw.text(
             ((width - (bbox[2] - bbox[0])) // 2, text_y),
             line,
             font=body_font,
             fill=(245, 248, 255, 255)
         )
+
         text_y += body_font.size + 18
 
-    # Scene counter
     footer_font = get_font(max(22, width // 45), True)
-    footer = f"CHAPTER {index:02d}  /  {total:02d}"
+    footer = f"CHAPTER {index:02d} / {total:02d}"
     bbox = draw.textbbox((0, 0), footer, font=footer_font)
 
     draw.text(
@@ -428,6 +421,7 @@ async def create_voice(script, audio_path, vtt_path):
 
             start = group[0][0]
             end = group[-1][1]
+
             caption = html.escape(
                 " ".join(item[2] for item in group)
             )
@@ -436,6 +430,7 @@ async def create_voice(script, audio_path, vtt_path):
                 f"{make_vtt_time(start)} --> "
                 f"{make_vtt_time(end)}\n"
             )
+
             file.write(caption + "\n\n")
 
 
@@ -456,8 +451,6 @@ def get_duration(path):
 
 
 def create_music(path, duration):
-    # Original synthesized ambient backing track.
-    # No copyrighted commercial music is used.
     expression = (
         "0.035*sin(2*PI*196*t)"
         "+0.026*sin(2*PI*246.94*t)"
@@ -569,11 +562,9 @@ def add_audio_and_captions(
         f"subtitles='{subtitle_path}':force_style='{style}'"
     )
 
-    # Voice stays in front; music is mixed quietly underneath.
-    # A short original whoosh is added near the opening.
     filter_complex = (
         "[2:a]volume=0.12[bg];"
-        "[3:a]adelay=350|350,volume=0.55[sfx];"
+        "[3:a]adelay=350,volume=0.55[sfx];"
         "[1:a][bg][sfx]amix=inputs=3:duration=first:"
         "dropout_transition=2,alimiter=limit=0.95[a]"
     )
@@ -602,6 +593,7 @@ def add_audio_and_captions(
 
 def render_video(video, date, number, cache_dir, credits):
     is_short = video.get("type") == "short"
+
     width, height = SHORT_SIZE if is_short else LONG_SIZE
 
     title = video.get("title", "AI Video")
@@ -643,9 +635,12 @@ def render_video(video, date, number, cache_dir, credits):
         concat_file = temp / "scenes.txt"
         visual_video = temp / "visual.mp4"
 
-        asyncio.run(create_voice(script, voice_path, vtt_path))
+        asyncio.run(
+            create_voice(script, voice_path, vtt_path)
+        )
 
         duration = get_duration(voice_path)
+
         create_music(music_path, duration)
         create_whoosh(whoosh_path)
 
@@ -655,8 +650,10 @@ def render_video(video, date, number, cache_dir, credits):
         for index, description in enumerate(scenes, start=1):
             print(f"Finding visual {index}/{len(scenes)}")
 
-            search_text = f"{title} {description}"
-            result = find_commons_image(search_text, cache_dir)
+            result = find_commons_image(
+                f"{title} {description}",
+                cache_dir
+            )
 
             image_path = temp / f"scene_{index}.jpg"
             part_path = temp / f"part_{index}.mp4"
@@ -693,7 +690,11 @@ def render_video(video, date, number, cache_dir, credits):
 
             scene_paths.append(part_path)
 
-        concatenate_scenes(scene_paths, concat_file, visual_video)
+        concatenate_scenes(
+            scene_paths,
+            concat_file,
+            visual_video
+        )
 
         add_audio_and_captions(
             visual_video,
@@ -758,8 +759,11 @@ def main():
             "VISUAL ATTRIBUTION\n"
             "Check each source and license before public use.\n\n"
         )
-        file.write("\n".join(credits) if credits else
-                   "No external Wikimedia images were downloaded.\n")
+        file.write(
+            "\n".join(credits)
+            if credits else
+            "No external Wikimedia images were downloaded.\n"
+        )
 
     print("====================================")
     print("ALL THREE VIDEOS CREATED")
