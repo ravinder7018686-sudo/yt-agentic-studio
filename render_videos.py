@@ -3,46 +3,61 @@ import os
 import re
 import json
 import html
+import math
 import asyncio
 import subprocess
 import tempfile
-import urllib.parse
 import urllib.request
+import urllib.parse
+import wave
 from pathlib import Path
 from datetime import datetime, timezone
 
 import edge_tts
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).parent
 OUTPUT = ROOT / "videos"
 
 VOICE = os.getenv("TTS_VOICE", "hi-IN-MadhurNeural")
 BACKUP_VOICE = os.getenv("TTS_BACKUP_VOICE", "hi-IN-SwaraNeural")
-CHANNEL_LABEL = os.getenv("CHANNEL_LABEL", "AI EXPLAINED | PRACTICAL KNOWLEDGE")
+CHANNEL_LABEL = os.getenv("CHANNEL_LABEL", "AI EXPLAINED")
 
 FPS = 25
+ANIMATION_FPS = 8
 
-SHORT_SIZE = (1080, 1920)
-LONG_SIZE = (1920, 1080)
+SHORT_SIZE = (720, 1280)
+LONG_SIZE = (1280, 720)
+
+PALETTES = [
+    ((8, 15, 38), (24, 55, 90), (0, 220, 190)),
+    ((30, 8, 35), (90, 25, 65), (255, 160, 75)),
+    ((5, 25, 45), (15, 65, 95), (80, 210, 255)),
+    ((35, 8, 18), (100, 25, 40), (255, 100, 125)),
+    ((12, 15, 48), (45, 35, 105), (180, 145, 255)),
+]
 
 OUTPUT.mkdir(exist_ok=True)
 
-PALETTES = [
-    ((7, 15, 35), (20, 55, 90), (0, 220, 190)),
-    ((25, 10, 40), (75, 25, 85), (255, 180, 75)),
-    ((5, 25, 40), (15, 65, 85), (80, 210, 255)),
-    ((35, 12, 22), (90, 30, 45), (255, 110, 130)),
-    ((12, 18, 45), (45, 35, 95), (175, 145, 255)),
-]
+
+def run(command):
+    result = subprocess.run(
+        command,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True
+    )
+
+    if result.returncode:
+        print(result.stderr[-4000:])
+        raise RuntimeError("FFmpeg command failed")
 
 
-def get_font(size, bold=False):
+def font(size, bold=False):
     candidates = [
         "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
         if bold else
         "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
-
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
         if bold else
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -55,28 +70,16 @@ def get_font(size, bold=False):
     return ImageFont.load_default()
 
 
-def run(command):
-    result = subprocess.run(
-        command,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True
-    )
-
-    if result.returncode != 0:
-        print(result.stderr[-5000:])
-        raise RuntimeError("Command failed: " + command[0])
-
-
-def wrap_text(draw, text, font, max_width):
-    words = str(text).split()
+def wrap(draw, text, selected_font, max_width):
     lines = []
     current = ""
 
-    for word in words:
+    for word in str(text).split():
         candidate = (current + " " + word).strip()
 
-        if draw.textbbox((0, 0), candidate, font=font)[2] <= max_width:
+        if draw.textbbox(
+            (0, 0), candidate, font=selected_font
+        )[2] <= max_width:
             current = candidate
         else:
             if current:
@@ -89,467 +92,741 @@ def wrap_text(draw, text, font, max_width):
     return lines
 
 
-def cover_image(image, width, height):
-    image = image.convert("RGB")
-
-    ratio = max(
-        width / image.width,
-        height / image.height
-    )
-
-    new_size = (
-        int(image.width * ratio),
-        int(image.height * ratio)
-    )
-
-    image = image.resize(
-        new_size,
-        Image.Resampling.LANCZOS
-    )
-
-    left = (image.width - width) // 2
-    top = (image.height - height) // 2
-
-    return image.crop(
-        (left, top, left + width, top + height)
-    )
-
-
-def find_commons_image(query, cache_dir):
-    query = re.sub(
-        r"[^a-zA-Z0-9\u0900-\u097F ]",
+def safe_text(value, limit=220):
+    return re.sub(
+        r"\s+",
         " ",
-        str(query)
-    )
-
-    query = " ".join(query.split())[:140]
-
-    if not query:
-        return None
-
-    params = {
-        "action": "query",
-        "format": "json",
-        "generator": "search",
-        "gsrsearch": "filetype:bitmap " + query,
-        "gsrnamespace": 6,
-        "gsrlimit": 8,
-        "prop": "imageinfo",
-        "iiprop": "url|extmetadata",
-        "iiurlwidth": 1600,
-    }
-
-    url = (
-        "https://commons.wikimedia.org/w/api.php?"
-        + urllib.parse.urlencode(params)
-    )
-
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "YouTubeAgenticStudio/4.0"
-        }
-    )
-
-    try:
-        with urllib.request.urlopen(
-            request,
-            timeout=25
-        ) as response:
-            data = json.loads(
-                response.read().decode("utf-8")
-            )
-
-        pages = data.get(
-            "query", {}
-        ).get("pages", {})
-
-        for page in pages.values():
-            info_list = page.get("imageinfo", [])
-
-            if not info_list:
-                continue
-
-            info = info_list[0]
-            metadata = info.get("extmetadata", {})
-
-            license_name = html.unescape(
-                metadata.get(
-                    "LicenseShortName", {}
-                ).get("value", "")
-            )
-
-            license_lower = license_name.lower()
-
-            allowed = (
-                "public domain" in license_lower
-                or "cc0" in license_lower
-                or "cc by" in license_lower
-                or "cc-by" in license_lower
-                or "cc by-sa" in license_lower
-                or "cc-by-sa" in license_lower
-                or "gnu" in license_lower
-            )
-
-            if not allowed:
-                continue
-
-            image_url = (
-                info.get("thumburl")
-                or info.get("url")
-            )
-
-            if not image_url:
-                continue
-
-            filename = (
-                str(abs(hash(image_url))) + ".jpg"
-            )
-
-            image_path = cache_dir / filename
-
-            download_request = urllib.request.Request(
-                image_url,
-                headers={
-                    "User-Agent": "YouTubeAgenticStudio/4.0"
-                }
-            )
-
-            with urllib.request.urlopen(
-                download_request,
-                timeout=30
-            ) as response:
-                image_path.write_bytes(response.read())
-
-            try:
-                with Image.open(image_path) as test:
-                    test.verify()
-            except Exception:
-                image_path.unlink(missing_ok=True)
-                continue
-
-            artist = html.unescape(
-                metadata.get(
-                    "Artist", {}
-                ).get("value", "Unknown")
-            )
-
-            title = html.unescape(
-                page.get("title", "Wikimedia image")
-            )
-
-            license_url = metadata.get(
-                "LicenseUrl", {}
-            ).get("value", "")
-
-            return {
-                "path": image_path,
-                "title": title,
-                "artist": re.sub(
-                    "<[^>]+>", "", artist
-                ),
-                "license": license_name,
-                "license_url": license_url,
-                "source": info.get(
-                    "descriptionurl", ""
-                ),
-            }
-
-    except Exception as error:
-        print(
-            "Visual search unavailable:",
-            str(error)[:250]
-        )
-
-    return None
+        str(value or "")
+    ).strip()[:limit]
 
 
-def make_scene(
-    output_path,
-    title,
-    description,
-    width,
-    height,
-    index,
-    total,
-    image_result=None
-):
+def category_type(video):
+    category = (
+        video.get("category", "")
+        + " "
+        + video.get("topic", "")
+        + " "
+        + video.get("visual_style", "")
+    ).lower()
+
+    if any(x in category for x in (
+        "horror", "ghost", "scary", "haunted", "mystery"
+    )):
+        return "horror"
+
+    if any(x in category for x in (
+        "funny", "comedy", "cartoon", "humour", "humor"
+    )):
+        return "funny"
+
+    if any(x in category for x in (
+        "science", "space", "planet", "universe"
+    )):
+        return "science"
+
+    if any(x in category for x in (
+        "education", "explain", "psychology", "technology",
+        "educational", "ai"
+    )):
+        return "education"
+
+    if any(x in category for x in (
+        "documentary", "history", "story"
+    )):
+        return "documentary"
+
+    return "general"
+
+
+def create_background(width, height, style, scene_index):
     top, bottom, accent = PALETTES[
-        (index - 1) % len(PALETTES)
+        scene_index % len(PALETTES)
     ]
 
-    if image_result:
-        try:
-            with Image.open(
-                image_result["path"]
-            ) as source:
-                image = cover_image(
-                    source,
-                    width,
-                    height
-                )
-        except Exception:
-            image = Image.new(
-                "RGB",
-                (width, height),
-                top
-            )
-    else:
-        image = Image.new(
-            "RGB",
-            (width, height),
-            top
-        )
+    image = Image.new("RGB", (width, height))
+    draw = ImageDraw.Draw(image)
 
-        pixels = image.load()
+    for y in range(height):
+        ratio = y / max(1, height - 1)
 
-        for y in range(height):
-            ratio = y / max(1, height - 1)
-
-            color = tuple(
-                int(
-                    top[c] * (1 - ratio)
-                    + bottom[c] * ratio
-                )
-                for c in range(3)
-            )
-
-            for x in range(width):
-                pixels[x, y] = color
-
-    image = ImageEnhance.Color(image).enhance(0.8)
-    image = ImageEnhance.Contrast(image).enhance(1.12)
-    image = image.filter(
-        ImageFilter.GaussianBlur(0.3)
-    )
-
-    overlay = Image.new(
-        "RGBA",
-        (width, height),
-        (0, 0, 0, 95)
-    )
-
-    image = Image.alpha_composite(
-        image.convert("RGBA"),
-        overlay
-    )
-
-    gradient = Image.new("RGBA", (1, height))
-
-    gradient.putdata([
-        (
-            0,
-            0,
-            0,
+        color = tuple(
             int(
-                35
-                + 150 * abs(
-                    (y / height) - 0.5
-                ) * 1.4
+                top[i] * (1 - ratio)
+                + bottom[i] * ratio
             )
+            for i in range(3)
         )
-        for y in range(height)
-    ])
 
-    gradient = gradient.resize((width, height))
+        draw.line(
+            (0, y, width, y),
+            fill=color
+        )
 
-    image = Image.alpha_composite(
-        image,
-        gradient
+    return image, accent
+
+
+def draw_particles(draw, width, height, frame, accent):
+    for i in range(18):
+        x = int(
+            (i * 137 + frame * (1 + i % 3) * 2)
+            % width
+        )
+
+        y = int(
+            (i * 211 + frame * (1 + i % 2))
+            % height
+        )
+
+        radius = 3 + (i % 4)
+
+        draw.ellipse(
+            (
+                x - radius,
+                y - radius,
+                x + radius,
+                y + radius
+            ),
+            fill=(*accent, 100)
+        )
+
+
+def draw_cartoon_person(draw, cx, cy, scale, frame, accent):
+    bob = math.sin(frame * 0.22) * 12 * scale
+
+    cx = int(cx)
+    cy = int(cy + bob)
+
+    head = int(65 * scale)
+    body = int(110 * scale)
+
+    # Soft shadow
+    draw.ellipse(
+        (
+            cx - body,
+            cy + head + body - 10,
+            cx + body,
+            cy + head + body + 30
+        ),
+        fill=(0, 0, 0, 75)
     )
 
-    draw = ImageDraw.Draw(image, "RGBA")
-    margin = width // 12
-    accent_color = (*accent, 255)
+    # Body
+    draw.rounded_rectangle(
+        (
+            cx - body // 2,
+            cy + head,
+            cx + body // 2,
+            cy + head + body
+        ),
+        radius=int(35 * scale),
+        fill=accent,
+        outline=(255, 255, 255),
+        width=max(2, int(4 * scale))
+    )
 
-    label_font = get_font(
-        max(22, width // 48),
+    # Head
+    draw.ellipse(
+        (
+            cx - head,
+            cy - head,
+            cx + head,
+            cy + head
+        ),
+        fill=(255, 205, 155),
+        outline=(255, 255, 255),
+        width=max(2, int(4 * scale))
+    )
+
+    # Eyes
+    eye_y = cy - 5 * scale
+    eye_offset = 22 * scale
+
+    draw.ellipse(
+        (
+            cx - eye_offset - 5 * scale,
+            eye_y - 5 * scale,
+            cx - eye_offset + 5 * scale,
+            eye_y + 5 * scale
+        ),
+        fill=(15, 20, 35)
+    )
+
+    draw.ellipse(
+        (
+            cx + eye_offset - 5 * scale,
+            eye_y - 5 * scale,
+            cx + eye_offset + 5 * scale,
+            eye_y + 5 * scale
+        ),
+        fill=(15, 20, 35)
+    )
+
+    # Mouth animation
+    mouth_open = abs(math.sin(frame * 0.35))
+
+    draw.arc(
+        (
+            cx - 20 * scale,
+            cy + 8 * scale,
+            cx + 20 * scale,
+            cy + (22 + 18 * mouth_open) * scale
+        ),
+        0,
+        180,
+        fill=(100, 20, 25),
+        width=max(2, int(4 * scale))
+    )
+
+    # Moving arms
+    arm_angle = math.sin(frame * 0.18) * 25
+
+    draw.line(
+        (
+            cx - body // 2,
+            cy + head + 20 * scale,
+            cx - body - 30 * scale,
+            cy + head + 70 * scale + arm_angle
+        ),
+        fill=(255, 205, 155),
+        width=max(7, int(17 * scale))
+    )
+
+    draw.line(
+        (
+            cx + body // 2,
+            cy + head + 20 * scale,
+            cx + body + 30 * scale,
+            cy + head + 70 * scale - arm_angle
+        ),
+        fill=(255, 205, 155),
+        width=max(7, int(17 * scale))
+    )
+
+
+def draw_ghost(draw, cx, cy, scale, frame):
+    bob = math.sin(frame * 0.15) * 15 * scale
+
+    cx = int(cx)
+    cy = int(cy + bob)
+
+    radius = int(105 * scale)
+
+    draw.ellipse(
+        (
+            cx - radius,
+            cy - radius,
+            cx + radius,
+            cy + radius
+        ),
+        fill=(225, 240, 255, 245),
+        outline=(120, 190, 255, 255),
+        width=max(3, int(5 * scale))
+    )
+
+    draw.rectangle(
+        (
+            cx - radius,
+            cy,
+            cx + radius,
+            cy + radius
+        ),
+        fill=(225, 240, 255, 245)
+    )
+
+    for i in range(5):
+        x = cx - radius + i * radius // 2
+
+        wave = math.sin(
+            frame * 0.2 + i
+        ) * 12 * scale
+
+        draw.ellipse(
+            (
+                x - 18 * scale,
+                cy + radius - 15 * scale + wave,
+                x + 18 * scale,
+                cy + radius + 25 * scale + wave
+            ),
+            fill=(225, 240, 255, 245)
+        )
+
+    eye = int(17 * scale)
+
+    draw.ellipse(
+        (
+            cx - 45 * scale - eye,
+            cy - 15 * scale - eye,
+            cx - 45 * scale + eye,
+            cy - 15 * scale + eye
+        ),
+        fill=(15, 20, 40)
+    )
+
+    draw.ellipse(
+        (
+            cx + 45 * scale - eye,
+            cy - 15 * scale - eye,
+            cx + 45 * scale + eye,
+            cy - 15 * scale + eye
+        ),
+        fill=(15, 20, 40)
+    )
+
+    draw.ellipse(
+        (
+            cx - 20 * scale,
+            cy + 30 * scale,
+            cx + 20 * scale,
+            cy + 70 * scale
+        ),
+        fill=(35, 20, 45)
+    )
+
+
+def draw_robot(draw, cx, cy, scale, frame, accent):
+    bob = math.sin(frame * 0.2) * 10 * scale
+
+    cx = int(cx)
+    cy = int(cy + bob)
+
+    size = int(110 * scale)
+
+    # Shadow
+    draw.ellipse(
+        (
+            cx - size,
+            cy + size * 2,
+            cx + size,
+            cy + size * 2 + 25 * scale
+        ),
+        fill=(0, 0, 0, 80)
+    )
+
+    # Body
+    draw.rounded_rectangle(
+        (
+            cx - size,
+            cy,
+            cx + size,
+            cy + size * 2,
+        ),
+        radius=int(35 * scale),
+        fill=(205, 220, 240),
+        outline=accent,
+        width=max(3, int(7 * scale))
+    )
+
+    # Head
+    draw.rounded_rectangle(
+        (
+            cx - size * 0.85,
+            cy - size * 1.4,
+            cx + size * 0.85,
+            cy + size * 0.2
+        ),
+        radius=int(35 * scale),
+        fill=(235, 245, 255),
+        outline=accent,
+        width=max(3, int(7 * scale))
+    )
+
+    # Eyes
+    eye = int(18 * scale)
+
+    for offset in (-40, 40):
+        draw.ellipse(
+            (
+                cx + offset * scale - eye,
+                cy - 55 * scale - eye,
+                cx + offset * scale + eye,
+                cy - 55 * scale + eye
+            ),
+            fill=(20, 35, 60)
+        )
+
+    # Chest light
+    pulse = int(
+        150 + 100 * abs(math.sin(frame * 0.2))
+    )
+
+    draw.ellipse(
+        (
+            cx - 25 * scale,
+            cy + 75 * scale,
+            cx + 25 * scale,
+            cy + 125 * scale
+        ),
+        fill=(*accent, pulse)
+    )
+
+
+def draw_planet(draw, cx, cy, scale, frame, accent):
+    radius = int(120 * scale)
+
+    draw.ellipse(
+        (
+            cx - radius,
+            cy - radius,
+            cx + radius,
+            cy + radius
+        ),
+        fill=(55, 110, 210),
+        outline=(190, 220, 255),
+        width=5
+    )
+
+    draw.arc(
+        (
+            cx - radius * 1.7,
+            cy - radius * 0.55,
+            cx + radius * 1.7,
+            cy + radius * 0.55
+        ),
+        0,
+        360,
+        fill=accent,
+        width=max(5, int(15 * scale))
+    )
+
+    orbit = frame * 0.09
+
+    px = cx + math.cos(orbit) * radius * 1.6
+    py = cy + math.sin(orbit) * radius * 0.55
+
+    draw.ellipse(
+        (
+            px - 15 * scale,
+            py - 15 * scale,
+            px + 15 * scale,
+            py + 15 * scale
+        ),
+        fill=(255, 220, 130)
+    )
+
+
+def draw_visual_character(
+    draw,
+    width,
+    height,
+    style,
+    frame,
+    accent
+):
+    cx = width // 2
+    cy = height // 2 + height // 10
+
+    scale = min(width, height) / 700
+
+    if style == "horror":
+        draw_ghost(
+            draw,
+            cx,
+            cy,
+            scale,
+            frame
+        )
+
+    elif style == "science":
+        draw_planet(
+            draw,
+            cx,
+            cy,
+            scale,
+            frame,
+            accent
+        )
+
+    elif style == "education":
+        draw_robot(
+            draw,
+            cx,
+            cy,
+            scale,
+            frame,
+            accent
+        )
+
+    elif style == "funny":
+        draw_cartoon_person(
+            draw,
+            cx,
+            cy,
+            scale,
+            frame,
+            accent
+        )
+
+    elif style == "documentary":
+        draw_cartoon_person(
+            draw,
+            cx,
+            cy,
+            scale * 0.8,
+            frame,
+            accent
+        )
+
+    else:
+        draw_cartoon_person(
+            draw,
+            cx,
+            cy,
+            scale,
+            frame,
+            accent
+        )
+
+
+def render_frame(
+    output_path,
+    video,
+    scene,
+    index,
+    total,
+    frame,
+    width,
+    height
+):
+    style = category_type(video)
+
+    image, accent = create_background(
+        width,
+        height,
+        style,
+        index
+    )
+
+    image = image.convert("RGBA")
+    draw = ImageDraw.Draw(image, "RGBA")
+
+    draw_particles(
+        draw,
+        width,
+        height,
+        frame,
+        accent
+    )
+
+    # Animated background rings for depth
+    pulse = 1 + 0.08 * math.sin(frame * 0.12)
+
+    radius = int(min(width, height) * 0.30 * pulse)
+
+    cx = width // 2
+    cy = height // 2 + height // 10
+
+    draw.ellipse(
+        (
+            cx - radius,
+            cy - radius,
+            cx + radius,
+            cy + radius
+        ),
+        outline=(*accent, 100),
+        width=5
+    )
+
+    draw.ellipse(
+        (
+            cx - radius * 0.78,
+            cy - radius * 0.78,
+            cx + radius * 0.78,
+            cy + radius * 0.78
+        ),
+        outline=(*accent, 55),
+        width=3
+    )
+
+    draw_visual_character(
+        draw,
+        width,
+        height,
+        style,
+        frame,
+        accent
+    )
+
+    margin = int(width * 0.075)
+
+    # Top category label
+    label_font = font(
+        max(18, width // 34),
         True
+    )
+
+    label = safe_text(
+        video.get("category", "ANIMATION").upper(),
+        30
     )
 
     draw.rounded_rectangle(
         (
             margin,
-            height // 13,
+            int(height * 0.055),
             width - margin,
-            height // 13 + height // 19
+            int(height * 0.055) + height // 15
         ),
-        radius=24,
-        fill=(*accent, 55),
-        outline=accent_color,
+        radius=20,
+        fill=(*accent, 65),
+        outline=(*accent, 230),
         width=3
-    )
-
-    label = CHANNEL_LABEL[:55]
-
-    bbox = draw.textbbox(
-        (0, 0),
-        label,
-        font=label_font
     )
 
     draw.text(
         (
-            (width - (bbox[2] - bbox[0])) // 2,
-            height // 13 + 15
+            margin + 18,
+            int(height * 0.055) + 12
         ),
         label,
         font=label_font,
-        fill=(255, 255, 255, 255)
+        fill=(255, 255, 255)
     )
 
-    title_font = get_font(
-        max(48, width // 18),
+    # Scene title
+    title = safe_text(
+        scene.get("on_screen_text")
+        or scene.get("visual")
+        or video.get("title"),
+        100
+    )
+
+    title_font = font(
+        max(25, width // 25),
         True
     )
 
-    title_lines = wrap_text(
+    lines = wrap(
         draw,
         title,
         title_font,
-        width - 2 * margin
-    )
+        width - margin * 2
+    )[:3]
 
-    y = height // 4
+    y = int(height * 0.17)
 
-    for line in title_lines[:4]:
-        bbox = draw.textbbox(
+    for line in lines:
+        box = draw.textbbox(
             (0, 0),
             line,
             font=title_font
         )
 
+        text_width = box[2] - box[0]
+
         draw.text(
             (
-                (width - (bbox[2] - bbox[0])) // 2,
+                (width - text_width) // 2,
                 y
             ),
             line,
             font=title_font,
-            fill=(255, 255, 255, 255),
-            stroke_width=2,
-            stroke_fill=(0, 0, 0, 160)
+            fill=(255, 255, 255),
+            stroke_width=3,
+            stroke_fill=(0, 0, 0)
         )
 
-        y += title_font.size + 20
+        y += title_font.size + 12
 
-    line_y = height // 2 - height // 16
-
-    draw.rounded_rectangle(
-        (
-            width // 3,
-            line_y,
-            2 * width // 3,
-            line_y + max(7, height // 180)
-        ),
-        radius=20,
-        fill=accent_color
-    )
-
-    panel_top = height // 2
-    panel_bottom = height * 3 // 4
+    # Animated bottom scene panel
+    panel_top = int(height * 0.78)
 
     draw.rounded_rectangle(
         (
             margin,
             panel_top,
             width - margin,
-            panel_bottom
+            height - int(height * 0.06)
         ),
-        radius=30,
-        fill=(0, 0, 0, 145),
-        outline=(*accent, 170),
+        radius=25,
+        fill=(0, 0, 0, 170),
+        outline=(*accent, 180),
         width=3
     )
 
-    body_font = get_font(
-        max(28, width // 31)
+    description = safe_text(
+        scene.get("visual", ""),
+        180
     )
 
-    lines = wrap_text(
+    body_font = font(
+        max(18, width // 39)
+    )
+
+    body_lines = wrap(
         draw,
-        description or "Understand the idea step by step",
+        description,
         body_font,
-        width - 2 * margin - 60
-    )[:6]
+        width - margin * 2 - 35
+    )[:4]
 
-    text_height = len(lines) * (
-        body_font.size + 18
-    )
+    text_y = panel_top + 20
 
-    text_y = panel_top + max(
-        25,
-        (panel_bottom - panel_top - text_height) // 2
-    )
-
-    for line in lines:
-        bbox = draw.textbbox(
-            (0, 0),
-            line,
-            font=body_font
-        )
-
+    for line in body_lines:
         draw.text(
-            (
-                (width - (bbox[2] - bbox[0])) // 2,
-                text_y
-            ),
+            (margin + 18, text_y),
             line,
             font=body_font,
-            fill=(245, 248, 255, 255)
+            fill=(245, 248, 255)
         )
 
-        text_y += body_font.size + 18
+        text_y += body_font.size + 8
 
-    footer_font = get_font(
-        max(22, width // 45),
-        True
+    # Progress line
+    progress = (
+        (index + (frame / max(1, ANIMATION_FPS * 5)))
+        / total
     )
 
-    footer = f"CHAPTER {index:02d} / {total:02d}"
-
-    bbox = draw.textbbox(
-        (0, 0),
-        footer,
-        font=footer_font
-    )
-
-    draw.text(
+    draw.rounded_rectangle(
         (
-            (width - (bbox[2] - bbox[0])) // 2,
-            height - height // 9
+            margin,
+            height - 18,
+            width - margin,
+            height - 10
         ),
-        footer,
-        font=footer_font,
-        fill=accent_color
+        radius=5,
+        fill=(80, 80, 90)
+    )
+
+    draw.rounded_rectangle(
+        (
+            margin,
+            height - 18,
+            margin + int(
+                (width - 2 * margin)
+                * min(1, progress)
+            ),
+            height - 10
+        ),
+        radius=5,
+        fill=(*accent, 255)
     )
 
     image.convert("RGB").save(
         output_path,
-        quality=94
+        quality=88
     )
 
 
 def make_vtt_time(seconds):
     hours = int(seconds // 3600)
     minutes = int((seconds % 3600) // 60)
-    remainder = seconds % 60
+    rest = seconds % 60
 
     return (
         f"{hours:02d}:{minutes:02d}:"
-        f"{remainder:06.3f}"
+        f"{rest:06.3f}"
     )
 
 
 async def create_voice(script, audio_path, vtt_path):
-    voices = list(dict.fromkeys([
-        VOICE,
-        BACKUP_VOICE
-    ]))
-
     last_error = None
 
-    for voice in voices:
+    for voice in dict.fromkeys([
+        VOICE,
+        BACKUP_VOICE
+    ]):
+
         for attempt in range(1, 4):
             words = []
 
@@ -558,8 +835,10 @@ async def create_voice(script, audio_path, vtt_path):
 
             try:
                 print(
-                    f"TTS voice: {voice}, "
-                    f"attempt {attempt}/3"
+                    "Voice:",
+                    voice,
+                    "attempt:",
+                    attempt
                 )
 
                 communicate = edge_tts.Communicate(
@@ -568,10 +847,7 @@ async def create_voice(script, audio_path, vtt_path):
                     rate="+2%"
                 )
 
-                with open(
-                    audio_path,
-                    "wb"
-                ) as audio:
+                with open(audio_path, "wb") as audio:
 
                     async for chunk in communicate.stream():
 
@@ -579,12 +855,13 @@ async def create_voice(script, audio_path, vtt_path):
                             audio.write(chunk["data"])
 
                         elif chunk["type"] == "WordBoundary":
-                            start_time = (
+
+                            start = (
                                 chunk["offset"]
                                 / 10_000_000
                             )
 
-                            end_time = (
+                            end = (
                                 chunk["offset"]
                                 + chunk["duration"]
                             ) / 10_000_000
@@ -595,11 +872,7 @@ async def create_voice(script, audio_path, vtt_path):
 
                             if word:
                                 words.append(
-                                    (
-                                        start_time,
-                                        end_time,
-                                        word
-                                    )
+                                    (start, end, word)
                                 )
 
                 if (
@@ -607,7 +880,7 @@ async def create_voice(script, audio_path, vtt_path):
                     or audio_path.stat().st_size < 1000
                 ):
                     raise RuntimeError(
-                        "TTS returned empty or incomplete audio"
+                        "Empty voice file"
                     )
 
                 with open(
@@ -618,64 +891,44 @@ async def create_voice(script, audio_path, vtt_path):
 
                     file.write("WEBVTT\n\n")
 
-                    for index in range(
-                        0,
-                        len(words),
-                        4
-                    ):
-                        group = words[
-                            index:index + 4
-                        ]
+                    for i in range(0, len(words), 4):
+                        group = words[i:i + 4]
 
                         if not group:
                             continue
 
-                        start_time = group[0][0]
-                        end_time = group[-1][1]
-
                         caption = html.escape(
                             " ".join(
-                                item[2]
-                                for item in group
+                                x[2] for x in group
                             )
                         )
 
                         file.write(
-                            f"{make_vtt_time(start_time)} --> "
-                            f"{make_vtt_time(end_time)}\n"
+                            f"{make_vtt_time(group[0][0])} --> "
+                            f"{make_vtt_time(group[-1][1])}\n"
                         )
 
                         file.write(
                             caption + "\n\n"
                         )
 
-                print(
-                    "Voice created successfully:",
-                    voice
-                )
-
                 return
 
             except Exception as error:
+
                 last_error = error
 
                 audio_path.unlink(missing_ok=True)
                 vtt_path.unlink(missing_ok=True)
 
-                print(
-                    f"TTS failed: {voice}, "
-                    f"attempt {attempt}/3: "
-                    f"{str(error)[:300]}"
+                print("Voice error:", str(error)[:250])
+
+                await asyncio.sleep(
+                    2 ** attempt
                 )
 
-                if attempt < 3:
-                    await asyncio.sleep(
-                        2 ** attempt
-                    )
-
     raise RuntimeError(
-        "All Hindi TTS attempts failed. Last error: "
-        + str(last_error)
+        "All TTS attempts failed: " + str(last_error)
     )
 
 
@@ -697,13 +950,34 @@ def get_duration(path):
     return float(result.stdout.strip())
 
 
-def create_music(path, duration):
-    expression = (
-        "0.035*sin(2*PI*196*t)"
-        "+0.026*sin(2*PI*246.94*t)"
-        "+0.022*sin(2*PI*293.66*t)"
-        "+0.012*sin(2*PI*392*t)"
-    )
+def create_music(path, duration, style):
+    if style == "horror":
+        expression = (
+            "0.045*sin(2*PI*55*t)"
+            "+0.025*sin(2*PI*82*t)"
+            "+0.012*sin(2*PI*110*t)"
+        )
+
+    elif style == "funny":
+        expression = (
+            "0.025*sin(2*PI*330*t)"
+            "+0.018*sin(2*PI*440*t)"
+            "+0.012*sin(2*PI*550*t)"
+        )
+
+    elif style == "science":
+        expression = (
+            "0.025*sin(2*PI*196*t)"
+            "+0.018*sin(2*PI*293.66*t)"
+            "+0.015*sin(2*PI*392*t)"
+        )
+
+    else:
+        expression = (
+            "0.025*sin(2*PI*196*t)"
+            "+0.018*sin(2*PI*246.94*t)"
+            "+0.014*sin(2*PI*293.66*t)"
+        )
 
     run([
         "ffmpeg", "-y",
@@ -711,7 +985,7 @@ def create_music(path, duration):
         "-i",
         f"aevalsrc={expression}:s=44100:d={duration}",
         "-af",
-        "lowpass=f=1200,"
+        "lowpass=f=1500,"
         "afade=t=in:st=0:d=2,"
         f"afade=t=out:st={max(0, duration - 3)}:d=3",
         "-c:a", "pcm_s16le",
@@ -719,72 +993,130 @@ def create_music(path, duration):
     ])
 
 
-def create_whoosh(path):
+def create_effect(path, cue):
+    cue = str(cue).lower()
+
+    if any(x in cue for x in (
+        "horror", "scary", "suspense", "ghost", "wind"
+    )):
+        source = (
+            "anoisesrc=color=pink:duration=0.65:sample_rate=44100"
+        )
+
+        filters = (
+            "highpass=f=80,lowpass=f=900,"
+            "afade=t=in:st=0:d=0.05,"
+            "afade=t=out:st=0.15:d=0.5,volume=0.8"
+        )
+
+    elif any(x in cue for x in (
+        "funny", "comic", "pop", "boing"
+    )):
+        source = (
+            "sine=frequency=620:duration=0.45:sample_rate=44100"
+        )
+
+        filters = (
+            "afade=t=in:st=0:d=0.02,"
+            "afade=t=out:st=0.15:d=0.3,volume=0.7"
+        )
+
+    elif any(x in cue for x in (
+        "impact", "hit", "boom", "explosion"
+    )):
+        source = (
+            "anoisesrc=color=white:duration=0.45:sample_rate=44100"
+        )
+
+        filters = (
+            "lowpass=f=1800,"
+            "afade=t=out:st=0.04:d=0.4,volume=0.8"
+        )
+
+    else:
+        source = (
+            "anoisesrc=color=pink:duration=0.5:sample_rate=44100"
+        )
+
+        filters = (
+            "highpass=f=500,lowpass=f=5000,"
+            "afade=t=in:st=0:d=0.04,"
+            "afade=t=out:st=0.12:d=0.38,volume=0.55"
+        )
+
     run([
         "ffmpeg", "-y",
         "-f", "lavfi",
-        "-i",
-        "anoisesrc=color=pink:duration=0.65:sample_rate=44100",
-        "-af",
-        "highpass=f=500,lowpass=f=5000,"
-        "afade=t=in:st=0:d=0.08,"
-        "afade=t=out:st=0.18:d=0.47,"
-        "volume=0.22",
+        "-i", source,
+        "-af", filters,
         "-c:a", "pcm_s16le",
         str(path)
     ])
 
 
-def render_scene(
-    image_path,
-    output_path,
+def make_scene_clip(
+    video,
+    scene,
+    index,
+    total,
+    duration,
     width,
     height,
-    duration,
-    index
+    temp
 ):
-    zoom_direction = "1" if index % 2 else "-1"
+    frames_dir = temp / f"frames_{index}"
+    frames_dir.mkdir()
 
-    zoom_filter = (
-        "zoompan="
-        "z='min(zoom+0.00055,1.13)':"
-        f"x='iw/2-(iw/zoom/2)+{zoom_direction}*on*0.04':"
-        "y='ih/2-(ih/zoom/2)':"
-        f"d=1:s={width}x{height}:fps={FPS},"
-        "format=yuv420p"
+    frame_count = max(
+        8,
+        int(math.ceil(duration * ANIMATION_FPS))
     )
+
+    for frame in range(frame_count):
+
+        path = frames_dir / (
+            f"frame_{frame:05d}.jpg"
+        )
+
+        render_frame(
+            path,
+            video,
+            scene,
+            index,
+            total,
+            frame,
+            width,
+            height
+        )
+
+    clip_path = temp / f"scene_{index}.mp4"
 
     run([
         "ffmpeg", "-y",
-        "-loop", "1",
-        "-framerate", str(FPS),
-        "-i", str(image_path),
+        "-framerate", str(ANIMATION_FPS),
+        "-i", str(frames_dir / "frame_%05d.jpg"),
+        "-vf", f"fps={FPS},format=yuv420p",
         "-t", str(duration),
-        "-vf", zoom_filter,
-        "-an",
         "-c:v", "libx264",
         "-preset", "veryfast",
-        "-crf", "20",
+        "-crf", "22",
         "-pix_fmt", "yuv420p",
-        "-r", str(FPS),
-        str(output_path)
+        str(clip_path)
     ])
 
+    return clip_path
 
-def concatenate_scenes(
-    scene_paths,
-    concat_file,
-    output_path
-):
+
+def concatenate(clips, concat_file, output):
     with open(
         concat_file,
         "w",
         encoding="utf-8"
     ) as file:
 
-        for path in scene_paths:
+        for clip in clips:
             safe = str(
-                path.resolve()
+                clip.resolve()
             ).replace("'", "'\\''")
 
             file.write(
@@ -796,88 +1128,104 @@ def concatenate_scenes(
         "-f", "concat",
         "-safe", "0",
         "-i", str(concat_file),
-        "-c", "copy",
-        str(output_path)
+        "-c:v", "libx264",
+        "-preset", "veryfast",
+        "-crf", "21",
+        "-pix_fmt", "yuv420p",
+        str(output)
     ])
 
 
-def add_audio_and_captions(
-    visual_video,
-    voice_path,
-    music_path,
-    whoosh_path,
-    vtt_path,
-    final_path,
+def mix_final(
+    visual,
+    voice,
+    music,
+    effects,
+    offsets,
+    vtt,
+    output,
     is_short
 ):
-    font_size = 22 if is_short else 27
-    margin = 230 if is_short else 85
+    inputs = [
+        "-i", str(visual),
+        "-i", str(voice),
+        "-i", str(music)
+    ]
 
-    style = (
-        "FontName=Noto Sans Devanagari,"
-        f"FontSize={font_size},"
-        "Bold=1,"
-        "PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00101010,"
-        "BorderStyle=1,"
-        "Outline=3,"
-        "Shadow=1,"
-        "Alignment=2,"
-        f"MarginV={margin}"
-    )
+    for effect in effects:
+        inputs += ["-i", str(effect)]
 
-    subtitle_path = str(
-        vtt_path.resolve()
-    )
+    filters = [
+        "[1:a]volume=1.0[voice]",
+        "[2:a]volume=0.13[music]"
+    ]
 
-    subtitle_path = (
-        subtitle_path
-        .replace("\\", "\\\\")
-        .replace(":", "\\:")
-    )
+    audio_labels = [
+        "[voice]",
+        "[music]"
+    ]
 
-    subtitle_filter = (
-        f"subtitles='{subtitle_path}':"
-        f"force_style='{style}'"
-    )
+    for i, offset in enumerate(offsets):
+        input_index = i + 3
 
-    filter_complex = (
-        "[2:a]volume=0.12[bg];"
-        "[3:a]adelay=350,volume=0.55[sfx];"
-        "[1:a][bg][sfx]amix=inputs=3:"
+        filters.append(
+            f"[{input_index}:a]"
+            f"adelay={int(offset * 1000)}|"
+            f"{int(offset * 1000)},"
+            "volume=0.65[sfx"
+            + str(i)
+            + "]"
+        )
+
+        audio_labels.append(
+            "[sfx" + str(i) + "]"
+        )
+
+    filters.append(
+        "".join(audio_labels)
+        + f"amix=inputs={len(audio_labels)}:"
         "duration=first:dropout_transition=2,"
         "alimiter=limit=0.95[a]"
     )
 
+    subtitle_path = str(
+        vtt.resolve()
+    ).replace("\\", "\\\\").replace(":", "\\:")
+
+    subtitle_filter = (
+        f"subtitles='{subtitle_path}':"
+        "force_style='"
+        "FontName=Noto Sans Devanagari,"
+        "FontSize=22,"
+        "Bold=1,"
+        "PrimaryColour=&H00FFFFFF,"
+        "OutlineColour=&H00101010,"
+        "Outline=3,"
+        "Shadow=1,"
+        "Alignment=2,"
+        "MarginV=100'"
+    )
+
     run([
         "ffmpeg", "-y",
-        "-i", str(visual_video),
-        "-i", str(voice_path),
-        "-i", str(music_path),
-        "-i", str(whoosh_path),
-        "-filter_complex", filter_complex,
+        *inputs,
+        "-filter_complex", ";".join(filters),
         "-vf", subtitle_filter,
         "-map", "0:v:0",
         "-map", "[a]",
         "-c:v", "libx264",
         "-preset", "veryfast",
-        "-crf", "20",
+        "-crf", "21",
         "-pix_fmt", "yuv420p",
         "-c:a", "aac",
         "-b:a", "192k",
         "-shortest",
         "-movflags", "+faststart",
-        str(final_path)
+        str(output)
     ])
 
 
-def render_video(
-    video,
-    date,
-    number,
-    cache_dir,
-    credits
-):
+def render_video(video, date, number):
     is_short = video.get("type") == "short"
 
     width, height = (
@@ -887,169 +1235,138 @@ def render_video(
     title = video.get("title", "AI Video")
     script = video.get("script", "").strip()
 
-    if len(script.split()) < 20:
+    scenes = video.get("scene_plan", [])
+
+    if not scenes:
         raise ValueError(
-            "Script is too short: " + title
+            "Missing scene_plan. Run the updated agent.py first."
         )
 
+    if len(script.split()) < 20:
+        raise ValueError("Script is too short")
+
+    if len(scenes) < 4:
+        raise ValueError("At least 4 scenes are required")
+
     folder = OUTPUT / date
-    folder.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    folder.mkdir(parents=True, exist_ok=True)
 
     kind = "short" if is_short else "long"
 
-    final_path = folder / (
-        f"{kind}_{number}.mp4"
-    )
+    final_path = folder / f"{kind}_{number}.mp4"
 
-    suggestions = (
-        video.get("visual_suggestions")
-        or [
-            "Introduction",
-            "Main explanation",
-            "Key takeaway"
-        ]
-    )
-
-    scenes = [
-        str(item)
-        for item in suggestions[:8]
-    ]
-
-    if len(scenes) < 3:
-        scenes += [
-            "The main idea explained",
-            "A practical example",
-            "The final takeaway"
-        ]
-
-    print("Creating voice:", title)
+    print("--------------------------------")
+    print("VIDEO:", title)
+    print("STYLE:", video.get("visual_style"))
+    print("CATEGORY:", video.get("category"))
+    print("SCENES:", len(scenes))
+    print("--------------------------------")
 
     with tempfile.TemporaryDirectory() as temporary:
         temp = Path(temporary)
 
-        voice_path = temp / "voice.mp3"
-        vtt_path = temp / "captions.vtt"
-        music_path = temp / "music.wav"
-        whoosh_path = temp / "whoosh.wav"
+        voice = temp / "voice.mp3"
+        captions = temp / "captions.vtt"
+        music = temp / "music.wav"
         concat_file = temp / "scenes.txt"
-        visual_video = temp / "visual.mp4"
+        visual = temp / "visual.mp4"
 
         asyncio.run(
             create_voice(
                 script,
-                voice_path,
-                vtt_path
+                voice,
+                captions
             )
         )
 
-        duration = get_duration(
-            voice_path
-        )
+        duration = get_duration(voice)
+
+        # Allocate scene durations by narration word count.
+        weights = [
+            max(
+                1,
+                len(
+                    str(scene.get("narration", "")).split()
+                )
+            )
+            for scene in scenes
+        ]
+
+        total_weight = sum(weights)
+
+        durations = [
+            duration * weight / total_weight
+            for weight in weights
+        ]
+
+        style = category_type(video)
 
         create_music(
-            music_path,
-            duration
+            music,
+            duration,
+            style
         )
 
-        create_whoosh(
-            whoosh_path
-        )
+        clips = []
+        effects = []
+        offsets = []
 
-        scene_duration = (
-            duration / len(scenes)
-        )
+        current_time = 0.0
 
-        scene_paths = []
-
-        for index, description in enumerate(
+        for index, scene in enumerate(
             scenes,
             start=1
         ):
+            scene_duration = durations[index - 1]
+
             print(
-                f"Finding visual {index}/{len(scenes)}"
+                f"Rendering animated scene {index}/{len(scenes)}"
             )
 
-            result = find_commons_image(
-                f"{title} {description}",
-                cache_dir
-            )
-
-            image_path = temp / (
-                f"scene_{index}.jpg"
-            )
-
-            part_path = temp / (
-                f"part_{index}.mp4"
-            )
-
-            make_scene(
-                image_path,
-                title if index == 1 else description,
-                description,
-                width,
-                height,
+            clip = make_scene_clip(
+                video,
+                scene,
                 index,
                 len(scenes),
-                result
-            )
-
-            if result:
-                credits.append(
-                    f"Video: {title}\n"
-                    f"Image: {result['title']}\n"
-                    f"Creator: {result['artist']}\n"
-                    f"License: {result['license']}\n"
-                    f"License URL: {result['license_url']}\n"
-                    f"Source: {result['source']}\n"
-                )
-
-            render_scene(
-                image_path,
-                part_path,
+                scene_duration,
                 width,
                 height,
-                scene_duration,
-                index
+                temp
             )
 
-            scene_paths.append(
-                part_path
+            clips.append(clip)
+
+            effect = temp / f"effect_{index}.wav"
+
+            create_effect(
+                effect,
+                scene.get("sound_effect", "whoosh")
             )
 
-        concatenate_scenes(
-            scene_paths,
+            effects.append(effect)
+            offsets.append(current_time)
+
+            current_time += scene_duration
+
+        concatenate(
+            clips,
             concat_file,
-            visual_video
+            visual
         )
 
-        add_audio_and_captions(
-            visual_video,
-            voice_path,
-            music_path,
-            whoosh_path,
-            vtt_path,
+        mix_final(
+            visual,
+            voice,
+            music,
+            effects,
+            offsets,
+            captions,
             final_path,
             is_short
         )
 
-    print(
-        "VIDEO CREATED:",
-        final_path
-    )
-
-    print(
-        "Duration:",
-        round(duration, 1),
-        "seconds"
-    )
-
-    print(
-        "Narration words:",
-        len(script.split())
-    )
+    print("CREATED:", final_path)
+    print("DURATION:", round(duration, 1), "seconds")
 
     return final_path
 
@@ -1067,7 +1384,8 @@ def main():
 
     if not content_file.exists():
         raise FileNotFoundError(
-            f"Content file not found: {content_file}"
+            "Missing today's AI content: "
+            + str(content_file)
         )
 
     with open(
@@ -1080,80 +1398,43 @@ def main():
     videos = data.get("videos", [])
 
     shorts = [
-        v for v in videos
-        if v.get("type") == "short"
+        video for video in videos
+        if video.get("type") == "short"
     ]
 
     longs = [
-        v for v in videos
-        if v.get("type") == "long"
+        video for video in videos
+        if video.get("type") == "long"
     ]
 
     if len(shorts) != 2 or len(longs) != 1:
         raise ValueError(
-            "Expected exactly 2 Shorts and 1 Long video"
+            "Expected exactly two Shorts and one Long"
         )
 
-    print("====================================")
-    print("AI VIDEO PRODUCTION ENGINE V4")
-    print("====================================")
+    print("================================")
+    print("UNIVERSAL ANIMATION ENGINE")
+    print("================================")
+
     print("Primary voice:", VOICE)
     print("Backup voice:", BACKUP_VOICE)
-    print("Visual source: Wikimedia Commons")
-    print("Music: Original synthesized background")
-    print("Sound effects: Original synthesized effects")
 
-    credits = []
-
-    with tempfile.TemporaryDirectory() as cache:
-        cache_dir = Path(cache)
-
-        for index, video in enumerate(
-            shorts,
-            start=1
-        ):
-            render_video(
-                video,
-                today,
-                index,
-                cache_dir,
-                credits
-            )
-
+    for index, video in enumerate(shorts, start=1):
         render_video(
-            longs[0],
+            video,
             today,
-            1,
-            cache_dir,
-            credits
+            index
         )
 
-    credits_file = (
-        OUTPUT
-        / today
-        / "visual_credits.txt"
+    render_video(
+        longs[0],
+        today,
+        1
     )
 
-    with open(
-        credits_file,
-        "w",
-        encoding="utf-8"
-    ) as file:
-
-        file.write(
-            "VISUAL ATTRIBUTION\n"
-            "Check each source and license before public use.\n\n"
-        )
-
-        file.write(
-            "\n".join(credits)
-            if credits else
-            "No external Wikimedia images were downloaded.\n"
-        )
-
-    print("====================================")
-    print("ALL THREE VIDEOS CREATED")
-    print("====================================")
+    print("================================")
+    print("ALL VIDEOS RENDERED")
+    print("================================")
 
 
 if __name__ == "__main__":
