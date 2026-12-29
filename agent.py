@@ -1,4 +1,3 @@
-
 import os
 import json
 import re
@@ -8,22 +7,28 @@ import urllib.error
 from datetime import datetime, timezone
 
 API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+
+# Automatic model fallback order
+MODEL_LIST = os.getenv(
+    "GEMINI_MODELS",
+    "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+)
+
+MODELS = list(dict.fromkeys(
+    [x.strip() for x in MODEL_LIST.split(",") if x.strip()]
+))
 
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
 
 
 def call_gemini(prompt, temperature=0.4):
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        + MODEL
-        + ":generateContent?key="
-        + API_KEY
-    )
 
     payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [
+            {"parts": [{"text": prompt}]}
+        ],
         "generationConfig": {
             "temperature": temperature,
             "responseMimeType": "application/json"
@@ -31,103 +36,177 @@ def call_gemini(prompt, temperature=0.4):
     }
 
     request_data = json.dumps(payload).encode("utf-8")
-    retry_delays = [10, 20, 40, 60]
 
-    for attempt in range(5):
-        request = urllib.request.Request(
-            url,
-            data=request_data,
-            headers={"Content-Type": "application/json"},
-            method="POST"
+    retry_delays = [10, 20, 35]
+
+    last_error = None
+
+    for model_name in MODELS:
+
+        print("--------------------------------")
+        print("Trying Gemini model:", model_name)
+        print("--------------------------------")
+
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            + model_name
+            + ":generateContent?key="
+            + API_KEY
         )
 
-        try:
-            print(f"Gemini API attempt {attempt + 1}/5")
+        for attempt in range(3):
 
-            with urllib.request.urlopen(
-                request, timeout=180
-            ) as response:
-                result = json.loads(
-                    response.read().decode("utf-8")
-                )
-
-            candidates = result.get("candidates", [])
-
-            if not candidates:
-                raise RuntimeError(
-                    "Gemini returned no content candidates"
-                )
-
-            parts = candidates[0].get(
-                "content", {}
-            ).get("parts", [])
-
-            response_text = "".join(
-                part.get("text", "") for part in parts
-            ).strip()
-
-            if not response_text:
-                raise RuntimeError(
-                    "Gemini returned an empty response"
-                )
-
-            return response_text
-
-        except urllib.error.HTTPError as error:
-            error_body = error.read().decode(
-                "utf-8", errors="replace"
+            request = urllib.request.Request(
+                url,
+                data=request_data,
+                headers={
+                    "Content-Type": "application/json"
+                },
+                method="POST"
             )
 
-            retryable = error.code in (
-                429, 500, 502, 503, 504
-            )
+            try:
 
-            if not retryable or attempt == 4:
+                print(
+                    f"API attempt {attempt + 1}/3 "
+                    f"for {model_name}"
+                )
+
+                with urllib.request.urlopen(
+                    request,
+                    timeout=180
+                ) as response:
+
+                    result = json.loads(
+                        response.read().decode("utf-8")
+                    )
+
+                candidates = result.get("candidates", [])
+
+                if not candidates:
+                    raise RuntimeError(
+                        "Gemini returned no content candidates"
+                    )
+
+                parts = candidates[0].get(
+                    "content", {}
+                ).get("parts", [])
+
+                response_text = "".join(
+                    part.get("text", "")
+                    for part in parts
+                ).strip()
+
+                if not response_text:
+                    raise RuntimeError(
+                        "Gemini returned empty response"
+                    )
+
+                print("SUCCESS: Model:", model_name)
+
+                return response_text
+
+            except urllib.error.HTTPError as error:
+
+                error_body = error.read().decode(
+                    "utf-8",
+                    errors="replace"
+                )
+
+                last_error = error
+
                 print("Gemini HTTP error:", error.code)
-                print(error_body)
-                raise
+                print(error_body[:1500])
 
-            wait = retry_delays[attempt]
+                # Model unavailable or temporarily overloaded
+                retryable = error.code in (
+                    404, 429, 500, 502, 503, 504
+                )
 
-            retry_after = error.headers.get("Retry-After")
-            if retry_after:
-                try:
-                    wait = max(wait, int(retry_after))
-                except ValueError:
-                    pass
+                if not retryable:
+                    raise
 
-            print(
-                f"Gemini temporary error {error.code}. "
-                f"Waiting {wait} seconds before retry..."
-            )
+                if attempt < 2:
 
-            time.sleep(wait)
+                    wait = retry_delays[attempt]
 
-        except (urllib.error.URLError, TimeoutError) as error:
-            if attempt == 4:
-                print("Network retries exhausted:", str(error))
-                raise
+                    retry_after = error.headers.get(
+                        "Retry-After"
+                    )
 
-            wait = retry_delays[attempt]
+                    if retry_after:
+                        try:
+                            wait = max(
+                                wait,
+                                int(retry_after)
+                            )
+                        except ValueError:
+                            pass
 
-            print(
-                f"Network error: {error}. "
-                f"Retrying after {wait} seconds..."
-            )
+                    print(
+                        f"Waiting {wait} seconds..."
+                    )
 
-            time.sleep(wait)
+                    time.sleep(wait)
 
-    raise RuntimeError("Gemini request failed after all retries")
+                else:
+
+                    print(
+                        "Model unavailable. "
+                        "Trying next model..."
+                    )
+
+            except (
+                urllib.error.URLError,
+                TimeoutError
+            ) as error:
+
+                last_error = error
+
+                print("Network error:", str(error))
+
+                if attempt < 2:
+
+                    wait = retry_delays[attempt]
+
+                    print(
+                        f"Retrying after {wait} seconds..."
+                    )
+
+                    time.sleep(wait)
+
+                else:
+
+                    print(
+                        "Network retries exhausted. "
+                        "Trying next model..."
+                    )
+
+    raise RuntimeError(
+        "All Gemini models failed. Last error: "
+        + str(last_error)
+    )
 
 
 def parse_json(text):
+
     text = text.strip()
 
-    text = re.sub(r"^```(?:json)?\s*", "", text)
-    text = re.sub(r"\s*```$", "", text)
+    text = re.sub(
+        r"^```(?:json)?\s*",
+        "",
+        text
+    )
+
+    text = re.sub(
+        r"\s*```$",
+        "",
+        text
+    )
 
     try:
         return json.loads(text)
+
     except json.JSONDecodeError:
         pass
 
@@ -135,54 +214,88 @@ def parse_json(text):
     end = text.rfind("}")
 
     if start != -1 and end > start:
-        return json.loads(text[start:end + 1])
 
-    raise ValueError("No valid JSON object found")
+        return json.loads(
+            text[start:end + 1]
+        )
+
+    raise ValueError(
+        "No valid JSON object found"
+    )
 
 
 def validate_content(data):
+
     if not isinstance(data, dict):
-        raise ValueError("AI output must be a JSON object")
+        raise ValueError(
+            "AI output must be a JSON object"
+        )
 
     videos = data.get("videos")
 
     if not isinstance(videos, list):
-        raise ValueError("Videos must be a list")
+        raise ValueError(
+            "Videos must be a list"
+        )
 
-    if not all(isinstance(v, dict) for v in videos):
-        raise ValueError("Every video must be a JSON object")
+    if not all(
+        isinstance(v, dict) for v in videos
+    ):
+        raise ValueError(
+            "Every video must be a JSON object"
+        )
 
-    shorts = [v for v in videos if v.get("type") == "short"]
-    longs = [v for v in videos if v.get("type") == "long"]
+    shorts = [
+        v for v in videos
+        if v.get("type") == "short"
+    ]
 
-    if len(videos) != 3 or len(shorts) != 2 or len(longs) != 1:
+    longs = [
+        v for v in videos
+        if v.get("type") == "long"
+    ]
+
+    if (
+        len(videos) != 3
+        or len(shorts) != 2
+        or len(longs) != 1
+    ):
+
         raise ValueError(
             "Expected exactly 2 Shorts and 1 Long video"
         )
 
     for video in videos:
+
         for field in ("title", "script"):
+
             if (
                 not isinstance(video.get(field), str)
                 or not video[field].strip()
             ):
+
                 raise ValueError(
                     f"Missing or invalid field: {field}"
                 )
 
         if not isinstance(
-            video.get("visual_suggestions", []), list
+            video.get("visual_suggestions", []),
+            list
         ):
+
             raise ValueError(
                 "visual_suggestions must be a list"
             )
 
         if len(video["script"].split()) < 20:
+
             raise ValueError(
-                "Video script is too short: " + video["title"]
+                "Video script is too short: "
+                + video["title"]
             )
 
     if len(longs[0]["script"].split()) < 500:
+
         raise ValueError(
             "Long video script must contain at least 500 words"
         )
@@ -191,6 +304,7 @@ def validate_content(data):
 
 
 def repair_json(bad_response):
+
     repair_prompt = """
 You are a JSON repair system.
 
@@ -216,19 +330,27 @@ Do not shorten or remove its narration.
 CONTENT TO REPAIR:
 """ + bad_response
 
-    return call_gemini(repair_prompt, temperature=0.1)
+    return call_gemini(
+        repair_prompt,
+        temperature=0.1
+    )
 
 
 def generate_content():
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    today = datetime.now(
+        timezone.utc
+    ).strftime("%Y-%m-%d")
 
     prompt = """
 You are an expert YouTube content strategist and scriptwriter.
 
-Create a daily original YouTube content package for Hindi and Hinglish viewers.
+Create a daily original YouTube content package
+for Hindi and Hinglish viewers.
 
-Choose one promising long-term niche based on audience interest,
-educational value, entertainment value and originality.
+Choose one promising long-term niche based on
+audience interest, educational value,
+entertainment value and originality.
 
 Create exactly THREE videos:
 
@@ -262,6 +384,7 @@ Rules:
 - Do not add Markdown fences or explanations.
 
 Required JSON structure:
+
 {
   "date": "YYYY-MM-DD",
   "recommended_niche": "text",
@@ -287,46 +410,85 @@ The long object's type must be "long".
 """
 
     print("Connecting to Gemini AI...")
-    print("Selected model:", MODEL)
+
+    print("Available models:", MODELS)
 
     data = None
 
     for attempt in range(1, 4):
-        print(f"Content generation attempt: {attempt}/3")
+
+        print(
+            f"Content generation attempt: {attempt}/3"
+        )
 
         response_text = call_gemini(
-            prompt, temperature=0.5
+            prompt,
+            temperature=0.5
         )
 
         try:
+
             data = parse_json(response_text)
+
             validate_content(data)
-            print("AI content validation successful.")
+
+            print(
+                "AI content validation successful."
+            )
+
             break
 
-        except (ValueError, json.JSONDecodeError) as error:
-            print("Invalid AI output:", str(error))
+        except (
+            ValueError,
+            json.JSONDecodeError
+        ) as error:
+
+            print(
+                "Invalid AI output:",
+                str(error)
+            )
 
             if attempt == 3:
-                print("Trying automatic JSON repair...")
 
-                repaired = repair_json(response_text)
+                print(
+                    "Trying automatic JSON repair..."
+                )
+
+                repaired = repair_json(
+                    response_text
+                )
+
                 data = parse_json(repaired)
+
                 validate_content(data)
+
                 break
 
             time.sleep(3)
 
     if data is None:
-        raise RuntimeError("Content generation did not produce valid data")
+
+        raise RuntimeError(
+            "Content generation did not produce valid data"
+        )
 
     data["date"] = today
 
-    os.makedirs("output", exist_ok=True)
+    os.makedirs(
+        "output",
+        exist_ok=True
+    )
 
-    filename = f"output/content_{today}.json"
+    filename = (
+        f"output/content_{today}.json"
+    )
 
-    with open(filename, "w", encoding="utf-8") as file:
+    with open(
+        filename,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
         json.dump(
             data,
             file,
@@ -337,19 +499,43 @@ The long object's type must be "long".
     print("--------------------------------")
     print("AI CONTENT GENERATED SUCCESSFULLY")
     print("--------------------------------")
-    print("Recommended niche:", data.get("recommended_niche"))
-    print("Videos:", len(data["videos"]))
-    print("Saved:", filename)
+
+    print(
+        "Recommended niche:",
+        data.get("recommended_niche")
+    )
+
+    print(
+        "Videos:",
+        len(data["videos"])
+    )
+
+    print(
+        "Saved:",
+        filename
+    )
 
 
 if __name__ == "__main__":
+
     try:
+
         generate_content()
 
     except urllib.error.HTTPError as error:
-        print("Gemini API error:", error.code)
+
+        print(
+            "Gemini API error:",
+            error.code
+        )
+
         raise
 
     except Exception as error:
-        print("Generation failed:", str(error))
+
+        print(
+            "Generation failed:",
+            str(error)
+        )
+
         raise
