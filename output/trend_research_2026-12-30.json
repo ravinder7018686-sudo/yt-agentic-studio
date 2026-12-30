@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-30",
+  "country": "India",
+  "sources": [
+    "Google Trends RSS",
+    "YouTube Data API"
+  ],
+  "youtube_api_configured": true,
+  "trend_count": 5,
+  "trends": [
+    {
+      "topic": "అభిషేక్ శర్మ",
+      "google_trend_traffic": "1000+",
+      "google_source": "Google Trends India",
+      "youtube_videos": [
+        {
+          "title": "Vaibhav Suryavanshi and Abhishek Sharma funny video #funny #cricket #comedy #fyp #vaibhavsuryavanshi",
+          "channel": "GOUS 12",
+          "published_at": "2026-12-29T09:44:27Z",
+          "views": 3670510,
+          "views_per_day": 3670510,
+          "video_id": "MJ6H-4RMiu4",
+          "url": "https://www.youtube.com/watch?v=MJ6H-4RMiu4"
+        },
+        {
+          "title": "Yuvraj Singh on How He Disciplined Abhishek Sharma: 90 Laps for Coming Late to Training!",
+          "channel": "CLASSIC INNING ",
+          "published_at": "2026-12-29T13:30:26Z",
+          "views": 2414610,
+          "views_per_day": 2414610,
+          "video_id": "GellGKlPp4w",
+          "url": "https://www.youtube.com/watch?v=GellGKlPp4w"
+        },
+        {
+          "title": "THE GURU AND HIS PROTÉGÉ! ❤️ 36 runs – Yuvraj Singh (2007) 32 runs – Abhishek Sharma (2026)",
+          "channel": "Swing RCB ",
+          "published_at": "2026-12-23T00:57:49Z",
+          "views": 10193658,
+          "views_per_day": 1456237,
+          "video_id": "X9FvvrB3kSM",
+          "url": "https://www.youtube.com/watch?v=X9FvvrB3kSM"
+        },
+        {
+          "title": "Vaibhav Suryavanshi or Abhishek Sharma - who will break rohit sharma's records of sixes #cricket",
+          "channel": "Dhairy Tak ",
+          "published_at": "2026-12-23T02:30:24Z",
+          "views": 2949355,
+          "views_per_day": 421336,
+          "video_id": "S927DkBf_wc",
+          "url": "https://www.youtube.com/watch?v=S927DkBf_wc"
+        },
+        {
+          "title": "ABHISHEK SHARMA",
+          "channel": "Yccric",
+          "published_at": "2026-12-02T02:45:30Z",
+          "views": 2568106,
+          "views_per_day": 91718,
+          "video_id": "a9kaL7QvI1c",
+          "url": "https://www.youtube.com/watch?v=a9kaL7QvI1c"
+        }
+      ],
+      "youtube_research_available": true
+    },
+    {
+      "topic": "వీరేంద్ర సెహ్వాగ్",
+      "google_trend_traffic": "200+",
+      "google_source": "Google Trends India",
+      "youtube_videos": [
+        {
+          "title": "honoured by Virendra Sehwag / Ghamu Saran / anual function #shorts #haryana",
+          "channel": "घमु Saran",
+          "published_at": "2026-12-26T08:11:52Z",
+          "views": 2383066,
+          "views_per_day": 595766,
+          "video_id": "9cd-nMpHR08",
+          "url": "https://www.youtube.com/watch?v=9cd-nMpHR08"
+        },
+        {
+          "title": "Virender Sehwag on Rohit Sharma fearless batting 😮 ll #cricket ll",
+          "channel": "Cricks Holic",
+          "published_at": "2026-12-16T16:55:09Z",
+          "views": 3636442,
+          "views_per_day": 279726,
+          "video_id": "HW-vof9wMZM",
+          "url": "https://www.youtube.com/watch?v=HW-vof9wMZM"
+        },
+        {
+          "title": "Virendar sewag On Rohit Sharma 179 Runs vs srilanka 2nd odi😲🏏 #rohitsharma #hitman",
+          "channel": "Madi_cricket",
+          "published_at": "2026-12-16T12:30:42Z",
+          "views": 2553819,
+          "views_per_day": 196448,
+          "video_id": "EwAeIcDZnGg",
+          "url": "https://www.youtube.com/watch?v=EwAeIcDZnGg"
+        },
+        {
+          "title": "Sahwag:gave award under 19 captain #youtubeshorts #shortfeed #cricketnews",
+          "channel": "cric_byAk09",
+          "published_at": "2026-12-11T10:37:32Z",
+          "views": 2351661,
+          "views_per_day": 123772,
+          "video_id": "wfO3YOo_cOE",
+          "url": "https://www.youtube.com/watch?v=wfO3YOo_cOE"
+        },
+        {
+          "title": "Virender Sehwag ने बताया सबसे Cool Team कौन सी है, India नहीं Sri Lanka! | TKSS",
+          "channel": "ADMD Comedy Ka Adda",
+          "published_at": "2026-12-11T07:30:27Z",
+          "views": 2148214,
+          "views_per_day": 113064,
+          "video_id": "YC24h2OKBWM",
+          "url": "https://www.youtube.com/watch?v=YC24h2OKBWM"
+        }
+      ],
+      "youtube_research_available": true
+    },
+    {
+      "topic": "ਪੰਜਾਬ",
+      "google_trend_traffic": "200+",
+      "google_source": "Google Trends India",
+      "youtube_videos": [
+        {
+          "title": "Greatness has many names. 𝑷𝒖𝒏𝒋𝒂𝒃 calls them 𝑲𝒊𝒏𝒈𝒔! 👑🦁",
+          "channel": "PUNJAB KINGS",
+          "published_at": "2026-12-17T15:36:04Z",
+          "views": 3889313,
+          "views_per_day": 324109,
+          "video_id": "uMGV2qUitZg",
+          "url": "https://www.youtube.com/watch?v=uMGV2qUitZg"
+        },
+        {
+          "title": "पंजाब का अनोखा NRI Village 😱 करोड़ों की कोठियां, छतों पर हवाई जहाज! ✈️  Uppal Bhupa #punjab #shorts",
+          "channel": "Kathait Kreates ",
+          "published_at": "2026-12-18T14:23:37Z",
+          "views": 2242630,
+          "views_per_day": 203875,
+          "video_id": "6vGHWQGlaw0",
+          "url": "https://www.youtube.com/watch?v=6vGHWQGlaw0"
+        },
+        {
+          "title": "Inside the Dark World of Punjab’s Gangsters",
+          "channel": "Mohak Mangal",
+          "published_at": "2026-12-08T12:44:09Z",
+          "views": 3615411,
+          "views_per_day": 172162,
+          "video_id": "U3tD5Pig5Es",
+          "url": "https://www.youtube.com/watch?v=U3tD5Pig5Es"
+        },
+        {
+          "title": "Captain Amarinder Singh Rules Out Contesting Punjab Polls, Vows To Campaign Across State | News18",
+          "channel": "CNN-News18",
+          "published_at": "2026-12-04T08:42:36Z",
+          "views": 3178665,
+          "views_per_day": 122256,
+          "video_id": "OME0NG_cPAU",
+          "url": "https://www.youtube.com/watch?v=OME0NG_cPAU"
+        },
+        {
+          "title": "Real Punjab Culture! A Hardworking Woman Keeping Traditional Food Alive 🔥",
+          "channel": "Food Hunter Pk",
+          "published_at": "2026-12-10T09:30:03Z",
+          "views": 1935196,
+          "views_per_day": 96760,
+          "video_id": "jnLXGahEB9w",
+          "url": "https://www.youtube.com/watch?v=jnLXGahEB9w"
+        }
+      ],
+      "youtube_research_available": true
+    },
+    {
+      "topic": "sagar defence engineering stock",
+      "google_trend_traffic": "5000+",
+      "google_source": "Google Trends India",
+      "youtube_videos": [
+        {
+          "title": "Bihar Pride: बिहार के लाल ने बनाई Sagar Defence! | Nikunj Parashar Success Story",
+          "channel": "Posh Bihari | Kumar Saurav",
+          "published_at": "2026-12-24T14:00:08Z",
+          "views": 2452651,
+          "views_per_day": 490530,
+          "video_id": "_pyhm6xVVHo",
+          "url": "https://www.youtube.com/watch?v=_pyhm6xVVHo"
+        },
+        {
+          "title": "Sagar Defence IPO: Strong Margins, Big Red Flags | Anil Singhvi IPO Analysis",
+          "channel": "Zee Business",
+          "published_at": "2026-12-23T04:43:22Z",
+          "views": 201670,
+          "views_per_day": 28810,
+          "video_id": "vssOmQWo81s",
+          "url": "https://www.youtube.com/watch?v=vssOmQWo81s"
+        },
+        {
+          "title": "Sagar Defence Engineering IPO में लगाएं पैसा या नहीं? जानिए अनिल सिंघवी की राय | IPO Scan",
+          "channel": "Zee Business",
+          "published_at": "2026-12-23T04:30:22Z",
+          "views": 187533,
+          "views_per_day": 26790,
+          "video_id": "3fmVKGfjviU",
+          "url": "https://www.youtube.com/watch?v=3fmVKGfjviU"
+        },
+        {
+          "title": "₹98 SAGAR DEFENCE IPO తక్కువ TIME లో ఎక్కువ RETURNS",
+          "channel": "Money Purse { మనీ పర్స్ }",
+          "published_at": "2026-12-22T13:55:04Z",
+          "views": 183974,
+          "views_per_day": 26282,
+          "video_id": "uBWcpiLjxK4",
+          "url": "https://www.youtube.com/watch?v=uBWcpiLjxK4"
+        },
+        {
+          "title": "Coordinated Campaign against this IPO The curious case of SAGAR DEFENCE IPO - #IPO #INDIA #startups",
+          "channel": "Jayant Mundhra",
+          "published_at": "2026-12-22T05:06:45Z",
+          "views": 94139,
+          "views_per_day": 11767,
+          "video_id": "7OMhjTrC9eI",
+          "url": "https://www.youtube.com/watch?v=7OMhjTrC9eI"
+        }
+      ],
+      "youtube_research_available": true
+    },
+    {
+      "topic": "निवेशक",
+      "google_trend_traffic": "500+",
+      "google_source": "Google Trends India",
+      "youtube_videos": [
+        {
+          "title": "This land investing strategy is exploding in 2027.",
+          "channel": "Apke Brothers",
+          "published_at": "2026-12-22T13:19:41Z",
+          "views": 290534,
+          "views_per_day": 41505,
+          "video_id": "d2UapdDCLcU",
+          "url": "https://www.youtube.com/watch?v=d2UapdDCLcU"
+        },
+        {
+          "title": "Bill Ackman: The Biggest Risk Facing Investors Has Changed",
+          "channel": "The Master Investor Podcast with Wilfred Frost",
+          "published_at": "2026-12-14T05:00:27Z",
+          "views": 370274,
+          "views_per_day": 23142,
+          "video_id": "DDNt5vKpK9Y",
+          "url": "https://www.youtube.com/watch?v=DDNt5vKpK9Y"
+        },
+        {
+          "title": "How I Would Invest $1000 In 2027",
+          "channel": "Steve | Call to Leap",
+          "published_at": "2026-12-12T00:01:20Z",
+          "views": 373586,
+          "views_per_day": 20755,
+          "video_id": "GYK-lWY4t0E",
+          "url": "https://www.youtube.com/watch?v=GYK-lWY4t0E"
+        },
+        {
+          "title": "Ace Investor Vijay Kedia's 'RISE' Sectors: Where He's Betting On In The Long Run",
+          "channel": "Mint",
+          "published_at": "2026-12-03T14:45:15Z",
+          "views": 452289,
+          "views_per_day": 17396,
+          "video_id": "bpzzFObCFdo",
+          "url": "https://www.youtube.com/watch?v=bpzzFObCFdo"
+        },
+        {
+          "title": "₹1 Crore Hote Toh Kahan Invest Karte?",
+          "channel": "Durvesh Yadav",
+          "published_at": "2026-12-17T12:46:24Z",
+          "views": 142040,
+          "views_per_day": 11837,
+          "video_id": "LuvHZQTI2m4",
+          "url": "https://www.youtube.com/watch?v=LuvHZQTI2m4"
+        }
+      ],
+      "youtube_research_available": true
+    }
+  ]
+}
