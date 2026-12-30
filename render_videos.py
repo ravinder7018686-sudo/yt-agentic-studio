@@ -47,7 +47,9 @@ GEMINI_SAMPLE_RATE = 24000
 GEMINI_MAX_CHARS = 2000
 
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "YTAgenticStudio/5.0"
+USER_AGENT = "YTAgenticStudio/5.1"
+
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -80,9 +82,15 @@ def safe_text(value, limit=500):
 
     value = str(value or "")
     value = re.sub(r"<[^>]+>", " ", value)
+    value = html.unescape(value)
     value = re.sub(r"\s+", " ", value)
 
     return value.strip()[:limit]
+
+
+def clean_html(value):
+
+    return safe_text(value, 2000)
 
 
 def verify_file(path, minimum_size=10000):
@@ -132,6 +140,32 @@ def media_duration(path):
     return duration
 
 
+def valid_public_asset(relative_path):
+
+    if not relative_path:
+        return None
+
+    candidate = Path(str(relative_path))
+
+    if candidate.is_absolute():
+        return None
+
+    if ".." in candidate.parts:
+        return None
+
+    full_path = (PUBLIC / candidate).resolve()
+
+    try:
+        full_path.relative_to(PUBLIC.resolve())
+    except ValueError:
+        return None
+
+    if not full_path.is_file():
+        return None
+
+    return candidate.as_posix()
+
+
 def category_type(video):
 
     value = " ".join([
@@ -151,9 +185,7 @@ def category_type(video):
         "cartoon": [
             "cartoon", "2d animation"
         ],
-        "anime": [
-            "anime"
-        ],
+        "anime": ["anime"],
         "science": [
             "science", "space", "planet",
             "universe", "technology", "ai"
@@ -404,11 +436,6 @@ def gemini_tts_chunk(text, api_key):
 
 def convert_tts_chunk(raw, mime, destination):
 
-    """
-    Convert each Gemini response independently.
-    Do not assume all returned chunks have identical formats.
-    """
-
     mime_lower = str(mime).lower()
 
     temporary = destination.with_suffix(".input")
@@ -432,7 +459,10 @@ def convert_tts_chunk(raw, mime, destination):
 
         else:
 
-            if "pcm" not in mime_lower and "l16" not in mime_lower:
+            if (
+                "pcm" not in mime_lower
+                and "l16" not in mime_lower
+            ):
                 raise RuntimeError(
                     "Unsupported Gemini audio format: "
                     + str(mime)
@@ -460,7 +490,7 @@ def convert_tts_chunk(raw, mime, destination):
                 else 1
             )
 
-            if sample_rate < 8000 or sample_rate > 96000:
+            if not 8000 <= sample_rate <= 96000:
                 raise RuntimeError(
                     "Invalid Gemini sample rate"
                 )
@@ -491,7 +521,6 @@ def convert_tts_chunk(raw, mime, destination):
         return destination
 
     finally:
-
         temporary.unlink(missing_ok=True)
 
 
@@ -556,7 +585,6 @@ def create_voice(script, audio_path, vtt_path):
 
             normalized_chunks.append(normalized)
 
-        # Create a short pause between narration chunks.
         silence = folder / "silence.wav"
 
         run([
@@ -634,7 +662,6 @@ def create_voice(script, audio_path, vtt_path):
             "Narration stereo validation failed"
         )
 
-    # Captions are intentionally not burned into the video.
     Path(vtt_path).write_text(
         "WEBVTT\n",
         encoding="utf-8"
@@ -773,6 +800,31 @@ def download_scene_image(
             if not allowed_license(license_name):
                 continue
 
+            creator = metadata_value(
+                metadata,
+                "Artist"
+            )
+
+            license_url = metadata_value(
+                metadata,
+                "LicenseUrl"
+            )
+
+            license_lower = license_name.lower()
+
+            requires_attribution = (
+                "cc by" in license_lower
+                or "cc-by" in license_lower
+            )
+
+            if requires_attribution and (
+                not creator or not license_url
+            ):
+                print(
+                    "Skipping CC image with incomplete attribution."
+                )
+                continue
+
             image_url = (
                 info.get("thumburl")
                 or info.get("url")
@@ -792,18 +844,15 @@ def download_scene_image(
             ) as response:
 
                 raw = response.read(
-                    8 * 1024 * 1024 + 1
+                    MAX_IMAGE_BYTES + 1
                 )
 
-            if len(raw) > 8 * 1024 * 1024:
+            if len(raw) > MAX_IMAGE_BYTES:
                 continue
 
             try:
 
-                image = Image.open(
-                    BytesIO(raw)
-                )
-
+                image = Image.open(BytesIO(raw))
                 image.verify()
 
                 image = Image.open(
@@ -850,16 +899,6 @@ def download_scene_image(
                 250
             )
 
-            creator = metadata_value(
-                metadata,
-                "Artist"
-            )
-
-            license_url = metadata_value(
-                metadata,
-                "LicenseUrl"
-            )
-
             source = (
                 "https://commons.wikimedia.org/wiki/"
                 + urllib.parse.quote(
@@ -871,7 +910,7 @@ def download_scene_image(
                 f"Image: {title}\n"
                 f"Creator: {creator or 'Not specified'}\n"
                 f"License: {license_name}\n"
-                f"License URL: {license_url}\n"
+                f"License URL: {license_url or 'Not applicable'}\n"
                 f"Source: {source}\n"
             )
 
@@ -902,13 +941,13 @@ def prepare_scene_images(video, date, video_number):
                 f"Invalid scene data at scene {index}"
             )
 
-        clip = safe_text(
-            scene.get("video_clip", ""),
-            300
+        clip = valid_public_asset(
+            scene.get("video_clip", "")
         )
 
         if clip:
 
+            scene["video_clip"] = clip
             scene["image"] = ""
 
             print(
@@ -917,6 +956,8 @@ def prepare_scene_images(video, date, video_number):
             )
 
             continue
+
+        scene["video_clip"] = ""
 
         image_path, attribution = download_scene_image(
             scene,
@@ -974,6 +1015,9 @@ def allocate_scene_frames(scenes, duration):
     if not scenes:
         raise ValueError("No scenes available")
 
+    if duration <= 0:
+        raise ValueError("Invalid narration duration")
+
     weights = [
         max(
             1,
@@ -984,39 +1028,54 @@ def allocate_scene_frames(scenes, duration):
         for scene in scenes
     ]
 
+    total_frames = round(duration * FPS)
+
+    minimum_frames = len(scenes) * 15
+
+    if total_frames < minimum_frames:
+        raise RuntimeError(
+            "Narration is too short for the number of scenes."
+        )
+
+    remaining = total_frames - minimum_frames
     total_weight = sum(weights)
 
-    total_frames = max(
-        round(duration * FPS),
-        len(scenes) * 15
+    exact_extra = [
+        remaining * weight / total_weight
+        for weight in weights
+    ]
+
+    extra_frames = [
+        int(value)
+        for value in exact_extra
+    ]
+
+    leftover = remaining - sum(extra_frames)
+
+    order = sorted(
+        range(len(weights)),
+        key=lambda index: (
+            exact_extra[index] - extra_frames[index]
+        ),
+        reverse=True
     )
 
-    frames = []
+    for index in order[:leftover]:
+        extra_frames[index] += 1
 
-    assigned = 0
+    frames = [
+        15 + value
+        for value in extra_frames
+    ]
 
-    for index, weight in enumerate(weights):
-
-        if index == len(weights) - 1:
-            value = total_frames - assigned
-
-        else:
-            value = max(
-                15,
-                round(
-                    total_frames * weight / total_weight
-                )
-            )
-
-        frames.append(value)
-        assigned += value
-
-    # If minimum scene duration caused an overflow,
-    # keep all scenes valid and render at least 15 frames each.
-    if any(value < 15 for value in frames):
-
+    if sum(frames) != total_frames:
         raise RuntimeError(
-            "Scene frame allocation is invalid"
+            "Scene frame total does not match narration duration."
+        )
+
+    if any(value < 15 for value in frames):
+        raise RuntimeError(
+            "Scene frame allocation is invalid."
         )
 
     return frames
@@ -1043,7 +1102,7 @@ def prepare_audio(video, date, number, duration):
             number
         )
 
-        if music_path and Path(music_path).exists():
+        if music_path and Path(music_path).is_file():
 
             music = Path(music_path)
 
@@ -1053,7 +1112,6 @@ def prepare_audio(video, date, number, duration):
             print("Music ready:", music)
 
         else:
-
             print("No licensed background music found.")
 
     except Exception as error:
@@ -1072,7 +1130,7 @@ def prepare_audio(video, date, number, duration):
             number
         )
 
-        if effect_path and Path(effect_path).exists():
+        if effect_path and Path(effect_path).is_file():
 
             offset = min(
                 1.0,
@@ -1090,7 +1148,6 @@ def prepare_audio(video, date, number, duration):
             print("Sound effect ready:", effect_path)
 
         else:
-
             print("No licensed sound effect found.")
 
     except Exception as error:
@@ -1162,10 +1219,7 @@ def render_remotion(
         encoding="utf-8"
     )
 
-    print(
-        "Rendering composition:",
-        composition
-    )
+    print("Rendering composition:", composition)
 
     try:
 
@@ -1221,7 +1275,7 @@ def mix_final(
     labels = ["[voice]"]
     next_input = 2
 
-    if music and Path(music).exists():
+    if music and Path(music).is_file():
 
         inputs.extend([
             "-stream_loop", "-1",
@@ -1250,7 +1304,7 @@ def mix_final(
 
         effect_path, offset = item
 
-        if not Path(effect_path).exists():
+        if not Path(effect_path).is_file():
             continue
 
         inputs.extend([
@@ -1458,11 +1512,7 @@ def render_video(video, date, number):
         exist_ok=True
     )
 
-    kind = (
-        "short"
-        if is_short
-        else "long"
-    )
+    kind = "short" if is_short else "long"
 
     final_path = (
         folder / f"{kind}_{number}.mp4"
