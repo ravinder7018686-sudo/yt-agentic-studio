@@ -12,43 +12,38 @@ PUBLIC = ROOT / "public"
 
 API_URL = "https://pixabay.com/api/videos/"
 API_KEY = os.getenv("PIXABAY_API_KEY", "")
-USER_AGENT = "YTAgenticStudio/3.0"
+USER_AGENT = "YTAgenticStudio/4.0"
 
 MAX_DOWNLOAD_BYTES = 15 * 1024 * 1024
 MAX_RESULTS = 20
-MIN_RELEVANCE = 5
+MIN_RELEVANCE = 7
+MAX_CANDIDATES = 8
 
 STOPWORDS = {
-    "the", "and", "with", "from", "into", "over",
-    "under", "this", "that", "there", "their",
-    "show", "shows", "showing", "scene", "visual",
-    "cinematic", "camera", "slow", "motion",
-    "close", "wide", "shot", "beautiful",
-    "dramatic", "atmosphere", "environment",
-    "background", "light", "lighting", "video",
-    "footage", "image", "person", "people",
-    "someone", "something", "around", "through",
-    "while", "after", "before", "being", "where",
-    "which", "what", "when", "this", "that",
-    "make", "made", "making", "looks", "looking",
-    "moves", "moving", "appears", "appearing",
-    "slowly", "quickly", "carefully", "beautifully",
-    "happy", "sad", "emotional", "dramatic",
-    "family", "mother", "father", "kids", "children"
+    "the", "and", "with", "from", "into", "over", "under",
+    "this", "that", "there", "their", "show", "shows",
+    "showing", "scene", "visual", "cinematic", "camera",
+    "slow", "motion", "close", "wide", "shot", "beautiful",
+    "dramatic", "atmosphere", "environment", "background",
+    "light", "lighting", "video", "footage", "image",
+    "person", "people", "someone", "something", "around",
+    "through", "while", "after", "before", "being", "where",
+    "which", "what", "when", "make", "made", "making",
+    "looks", "looking", "moves", "moving", "appears",
+    "appearing", "slowly", "quickly", "carefully",
+    "beautifully", "happy", "sad", "emotional", "family",
+    "mother", "father", "kids", "children", "shot",
+    "high", "quality", "realistic", "professional"
 }
 
 
-def clean(value, limit=180):
+def clean(value, limit=200):
     value = re.sub(r"\s+", " ", str(value or ""))
     return value.strip()[:limit]
 
 
 def tokens(value):
-    words = re.findall(
-        r"[a-zA-Z0-9]+",
-        str(value or "").lower()
-    )
-
+    words = re.findall(r"[a-zA-Z0-9]+", str(value or "").lower())
     result = []
 
     for word in words:
@@ -59,31 +54,47 @@ def tokens(value):
     return result
 
 
-def make_query(video, scene):
-    visual = clean(scene.get("visual", ""), 180)
-    action = clean(scene.get("action", ""), 120)
-    topic = clean(video.get("topic", ""), 100)
+def make_queries(video, scene):
+    visual = clean(scene.get("visual", ""))
+    action = clean(scene.get("action", ""))
+    topic = clean(video.get("topic", ""))
 
     scene_words = tokens(visual + " " + action)
     topic_words = tokens(topic)
 
-    # Scene-specific words come first.
-    query_words = list(scene_words)
+    if not scene_words:
+        return []
 
-    # Add topic context only when useful.
-    for word in topic_words:
-        if word not in query_words:
-            query_words.append(word)
+    queries = []
 
-    return " ".join(query_words[:7])
+    # First search: most specific scene description.
+    queries.append(" ".join(scene_words[:5]))
+
+    # Alternative searches using fewer scene keywords.
+    if len(scene_words) >= 4:
+        queries.append(" ".join(scene_words[:4]))
+
+    if len(scene_words) >= 3:
+        queries.append(" ".join(scene_words[:3]))
+
+    if len(scene_words) >= 2:
+        queries.append(" ".join(scene_words[:2]))
+
+    # Add topic context only as a secondary alternative.
+    if topic_words:
+        combined = scene_words[:3] + topic_words[:2]
+        queries.append(" ".join(dict.fromkeys(combined)))
+
+    unique = []
+    for query in queries:
+        query = clean(query, 100)
+        if query and query not in unique:
+            unique.append(query)
+
+    return unique[:5]
 
 
 def search_pixabay(query):
-    if not API_KEY:
-        raise RuntimeError(
-            "PIXABAY_API_KEY GitHub Secret is missing"
-        )
-
     params = {
         "key": API_KEY,
         "q": query,
@@ -100,23 +111,25 @@ def search_pixabay(query):
         headers={"User-Agent": USER_AGENT}
     )
 
-    with urllib.request.urlopen(
-        request,
-        timeout=30
-    ) as response:
-        data = json.loads(
-            response.read().decode("utf-8")
-        )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        data = json.loads(response.read().decode("utf-8"))
 
     return data.get("hits", [])
+
+
+def safe_int(value, default=0):
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return default
 
 
 def score_hit(hit, video, scene, is_short):
     tag_words = set(tokens(hit.get("tags", "")))
 
     scene_words = set(tokens(
-        str(scene.get("visual", "")) + " " +
-        str(scene.get("action", ""))
+        clean(scene.get("visual", "")) + " " +
+        clean(scene.get("action", ""))
     ))
 
     topic_words = set(tokens(video.get("topic", "")))
@@ -127,21 +140,19 @@ def score_hit(hit, video, scene, is_short):
     scene_matches = scene_words & tag_words
     topic_matches = topic_words & tag_words
 
-    # Reject unrelated clips even if the topic is broad.
+    # Scene relevance is mandatory. Topic relevance alone
+    # must never make an unrelated clip acceptable.
     if not scene_matches:
         return 0
 
-    # Require at least two meaningful matches overall
-    # unless the scene has only one usable keyword.
-    total_matches = scene_matches | topic_matches
-
-    if len(scene_words) >= 2 and len(total_matches) < 2:
+    # Require at least two direct scene matches when possible.
+    if len(scene_words) >= 2 and len(scene_matches) < 2:
         return 0
 
-    score = len(scene_matches) * 5
-    score += len(topic_matches - scene_matches) * 2
+    score = len(scene_matches) * 7
+    score += len(topic_matches - scene_matches)
 
-    duration = int(hit.get("duration", 0))
+    duration = safe_int(hit.get("duration"))
 
     if duration < 3:
         return 0
@@ -149,63 +160,73 @@ def score_hit(hit, video, scene, is_short):
     if duration >= 5:
         score += 1
 
-    videos = hit.get("videos", {})
-
-    usable_variant = False
+    variants = hit.get("videos", {})
+    usable = []
 
     for name in ("medium", "small", "tiny", "large"):
-        variant = videos.get(name)
+        variant = variants.get(name) or {}
+        width = safe_int(variant.get("width"))
+        height = safe_int(variant.get("height"))
 
-        if not variant or not variant.get("url"):
-            continue
+        if variant.get("url") and width >= 300 and height >= 180:
+            usable.append(variant)
 
-        width = int(variant.get("width", 0))
-        height = int(variant.get("height", 0))
-
-        if width >= 300 and height >= 180:
-            usable_variant = True
-            break
-
-    if not usable_variant:
+    if not usable:
         return 0
 
-    # Prefer a useful aspect ratio for the final video.
-    preferred = videos.get("medium") or videos.get("small") or {}
-
-    width = int(preferred.get("width", 0))
-    height = int(preferred.get("height", 0))
-
-    ratio = width / max(1, height)
+    # Prefer the medium variant for aspect-ratio evaluation.
+    preferred = variants.get("medium") or variants.get("small") or {}
+    width = safe_int(preferred.get("width"))
+    height = max(1, safe_int(preferred.get("height"), 1))
+    ratio = width / height
 
     if is_short:
         if ratio < 1.0:
-            score += 2
+            score += 3
         elif ratio > 2.2:
             score -= 2
     else:
         if 1.3 <= ratio <= 2.0:
-            score += 2
+            score += 3
         elif ratio < 1.0:
             score -= 2
 
     return score
 
 
-def choose_video(hits, video, scene, is_short, used_ids):
+def collect_candidates(video, scene, is_short, used_ids):
+    all_hits = {}
+    queries = make_queries(video, scene)
+
+    if not queries:
+        print("No usable English scene keywords.")
+        return [], queries
+
+    for query in queries:
+        print("Pixabay search:", query)
+
+        try:
+            hits = search_pixabay(query)
+
+            for hit in hits:
+                clip_id = str(hit.get("id", ""))
+
+                if clip_id and clip_id not in used_ids:
+                    all_hits[clip_id] = hit
+
+            # Stop searching if enough possible results exist.
+            if len(all_hits) >= MAX_CANDIDATES * 2:
+                break
+
+            time.sleep(0.25)
+
+        except Exception as error:
+            print("Search attempt failed:", str(error)[:160])
+
     candidates = []
 
-    for hit in hits:
-        clip_id = str(hit.get("id", ""))
-
-        if not clip_id or clip_id in used_ids:
-            continue
-
-        score = score_hit(
-            hit,
-            video,
-            scene,
-            is_short
-        )
+    for clip_id, hit in all_hits.items():
+        score = score_hit(hit, video, scene, is_short)
 
         if score < MIN_RELEVANCE:
             continue
@@ -214,7 +235,7 @@ def choose_video(hits, video, scene, is_short, used_ids):
             "score": score,
             "id": clip_id,
             "videos": hit.get("videos", {}),
-            "duration": int(hit.get("duration", 0)),
+            "duration": safe_int(hit.get("duration")),
             "page": hit.get("pageURL", ""),
             "user": hit.get("user", "Unknown"),
             "tags": hit.get("tags", "")
@@ -228,7 +249,7 @@ def choose_video(hits, video, scene, is_short, used_ids):
         reverse=True
     )
 
-    return candidates
+    return candidates[:MAX_CANDIDATES], queries
 
 
 def download_variant(variant, destination):
@@ -245,98 +266,73 @@ def download_variant(variant, destination):
     temporary = destination.with_suffix(".part")
 
     try:
-        with urllib.request.urlopen(
-            request,
-            timeout=60
-        ) as response:
-
-            content_length = response.headers.get(
-                "Content-Length"
-            )
+        with urllib.request.urlopen(request, timeout=60) as response:
+            content_length = response.headers.get("Content-Length")
 
             if content_length:
                 try:
                     if int(content_length) > MAX_DOWNLOAD_BYTES:
-                        print("Variant too large. Trying another size.")
+                        print("File too large. Trying another variant.")
                         return False
                 except ValueError:
                     pass
 
-            data = response.read(
-                MAX_DOWNLOAD_BYTES + 1
-            )
+            data = response.read(MAX_DOWNLOAD_BYTES + 1)
 
         if len(data) > MAX_DOWNLOAD_BYTES:
-            print("Download limit exceeded. Trying another size.")
+            print("Download limit exceeded.")
             return False
 
         if len(data) < 10000 or data[4:8] != b"ftyp":
-            print("Invalid MP4 variant.")
+            print("Invalid MP4 file.")
             return False
 
-        destination.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
+        destination.parent.mkdir(parents=True, exist_ok=True)
         temporary.write_bytes(data)
         temporary.replace(destination)
 
         return True
 
     except Exception as error:
-        print("Variant download failed:", str(error)[:180])
+        print("Download failed:", str(error)[:160])
         temporary.unlink(missing_ok=True)
         return False
 
 
 def download_clip(candidate, destination):
-    videos = candidate.get("videos", {})
+    variants = candidate.get("videos", {})
 
-    # Try medium first. If it is too large, try smaller versions.
-    variant_order = ("medium", "small", "tiny", "large")
+    for name in ("medium", "small", "tiny", "large"):
+        variant = variants.get(name) or {}
 
-    for variant_name in variant_order:
-        variant = videos.get(variant_name)
+        width = safe_int(variant.get("width"))
+        height = safe_int(variant.get("height"))
+        size = safe_int(variant.get("size"))
 
-        if not variant or not variant.get("url"):
+        if not variant.get("url"):
             continue
-
-        width = int(variant.get("width", 0))
-        height = int(variant.get("height", 0))
-        declared_size = int(variant.get("size", 0) or 0)
 
         if width < 300 or height < 180:
             continue
 
-        if declared_size > MAX_DOWNLOAD_BYTES:
-            print(
-                variant_name,
-                "variant exceeds size limit."
-            )
+        if size > MAX_DOWNLOAD_BYTES:
             continue
 
-        print("Trying Pixabay variant:", variant_name)
+        print("Trying video quality:", name)
 
         if download_variant(variant, destination):
-            return variant_name
+            return name
 
     return None
 
 
 def attach_stock_footage(videos, date):
     if not API_KEY:
-        print(
-            "Pixabay key unavailable. "
-            "Using image-based fallback."
-        )
+        print("PIXABAY_API_KEY missing. Using fallback visuals.")
         return videos
 
     folder = PUBLIC / "stock" / date
-    folder.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    folder.mkdir(parents=True, exist_ok=True)
 
     used_ids = set()
     credits = []
@@ -348,162 +344,109 @@ def attach_stock_footage(videos, date):
         is_short = video.get("type") == "short"
 
         print(
-            "\nVIDEO",
-            video_number,
-            "TYPE:",
-            video.get("type"),
-            "SCENES:",
-            len(scenes)
+            "\nVIDEO", video_number,
+            "| TYPE:", video.get("type"),
+            "| SCENES:", len(scenes)
         )
 
         for scene_number, scene in enumerate(scenes, start=1):
             if not isinstance(scene, dict):
+                skipped += 1
                 continue
 
             if scene.get("video_clip"):
                 continue
 
-            query = make_query(video, scene)
+            candidates, queries = collect_candidates(
+                video, scene, is_short, used_ids
+            )
 
-            if not query:
-                print("No useful scene search terms.")
+            if not candidates:
+                print(
+                    "No strong scene match. "
+                    "Keeping fallback instead of unrelated footage."
+                )
                 skipped += 1
                 continue
 
-            print(
-                "Scene",
-                scene_number,
-                "search:",
-                query
-            )
+            selected = None
+            selected_variant = None
+            destination = None
 
-            try:
-                hits = search_pixabay(query)
+            for candidate in candidates:
+                clip_id = candidate["id"]
 
-                candidates = choose_video(
-                    hits,
-                    video,
-                    scene,
-                    is_short,
-                    used_ids
+                filename = (
+                    f"video_{video_number}_"
+                    f"scene_{scene_number}_"
+                    f"{clip_id}.mp4"
                 )
 
-                if not candidates:
-                    print(
-                        "No sufficiently relevant clip. "
-                        "Keeping fallback."
-                    )
-                    skipped += 1
-                    continue
+                candidate_path = folder / filename
 
-                selected = None
-                selected_variant = None
-                destination = None
+                # Reuse only a valid existing file.
+                if candidate_path.exists():
+                    size = candidate_path.stat().st_size
 
-                # Try the best candidate first, then alternatives.
-                for candidate in candidates:
-                    clip_id = candidate["id"]
-
-                    filename = (
-                        f"video_{video_number}_"
-                        f"scene_{scene_number}_"
-                        f"{clip_id}.mp4"
-                    )
-
-                    candidate_path = folder / filename
-
-                    if candidate_path.exists():
-                        if (
-                            candidate_path.stat().st_size > 10000
-                            and candidate_path.stat().st_size <= MAX_DOWNLOAD_BYTES
-                        ):
-                            selected = candidate
-                            selected_variant = "existing"
-                            destination = candidate_path
-                            break
-                        else:
-                            candidate_path.unlink(missing_ok=True)
-
-                    variant = download_clip(
-                        candidate,
-                        candidate_path
-                    )
-
-                    if variant:
+                    if 10000 <= size <= MAX_DOWNLOAD_BYTES:
                         selected = candidate
-                        selected_variant = variant
+                        selected_variant = "existing"
                         destination = candidate_path
                         break
 
-                    print(
-                        "Candidate failed. Trying next relevant clip."
-                    )
+                    candidate_path.unlink(missing_ok=True)
 
-                if not selected:
-                    print(
-                        "All candidate downloads failed. "
-                        "Keeping fallback."
-                    )
-                    skipped += 1
-                    continue
+                variant = download_clip(candidate, candidate_path)
 
-                clip_id = selected["id"]
+                if variant:
+                    selected = candidate
+                    selected_variant = variant
+                    destination = candidate_path
+                    break
 
-                relative_path = (
-                    Path("stock") / date / destination.name
-                ).as_posix()
+                print("Candidate failed. Trying next match.")
 
-                scene["video_clip"] = relative_path
-                used_ids.add(clip_id)
-                downloaded += 1
-
-                credits.append({
-                    "video_number": video_number,
-                    "scene_number": scene_number,
-                    "pixabay_id": clip_id,
-                    "creator": selected["user"],
-                    "source_page": selected["page"],
-                    "tags": selected["tags"],
-                    "search_query": query,
-                    "relevance_score": selected["score"],
-                    "duration_seconds": selected["duration"],
-                    "download_variant": selected_variant,
-                    "file_size_bytes": destination.stat().st_size
-                })
-
-                print(
-                    "Selected:",
-                    relative_path,
-                    "variant:",
-                    selected_variant,
-                    "score:",
-                    selected["score"],
-                    "tags:",
-                    selected["tags"]
-                )
-
-                time.sleep(0.35)
-
-            except Exception as error:
-                print(
-                    "Stock footage error:",
-                    str(error)[:250]
-                )
+            if not selected:
+                print("No candidate downloaded. Using fallback.")
                 skipped += 1
+                continue
+
+            clip_id = selected["id"]
+
+            relative_path = (
+                Path("stock") / date / destination.name
+            ).as_posix()
+
+            scene["video_clip"] = relative_path
+            used_ids.add(clip_id)
+            downloaded += 1
+
+            credits.append({
+                "video_number": video_number,
+                "scene_number": scene_number,
+                "pixabay_id": clip_id,
+                "creator": selected["user"],
+                "source_page": selected["page"],
+                "tags": selected["tags"],
+                "search_queries": queries,
+                "relevance_score": selected["score"],
+                "duration_seconds": selected["duration"],
+                "download_variant": selected_variant,
+                "file_size_bytes": destination.stat().st_size
+            })
+
+            print(
+                "SELECTED:", relative_path,
+                "| SCORE:", selected["score"],
+                "| TAGS:", selected["tags"]
+            )
+
+            time.sleep(0.3)
 
     credit_file = folder / "stock_credits.json"
 
-    with open(
-        credit_file,
-        "w",
-        encoding="utf-8"
-    ) as file:
-        json.dump(
-            credits,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
+    with open(credit_file, "w", encoding="utf-8") as file:
+        json.dump(credits, file, ensure_ascii=False, indent=2)
 
     print("\nSTOCK FOOTAGE SUMMARY")
     print("Downloaded:", downloaded)
