@@ -1,9 +1,14 @@
+
 {
   "name": "yt-agentic-studio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "render": "remotion render src/index.jsx Main out/video.mp4"
+    "render": "remotion render src/index.jsx Main out/video.mp4",
+    "compositions": "remotion compositions src/index.jsx"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
