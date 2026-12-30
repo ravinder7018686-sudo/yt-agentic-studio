@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   AbsoluteFill,
@@ -56,7 +57,9 @@ const clamp = {
 };
 
 function clean(value, fallback = "") {
-  return String(value || fallback).replace(/\s+/g, " ").trim();
+  return String(value || fallback)
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function getTheme(video, scene) {
@@ -69,8 +72,9 @@ function getTheme(video, scene) {
 
   if (/horror|ghost|scary|mystery|thriller/.test(source)) {
     return {
-      accent: "#e85b70",
-      overlay: "rgba(18,2,12,.45)",
+      accent: "#ed526c",
+      secondary: "#6b142d",
+      overlay: "rgba(10,0,8,.35)",
       background: "#100710",
     };
   }
@@ -78,7 +82,8 @@ function getTheme(video, scene) {
   if (/funny|comedy|humour|joke/.test(source)) {
     return {
       accent: "#ffdc70",
-      overlay: "rgba(25,12,2,.18)",
+      secondary: "#ff8c42",
+      overlay: "rgba(25,12,2,.15)",
       background: "#26162b",
     };
   }
@@ -86,7 +91,8 @@ function getTheme(video, scene) {
   if (/science|space|planet|universe/.test(source)) {
     return {
       accent: "#68d9ff",
-      overlay: "rgba(0,12,30,.32)",
+      secondary: "#426bff",
+      overlay: "rgba(0,12,30,.28)",
       background: "#06182a",
     };
   }
@@ -94,7 +100,8 @@ function getTheme(video, scene) {
   if (/history|documentary|ancient/.test(source)) {
     return {
       accent: "#e5bd80",
-      overlay: "rgba(22,12,3,.34)",
+      secondary: "#a66d3e",
+      overlay: "rgba(22,12,3,.30)",
       background: "#20170e",
     };
   }
@@ -102,68 +109,98 @@ function getTheme(video, scene) {
   if (/education|technology|psychology|ai/.test(source)) {
     return {
       accent: "#65e6c0",
-      overlay: "rgba(2,18,24,.30)",
+      secondary: "#3188a5",
+      overlay: "rgba(2,18,24,.25)",
       background: "#071a25",
     };
   }
 
   return {
     accent: "#9daeff",
-    overlay: "rgba(4,8,25,.32)",
+    secondary: "#5864bd",
+    overlay: "rgba(4,8,25,.28)",
     background: "#0b1026",
   };
 }
 
-function SceneBackground({ scene, theme, frame, duration }) {
-  const safeDuration = Math.max(1, duration);
-
-  const zoom = interpolate(
+function getCameraMotion(camera, frame, duration) {
+  const progress = interpolate(
     frame,
-    [0, safeDuration],
-    [1.02, 1.15],
+    [0, Math.max(1, duration)],
+    [0, 1],
     clamp
   );
 
-  const camera = clean(scene.camera).toLowerCase();
+  const type = clean(camera).toLowerCase();
 
-  let translateX = 0;
-  let translateY = 0;
-
-  if (/pan right|move right/.test(camera)) {
-    translateX = interpolate(
-      frame,
-      [0, safeDuration],
-      [0, -45],
-      clamp
-    );
-  } else if (/pan left|move left/.test(camera)) {
-    translateX = interpolate(
-      frame,
-      [0, safeDuration],
-      [0, 45],
-      clamp
-    );
-  } else if (/pan up|tilt up/.test(camera)) {
-    translateY = interpolate(
-      frame,
-      [0, safeDuration],
-      [0, 35],
-      clamp
-    );
-  } else if (/pan down|tilt down/.test(camera)) {
-    translateY = interpolate(
-      frame,
-      [0, safeDuration],
-      [0, -35],
-      clamp
-    );
+  if (/pan left|move left/.test(type)) {
+    return {
+      x: interpolate(progress, [0, 1], [35, -35]),
+      y: 0,
+      zoom: interpolate(progress, [0, 1], [1.10, 1.20]),
+    };
   }
+
+  if (/pan right|move right/.test(type)) {
+    return {
+      x: interpolate(progress, [0, 1], [-35, 35]),
+      y: 0,
+      zoom: interpolate(progress, [0, 1], [1.10, 1.20]),
+    };
+  }
+
+  if (/pan up|tilt up/.test(type)) {
+    return {
+      x: 0,
+      y: interpolate(progress, [0, 1], [25, -25]),
+      zoom: 1.16,
+    };
+  }
+
+  if (/pan down|tilt down/.test(type)) {
+    return {
+      x: 0,
+      y: interpolate(progress, [0, 1], [-25, 25]),
+      zoom: 1.16,
+    };
+  }
+
+  if (/pull back|zoom out/.test(type)) {
+    return {
+      x: 0,
+      y: 0,
+      zoom: interpolate(progress, [0, 1], [1.24, 1.06]),
+    };
+  }
+
+  if (/handheld|shaky/.test(type)) {
+    return {
+      x: Math.sin(frame * 0.19) * 3,
+      y: Math.cos(frame * 0.23) * 3,
+      zoom: 1.14,
+    };
+  }
+
+  return {
+    x: 0,
+    y: 0,
+    zoom: interpolate(progress, [0, 1], [1.06, 1.19]),
+  };
+}
+
+function SceneBackground({ scene, theme, frame, duration }) {
+  const motion = getCameraMotion(
+    scene.camera,
+    frame,
+    duration
+  );
 
   const mediaStyle = {
     width: "100%",
     height: "100%",
     objectFit: "cover",
-    transform: `scale(${zoom}) translate(${translateX}px, ${translateY}px)`,
+    transform: `translate(${motion.x}px, ${motion.y}px) scale(${motion.zoom})`,
+    filter: "saturate(1.12) contrast(1.08)",
   };
 
   return (
@@ -189,7 +226,7 @@ function SceneBackground({ scene, theme, frame, duration }) {
         <AbsoluteFill
           style={{
             background: `radial-gradient(circle at 50% 40%, ${theme.accent}55, transparent 55%), linear-gradient(145deg, ${theme.background}, #03050c)`,
-            transform: `scale(${zoom})`,
+            transform: `scale(${motion.zoom})`,
           }}
         >
           <div
@@ -209,7 +246,44 @@ function SceneBackground({ scene, theme, frame, duration }) {
 
       <AbsoluteFill
         style={{
-          background: `linear-gradient(180deg, ${theme.overlay}, transparent 35%, transparent 55%, rgba(0,0,0,.75))`,
+          background: `linear-gradient(180deg, ${theme.overlay}, transparent 30%, transparent 55%, rgba(0,0,0,.78))`,
+        }}
+      />
+
+      <AbsoluteFill
+        style={{
+          boxShadow: "inset 0 0 140px rgba(0,0,0,.55)",
+          pointerEvents: "none",
+        }}
+      />
+    </AbsoluteFill>
+  );
+}
+
+function LightSweep({ frame, duration, accent }) {
+  const position = interpolate(
+    frame,
+    [0, duration],
+    [-50, 150],
+    clamp
+  );
+
+  return (
+    <AbsoluteFill
+      style={{
+        overflow: "hidden",
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: `${position}%`,
+          width: "18%",
+          transform: "skewX(-18deg)",
+          background: `linear-gradient(90deg, transparent, ${accent}16, transparent)`,
         }}
       />
     </AbsoluteFill>
@@ -221,6 +295,7 @@ function CinematicScene({ video, scene, index, total }) {
   const { fps, durationInFrames } = useVideoConfig();
 
   const theme = getTheme(video, scene);
+  const duration = Math.max(1, durationInFrames);
 
   const entrance = spring({
     frame,
@@ -231,46 +306,73 @@ function CinematicScene({ video, scene, index, total }) {
     },
   });
 
-  const safeDuration = Math.max(1, durationInFrames);
-  const fadeFrames = Math.min(8, Math.floor(safeDuration / 3));
+  const fadeFrames = Math.min(
+    12,
+    Math.max(3, Math.floor(duration / 5))
+  );
 
   const opacity = interpolate(
     frame,
-    [0, fadeFrames, safeDuration - fadeFrames, safeDuration],
+    [0, fadeFrames, duration - fadeFrames, duration],
     [0, 1, 1, 0],
     clamp
   );
 
   const caption = clean(scene.on_screen_text);
-  const channel = clean(video.channel_label, "ORIGINAL VIDEO");
+  const channel = clean(
+    video.channel_label,
+    "ORIGINAL VIDEO"
+  );
 
   const captionScale = spring({
-    frame: frame - 3,
+    frame: frame - 4,
     fps,
     config: {
-      damping: 14,
-      stiffness: 100,
+      damping: 13,
+      stiffness: 95,
       mass: 0.7,
     },
   });
+
+  const captionY = interpolate(
+    entrance,
+    [0, 1],
+    [42, 0]
+  );
+
+  const barProgress = interpolate(
+    frame,
+    [0, duration],
+    [0, 100],
+    clamp
+  );
+
+  const isShort = video.type === "short";
 
   return (
     <AbsoluteFill
       style={{
         opacity,
         overflow: "hidden",
+        backgroundColor: theme.background,
       }}
     >
       <SceneBackground
         scene={scene}
         theme={theme}
         frame={frame}
-        duration={safeDuration}
+        duration={duration}
+      />
+
+      <LightSweep
+        frame={frame}
+        duration={duration}
+        accent={theme.accent}
       />
 
       <AbsoluteFill
         style={{
-          padding: "5.5%",
+          padding: isShort ? "7%" : "5.5%",
           justifyContent: "space-between",
         }}
       >
@@ -280,11 +382,11 @@ function CinematicScene({ video, scene, index, total }) {
             justifyContent: "space-between",
             alignItems: "center",
             color: "white",
-            fontSize: 19,
+            fontSize: isShort ? 19 : 17,
             fontWeight: 800,
             letterSpacing: 2,
-            opacity: 0.9,
-            textShadow: "0 2px 8px rgba(0,0,0,.8)",
+            opacity: 0.92,
+            textShadow: "0 2px 10px rgba(0,0,0,.9)",
           }}
         >
           <span>{channel}</span>
@@ -298,14 +400,10 @@ function CinematicScene({ video, scene, index, total }) {
             alignSelf: "center",
             width: "100%",
             textAlign: "center",
-            transform: `translateY(${interpolate(
-              entrance,
-              [0, 1],
-              [35, 0]
-            )}px) scale(${interpolate(
+            transform: `translateY(${captionY}px) scale(${interpolate(
               captionScale,
               [0, 1],
-              [0.88, 1]
+              [0.82, 1]
             )})`,
           }}
         >
@@ -313,17 +411,18 @@ function CinematicScene({ video, scene, index, total }) {
             <div
               style={{
                 display: "inline-block",
-                maxWidth: "95%",
-                padding: "18px 28px",
-                borderRadius: 12,
-                background: "rgba(0,0,0,.72)",
+                maxWidth: "94%",
+                padding: isShort ? "20px 24px" : "16px 25px",
+                borderRadius: 14,
+                background: "rgba(0,0,0,.66)",
                 borderLeft: `6px solid ${theme.accent}`,
                 color: "white",
-                fontSize: "clamp(34px, 6vw, 66px)",
+                fontSize: isShort ? 49 : 48,
                 fontWeight: 900,
                 lineHeight: 1.2,
-                textShadow: "0 3px 12px rgba(0,0,0,.8)",
+                textShadow: "0 3px 12px rgba(0,0,0,.9)",
                 overflowWrap: "anywhere",
+                boxShadow: "0 12px 35px rgba(0,0,0,.28)",
               }}
             >
               {caption}
@@ -341,27 +440,30 @@ function CinematicScene({ video, scene, index, total }) {
           <div
             style={{
               width: "100%",
-              height: 4,
-              background: "rgba(255,255,255,.3)",
-              borderRadius: 5,
+              height: isShort ? 6 : 4,
+              background: "rgba(255,255,255,.28)",
+              borderRadius: 8,
               overflow: "hidden",
             }}
           >
             <div
               style={{
                 height: "100%",
-                width: `${interpolate(
-                  frame,
-                  [0, safeDuration],
-                  [0, 100],
-                  clamp
-                )}%`,
-                background: theme.accent,
+                width: `${barProgress}%`,
+                background: `linear-gradient(90deg, ${theme.secondary}, ${theme.accent})`,
+                boxShadow: `0 0 12px ${theme.accent}`,
               }}
             />
           </div>
         </div>
       </AbsoluteFill>
+
+      <AbsoluteFill
+        style={{
+          pointerEvents: "none",
+          border: "1px solid rgba(255,255,255,.08)",
+        }}
+      />
     </AbsoluteFill>
   );
 }
