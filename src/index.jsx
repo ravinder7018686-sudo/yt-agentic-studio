@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   AbsoluteFill,
@@ -58,9 +57,7 @@ const CLAMP = {
 };
 
 function clean(value, fallback = "") {
-  return String(value || fallback)
-    .replace(/\s+/g, " ")
-    .trim();
+  return String(value || fallback).replace(/\s+/g, " ").trim();
 }
 
 function getTheme(video, scene) {
@@ -140,7 +137,6 @@ function getStyleMode(video) {
   if (/anime/.test(value)) return "anime";
   if (/3d|three dimensional/.test(value)) return "3d";
   if (/2d|cartoon|animation/.test(value)) return "cartoon";
-  if (/documentary|history|cinematic/.test(value)) return "cinematic";
   return "cinematic";
 }
 
@@ -250,12 +246,7 @@ function LightSweep({ frame, duration, accent }) {
   );
 
   return (
-    <AbsoluteFill
-      style={{
-        overflow: "hidden",
-        pointerEvents: "none",
-      }}
-    >
+    <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
       <div
         style={{
           position: "absolute",
@@ -272,11 +263,7 @@ function LightSweep({ frame, duration, accent }) {
 }
 
 function SceneBackground({ scene, theme, frame, duration, mode }) {
-  const motion = getCameraMotion(
-    scene.camera,
-    frame,
-    duration
-  );
+  const motion = getCameraMotion(scene.camera, frame, duration);
 
   const mediaStyle = {
     width: "100%",
@@ -292,12 +279,7 @@ function SceneBackground({ scene, theme, frame, duration, mode }) {
   };
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: theme.background,
-        overflow: "hidden",
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}>
       {scene.video_clip ? (
         <OffthreadVideo
           src={staticFile(scene.video_clip)}
@@ -306,10 +288,7 @@ function SceneBackground({ scene, theme, frame, duration, mode }) {
           style={mediaStyle}
         />
       ) : scene.image ? (
-        <Img
-          src={staticFile(scene.image)}
-          style={mediaStyle}
-        />
+        <Img src={staticFile(scene.image)} style={mediaStyle} />
       ) : (
         <AbsoluteFill
           style={{
@@ -361,11 +340,13 @@ function SceneBackground({ scene, theme, frame, duration, mode }) {
 
 function CinematicScene({ video, scene, index, total }) {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps, durationInFrames, width } = useVideoConfig();
 
   const theme = getTheme(video, scene);
   const mode = getStyleMode(video);
   const duration = Math.max(1, durationInFrames);
+
+  const isShort = width < 1500;
 
   const entrance = spring({
     frame,
@@ -377,10 +358,7 @@ function CinematicScene({ video, scene, index, total }) {
     },
   });
 
-  const fadeFrames = Math.min(
-    14,
-    Math.max(4, Math.floor(duration / 5))
-  );
+  const fadeFrames = Math.min(14, Math.max(4, Math.floor(duration / 5)));
 
   const opacity = interpolate(
     frame,
@@ -390,10 +368,7 @@ function CinematicScene({ video, scene, index, total }) {
   );
 
   const caption = clean(scene.on_screen_text);
-  const channel = clean(
-    video.channel_label,
-    "ORIGINAL VIDEO"
-  );
+  const channel = clean(video.channel_label, "ORIGINAL VIDEO");
 
   const captionScale = spring({
     frame: frame - 4,
@@ -405,22 +380,15 @@ function CinematicScene({ video, scene, index, total }) {
     },
   });
 
-  const captionY = interpolate(
-    entrance,
-    [0, 1],
-    [45, 0]
-  );
+  const captionY = interpolate(entrance, [0, 1], [45, 0]);
 
-  const barProgress = interpolate(
-    frame,
-    [0, duration],
-    [0, 100],
-    CLAMP
-  );
+  const barProgress = interpolate(frame, [0, duration], [0, 100], CLAMP);
 
-  const isShort = video.type === "short";
   const isCartoon = mode === "cartoon";
   const isAnime = mode === "anime";
+
+  const captionFontSize = isShort ? 56 : 66;
+  const headerFontSize = isShort ? 24 : 27;
 
   return (
     <AbsoluteFill
@@ -438,17 +406,9 @@ function CinematicScene({ video, scene, index, total }) {
         mode={mode}
       />
 
-      <AnimatedParticles
-        theme={theme}
-        frame={frame}
-        mode={mode}
-      />
+      <AnimatedParticles theme={theme} frame={frame} mode={mode} />
 
-      <LightSweep
-        frame={frame}
-        duration={duration}
-        accent={theme.accent}
-      />
+      <LightSweep frame={frame} duration={duration} accent={theme.accent} />
 
       <AbsoluteFill
         style={{
@@ -462,7 +422,7 @@ function CinematicScene({ video, scene, index, total }) {
             justifyContent: "space-between",
             alignItems: "center",
             color: "white",
-            fontSize: isShort ? 19 : 17,
+            fontSize: headerFontSize,
             fontWeight: 800,
             letterSpacing: 2,
             opacity: 0.95,
@@ -482,11 +442,7 @@ function CinematicScene({ video, scene, index, total }) {
             textAlign: "center",
             transform: `
               translateY(${captionY}px)
-              scale(${interpolate(
-                captionScale,
-                [0, 1],
-                [0.78, 1]
-              )})
+              scale(${interpolate(captionScale, [0, 1], [0.78, 1])})
             `,
           }}
         >
@@ -495,17 +451,17 @@ function CinematicScene({ video, scene, index, total }) {
               style={{
                 display: "inline-block",
                 maxWidth: "94%",
-                padding: isShort ? "20px 24px" : "16px 25px",
+                padding: isShort ? "24px 30px" : "22px 36px",
                 borderRadius: isCartoon ? 30 : 14,
                 background: isAnime
                   ? "rgba(10,8,30,.78)"
                   : "rgba(0,0,0,.68)",
-                borderLeft: `6px solid ${theme.accent}`,
+                borderLeft: `7px solid ${theme.accent}`,
                 borderBottom: isCartoon
                   ? `5px solid ${theme.secondary}`
                   : "none",
                 color: "white",
-                fontSize: isShort ? 49 : 48,
+                fontSize: captionFontSize,
                 fontWeight: 900,
                 lineHeight: 1.2,
                 textShadow: isAnime
@@ -520,17 +476,11 @@ function CinematicScene({ video, scene, index, total }) {
           )}
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div
             style={{
               width: "100%",
-              height: isShort ? 6 : 4,
+              height: isShort ? 7 : 6,
               background: "rgba(255,255,255,.28)",
               borderRadius: 8,
               overflow: "hidden",
@@ -564,9 +514,7 @@ function DynamicVideo({
   sceneDurations = [],
 }) {
   const safeScenes =
-    Array.isArray(scenes) && scenes.length
-      ? scenes
-      : DEMO_SCENES;
+    Array.isArray(scenes) && scenes.length ? scenes : DEMO_SCENES;
 
   let start = 0;
 
@@ -576,20 +524,14 @@ function DynamicVideo({
         const duration = Math.max(
           15,
           Number(sceneDurations[index]) ||
-            Math.round(
-              (Number(scene.duration_seconds) || 3) * FPS
-            )
+            Math.round((Number(scene.duration_seconds) || 3) * FPS)
         );
 
         const from = start;
         start += duration;
 
         return (
-          <Sequence
-            key={index}
-            from={from}
-            durationInFrames={duration}
-          >
+          <Sequence key={index} from={from} durationInFrames={duration}>
             <CinematicScene
               video={video}
               scene={scene}
@@ -604,18 +546,14 @@ function DynamicVideo({
 }
 
 function calculateDuration(props) {
-  const scenes = props.scenes?.length
-    ? props.scenes
-    : DEMO_SCENES;
+  const scenes = props.scenes?.length ? props.scenes : DEMO_SCENES;
 
   return Math.max(
     FPS,
     scenes.reduce((sum, scene, index) => {
       const frames =
         Number(props.sceneDurations?.[index]) ||
-        Math.round(
-          (Number(scene.duration_seconds) || 3) * FPS
-        );
+        Math.round((Number(scene.duration_seconds) || 3) * FPS);
 
       return sum + Math.max(15, frames);
     }, 0)
@@ -641,8 +579,8 @@ function RemotionRoot() {
         defaultProps={DEFAULT_PROPS}
         durationInFrames={270}
         fps={FPS}
-        width={720}
-        height={1280}
+        width={1080}
+        height={1920}
         calculateMetadata={({ props }) => ({
           durationInFrames: calculateDuration(props),
         })}
@@ -654,8 +592,8 @@ function RemotionRoot() {
         defaultProps={DEFAULT_PROPS}
         durationInFrames={270}
         fps={FPS}
-        width={1280}
-        height={720}
+        width={1920}
+        height={1080}
         calculateMetadata={({ props }) => ({
           durationInFrames: calculateDuration(props),
         })}
