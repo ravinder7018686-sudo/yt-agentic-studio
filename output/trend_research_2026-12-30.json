@@ -1,277 +1,827 @@
 {
   "date": "2026-12-30",
   "country": "India",
-  "sources": [
-    "Google Trends RSS",
-    "YouTube Data API"
-  ],
   "youtube_api_configured": true,
-  "trend_count": 5,
-  "trends": [
+  "google_trend_topics_found": 10,
+  "youtube_categories_researched": 12,
+  "category_summary": [
     {
-      "topic": "అభిషేక్ శర్మ",
-      "google_trend_traffic": "1000+",
-      "google_source": "Google Trends India",
-      "youtube_videos": [
-        {
-          "title": "Vaibhav Suryavanshi and Abhishek Sharma funny video #funny #cricket #comedy #fyp #vaibhavsuryavanshi",
-          "channel": "GOUS 12",
-          "published_at": "2026-12-29T09:44:27Z",
-          "views": 3670510,
-          "views_per_day": 3670510,
-          "video_id": "MJ6H-4RMiu4",
-          "url": "https://www.youtube.com/watch?v=MJ6H-4RMiu4"
-        },
-        {
-          "title": "Yuvraj Singh on How He Disciplined Abhishek Sharma: 90 Laps for Coming Late to Training!",
-          "channel": "CLASSIC INNING ",
-          "published_at": "2026-12-29T13:30:26Z",
-          "views": 2414610,
-          "views_per_day": 2414610,
-          "video_id": "GellGKlPp4w",
-          "url": "https://www.youtube.com/watch?v=GellGKlPp4w"
-        },
-        {
-          "title": "THE GURU AND HIS PROTÉGÉ! ❤️ 36 runs – Yuvraj Singh (2007) 32 runs – Abhishek Sharma (2026)",
-          "channel": "Swing RCB ",
-          "published_at": "2026-12-23T00:57:49Z",
-          "views": 10193658,
-          "views_per_day": 1456237,
-          "video_id": "X9FvvrB3kSM",
-          "url": "https://www.youtube.com/watch?v=X9FvvrB3kSM"
-        },
-        {
-          "title": "Vaibhav Suryavanshi or Abhishek Sharma - who will break rohit sharma's records of sixes #cricket",
-          "channel": "Dhairy Tak ",
-          "published_at": "2026-12-23T02:30:24Z",
-          "views": 2949355,
-          "views_per_day": 421336,
-          "video_id": "S927DkBf_wc",
-          "url": "https://www.youtube.com/watch?v=S927DkBf_wc"
-        },
-        {
-          "title": "ABHISHEK SHARMA",
-          "channel": "Yccric",
-          "published_at": "2026-12-02T02:45:30Z",
-          "views": 2568106,
-          "views_per_day": 91718,
-          "video_id": "a9kaL7QvI1c",
-          "url": "https://www.youtube.com/watch?v=a9kaL7QvI1c"
-        }
-      ],
-      "youtube_research_available": true
+      "category": "Entertainment",
+      "videos_analyzed": 5,
+      "average_views_per_day": 557418,
+      "best_observed_views_per_day": 1979404,
+      "best_video_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+      "best_video_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY",
+      "momentum_score": 91.3
     },
     {
-      "topic": "వీరేంద్ర సెహ్వాగ్",
-      "google_trend_traffic": "200+",
-      "google_source": "Google Trends India",
-      "youtube_videos": [
-        {
-          "title": "honoured by Virendra Sehwag / Ghamu Saran / anual function #shorts #haryana",
-          "channel": "घमु Saran",
-          "published_at": "2026-12-26T08:11:52Z",
-          "views": 2383066,
-          "views_per_day": 595766,
-          "video_id": "9cd-nMpHR08",
-          "url": "https://www.youtube.com/watch?v=9cd-nMpHR08"
-        },
-        {
-          "title": "Virender Sehwag on Rohit Sharma fearless batting 😮 ll #cricket ll",
-          "channel": "Cricks Holic",
-          "published_at": "2026-12-16T16:55:09Z",
-          "views": 3636442,
-          "views_per_day": 279726,
-          "video_id": "HW-vof9wMZM",
-          "url": "https://www.youtube.com/watch?v=HW-vof9wMZM"
-        },
-        {
-          "title": "Virendar sewag On Rohit Sharma 179 Runs vs srilanka 2nd odi😲🏏 #rohitsharma #hitman",
-          "channel": "Madi_cricket",
-          "published_at": "2026-12-16T12:30:42Z",
-          "views": 2553819,
-          "views_per_day": 196448,
-          "video_id": "EwAeIcDZnGg",
-          "url": "https://www.youtube.com/watch?v=EwAeIcDZnGg"
-        },
-        {
-          "title": "Sahwag:gave award under 19 captain #youtubeshorts #shortfeed #cricketnews",
-          "channel": "cric_byAk09",
-          "published_at": "2026-12-11T10:37:32Z",
-          "views": 2351661,
-          "views_per_day": 123772,
-          "video_id": "wfO3YOo_cOE",
-          "url": "https://www.youtube.com/watch?v=wfO3YOo_cOE"
-        },
-        {
-          "title": "Virender Sehwag ने बताया सबसे Cool Team कौन सी है, India नहीं Sri Lanka! | TKSS",
-          "channel": "ADMD Comedy Ka Adda",
-          "published_at": "2026-12-11T07:30:27Z",
-          "views": 2148214,
-          "views_per_day": 113064,
-          "video_id": "YC24h2OKBWM",
-          "url": "https://www.youtube.com/watch?v=YC24h2OKBWM"
-        }
-      ],
-      "youtube_research_available": true
+      "category": "Animals and Nature",
+      "videos_analyzed": 5,
+      "average_views_per_day": 561288,
+      "best_observed_views_per_day": 1280684,
+      "best_video_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+      "best_video_url": "https://www.youtube.com/watch?v=OS1BEosUGhs",
+      "momentum_score": 91.3
     },
     {
-      "topic": "ਪੰਜਾਬ",
-      "google_trend_traffic": "200+",
-      "google_source": "Google Trends India",
-      "youtube_videos": [
-        {
-          "title": "Greatness has many names. 𝑷𝒖𝒏𝒋𝒂𝒃 calls them 𝑲𝒊𝒏𝒈𝒔! 👑🦁",
-          "channel": "PUNJAB KINGS",
-          "published_at": "2026-12-17T15:36:04Z",
-          "views": 3889313,
-          "views_per_day": 324109,
-          "video_id": "uMGV2qUitZg",
-          "url": "https://www.youtube.com/watch?v=uMGV2qUitZg"
-        },
-        {
-          "title": "पंजाब का अनोखा NRI Village 😱 करोड़ों की कोठियां, छतों पर हवाई जहाज! ✈️  Uppal Bhupa #punjab #shorts",
-          "channel": "Kathait Kreates ",
-          "published_at": "2026-12-18T14:23:37Z",
-          "views": 2242630,
-          "views_per_day": 203875,
-          "video_id": "6vGHWQGlaw0",
-          "url": "https://www.youtube.com/watch?v=6vGHWQGlaw0"
-        },
-        {
-          "title": "Inside the Dark World of Punjab’s Gangsters",
-          "channel": "Mohak Mangal",
-          "published_at": "2026-12-08T12:44:09Z",
-          "views": 3615411,
-          "views_per_day": 172162,
-          "video_id": "U3tD5Pig5Es",
-          "url": "https://www.youtube.com/watch?v=U3tD5Pig5Es"
-        },
-        {
-          "title": "Captain Amarinder Singh Rules Out Contesting Punjab Polls, Vows To Campaign Across State | News18",
-          "channel": "CNN-News18",
-          "published_at": "2026-12-04T08:42:36Z",
-          "views": 3178665,
-          "views_per_day": 122256,
-          "video_id": "OME0NG_cPAU",
-          "url": "https://www.youtube.com/watch?v=OME0NG_cPAU"
-        },
-        {
-          "title": "Real Punjab Culture! A Hardworking Woman Keeping Traditional Food Alive 🔥",
-          "channel": "Food Hunter Pk",
-          "published_at": "2026-12-10T09:30:03Z",
-          "views": 1935196,
-          "views_per_day": 96760,
-          "video_id": "jnLXGahEB9w",
-          "url": "https://www.youtube.com/watch?v=jnLXGahEB9w"
-        }
-      ],
-      "youtube_research_available": true
+      "category": "Education",
+      "videos_analyzed": 5,
+      "average_views_per_day": 375414,
+      "best_observed_views_per_day": 951914,
+      "best_video_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
+      "best_video_url": "https://www.youtube.com/watch?v=lKkkz6FYcko",
+      "momentum_score": 88.5
     },
     {
-      "topic": "sagar defence engineering stock",
-      "google_trend_traffic": "5000+",
-      "google_source": "Google Trends India",
-      "youtube_videos": [
-        {
-          "title": "Bihar Pride: बिहार के लाल ने बनाई Sagar Defence! | Nikunj Parashar Success Story",
-          "channel": "Posh Bihari | Kumar Saurav",
-          "published_at": "2026-12-24T14:00:08Z",
-          "views": 2452651,
-          "views_per_day": 490530,
-          "video_id": "_pyhm6xVVHo",
-          "url": "https://www.youtube.com/watch?v=_pyhm6xVVHo"
-        },
-        {
-          "title": "Sagar Defence IPO: Strong Margins, Big Red Flags | Anil Singhvi IPO Analysis",
-          "channel": "Zee Business",
-          "published_at": "2026-12-23T04:43:22Z",
-          "views": 201670,
-          "views_per_day": 28810,
-          "video_id": "vssOmQWo81s",
-          "url": "https://www.youtube.com/watch?v=vssOmQWo81s"
-        },
-        {
-          "title": "Sagar Defence Engineering IPO में लगाएं पैसा या नहीं? जानिए अनिल सिंघवी की राय | IPO Scan",
-          "channel": "Zee Business",
-          "published_at": "2026-12-23T04:30:22Z",
-          "views": 187533,
-          "views_per_day": 26790,
-          "video_id": "3fmVKGfjviU",
-          "url": "https://www.youtube.com/watch?v=3fmVKGfjviU"
-        },
-        {
-          "title": "₹98 SAGAR DEFENCE IPO తక్కువ TIME లో ఎక్కువ RETURNS",
-          "channel": "Money Purse { మనీ పర్స్ }",
-          "published_at": "2026-12-22T13:55:04Z",
-          "views": 183974,
-          "views_per_day": 26282,
-          "video_id": "uBWcpiLjxK4",
-          "url": "https://www.youtube.com/watch?v=uBWcpiLjxK4"
-        },
-        {
-          "title": "Coordinated Campaign against this IPO The curious case of SAGAR DEFENCE IPO - #IPO #INDIA #startups",
-          "channel": "Jayant Mundhra",
-          "published_at": "2026-12-22T05:06:45Z",
-          "views": 94139,
-          "views_per_day": 11767,
-          "video_id": "7OMhjTrC9eI",
-          "url": "https://www.youtube.com/watch?v=7OMhjTrC9eI"
-        }
-      ],
-      "youtube_research_available": true
+      "category": "History and Documentary",
+      "videos_analyzed": 5,
+      "average_views_per_day": 265890,
+      "best_observed_views_per_day": 669157,
+      "best_video_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
+      "best_video_url": "https://www.youtube.com/watch?v=HWMCbNsEhBk",
+      "momentum_score": 86.2
     },
     {
-      "topic": "निवेशक",
-      "google_trend_traffic": "500+",
-      "google_source": "Google Trends India",
-      "youtube_videos": [
-        {
-          "title": "This land investing strategy is exploding in 2027.",
-          "channel": "Apke Brothers",
-          "published_at": "2026-12-22T13:19:41Z",
-          "views": 290534,
-          "views_per_day": 41505,
-          "video_id": "d2UapdDCLcU",
-          "url": "https://www.youtube.com/watch?v=d2UapdDCLcU"
-        },
-        {
-          "title": "Bill Ackman: The Biggest Risk Facing Investors Has Changed",
-          "channel": "The Master Investor Podcast with Wilfred Frost",
-          "published_at": "2026-12-14T05:00:27Z",
-          "views": 370274,
-          "views_per_day": 23142,
-          "video_id": "DDNt5vKpK9Y",
-          "url": "https://www.youtube.com/watch?v=DDNt5vKpK9Y"
-        },
-        {
-          "title": "How I Would Invest $1000 In 2027",
-          "channel": "Steve | Call to Leap",
-          "published_at": "2026-12-12T00:01:20Z",
-          "views": 373586,
-          "views_per_day": 20755,
-          "video_id": "GYK-lWY4t0E",
-          "url": "https://www.youtube.com/watch?v=GYK-lWY4t0E"
-        },
-        {
-          "title": "Ace Investor Vijay Kedia's 'RISE' Sectors: Where He's Betting On In The Long Run",
-          "channel": "Mint",
-          "published_at": "2026-12-03T14:45:15Z",
-          "views": 452289,
-          "views_per_day": 17396,
-          "video_id": "bpzzFObCFdo",
-          "url": "https://www.youtube.com/watch?v=bpzzFObCFdo"
-        },
-        {
-          "title": "₹1 Crore Hote Toh Kahan Invest Karte?",
-          "channel": "Durvesh Yadav",
-          "published_at": "2026-12-17T12:46:24Z",
-          "views": 142040,
-          "views_per_day": 11837,
-          "video_id": "LuvHZQTI2m4",
-          "url": "https://www.youtube.com/watch?v=LuvHZQTI2m4"
-        }
-      ],
-      "youtube_research_available": true
+      "category": "Current Affairs",
+      "videos_analyzed": 5,
+      "average_views_per_day": 230898,
+      "best_observed_views_per_day": 719508,
+      "best_video_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+      "best_video_url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk",
+      "momentum_score": 85.2
+    },
+    {
+      "category": "Anime and Movies",
+      "videos_analyzed": 5,
+      "average_views_per_day": 152281,
+      "best_observed_views_per_day": 319160,
+      "best_video_title": "King Movie Review",
+      "best_video_url": "https://www.youtube.com/watch?v=8WGCvcraJg4",
+      "momentum_score": 82.3
+    },
+    {
+      "category": "Psychology",
+      "videos_analyzed": 5,
+      "average_views_per_day": 78450,
+      "best_observed_views_per_day": 123023,
+      "best_video_title": "Psychology Tricks That Can Help You",
+      "best_video_url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs",
+      "momentum_score": 77.7
+    },
+    {
+      "category": "Business and Money",
+      "videos_analyzed": 5,
+      "average_views_per_day": 43069,
+      "best_observed_views_per_day": 112261,
+      "best_video_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
+      "best_video_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o",
+      "momentum_score": 73.6
+    },
+    {
+      "category": "Mystery and Horror",
+      "videos_analyzed": 5,
+      "average_views_per_day": 30924,
+      "best_observed_views_per_day": 80267,
+      "best_video_title": "Colaba Horror Story l Amaan Parkar ",
+      "best_video_url": "https://www.youtube.com/watch?v=i9LdzwOWJNY",
+      "momentum_score": 71.3
+    },
+    {
+      "category": "Motivation and Career",
+      "videos_analyzed": 5,
+      "average_views_per_day": 10403,
+      "best_observed_views_per_day": 16636,
+      "best_video_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
+      "best_video_url": "https://www.youtube.com/watch?v=FVF4PQoyGX4",
+      "momentum_score": 63.8
+    },
+    {
+      "category": "Science and Space",
+      "videos_analyzed": 5,
+      "average_views_per_day": 9369,
+      "best_observed_views_per_day": 13518,
+      "best_video_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
+      "best_video_url": "https://www.youtube.com/watch?v=BVUoTYVZxhg",
+      "momentum_score": 63.1
+    },
+    {
+      "category": "Technology",
+      "videos_analyzed": 5,
+      "average_views_per_day": 82,
+      "best_observed_views_per_day": 153,
+      "best_video_title": "OpenAI’s New AI Device Could Replace Your Phone? 😳 #Shorts",
+      "best_video_url": "https://www.youtube.com/watch?v=hS34JY86EJg",
+      "momentum_score": 30.5
     }
+  ],
+  "live_google_trends": [
+    {
+      "topic": "മമ്മൂട്ടി",
+      "category": "Unclassified",
+      "google_trend_traffic": "500+",
+      "google_traffic_number": 500,
+      "youtube_search_result_count": 183669,
+      "youtube_videos": [
+        {
+          "title": "Alaakaa Loova (Tamil) Video Song | OM | Dhanush | Mammootty | Sai Pallavi | Rajkumar | Sai",
+          "channel": "Divo Music",
+          "published_at": "2026-12-01T13:30:39Z",
+          "views": 38804667,
+          "age_days": 28,
+          "views_per_day": 1385881,
+          "video_id": "srSGDJOz4BM",
+          "url": "https://www.youtube.com/watch?v=srSGDJOz4BM"
+        },
+        {
+          "title": "Mela Official Teaser | Mammootty | Nithish Sahadev | Mammootty Kampany",
+          "channel": "Mammootty Kampany",
+          "published_at": "2026-12-24T18:30:07Z",
+          "views": 3757267,
+          "age_days": 5,
+          "views_per_day": 751453,
+          "video_id": "SofajTYAML8",
+          "url": "https://www.youtube.com/watch?v=SofajTYAML8"
+        },
+        {
+          "title": "OM Full Movie Hindi Dubbed | Dhanush, Sai Pallavi & Mammootty | Sreeleela | Interesting Facts Review",
+          "channel": "NubZen",
+          "published_at": "2026-12-21T05:46:15Z",
+          "views": 6523730,
+          "age_days": 9,
+          "views_per_day": 724859,
+          "video_id": "MYzE3VnPcig",
+          "url": "https://www.youtube.com/watch?v=MYzE3VnPcig"
+        },
+        {
+          "title": "O.M - Senjudare Video Song | Sreeleela | Dhanush | Sai Pallavi| Mammootty |Rajkumar | Sai Abhyankkar",
+          "channel": "Divo Music",
+          "published_at": "2026-12-09T12:30:22Z",
+          "views": 8872457,
+          "age_days": 21,
+          "views_per_day": 422498,
+          "video_id": "pkP8YkRGNIo",
+          "url": "https://www.youtube.com/watch?v=pkP8YkRGNIo"
+        },
+        {
+          "title": "మమ్ముట్టి చేసిన సహాయానికి",
+          "channel": "iDream Culture",
+          "published_at": "2026-12-17T13:30:20Z",
+          "views": 4103152,
+          "age_days": 12,
+          "views_per_day": 341929,
+          "video_id": "rAUwxIaRQkU",
+          "url": "https://www.youtube.com/watch?v=rAUwxIaRQkU"
+        }
+      ]
+    },
+    {
+      "topic": "microsoft voluntary buyout exit packages",
+      "category": "Unclassified",
+      "google_trend_traffic": "500+",
+      "google_traffic_number": 500,
+      "youtube_search_result_count": 4055,
+      "youtube_videos": [
+        {
+          "title": "Microsoft Is Paying 60,000 Employees to Leave  What You Need To Know RIGHT NOW",
+          "channel": "Not Done Yet",
+          "published_at": "2026-12-14T21:32:37Z",
+          "views": 223699,
+          "age_days": 15,
+          "views_per_day": 14913,
+          "video_id": "-xTQKLGyC3c",
+          "url": "https://www.youtube.com/watch?v=-xTQKLGyC3c"
+        },
+        {
+          "title": "Microsoft Offers Voluntary Exit Packages to 60,000 Employees | India Included | R Stream",
+          "channel": "R Stream",
+          "published_at": "2026-12-05T13:30:23Z",
+          "views": 141770,
+          "age_days": 24,
+          "views_per_day": 5907,
+          "video_id": "ATpDbpLEaT8",
+          "url": "https://www.youtube.com/watch?v=ATpDbpLEaT8"
+        },
+        {
+          "title": "After 20 Years at Microsoft, He Chooses Voluntary Exit! 😮💼 #Microsoft #TechNews #Career",
+          "channel": "MOSTAFIX",
+          "published_at": "2026-12-22T03:30:34Z",
+          "views": 39979,
+          "age_days": 8,
+          "views_per_day": 4997,
+          "video_id": "u4-yNinSH1g",
+          "url": "https://www.youtube.com/watch?v=u4-yNinSH1g"
+        },
+        {
+          "title": "H-1B Workers At Microsoft Face 60-Day Job Search Clock Amid AI-Era Workforce Restructuring",
+          "channel": "NDTV World",
+          "published_at": "2026-12-08T22:00:37Z",
+          "views": 66330,
+          "age_days": 21,
+          "views_per_day": 3159,
+          "video_id": "9a3piDPLEdI",
+          "url": "https://www.youtube.com/watch?v=9a3piDPLEdI"
+        },
+        {
+          "title": "Microsoft Offered to Buyout 60,000 Employees, But There's a Problem",
+          "channel": "Mark Savant",
+          "published_at": "2026-12-05T00:19:08Z",
+          "views": 33722,
+          "age_days": 25,
+          "views_per_day": 1349,
+          "video_id": "UPzRrSrgILQ",
+          "url": "https://www.youtube.com/watch?v=UPzRrSrgILQ"
+        }
+      ]
+    },
+    {
+      "topic": "ગુણવંત શાહ",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 12308,
+      "youtube_videos": [
+        {
+          "title": "Gujarati Literary Icon and Thinker Gunvant Shah Passes Away at 89 in Vadodara | #TV9Cut",
+          "channel": "TV9 Gujarati",
+          "published_at": "2026-12-30T07:05:46Z",
+          "views": 4068,
+          "age_days": 1,
+          "views_per_day": 4068,
+          "video_id": "TB7NAeyHeu8",
+          "url": "https://www.youtube.com/watch?v=TB7NAeyHeu8"
+        },
+        {
+          "title": "ગુજરાતી સાહિત્યના આકાશનો અસ્ત... પદ્મશ્રી ગુણવંત શાહનું નિધન, સાહિત્ય જગતમાં શોકની લાગણી",
+          "channel": "Zee 24 Kalak",
+          "published_at": "2026-12-30T07:11:21Z",
+          "views": 3183,
+          "age_days": 1,
+          "views_per_day": 3183,
+          "video_id": "wLnOHRnarz0",
+          "url": "https://www.youtube.com/watch?v=wLnOHRnarz0"
+        },
+        {
+          "title": "Columnist Gunvant Shah passes away | જાણીતા લેખક અને કોલમિસ્ટ પદ્મશ્રી ગુણવંત શાહનું નિધન",
+          "channel": "ABP Asmita",
+          "published_at": "2026-12-30T10:13:42Z",
+          "views": 2229,
+          "age_days": 1,
+          "views_per_day": 2229,
+          "video_id": "83xvHyvxM00",
+          "url": "https://www.youtube.com/watch?v=83xvHyvxM00"
+        },
+        {
+          "title": "Columnist Gunvant Shah passes away | જાણીતા લેખક અને કોલમિસ્ટ પદ્મશ્રી ગુણવંત શાહનું નિધન",
+          "channel": "ABP Asmita",
+          "published_at": "2026-12-30T07:22:01Z",
+          "views": 1178,
+          "age_days": 1,
+          "views_per_day": 1178,
+          "video_id": "0P0OtZ_Bbas",
+          "url": "https://www.youtube.com/watch?v=0P0OtZ_Bbas"
+        },
+        {
+          "title": "ડૉ. ગુણવંત શાહની સ્મશાન યાત્રા સાંજે 4.30 કલાકે નીકળશે",
+          "channel": "Nation Plus News ",
+          "published_at": "2026-12-30T08:22:06Z",
+          "views": 737,
+          "age_days": 1,
+          "views_per_day": 737,
+          "video_id": "eN_owLEzwkI",
+          "url": "https://www.youtube.com/watch?v=eN_owLEzwkI"
+        }
+      ]
+    },
+    {
+      "topic": "పాకిస్తాన్ జాతీయ క్రికెట్ జట్టు",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 360069,
+      "youtube_videos": [
+        {
+          "title": "తన్వీర్ అహ్మద్ ఫేక్ ఎలిగేషన్స్ #tanveerahmed #vaibhavsuryavanshi #batting #allegation #agetest",
+          "channel": "Vaasu",
+          "published_at": "2026-12-29T02:30:43Z",
+          "views": 277747,
+          "age_days": 1,
+          "views_per_day": 277747,
+          "video_id": "B_AacrV56tg",
+          "url": "https://www.youtube.com/watch?v=B_AacrV56tg"
+        },
+        {
+          "title": "🏏 భారత్‌లో నా బెస్ట్ ఫ్రెండ్స్ వాళ్లే: వసీం అక్రమ్!భారత క్రికెటర్లతో తనకున్న",
+          "channel": "ByteCore Media",
+          "published_at": "2026-12-26T09:16:29Z",
+          "views": 651296,
+          "age_days": 4,
+          "views_per_day": 162824,
+          "video_id": "Mcpbc0eYvIw",
+          "url": "https://www.youtube.com/watch?v=Mcpbc0eYvIw"
+        },
+        {
+          "title": "కొడితే! అడుక్కోడానికి కూడా పనికిరావు! | Shoib Akhter Vs Lakshmipati Balaji",
+          "channel": "Cricket Cube",
+          "published_at": "2026-12-02T01:30:32Z",
+          "views": 3495090,
+          "age_days": 28,
+          "views_per_day": 124825,
+          "video_id": "pcpc6rw7vQ8",
+          "url": "https://www.youtube.com/watch?v=pcpc6rw7vQ8"
+        },
+        {
+          "title": "గెలిస్తే క్రెడిట్ నీకు! ఓడితే నింద నాకు! | Ind Vs Pak | 2007 T20 World Cup Final Match Final Over",
+          "channel": "Cricket Cube",
+          "published_at": "2026-12-17T12:30:25Z",
+          "views": 1261680,
+          "age_days": 13,
+          "views_per_day": 97052,
+          "video_id": "cqoOis2Fe28",
+          "url": "https://www.youtube.com/watch?v=cqoOis2Fe28"
+        },
+        {
+          "title": "Pakistan Main Team vs Andhra Telugu | Semi Finalలో ఓటమి 🏏💔 | Saudi Arabia",
+          "channel": "Prasadprabha Mailapalli",
+          "published_at": "2026-12-18T03:10:26Z",
+          "views": 157141,
+          "age_days": 12,
+          "views_per_day": 13095,
+          "video_id": "XGtQ22fFh_U",
+          "url": "https://www.youtube.com/watch?v=XGtQ22fFh_U"
+        }
+      ]
+    },
+    {
+      "topic": "ओसवाल केबल्स लिमिटेड, जयपुर",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 20453,
+      "youtube_videos": [
+        {
+          "title": "IPO News Latest | Oswal Cables, Shriram Food Industry, Transline Technologies | Varun Joshi",
+          "channel": "Finance Gyani",
+          "published_at": "2026-12-27T11:30:24Z",
+          "views": 84613,
+          "age_days": 3,
+          "views_per_day": 28204,
+          "video_id": "GtyH_Sg6NxY",
+          "url": "https://www.youtube.com/watch?v=GtyH_Sg6NxY"
+        },
+        {
+          "title": "Oswal Cables IPO खुलने वाला है. क्या करना चाहिए? #sumitmehrotra",
+          "channel": "Sumit Mehrotra",
+          "published_at": "2026-12-26T06:01:49Z",
+          "views": 102071,
+          "age_days": 4,
+          "views_per_day": 25518,
+          "video_id": "6OCXaiuR9y0",
+          "url": "https://www.youtube.com/watch?v=6OCXaiuR9y0"
+        },
+        {
+          "title": "Oswal Cables IPO Review | Anchor List | Jayesh Khatri ",
+          "channel": "Knowledge Jazz",
+          "published_at": "2026-12-26T16:05:24Z",
+          "views": 51038,
+          "age_days": 3,
+          "views_per_day": 17013,
+          "video_id": "3tO8AcZPask",
+          "url": "https://www.youtube.com/watch?v=3tO8AcZPask"
+        },
+        {
+          "title": "Oswal Cables IPO Review 2026: Should You Apply or Avoid? | Full IPO Analysis #shorts",
+          "channel": "StockBox",
+          "published_at": "2026-12-25T13:13:06Z",
+          "views": 47293,
+          "age_days": 4,
+          "views_per_day": 11823,
+          "video_id": "3C7SZh0DK1Y",
+          "url": "https://www.youtube.com/watch?v=3C7SZh0DK1Y"
+        },
+        {
+          "title": "Oswal Cables IPO: Apply or Avoid?",
+          "channel": "IPO Review by Groww",
+          "published_at": "2026-12-24T15:30:24Z",
+          "views": 58922,
+          "age_days": 5,
+          "views_per_day": 11784,
+          "video_id": "pxCQpC7z0CQ",
+          "url": "https://www.youtube.com/watch?v=pxCQpC7z0CQ"
+        }
+      ]
+    }
+  ],
+  "category_candidates": [
+    {
+      "topic_direction": "Entertainment",
+      "category": "Entertainment",
+      "observed_average_views_per_day": 557418,
+      "momentum_score": 91.3,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+      "best_example_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY"
+    },
+    {
+      "topic_direction": "Animals and Nature",
+      "category": "Animals and Nature",
+      "observed_average_views_per_day": 561288,
+      "momentum_score": 91.3,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+      "best_example_url": "https://www.youtube.com/watch?v=OS1BEosUGhs"
+    },
+    {
+      "topic_direction": "Education",
+      "category": "Education",
+      "observed_average_views_per_day": 375414,
+      "momentum_score": 88.5,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
+      "best_example_url": "https://www.youtube.com/watch?v=lKkkz6FYcko"
+    },
+    {
+      "topic_direction": "History and Documentary",
+      "category": "History and Documentary",
+      "observed_average_views_per_day": 265890,
+      "momentum_score": 86.2,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
+      "best_example_url": "https://www.youtube.com/watch?v=HWMCbNsEhBk"
+    },
+    {
+      "topic_direction": "Current Affairs",
+      "category": "Current Affairs",
+      "observed_average_views_per_day": 230898,
+      "momentum_score": 85.2,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+      "best_example_url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk"
+    },
+    {
+      "topic_direction": "Anime and Movies",
+      "category": "Anime and Movies",
+      "observed_average_views_per_day": 152281,
+      "momentum_score": 82.3,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "King Movie Review",
+      "best_example_url": "https://www.youtube.com/watch?v=8WGCvcraJg4"
+    },
+    {
+      "topic_direction": "Psychology",
+      "category": "Psychology",
+      "observed_average_views_per_day": 78450,
+      "momentum_score": 77.7,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "Psychology Tricks That Can Help You",
+      "best_example_url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs"
+    },
+    {
+      "topic_direction": "Business and Money",
+      "category": "Business and Money",
+      "observed_average_views_per_day": 43069,
+      "momentum_score": 73.6,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
+      "best_example_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o"
+    },
+    {
+      "topic_direction": "Mystery and Horror",
+      "category": "Mystery and Horror",
+      "observed_average_views_per_day": 30924,
+      "momentum_score": 71.3,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "Colaba Horror Story l Amaan Parkar ",
+      "best_example_url": "https://www.youtube.com/watch?v=i9LdzwOWJNY"
+    },
+    {
+      "topic_direction": "Motivation and Career",
+      "category": "Motivation and Career",
+      "observed_average_views_per_day": 10403,
+      "momentum_score": 63.8,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
+      "best_example_url": "https://www.youtube.com/watch?v=FVF4PQoyGX4"
+    },
+    {
+      "topic_direction": "Science and Space",
+      "category": "Science and Space",
+      "observed_average_views_per_day": 9369,
+      "momentum_score": 63.1,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
+      "best_example_url": "https://www.youtube.com/watch?v=BVUoTYVZxhg"
+    },
+    {
+      "topic_direction": "Technology",
+      "category": "Technology",
+      "observed_average_views_per_day": 82,
+      "momentum_score": 30.5,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "OpenAI’s New AI Device Could Replace Your Phone? 😳 #Shorts",
+      "best_example_url": "https://www.youtube.com/watch?v=hS34JY86EJg"
+    },
+    {
+      "topic_direction": "മമ്മൂട്ടി",
+      "category": "Unclassified",
+      "google_trend_traffic": "500+",
+      "google_traffic_number": 500,
+      "youtube_videos": [
+        {
+          "title": "Alaakaa Loova (Tamil) Video Song | OM | Dhanush | Mammootty | Sai Pallavi | Rajkumar | Sai",
+          "channel": "Divo Music",
+          "published_at": "2026-12-01T13:30:39Z",
+          "views": 38804667,
+          "age_days": 28,
+          "views_per_day": 1385881,
+          "video_id": "srSGDJOz4BM",
+          "url": "https://www.youtube.com/watch?v=srSGDJOz4BM"
+        },
+        {
+          "title": "Mela Official Teaser | Mammootty | Nithish Sahadev | Mammootty Kampany",
+          "channel": "Mammootty Kampany",
+          "published_at": "2026-12-24T18:30:07Z",
+          "views": 3757267,
+          "age_days": 5,
+          "views_per_day": 751453,
+          "video_id": "SofajTYAML8",
+          "url": "https://www.youtube.com/watch?v=SofajTYAML8"
+        },
+        {
+          "title": "OM Full Movie Hindi Dubbed | Dhanush, Sai Pallavi & Mammootty | Sreeleela | Interesting Facts Review",
+          "channel": "NubZen",
+          "published_at": "2026-12-21T05:46:15Z",
+          "views": 6523730,
+          "age_days": 9,
+          "views_per_day": 724859,
+          "video_id": "MYzE3VnPcig",
+          "url": "https://www.youtube.com/watch?v=MYzE3VnPcig"
+        },
+        {
+          "title": "O.M - Senjudare Video Song | Sreeleela | Dhanush | Sai Pallavi| Mammootty |Rajkumar | Sai Abhyankkar",
+          "channel": "Divo Music",
+          "published_at": "2026-12-09T12:30:22Z",
+          "views": 8872457,
+          "age_days": 21,
+          "views_per_day": 422498,
+          "video_id": "pkP8YkRGNIo",
+          "url": "https://www.youtube.com/watch?v=pkP8YkRGNIo"
+        },
+        {
+          "title": "మమ్ముట్టి చేసిన సహాయానికి",
+          "channel": "iDream Culture",
+          "published_at": "2026-12-17T13:30:20Z",
+          "views": 4103152,
+          "age_days": 12,
+          "views_per_day": 341929,
+          "video_id": "rAUwxIaRQkU",
+          "url": "https://www.youtube.com/watch?v=rAUwxIaRQkU"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "microsoft voluntary buyout exit packages",
+      "category": "Unclassified",
+      "google_trend_traffic": "500+",
+      "google_traffic_number": 500,
+      "youtube_videos": [
+        {
+          "title": "Microsoft Is Paying 60,000 Employees to Leave  What You Need To Know RIGHT NOW",
+          "channel": "Not Done Yet",
+          "published_at": "2026-12-14T21:32:37Z",
+          "views": 223699,
+          "age_days": 15,
+          "views_per_day": 14913,
+          "video_id": "-xTQKLGyC3c",
+          "url": "https://www.youtube.com/watch?v=-xTQKLGyC3c"
+        },
+        {
+          "title": "Microsoft Offers Voluntary Exit Packages to 60,000 Employees | India Included | R Stream",
+          "channel": "R Stream",
+          "published_at": "2026-12-05T13:30:23Z",
+          "views": 141770,
+          "age_days": 24,
+          "views_per_day": 5907,
+          "video_id": "ATpDbpLEaT8",
+          "url": "https://www.youtube.com/watch?v=ATpDbpLEaT8"
+        },
+        {
+          "title": "After 20 Years at Microsoft, He Chooses Voluntary Exit! 😮💼 #Microsoft #TechNews #Career",
+          "channel": "MOSTAFIX",
+          "published_at": "2026-12-22T03:30:34Z",
+          "views": 39979,
+          "age_days": 8,
+          "views_per_day": 4997,
+          "video_id": "u4-yNinSH1g",
+          "url": "https://www.youtube.com/watch?v=u4-yNinSH1g"
+        },
+        {
+          "title": "H-1B Workers At Microsoft Face 60-Day Job Search Clock Amid AI-Era Workforce Restructuring",
+          "channel": "NDTV World",
+          "published_at": "2026-12-08T22:00:37Z",
+          "views": 66330,
+          "age_days": 21,
+          "views_per_day": 3159,
+          "video_id": "9a3piDPLEdI",
+          "url": "https://www.youtube.com/watch?v=9a3piDPLEdI"
+        },
+        {
+          "title": "Microsoft Offered to Buyout 60,000 Employees, But There's a Problem",
+          "channel": "Mark Savant",
+          "published_at": "2026-12-05T00:19:08Z",
+          "views": 33722,
+          "age_days": 25,
+          "views_per_day": 1349,
+          "video_id": "UPzRrSrgILQ",
+          "url": "https://www.youtube.com/watch?v=UPzRrSrgILQ"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "ગુણવંત શાહ",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_videos": [
+        {
+          "title": "Gujarati Literary Icon and Thinker Gunvant Shah Passes Away at 89 in Vadodara | #TV9Cut",
+          "channel": "TV9 Gujarati",
+          "published_at": "2026-12-30T07:05:46Z",
+          "views": 4068,
+          "age_days": 1,
+          "views_per_day": 4068,
+          "video_id": "TB7NAeyHeu8",
+          "url": "https://www.youtube.com/watch?v=TB7NAeyHeu8"
+        },
+        {
+          "title": "ગુજરાતી સાહિત્યના આકાશનો અસ્ત... પદ્મશ્રી ગુણવંત શાહનું નિધન, સાહિત્ય જગતમાં શોકની લાગણી",
+          "channel": "Zee 24 Kalak",
+          "published_at": "2026-12-30T07:11:21Z",
+          "views": 3183,
+          "age_days": 1,
+          "views_per_day": 3183,
+          "video_id": "wLnOHRnarz0",
+          "url": "https://www.youtube.com/watch?v=wLnOHRnarz0"
+        },
+        {
+          "title": "Columnist Gunvant Shah passes away | જાણીતા લેખક અને કોલમિસ્ટ પદ્મશ્રી ગુણવંત શાહનું નિધન",
+          "channel": "ABP Asmita",
+          "published_at": "2026-12-30T10:13:42Z",
+          "views": 2229,
+          "age_days": 1,
+          "views_per_day": 2229,
+          "video_id": "83xvHyvxM00",
+          "url": "https://www.youtube.com/watch?v=83xvHyvxM00"
+        },
+        {
+          "title": "Columnist Gunvant Shah passes away | જાણીતા લેખક અને કોલમિસ્ટ પદ્મશ્રી ગુણવંત શાહનું નિધન",
+          "channel": "ABP Asmita",
+          "published_at": "2026-12-30T07:22:01Z",
+          "views": 1178,
+          "age_days": 1,
+          "views_per_day": 1178,
+          "video_id": "0P0OtZ_Bbas",
+          "url": "https://www.youtube.com/watch?v=0P0OtZ_Bbas"
+        },
+        {
+          "title": "ડૉ. ગુણવંત શાહની સ્મશાન યાત્રા સાંજે 4.30 કલાકે નીકળશે",
+          "channel": "Nation Plus News ",
+          "published_at": "2026-12-30T08:22:06Z",
+          "views": 737,
+          "age_days": 1,
+          "views_per_day": 737,
+          "video_id": "eN_owLEzwkI",
+          "url": "https://www.youtube.com/watch?v=eN_owLEzwkI"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "పాకిస్తాన్ జాతీయ క్రికెట్ జట్టు",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_videos": [
+        {
+          "title": "తన్వీర్ అహ్మద్ ఫేక్ ఎలిగేషన్స్ #tanveerahmed #vaibhavsuryavanshi #batting #allegation #agetest",
+          "channel": "Vaasu",
+          "published_at": "2026-12-29T02:30:43Z",
+          "views": 277747,
+          "age_days": 1,
+          "views_per_day": 277747,
+          "video_id": "B_AacrV56tg",
+          "url": "https://www.youtube.com/watch?v=B_AacrV56tg"
+        },
+        {
+          "title": "🏏 భారత్‌లో నా బెస్ట్ ఫ్రెండ్స్ వాళ్లే: వసీం అక్రమ్!భారత క్రికెటర్లతో తనకున్న",
+          "channel": "ByteCore Media",
+          "published_at": "2026-12-26T09:16:29Z",
+          "views": 651296,
+          "age_days": 4,
+          "views_per_day": 162824,
+          "video_id": "Mcpbc0eYvIw",
+          "url": "https://www.youtube.com/watch?v=Mcpbc0eYvIw"
+        },
+        {
+          "title": "కొడితే! అడుక్కోడానికి కూడా పనికిరావు! | Shoib Akhter Vs Lakshmipati Balaji",
+          "channel": "Cricket Cube",
+          "published_at": "2026-12-02T01:30:32Z",
+          "views": 3495090,
+          "age_days": 28,
+          "views_per_day": 124825,
+          "video_id": "pcpc6rw7vQ8",
+          "url": "https://www.youtube.com/watch?v=pcpc6rw7vQ8"
+        },
+        {
+          "title": "గెలిస్తే క్రెడిట్ నీకు! ఓడితే నింద నాకు! | Ind Vs Pak | 2007 T20 World Cup Final Match Final Over",
+          "channel": "Cricket Cube",
+          "published_at": "2026-12-17T12:30:25Z",
+          "views": 1261680,
+          "age_days": 13,
+          "views_per_day": 97052,
+          "video_id": "cqoOis2Fe28",
+          "url": "https://www.youtube.com/watch?v=cqoOis2Fe28"
+        },
+        {
+          "title": "Pakistan Main Team vs Andhra Telugu | Semi Finalలో ఓటమి 🏏💔 | Saudi Arabia",
+          "channel": "Prasadprabha Mailapalli",
+          "published_at": "2026-12-18T03:10:26Z",
+          "views": 157141,
+          "age_days": 12,
+          "views_per_day": 13095,
+          "video_id": "XGtQ22fFh_U",
+          "url": "https://www.youtube.com/watch?v=XGtQ22fFh_U"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "ओसवाल केबल्स लिमिटेड, जयपुर",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_videos": [
+        {
+          "title": "IPO News Latest | Oswal Cables, Shriram Food Industry, Transline Technologies | Varun Joshi",
+          "channel": "Finance Gyani",
+          "published_at": "2026-12-27T11:30:24Z",
+          "views": 84613,
+          "age_days": 3,
+          "views_per_day": 28204,
+          "video_id": "GtyH_Sg6NxY",
+          "url": "https://www.youtube.com/watch?v=GtyH_Sg6NxY"
+        },
+        {
+          "title": "Oswal Cables IPO खुलने वाला है. क्या करना चाहिए? #sumitmehrotra",
+          "channel": "Sumit Mehrotra",
+          "published_at": "2026-12-26T06:01:49Z",
+          "views": 102071,
+          "age_days": 4,
+          "views_per_day": 25518,
+          "video_id": "6OCXaiuR9y0",
+          "url": "https://www.youtube.com/watch?v=6OCXaiuR9y0"
+        },
+        {
+          "title": "Oswal Cables IPO Review | Anchor List | Jayesh Khatri ",
+          "channel": "Knowledge Jazz",
+          "published_at": "2026-12-26T16:05:24Z",
+          "views": 51038,
+          "age_days": 3,
+          "views_per_day": 17013,
+          "video_id": "3tO8AcZPask",
+          "url": "https://www.youtube.com/watch?v=3tO8AcZPask"
+        },
+        {
+          "title": "Oswal Cables IPO Review 2026: Should You Apply or Avoid? | Full IPO Analysis #shorts",
+          "channel": "StockBox",
+          "published_at": "2026-12-25T13:13:06Z",
+          "views": 47293,
+          "age_days": 4,
+          "views_per_day": 11823,
+          "video_id": "3C7SZh0DK1Y",
+          "url": "https://www.youtube.com/watch?v=3C7SZh0DK1Y"
+        },
+        {
+          "title": "Oswal Cables IPO: Apply or Avoid?",
+          "channel": "IPO Review by Groww",
+          "published_at": "2026-12-24T15:30:24Z",
+          "views": 58922,
+          "age_days": 5,
+          "views_per_day": 11784,
+          "video_id": "pxCQpC7z0CQ",
+          "url": "https://www.youtube.com/watch?v=pxCQpC7z0CQ"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    }
+  ],
+  "scoring_notes": [
+    "Momentum score is based on observed views per day.",
+    "It is a relative comparison within this research run.",
+    "Search result count is only a rough supply signal.",
+    "It is not a verified measure of competition.",
+    "Views do not reveal CTR or audience retention.",
+    "Research does not guarantee future video performance."
   ]
 }
