@@ -73,6 +73,7 @@ jobs:
           TTS_VOICE: hi-IN-MadhurNeural
           TTS_BACKUP_VOICE: hi-IN-SwaraNeural
           CHANNEL_LABEL: AI EXPLAINED
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           .venv/bin/python render_videos.py
 
@@ -88,5 +89,6 @@ jobs:
           path: |
             project/videos/
             project/output/
+            project/public/stock/
           retention-days: 7
           if-no-files-found: error
