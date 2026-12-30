@@ -1,3 +1,4 @@
+
 name: Daily AI YouTube Production
 
 on:
@@ -18,9 +19,16 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" project
-          cd project
-          git config user.name "YouTube AI Agent"
-          git config user.email "actions@github.com"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
       - name: Generate AI content
         working-directory: project
@@ -33,29 +41,45 @@ jobs:
       - name: Save generated scripts
         working-directory: project
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/
-          git diff --cached --quiet || git commit -m "Generate daily AI content"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate daily AI content"
+            git push
+          fi
 
       - name: Install video tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg python3-venv fonts-noto-core
-          python3 -m venv project/.venv
-          project/.venv/bin/pip install --upgrade pip
-          project/.venv/bin/pip install edge-tts pillow
+          sudo apt-get install -y ffmpeg python3-venv fonts-noto-core fonts-noto-extra
 
-      - name: Create voiceovers and videos
+      - name: Install Python dependencies
+        working-directory: project
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install edge-tts pillow
+
+      - name: Install Remotion dependencies
+        working-directory: project
+        run: |
+          npm install
+          npx remotion browser ensure
+
+      - name: Create voiceovers and cinematic videos
         working-directory: project
         env:
           TTS_VOICE: hi-IN-MadhurNeural
+          TTS_BACKUP_VOICE: hi-IN-SwaraNeural
+          CHANNEL_LABEL: AI EXPLAINED
         run: |
           .venv/bin/python render_videos.py
 
       - name: Upload generated videos
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-videos-${{ github.run_number }}
+          name: daily-ai-videos
           path: |
             project/videos/
             project/output/
