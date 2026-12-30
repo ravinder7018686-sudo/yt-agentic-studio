@@ -25,10 +25,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+      - name: Research trending topics
+        working-directory: project
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python3 trend_research.py
 
       - name: Generate AI content
         working-directory: project
@@ -38,14 +40,14 @@ jobs:
         run: |
           python3 agent.py
 
-      - name: Save generated scripts
+      - name: Save generated scripts and research
         working-directory: project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/
           if ! git diff --cached --quiet; then
-            git commit -m "Generate daily AI content"
+            git commit -m "Generate daily AI content and trend research"
             git push
           fi
 
