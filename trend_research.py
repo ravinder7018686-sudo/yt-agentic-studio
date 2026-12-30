@@ -1,8 +1,8 @@
-
 import os
 import re
 import json
 import math
+import time
 import urllib.request
 import urllib.parse
 import urllib.error
@@ -12,6 +12,10 @@ from pathlib import Path
 from collections import defaultdict
 
 
+# =========================================
+# CONFIGURATION
+# =========================================
+
 ROOT = Path(__file__).parent
 OUTPUT_DIR = ROOT / "output"
 
@@ -20,10 +24,14 @@ YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
 TRENDS_URL = "https://trends.google.com/trending/rss?geo=IN"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; YTResearch/2.0)"
+    "User-Agent": "Mozilla/5.0 (compatible; YTResearch/3.0)"
 }
 
-# Twelve broad YouTube content categories.
+MAX_RESULTS = 5
+MAX_TREND_QUERIES = 5
+REQUEST_TIMEOUT = 25
+MAX_RETRIES = 2
+
 CATEGORIES = {
     "Education": "educational facts explained Hindi",
     "Science and Space": "science space discoveries Hindi",
@@ -39,37 +47,86 @@ CATEGORIES = {
     "Current Affairs": "India current affairs explained Hindi"
 }
 
-MAX_RESULTS = 5
-MAX_TREND_QUERIES = 5
 
+# =========================================
+# HTTP REQUEST HANDLING
+# =========================================
 
-def fetch_url(url, timeout=25):
+def fetch_url(url, timeout=REQUEST_TIMEOUT):
 
-    request = urllib.request.Request(
-        url,
-        headers=HEADERS
+    last_error = None
+
+    for attempt in range(MAX_RETRIES + 1):
+
+        try:
+            request = urllib.request.Request(
+                url,
+                headers=HEADERS
+            )
+
+            with urllib.request.urlopen(
+                request,
+                timeout=timeout
+            ) as response:
+
+                return response.read()
+
+        except urllib.error.HTTPError as error:
+
+            last_error = error
+
+            try:
+                details = error.read().decode(
+                    "utf-8",
+                    errors="replace"
+                )
+            except Exception:
+                details = ""
+
+            if error.code in (400, 401, 403, 404):
+                raise RuntimeError(
+                    f"HTTP {error.code}: {details[:300]}"
+                )
+
+        except Exception as error:
+            last_error = error
+
+        if attempt < MAX_RETRIES:
+            time.sleep(2 * (attempt + 1))
+
+    raise RuntimeError(
+        f"Request failed: {str(last_error)[:300]}"
     )
 
-    with urllib.request.urlopen(
-        request,
-        timeout=timeout
-    ) as response:
 
-        return response.read()
+def fetch_json(url):
 
+    raw = fetch_url(url)
+
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except Exception as error:
+        raise RuntimeError(
+            f"Invalid API JSON: {str(error)[:200]}"
+        )
+
+
+# =========================================
+# GOOGLE TRENDS
+# =========================================
 
 def fetch_google_trends():
 
     print("Fetching Google Trends India...")
 
     try:
-
         import xml.etree.ElementTree as ET
 
         content = fetch_url(TRENDS_URL)
         root = ET.fromstring(content)
 
         results = []
+        seen = set()
 
         for item in root.findall(".//item"):
 
@@ -77,6 +134,13 @@ def fetch_google_trends():
 
             if not topic:
                 continue
+
+            topic = topic.strip()
+
+            if topic.lower() in seen:
+                continue
+
+            seen.add(topic.lower())
 
             traffic = ""
 
@@ -86,7 +150,7 @@ def fetch_google_trends():
                     traffic = element.text or ""
 
             results.append({
-                "topic": topic.strip(),
+                "topic": topic,
                 "traffic": traffic
             })
 
@@ -96,7 +160,10 @@ def fetch_google_trends():
 
     except Exception as error:
 
-        print("Google Trends error:", str(error)[:250])
+        print(
+            "Google Trends unavailable:",
+            str(error)[:250]
+        )
 
         return []
 
@@ -108,7 +175,10 @@ def traffic_number(value):
 
     value = str(value).replace(",", "").upper()
 
-    match = re.search(r"(\d+(?:\.\d+)?)\s*([KMB]?)", value)
+    match = re.search(
+        r"(\d+(?:\.\d+)?)\s*([KMB]?)",
+        value
+    )
 
     if not match:
         return 0
@@ -126,6 +196,10 @@ def traffic_number(value):
     return int(number * multiplier)
 
 
+# =========================================
+# TREND CLASSIFICATION
+# =========================================
+
 def classify_trend(topic):
 
     value = topic.lower()
@@ -133,7 +207,7 @@ def classify_trend(topic):
     keywords = {
         "Sports": [
             "cricket", "ipl", "match", "football",
-            "world cup", "player", "team"
+            "world cup", "player", "team", "olympics"
         ],
         "Entertainment": [
             "actor", "actress", "celebrity", "song",
@@ -141,7 +215,7 @@ def classify_trend(topic):
         ],
         "Technology": [
             "ai", "technology", "mobile", "phone",
-            "app", "software", "computer"
+            "app", "software", "computer", "robot"
         ],
         "Business and Money": [
             "business", "company", "startup",
@@ -166,6 +240,10 @@ def classify_trend(topic):
         "Anime and Movies": [
             "anime", "manga", "marvel",
             "movie explained", "series"
+        ],
+        "Psychology": [
+            "psychology", "human behaviour",
+            "brain", "mind", "memory"
         ]
     }
 
@@ -177,36 +255,42 @@ def classify_trend(topic):
     return "Unclassified"
 
 
+# =========================================
+# YOUTUBE DATA API
+# =========================================
+
 def youtube_search(query):
 
     if not YOUTUBE_API_KEY:
         return [], 0
+
+    published_after = (
+        datetime.now(timezone.utc)
+        - timedelta(days=30)
+    ).isoformat().replace("+00:00", "Z")
 
     params = {
         "part": "snippet",
         "q": query,
         "type": "video",
         "order": "viewCount",
-        "publishedAfter": (
-            datetime.now(timezone.utc)
-            - timedelta(days=30)
-        ).isoformat().replace("+00:00", "Z"),
+        "publishedAfter": published_after,
         "regionCode": "IN",
         "relevanceLanguage": "hi",
         "maxResults": MAX_RESULTS,
         "key": YOUTUBE_API_KEY
     }
 
-    url = (
+    search_url = (
         "https://www.googleapis.com/youtube/v3/search?"
         + urllib.parse.urlencode(params)
     )
 
-    data = json.loads(fetch_url(url))
+    search_data = fetch_json(search_url)
 
-    items = data.get("items", [])
+    items = search_data.get("items", [])
 
-    total_results = data.get(
+    total_results = search_data.get(
         "pageInfo", {}
     ).get("totalResults", 0)
 
@@ -230,7 +314,7 @@ def youtube_search(query):
         + urllib.parse.urlencode(stats_params)
     )
 
-    stats_data = json.loads(fetch_url(stats_url))
+    stats_data = fetch_json(stats_url)
 
     videos = []
 
@@ -239,26 +323,37 @@ def youtube_search(query):
         snippet = video.get("snippet", {})
         statistics = video.get("statistics", {})
 
-        views = int(statistics.get("viewCount", 0))
+        try:
+            views = int(statistics.get("viewCount", 0))
+        except (ValueError, TypeError):
+            views = 0
 
         published = snippet.get("publishedAt", "")
 
         try:
-
             published_date = datetime.fromisoformat(
                 published.replace("Z", "+00:00")
             )
 
+            age_seconds = max(
+                1,
+                (
+                    datetime.now(timezone.utc)
+                    - published_date
+                ).total_seconds()
+            )
+
             age_days = max(
                 1,
-                (datetime.now(timezone.utc) - published_date).days
+                math.ceil(age_seconds / 86400)
             )
 
         except Exception:
-
             age_days = 30
 
         views_per_day = round(views / age_days)
+
+        video_id = video.get("id", "")
 
         videos.append({
             "title": snippet.get("title", ""),
@@ -267,8 +362,11 @@ def youtube_search(query):
             "views": views,
             "age_days": age_days,
             "views_per_day": views_per_day,
-            "video_id": video.get("id", ""),
-            "url": "https://www.youtube.com/watch?v=" + video.get("id", "")
+            "video_id": video_id,
+            "url": (
+                "https://www.youtube.com/watch?v="
+                + video_id
+            )
         })
 
     videos.sort(
@@ -279,16 +377,59 @@ def youtube_search(query):
     return videos, total_results
 
 
+# =========================================
+# SCORING
+# =========================================
+
 def normalize_score(value, maximum):
 
     if maximum <= 0:
         return 0
 
     return round(
-        min(100, (math.log1p(value) / math.log1p(maximum)) * 100),
+        min(
+            100,
+            (
+                math.log1p(value)
+                / math.log1p(maximum)
+            ) * 100
+        ),
         1
     )
 
+
+def competition_signal(total):
+
+    if total > 100000:
+        return "high"
+
+    if total > 10000:
+        return "moderate"
+
+    return "lower"
+
+
+def unique_videos(videos):
+
+    result = []
+    seen = set()
+
+    for video in videos:
+
+        video_id = video.get("video_id")
+
+        if not video_id or video_id in seen:
+            continue
+
+        seen.add(video_id)
+        result.append(video)
+
+    return result
+
+
+# =========================================
+# MAIN RESEARCH
+# =========================================
 
 def research_trends():
 
@@ -302,11 +443,18 @@ def research_trends():
 
     google_trends = fetch_google_trends()
 
-    all_candidates = []
-    category_data = defaultdict(list)
-    trend_data = []
+    category_videos = defaultdict(list)
+    category_candidates = defaultdict(list)
 
-    # Research category demand.
+    trend_data = []
+    search_errors = []
+
+    all_category_results = []
+
+    # -------------------------------------
+    # Research YouTube categories
+    # -------------------------------------
+
     for category, query in CATEGORIES.items():
 
         print("\nResearching category:", category)
@@ -315,33 +463,43 @@ def research_trends():
 
             videos, total = youtube_search(query)
 
-            candidate = {
+            category_videos[category].extend(videos)
+
+            category_candidates[category].extend(
+                videos
+            )
+
+            all_category_results.append({
                 "category": category,
                 "query": query,
                 "search_result_count": total,
-                "competition_signal": (
-                    "high" if total > 100000
-                    else "moderate" if total > 10000
-                    else "lower"
+                "competition_signal": competition_signal(
+                    total
                 ),
                 "videos": videos
-            }
-
-            category_data[category].extend(videos)
-
-            all_candidates.append(candidate)
+            })
 
             print("Videos found:", len(videos))
 
         except Exception as error:
 
+            message = str(error)[:250]
+
             print(
                 "Category research failed:",
                 category,
-                str(error)[:200]
+                message
             )
 
-    # Research a few live Google trend topics.
+            search_errors.append({
+                "category": category,
+                "error": message
+            })
+
+    # -------------------------------------
+    # Research live Google Trends topics
+    # -------------------------------------
+
     for trend in google_trends[:MAX_TREND_QUERIES]:
 
         topic = trend["topic"]
@@ -365,137 +523,215 @@ def research_trends():
                 "youtube_videos": videos
             })
 
+            # Add live trend examples to the
+            # relevant category candidate list.
+            if category != "Unclassified":
+
+                category_candidates[category].extend(
+                    videos
+                )
+
         except Exception as error:
+
+            message = str(error)[:250]
 
             print(
                 "Trend query failed:",
                 topic,
-                str(error)[:200]
+                message
             )
 
             trend_data.append({
                 "topic": topic,
                 "category": category,
                 "google_trend_traffic": trend["traffic"],
+                "google_traffic_number": traffic_number(
+                    trend["traffic"]
+                ),
                 "youtube_videos": [],
-                "research_error": str(error)[:200]
+                "research_error": message
             })
 
-    # Calculate observed momentum.
+    # -------------------------------------
+    # Remove duplicate videos
+    # -------------------------------------
+
+    for category in list(category_videos.keys()):
+
+        category_videos[category] = unique_videos(
+            category_videos[category]
+        )
+
+    for category in list(category_candidates.keys()):
+
+        category_candidates[category] = unique_videos(
+            category_candidates[category]
+        )
+
+    # -------------------------------------
+    # Calculate category momentum
+    # -------------------------------------
+
     observed_values = []
 
-    for category, videos in category_data.items():
+    for videos in category_videos.values():
 
         for video in videos:
-            observed_values.append(video["views_per_day"])
+            observed_values.append(
+                video["views_per_day"]
+            )
 
-    maximum_momentum = max(observed_values, default=0)
+    maximum_momentum = max(
+        observed_values,
+        default=0
+    )
 
-    category_summary = []
+    category_summary = {}
 
-    for category, videos in category_data.items():
+    category_summary_ranked = []
+
+    for category in CATEGORIES:
+
+        videos = category_videos.get(
+            category,
+            []
+        )
 
         if videos:
 
             average_momentum = round(
-                sum(v["views_per_day"] for v in videos)
-                / len(videos)
+                sum(
+                    video["views_per_day"]
+                    for video in videos
+                ) / len(videos)
             )
 
             best_video = max(
                 videos,
-                key=lambda v: v["views_per_day"]
+                key=lambda item: item["views_per_day"]
+            )
+
+            total_views = sum(
+                video["views"]
+                for video in videos
             )
 
         else:
 
             average_momentum = 0
             best_video = {}
+            total_views = 0
 
-        category_summary.append({
+        score = normalize_score(
+            average_momentum,
+            maximum_momentum
+        )
+
+        summary = {
 
             "category": category,
 
             "videos_analyzed": len(videos),
 
+            "total_views": total_views,
+
             "average_views_per_day": average_momentum,
 
-            "best_observed_views_per_day": best_video.get(
-                "views_per_day", 0
+            "avg_views_per_day": average_momentum,
+
+            "best_observed_views_per_day": (
+                best_video.get("views_per_day", 0)
             ),
 
-            "best_video_title": best_video.get(
-                "title", ""
+            "best_video_title": (
+                best_video.get("title", "")
             ),
 
-            "best_video_url": best_video.get(
-                "url", ""
+            "best_video_url": (
+                best_video.get("url", "")
             ),
 
-            "momentum_score": normalize_score(
-                average_momentum,
-                maximum_momentum
+            "momentum_score": score,
+
+            "score": score,
+
+            "competition_signal": (
+                "based on search result supply only"
             )
 
-        })
+        }
 
-    category_summary.sort(
+        category_summary[category] = summary
+
+        category_summary_ranked.append(summary)
+
+    category_summary_ranked.sort(
         key=lambda item: item["momentum_score"],
         reverse=True
     )
 
-    # Build a concise candidate list for the AI Director.
-    candidate_topics = []
+    # -------------------------------------
+    # Prepare candidate lists for AI Director
+    # -------------------------------------
 
-    for item in category_summary:
+    for category in CATEGORIES:
 
-        if item["videos_analyzed"] == 0:
-            continue
+        videos = category_candidates.get(
+            category,
+            []
+        )
 
-        candidate_topics.append({
+        videos.sort(
+            key=lambda item: item["views_per_day"],
+            reverse=True
+        )
 
-            "topic_direction": item["category"],
+        category_candidates[category] = [
+            {
+                "title": video["title"],
+                "views": video["views"],
+                "views_per_day": video["views_per_day"],
+                "channel": video["channel"],
+                "url": video["url"],
+                "video_id": video["video_id"]
+            }
+            for video in videos[:10]
+        ]
 
-            "category": item["category"],
+    # -------------------------------------
+    # Additional live trend candidates
+    # -------------------------------------
 
-            "observed_average_views_per_day": (
-                item["average_views_per_day"]
-            ),
-
-            "momentum_score": item["momentum_score"],
-
-            "research_basis": "Recent YouTube video observations",
-
-            "best_example_title": item["best_video_title"],
-
-            "best_example_url": item["best_video_url"]
-
-        })
-
-    # Add live trend candidates separately.
     for trend in trend_data:
 
-        candidate_topics.append({
+        category = trend.get(
+            "category",
+            "Unclassified"
+        )
 
-            "topic_direction": trend["topic"],
+        if category not in category_candidates:
+            category_candidates[category] = []
 
-            "category": trend["category"],
+        for video in trend.get("youtube_videos", []):
 
-            "google_trend_traffic": trend.get(
-                "google_trend_traffic", ""
-            ),
+            category_candidates[category].append({
+                "title": video.get("title", ""),
+                "views": video.get("views", 0),
+                "views_per_day": video.get(
+                    "views_per_day", 0
+                ),
+                "channel": video.get("channel", ""),
+                "url": video.get("url", ""),
+                "video_id": video.get("video_id", "")
+            })
 
-            "google_traffic_number": trend.get(
-                "google_traffic_number", 0
-            ),
+        category_candidates[category] = (
+            category_candidates[category][:15]
+        )
 
-            "youtube_videos": trend.get(
-                "youtube_videos", []
-            ),
-
-            "research_basis": "Google Trends India"
-
-        })
+    # -------------------------------------
+    # Final report
+    # -------------------------------------
 
     report = {
 
@@ -503,28 +739,62 @@ def research_trends():
 
         "country": "India",
 
-        "youtube_api_configured": bool(YOUTUBE_API_KEY),
+        "youtube_api_configured": bool(
+            YOUTUBE_API_KEY
+        ),
 
-        "google_trend_topics_found": len(google_trends),
+        "google_trend_topics_found": len(
+            google_trends
+        ),
 
-        "youtube_categories_researched": len(CATEGORIES),
+        "youtube_categories_researched": len(
+            CATEGORIES
+        ),
 
+        # Dictionary format for AI Director.
         "category_summary": category_summary,
+
+        # Ranked list for reporting and review.
+        "category_summary_ranked": (
+            category_summary_ranked
+        ),
 
         "live_google_trends": trend_data,
 
-        "category_candidates": candidate_topics,
+        # Category name -> video candidate list.
+        "category_candidates": dict(
+            category_candidates
+        ),
+
+        "category_research_details": (
+            all_category_results
+        ),
+
+        "research_errors": search_errors,
 
         "scoring_notes": [
-            "Momentum score is based on observed views per day.",
-            "It is a relative comparison within this research run.",
-            "Search result count is only a rough supply signal.",
-            "It is not a verified measure of competition.",
-            "Views do not reveal CTR or audience retention.",
-            "Research does not guarantee future video performance."
+
+            "Views per day are calculated from public video views and upload age.",
+
+            "Momentum scores are relative comparisons within this research run.",
+
+            "Google Trends RSS availability may vary.",
+
+            "Search result count is a rough supply signal, not verified competition.",
+
+            "Views do not reveal click-through rate or audience retention.",
+
+            "Recent video performance does not guarantee future performance.",
+
+            "No missing API data or unavailable trends are fabricated."
+
         ]
 
     }
+
+    # -------------------------------------
+    # Save report
+    # -------------------------------------
 
     OUTPUT_DIR.mkdir(
         parents=True,
@@ -532,7 +802,8 @@ def research_trends():
     )
 
     filename = (
-        OUTPUT_DIR / f"trend_research_{today}.json"
+        OUTPUT_DIR
+        / f"trend_research_{today}.json"
     )
 
     with open(
@@ -552,14 +823,26 @@ def research_trends():
     print("TREND RESEARCH COMPLETED")
     print("================================")
 
-    print("Categories:", len(category_summary))
-    print("Live trends:", len(trend_data))
-    print("YouTube API:", bool(YOUTUBE_API_KEY))
+    print(
+        "Categories:",
+        len(category_summary)
+    )
+
+    print(
+        "Live trends:",
+        len(trend_data)
+    )
+
+    print(
+        "YouTube API:",
+        bool(YOUTUBE_API_KEY)
+    )
+
     print("Saved:", filename)
 
     print("\nTOP CATEGORY SIGNALS:")
 
-    for item in category_summary[:5]:
+    for item in category_summary_ranked[:5]:
 
         print(
             item["category"],
