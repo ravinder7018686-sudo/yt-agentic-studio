@@ -9,12 +9,13 @@ import time
 
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parent
 AUDIO_DIR = ROOT / "public" / "audio"
 OUTPUT_DIR = ROOT / "output"
 
 API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "YTAgenticStudio/4.0 (licensed audio downloader)"
+USER_AGENT = "YTAgenticStudio/5.0 (licensed audio downloader)"
 
 MAX_DOWNLOAD = 20 * 1024 * 1024
 MAX_RESULTS = 30
@@ -24,6 +25,10 @@ SUPPORTED_EXTENSIONS = {
     ".mp3", ".ogg", ".oga", ".wav",
     ".flac", ".opus", ".m4a", ".aac"
 }
+
+# Prevent duplicate sources before credits are saved.
+RESERVED_SOURCES = {}
+
 
 STYLE_ALIASES = {
     "comedy": "funny",
@@ -35,9 +40,7 @@ STYLE_ALIASES = {
     "tech": "science",
     "facts": "education",
     "motivational": "general",
-    "anime": "anime",
     "anime-inspired": "anime",
-    "cartoon": "cartoon",
     "2d": "cartoon",
     "2d cartoon": "cartoon",
     "3d": "cinematic",
@@ -49,6 +52,7 @@ STYLE_ALIASES = {
     "sports": "cinematic",
     "business": "documentary"
 }
+
 
 MUSIC_QUERIES = {
     "horror": [
@@ -112,6 +116,7 @@ MUSIC_QUERIES = {
         "emotional cinematic instrumental soundtrack"
     ]
 }
+
 
 EFFECT_QUERIES = {
     "horror": [
@@ -217,13 +222,14 @@ def api_request(params):
             TimeoutError,
             json.JSONDecodeError
         ) as error:
+
             last_error = error
 
             if attempt < 2:
                 time.sleep(2 ** attempt)
 
     raise RuntimeError(
-        "Wikimedia API request failed: "
+        "Wikimedia API failed: "
         + str(last_error)[:150]
     )
 
@@ -236,8 +242,11 @@ def license_allowed(name):
         return False
 
     prohibited = re.search(
-        r"non[\s-]*commercial|\bby[\s-]*nc\b|\bnd\b|"
-        r"no derivatives|all rights reserved",
+        r"non[\s-]*commercial|"
+        r"\bby[\s-]*nc\b|"
+        r"\bnd\b|"
+        r"no derivatives|"
+        r"all rights reserved",
         normalized
     )
 
@@ -263,13 +272,11 @@ def license_allowed(name):
 
 
 def creator_information(metadata):
-    creator = (
+    return (
         get_metadata(metadata, "Artist")
         or get_metadata(metadata, "Attribution")
         or get_metadata(metadata, "Credit")
     )
-
-    return creator
 
 
 def attribution_is_sufficient(license_name, metadata):
@@ -283,7 +290,10 @@ def attribution_is_sufficient(license_name, metadata):
     if not requires_credit:
         return True
 
-    return bool(creator_information(metadata))
+    creator = creator_information(metadata)
+    license_url = get_metadata(metadata, "LicenseUrl")
+
+    return bool(creator and license_url)
 
 
 def get_extension(url, title):
@@ -304,19 +314,25 @@ def get_extension(url, title):
 
 def safe_filename(title):
     name = Path(title).stem
-    name = re.sub(r"[^a-zA-Z0-9_-]+", "_", name)
+
+    name = re.sub(
+        r"[^a-zA-Z0-9_-]+",
+        "_",
+        name
+    )
+
     name = name.strip("_")[:65]
 
     return name or "licensed_audio"
 
 
-def unique_destination(filename, extension=".mp3"):
-    destination = AUDIO_DIR / (filename + extension)
+def unique_destination(filename):
+    destination = AUDIO_DIR / (filename + ".mp3")
     counter = 2
 
     while destination.exists():
         destination = AUDIO_DIR / (
-            filename + "_" + str(counter) + extension
+            filename + "_" + str(counter) + ".mp3"
         )
         counter += 1
 
@@ -342,6 +358,7 @@ def download_file(url, destination):
         ) as response:
 
             with open(temporary, "wb") as output:
+
                 while True:
                     chunk = response.read(256 * 1024)
 
@@ -358,7 +375,7 @@ def download_file(url, destination):
                     output.write(chunk)
 
         if total < 1000:
-            raise ValueError("Audio file is too small")
+            raise ValueError("Audio file too small")
 
         return temporary
 
@@ -422,11 +439,6 @@ def probe_audio_quality(path):
 
 
 def normalize_audio(source, destination):
-    """
-    Convert audio to a consistent MP3 format:
-    48 kHz, stereo, 192 kbps.
-    """
-
     command = [
         "ffmpeg",
         "-y",
@@ -451,41 +463,33 @@ def normalize_audio(source, destination):
         )
 
         if result.returncode != 0:
-            raise RuntimeError(
-                result.stderr[-500:]
-            )
+            raise RuntimeError(result.stderr[-500:])
 
         if not destination.exists():
             raise RuntimeError(
-                "Normalized audio was not created"
+                "Normalized audio not created"
             )
 
         if destination.stat().st_size < 1000:
             raise RuntimeError(
-                "Normalized audio is too small"
+                "Normalized audio too small"
             )
 
         quality = probe_audio_quality(destination)
 
         if not quality:
             raise RuntimeError(
-                "Normalized audio could not be verified"
+                "Audio verification failed"
             )
 
         if quality.get("codec_name") != "mp3":
-            raise RuntimeError(
-                "Unexpected normalized codec"
-            )
+            raise RuntimeError("Unexpected audio codec")
 
         if str(quality.get("sample_rate")) != "48000":
-            raise RuntimeError(
-                "Unexpected audio sample rate"
-            )
+            raise RuntimeError("Incorrect sample rate")
 
         if int(quality.get("channels", 0)) != 2:
-            raise RuntimeError(
-                "Audio is not stereo"
-            )
+            raise RuntimeError("Audio is not stereo")
 
         return quality
 
@@ -510,46 +514,46 @@ def relevance_score(title, query):
     }
 
     query_words -= ignored
-    matches = title_words & query_words
 
     if not query_words:
         return 0
 
-    return len(matches) / len(query_words)
+    return len(title_words & query_words) / len(query_words)
 
 
 def get_used_sources(date):
-    """
-    Avoid repeating the same source within the same
-    daily video batch.
-    """
-
     path = (
         OUTPUT_DIR
         / str(date)
         / "audio_credits.json"
     )
 
-    if not path.exists():
-        return set()
+    used = set()
 
-    try:
-        data = json.loads(
-            path.read_text(encoding="utf-8")
-        )
+    if path.exists():
+        try:
+            data = json.loads(
+                path.read_text(encoding="utf-8")
+            )
 
-        if not isinstance(data, list):
-            return set()
+            if isinstance(data, list):
+                used.update(
+                    item.get("source")
+                    for item in data
+                    if isinstance(item, dict)
+                    and item.get("source")
+                )
 
-        return {
-            item.get("source")
-            for item in data
-            if isinstance(item, dict)
-            and item.get("source")
-        }
+        except Exception:
+            pass
 
-    except Exception:
-        return set()
+    # Include sources selected earlier in this run,
+    # even if save_credits has not run yet.
+    used.update(
+        RESERVED_SOURCES.get(str(date), set())
+    )
+
+    return used
 
 
 def search_audio(
@@ -620,7 +624,7 @@ def search_audio(
 
             size = int(info.get("size", 0) or 0)
 
-            if size > MAX_DOWNLOAD:
+            if size <= 0 or size > MAX_DOWNLOAD:
                 continue
 
             source = (
@@ -633,16 +637,13 @@ def search_audio(
             if source in used_sources:
                 continue
 
-            score = relevance_score(title, query)
-
             candidates.append({
                 "title": title,
                 "url": audio_url,
-                "extension": extension,
                 "metadata": metadata,
                 "license": license_name,
                 "source": source,
-                "score": score
+                "score": relevance_score(title, query)
             })
 
         candidates.sort(
@@ -657,15 +658,11 @@ def search_audio(
 
         for candidate in candidates[:MAX_CANDIDATES]:
 
-            title = candidate["title"]
-
             destination = unique_destination(
-                safe_filename(title),
-                ".mp3"
+                safe_filename(candidate["title"])
             )
 
             original = None
-            quality = None
 
             try:
                 original = download_file(
@@ -673,9 +670,7 @@ def search_audio(
                     destination
                 )
 
-                original_duration = probe_duration(
-                    original
-                )
+                original_duration = probe_duration(original)
 
                 if (
                     original_duration < minimum
@@ -690,21 +685,20 @@ def search_audio(
                     destination
                 )
 
-                duration = probe_duration(
-                    destination
-                )
+                duration = probe_duration(destination)
 
                 if (
                     duration < minimum
                     or duration > maximum
                 ):
                     raise ValueError(
-                        "Normalized duration is invalid"
+                        "Normalized duration invalid"
                     )
 
                 original.unlink(missing_ok=True)
 
             except Exception as error:
+
                 if original:
                     original.unlink(missing_ok=True)
 
@@ -720,7 +714,7 @@ def search_audio(
             metadata = candidate["metadata"]
 
             credit = {
-                "title": title,
+                "title": candidate["title"],
                 "creator": (
                     creator_information(metadata)
                     or "Not specified"
@@ -731,9 +725,7 @@ def search_audio(
                     "LicenseUrl"
                 ),
                 "source": candidate["source"],
-                "duration_seconds": round(
-                    duration, 2
-                ),
+                "duration_seconds": round(duration, 2),
                 "relevance_score": round(
                     candidate["score"], 3
                 ),
@@ -751,7 +743,7 @@ def search_audio(
 
             print(
                 "Licensed audio downloaded:",
-                title,
+                candidate["title"],
                 "|",
                 candidate["license"],
                 "| relevance:",
@@ -774,17 +766,13 @@ def get_audio(kind, style, date, number):
         style or "general"
     ).lower().strip()
 
-    style = STYLE_ALIASES.get(
-        style,
-        style
-    )
+    style = STYLE_ALIASES.get(style, style)
 
     if kind == "music":
         queries = MUSIC_QUERIES.get(
             style,
             MUSIC_QUERIES["general"]
         )
-
         minimum, maximum = 20, 180
 
     elif kind in ("effect", "sfx"):
@@ -792,7 +780,6 @@ def get_audio(kind, style, date, number):
             style,
             EFFECT_QUERIES["general"]
         )
-
         minimum, maximum = 0.15, 20
 
     else:
@@ -802,6 +789,7 @@ def get_audio(kind, style, date, number):
     used_sources = get_used_sources(date)
 
     for query in queries:
+
         print(
             "\nSearching",
             kind,
@@ -818,7 +806,8 @@ def get_audio(kind, style, date, number):
             used_sources
         )
 
-        if path:
+        if path and credit:
+
             credit.update({
                 "kind": kind,
                 "style": style,
@@ -826,6 +815,11 @@ def get_audio(kind, style, date, number):
                 "video_number": number,
                 "search_query": query
             })
+
+            # Reserve immediately, before the next search.
+            RESERVED_SOURCES.setdefault(
+                str(date), set()
+            ).add(credit["source"])
 
             return path, credit
 
@@ -844,6 +838,7 @@ def save_credits(date, credits):
         return
 
     folder = OUTPUT_DIR / str(date)
+
     folder.mkdir(
         parents=True,
         exist_ok=True
@@ -875,6 +870,7 @@ def save_credits(date, credits):
     }
 
     for item in credits:
+
         if not isinstance(item, dict):
             continue
 
