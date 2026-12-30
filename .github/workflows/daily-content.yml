@@ -84,13 +84,16 @@ jobs:
         run: |
           .venv/bin/python create_thumbnails.py
 
-      - name: Upload generated videos and thumbnails
+      - name: Upload ONLY 3 final videos and 3 thumbnails
         uses: actions/upload-artifact@v4
         with:
           name: daily-ai-videos
           path: |
-            project/videos/
-            project/output/
-            project/public/stock/
+            project/videos/*/short_1.mp4
+            project/videos/*/short_2.mp4
+            project/videos/*/long_1.mp4
+            project/videos/*/thumbnail_short_1.jpg
+            project/videos/*/thumbnail_short_2.jpg
+            project/videos/*/thumbnail_long_1.jpg
           retention-days: 7
           if-no-files-found: error
