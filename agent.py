@@ -5,27 +5,18 @@ import re
 import time
 import urllib.request
 import urllib.error
-from datetime import datetime, timezone
-
-
-# ==========================================
-# CONFIGURATION
-# ==========================================
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 MODEL_LIST = os.getenv(
     "GEMINI_MODELS",
-    os.getenv(
-        "GEMINI_MODEL",
-        "gemini-3.5-flash-lite,gemini-3.8-flash"
-    )
+    os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 )
 
 MODELS = list(dict.fromkeys(
-    model.strip()
-    for model in MODEL_LIST.split(",")
-    if model.strip()
+    x.strip() for x in MODEL_LIST.split(",") if x.strip()
 ))
 
 MAX_REPAIR_ATTEMPTS = 3
@@ -34,23 +25,12 @@ MAX_OUTPUT_TOKENS = 16000
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
 
-if not MODELS:
-    raise RuntimeError("No Gemini models configured")
 
-
-# ==========================================
-# GEMINI API
-# ==========================================
-
-def call_gemini(prompt, temperature=0.4):
+def call_gemini(prompt, temperature=0.5):
 
     payload = {
         "contents": [
-            {
-                "parts": [
-                    {"text": prompt}
-                ]
-            }
+            {"parts": [{"text": prompt}]}
         ],
         "generationConfig": {
             "temperature": temperature,
@@ -83,9 +63,7 @@ def call_gemini(prompt, temperature=0.4):
             request = urllib.request.Request(
                 url,
                 data=request_data,
-                headers={
-                    "Content-Type": "application/json"
-                },
+                headers={"Content-Type": "application/json"},
                 method="POST"
             )
 
@@ -93,7 +71,7 @@ def call_gemini(prompt, temperature=0.4):
 
                 with urllib.request.urlopen(
                     request,
-                    timeout=240
+                    timeout=180
                 ) as response:
 
                     result = json.loads(
@@ -115,7 +93,7 @@ def call_gemini(prompt, temperature=0.4):
 
                 if finish_reason == "MAX_TOKENS":
                     raise RuntimeError(
-                        "Gemini response was truncated by token limit"
+                        "Gemini output was truncated: MAX_TOKENS"
                     )
 
                 parts = candidate.get(
@@ -133,7 +111,6 @@ def call_gemini(prompt, temperature=0.4):
                     )
 
                 print("Gemini success:", model)
-                print("Response characters:", len(answer))
 
                 return answer
 
@@ -149,12 +126,11 @@ def call_gemini(prompt, temperature=0.4):
                 print(
                     "Gemini HTTP error:",
                     error.code,
-                    details[:1200]
+                    details[:1000]
                 )
 
                 if error.code not in (
-                    400, 404, 408, 429,
-                    500, 502, 503, 504
+                    404, 429, 500, 502, 503, 504
                 ):
                     raise
 
@@ -169,10 +145,7 @@ def call_gemini(prompt, temperature=0.4):
 
                 last_error = error
 
-                print(
-                    "Gemini request error:",
-                    str(error)[:500]
-                )
+                print("Gemini error:", error)
 
                 if attempt < 2:
                     time.sleep([10, 20][attempt])
@@ -182,14 +155,7 @@ def call_gemini(prompt, temperature=0.4):
     )
 
 
-# ==========================================
-# JSON PARSER
-# ==========================================
-
 def parse_json(raw):
-
-    if not isinstance(raw, str) or not raw.strip():
-        raise ValueError("Empty AI response")
 
     raw = raw.strip()
 
@@ -200,44 +166,31 @@ def parse_json(raw):
         flags=re.IGNORECASE
     )
 
-    raw = re.sub(
-        r"\s*```$",
-        "",
-        raw
-    )
+    raw = re.sub(r"\s*```$", "", raw)
 
-    # First try complete JSON.
     try:
         return json.loads(raw)
 
     except json.JSONDecodeError:
-        pass
 
-    # Try finding a valid JSON object inside the response.
-    decoder = json.JSONDecoder()
+        decoder = json.JSONDecoder()
 
-    for index, character in enumerate(raw):
+        for index, character in enumerate(raw):
 
-        if character != "{":
-            continue
+            if character != "{":
+                continue
 
-        try:
-            data, end = decoder.raw_decode(raw[index:])
+            try:
+                data, _ = decoder.raw_decode(raw[index:])
 
-            if isinstance(data, dict):
-                return data
+                if isinstance(data, dict):
+                    return data
 
-        except json.JSONDecodeError:
-            continue
+            except json.JSONDecodeError:
+                continue
 
-    raise ValueError(
-        "Could not parse a complete valid JSON object"
-    )
+        raise ValueError("Gemini did not return valid JSON")
 
-
-# ==========================================
-# CONTENT VALIDATION
-# ==========================================
 
 def validate_content(data):
 
@@ -250,27 +203,21 @@ def validate_content(data):
         raise ValueError("videos must be a list")
 
     shorts = [
-        video for video in videos
-        if isinstance(video, dict)
-        and video.get("type") == "short"
+        v for v in videos
+        if isinstance(v, dict) and v.get("type") == "short"
     ]
 
     longs = [
-        video for video in videos
-        if isinstance(video, dict)
-        and video.get("type") == "long"
+        v for v in videos
+        if isinstance(v, dict) and v.get("type") == "long"
     ]
 
-    if (
-        len(videos) != 3
-        or len(shorts) != 2
-        or len(longs) != 1
-    ):
+    if len(videos) != 3 or len(shorts) != 2 or len(longs) != 1:
         raise ValueError(
             "Expected exactly 2 Shorts and 1 Long video"
         )
 
-    required_video_fields = [
+    required_video_fields = (
         "type",
         "topic",
         "category",
@@ -281,53 +228,23 @@ def validate_content(data):
         "character_design",
         "environment_design",
         "description",
-        "hashtags",
-        "thumbnail_concept",
-        "claims_to_verify"
-    ]
-
-    required_scene_fields = [
-        "narration",
-        "visual",
-        "action",
-        "camera",
-        "on_screen_text",
-        "sound_effect",
-        "mood"
-    ]
+        "thumbnail_concept"
+    )
 
     for video in videos:
 
         for field in required_video_fields:
 
-            if field not in video:
+            if not isinstance(video.get(field), str) or not video[field].strip():
                 raise ValueError(
-                    "Missing video field: " + field
+                    "Missing or invalid video field: " + field
                 )
 
-        for field in (
-            "title",
-            "script",
-            "category",
-            "visual_style",
-            "topic"
-        ):
-
-            if (
-                not isinstance(video.get(field), str)
-                or not video[field].strip()
-            ):
-                raise ValueError(
-                    "Invalid video field: " + field
-                )
-
-        if not isinstance(video["hashtags"], list):
+        if not isinstance(video.get("hashtags"), list):
             raise ValueError("hashtags must be a list")
 
-        if not isinstance(video["claims_to_verify"], list):
-            raise ValueError(
-                "claims_to_verify must be a list"
-            )
+        if not isinstance(video.get("claims_to_verify"), list):
+            raise ValueError("claims_to_verify must be a list")
 
         scenes = video.get("scene_plan")
 
@@ -335,7 +252,6 @@ def validate_content(data):
             raise ValueError("scene_plan must be a list")
 
         if video["type"] == "short":
-
             if not 4 <= len(scenes) <= 6:
                 raise ValueError(
                     "Short videos need 4-6 scenes"
@@ -343,70 +259,58 @@ def validate_content(data):
 
             if len(video["script"].split()) < 50:
                 raise ValueError(
-                    "Short script needs at least 50 words"
+                    "Short script is too short"
                 )
 
         elif video["type"] == "long":
-
             if not 8 <= len(scenes) <= 12:
                 raise ValueError(
-                    "Long videos need 8-12 scenes"
+                    "Long video needs 8-12 scenes"
                 )
 
-            word_count = len(video["script"].split())
-
-            if word_count < 500:
+            if len(video["script"].split()) < 500:
                 raise ValueError(
-                    "Long video needs at least 500 words. "
-                    "Current words: " + str(word_count)
+                    "Long video needs at least 500 words"
                 )
 
         for scene in scenes:
 
             if not isinstance(scene, dict):
-                raise ValueError(
-                    "Every scene must be a JSON object"
-                )
+                raise ValueError("Every scene must be an object")
+
+            required_scene_fields = (
+                "narration",
+                "visual",
+                "action",
+                "camera",
+                "on_screen_text",
+                "sound_effect",
+                "mood"
+            )
 
             for field in required_scene_fields:
 
-                if (
-                    not isinstance(scene.get(field), str)
-                    or not scene[field].strip()
-                ):
+                if not isinstance(scene.get(field), str) or not scene[field].strip():
                     raise ValueError(
-                        "Scene is missing or has empty field: "
-                        + field
+                        "Scene is missing: " + field
                     )
 
     return True
 
 
-# ==========================================
-# AI DIRECTOR PROMPT
-# ==========================================
+def build_prompt():
 
-def build_prompt(today):
-
-    return f"""
+    return """
 You are an expert YouTube creative director,
 animation director, storyteller and Hindi scriptwriter.
-
-TODAY'S DATE: {today}
 
 Create an original daily YouTube production package
 for Hindi and Hinglish viewers.
 
-Your task is to select interesting topics and create
-complete scripts and scene-by-scene visual plans.
-
-Do not use one fixed visual template for all videos.
-
-First choose suitable topics and categories.
-Then select the best visual style for each topic.
+Choose topics and categories yourself.
+Do not use one fixed visual template for every video.
 
 SUPPORTED CATEGORIES:
-
 - Horror and mystery
 - Funny and comedy
 - Educational explainers
@@ -422,7 +326,6 @@ SUPPORTED CATEGORIES:
 - Other suitable original topics
 
 SUPPORTED VISUAL STYLES:
-
 - 2D cartoon animation
 - 2D motion graphics
 - 3D animated scene
@@ -436,98 +339,49 @@ SUPPORTED VISUAL STYLES:
 - Funny character animation
 - Mixed animation
 
-Choose the visual style according to the topic.
-
-IMPORTANT:
-Do not claim that a topic is currently trending
-unless you have reliable evidence.
-Do not invent current news or statistics.
-
 CREATE EXACTLY THREE VIDEOS:
 
-VIDEO 1:
-type = "short"
+1. Two Shorts.
+   Each script approximately 70-110 words.
 
-VIDEO 2:
-type = "short"
-
-VIDEO 3:
-type = "long"
-
-SHORT VIDEO REQUIREMENTS:
-
-- Target 70-110 words per script.
-- Minimum 50 words.
-- 4-6 scenes.
-- Strong opening hook.
-- One clear central idea.
-- Engaging ending.
-
-LONG VIDEO REQUIREMENTS:
-
-- Target 650-850 words.
-- ABSOLUTE MINIMUM 500 WORDS.
-- 8-12 scenes.
-- Strong introduction.
-- Detailed explanation or storytelling.
-- Practical examples.
-- Meaningful conclusion.
-
-CRITICAL WORD COUNT RULE:
-
-Before returning JSON, count the words in each script.
-
-The Long video script MUST contain at least 500 words.
-Prefer 650-850 words.
-
-Never replace the Long script with a short summary.
-Never return a Long script below 500 words.
+2. One Long video.
+   Script approximately 650-900 words.
+   It must never be shorter than 500 words.
 
 FOR EVERY VIDEO INCLUDE:
+type, topic, category, title, hook, script,
+visual_style, character_design, environment_design,
+scene_plan, description, hashtags,
+thumbnail_concept, claims_to_verify.
 
-- type
-- topic
-- category
-- title
-- hook
-- script
-- visual_style
-- character_design
-- environment_design
-- scene_plan
-- description
-- hashtags
-- thumbnail_concept
-- claims_to_verify
+SHORTS:
+Create 4-6 scenes.
 
-SCENE PLAN:
+LONG VIDEO:
+Create 8-12 scenes.
 
-Every scene must contain:
-
-- narration: exact narration segment from the script.
-- visual: detailed description of what viewers see.
-- action: what the character, object or environment does.
+EVERY SCENE MUST CONTAIN:
+- narration: exact narration segment.
+- visual: detailed visible elements.
+- action: actual movement or action.
 - camera: camera movement or framing.
 - on_screen_text: short readable text.
 - sound_effect: suitable sound cue.
 - mood: emotional atmosphere.
 
-Scene narration must follow the script in the correct order.
-Do not invent unrelated narration.
-
 VISUAL DIRECTOR RULES:
 
 HORROR:
 Use suspense, shadows, fog, silhouettes,
-dramatic reveals and atmospheric lighting.
+dramatic reveals and carefully timed sound cues.
 
 FUNNY:
 Use expressive characters, reactions,
-visual jokes and comic timing.
+visual jokes and comic effects.
 
 EDUCATIONAL:
 Use diagrams, animated objects,
-labels, examples and visual demonstrations.
+labels, examples and demonstrations.
 
 SCIENCE:
 Use scientific illustrations,
@@ -542,65 +396,52 @@ Maintain consistent character appearance,
 clothing, colours and environment across scenes.
 
 2D ANIMATION:
-Describe characters, expressions,
+Describe shapes, characters, expressions,
 poses and movement clearly.
 
 3D ANIMATION:
-Describe depth, lighting,
-camera angle and object movement.
+Describe depth, lighting, camera angle,
+environment and object movement.
 
 CHARACTER CONSISTENCY:
-
-If a video has a recurring character,
-give the character a consistent name,
-appearance, clothing and colour scheme.
-
-Do not randomly change character identity
-between scenes.
+Recurring characters must maintain the same
+name, appearance, clothing and colours.
 
 SOUND DESIGN:
-
-Select effects according to the scene:
-whoosh, impact, footsteps, ambience,
-wind, suspense riser, comic pop,
-notification, transition or silence.
-
-Do not place loud effects over narration.
+Use suitable sound effects such as whoosh,
+impact, footsteps, ambience, wind, suspense riser,
+comic pop, notification, transition or silence.
 
 CONTENT QUALITY:
-
 - Natural spoken Hindi/Hinglish.
 - Strong opening hook.
-- Clear explanation or story.
+- Clear story or explanation.
 - No unnecessary repetition.
 - Original scripts.
 - No copied scripts.
 - No fake statistics.
 - No invented scientific studies.
 - No unsupported claims.
-- No copyrighted character imitation.
-- No copying another creator's video.
+- No false claims that a topic is trending.
+- Do not imitate copyrighted characters.
+- Mark current facts that need verification.
 
-For uncertain facts, add them to claims_to_verify.
-
-OUTPUT RULES:
-
+IMPORTANT:
+Each scene narration must match the corresponding
+part of the complete script.
+Do not leave scenes with vague visual descriptions.
 Return valid JSON only.
 No Markdown fences.
 No explanation outside JSON.
-Use valid JSON quotation marks.
-Escape special characters correctly.
-Do not leave trailing commas.
-Do not truncate the output.
 
-REQUIRED JSON STRUCTURE:
+REQUIRED STRUCTURE:
 
-{{
-  "date": "{today}",
+{
+  "date": "YYYY-MM-DD",
   "recommended_niche": "text",
   "reason": "text",
   "videos": [
-    {{
+    {
       "type": "short",
       "topic": "text",
       "category": "educational",
@@ -611,7 +452,7 @@ REQUIRED JSON STRUCTURE:
       "character_design": "text",
       "environment_design": "text",
       "scene_plan": [
-        {{
+        {
           "narration": "text",
           "visual": "text",
           "action": "text",
@@ -619,165 +460,71 @@ REQUIRED JSON STRUCTURE:
           "on_screen_text": "text",
           "sound_effect": "text",
           "mood": "text"
-        }}
+        }
       ],
       "description": "text",
       "hashtags": ["tag1", "tag2"],
       "thumbnail_concept": "text",
       "claims_to_verify": []
-    }}
+    }
   ]
-}}
+}
 
-Create exactly:
-- Two short videos.
-- One long video.
-- 4-6 scenes in each Short.
-- 8-12 scenes in the Long video.
-
-The Long script must have at least 500 words.
+Create exactly 2 Shorts and 1 Long video.
+The Long video must have at least 500 words.
+The Shorts should each have approximately 70-110 words.
+Every video must have a complete scene plan.
 """
 
 
-# ==========================================
-# REPAIR PROMPT
-# ==========================================
-
-def build_repair_prompt(previous_response, error, today):
+def build_repair_prompt(response, error):
 
     return f"""
-You are a professional JSON repair engine
-and YouTube Hindi scriptwriter.
-
 The previous AI response failed validation.
 
-ERROR:
-{str(error)}
+VALIDATION ERROR:
+{error}
 
-TODAY:
-{today}
+REPAIR THE CONTENT.
 
-YOUR TASK:
-
-Rebuild and repair the previous response.
-
-Return one complete valid JSON object.
-Do not return markdown.
-Do not explain anything.
-
-STRICT REQUIREMENTS:
-
-1. Exactly 3 videos.
-2. Exactly 2 Shorts.
-3. Exactly 1 Long video.
-4. Each Short must have at least 50 words.
-5. Prefer 70-110 words per Short.
-6. The Long script MUST have at least 500 words.
-7. Prefer 650-850 words for the Long script.
-8. Long video must have 8-12 scenes.
-9. Each Short must have 4-6 scenes.
-10. Every video must contain all required fields.
-11. Every scene must contain all required fields.
-12. Preserve the original useful topics and facts.
-13. Do not invent statistics or sources.
-14. Do not shorten the Long script.
-15. Count the Long script words before returning it.
-16. Do not truncate JSON.
-17. Use valid JSON escaping.
-18. No trailing commas.
-
-If the original Long script is below 500 words,
-expand it with a detailed introduction,
-explanation, examples, middle sections and conclusion.
-
-If the original response is invalid JSON,
-recover the useful information and rebuild
-the entire JSON object.
-
-Required video fields:
-
-type, topic, category, title, hook, script,
-visual_style, character_design, environment_design,
-scene_plan, description, hashtags,
-thumbnail_concept, claims_to_verify.
-
-Required scene fields:
-
-narration, visual, action, camera,
-on_screen_text, sound_effect, mood.
-
-The scene narration must follow the script.
-
-REQUIRED OUTPUT STRUCTURE:
-
-{{
-  "date": "{today}",
-  "recommended_niche": "text",
-  "reason": "text",
-  "videos": [
-    {{
-      "type": "short",
-      "topic": "text",
-      "category": "educational",
-      "title": "text",
-      "hook": "text",
-      "script": "text",
-      "visual_style": "2D motion graphics",
-      "character_design": "text",
-      "environment_design": "text",
-      "scene_plan": [
-        {{
-          "narration": "text",
-          "visual": "text",
-          "action": "text",
-          "camera": "text",
-          "on_screen_text": "text",
-          "sound_effect": "text",
-          "mood": "text"
-        }}
-      ],
-      "description": "text",
-      "hashtags": ["tag1", "tag2"],
-      "thumbnail_concept": "text",
-      "claims_to_verify": []
-    }}
-  ]
-}}
+Rules:
+- Return one complete valid JSON object.
+- Preserve useful original topics and scripts.
+- Do not invent facts.
+- Exactly 2 Shorts and 1 Long video.
+- Each Short needs 4-6 scenes.
+- Each Short script should have at least 50 words.
+- Long video needs 8-12 scenes.
+- Long script must contain at least 500 words.
+- Every video needs all required video fields.
+- Every scene needs all seven required scene fields.
+- Scene narration must match the complete script.
+- Do not shorten the Long script.
+- Return JSON only, without Markdown fences.
 
 PREVIOUS RESPONSE:
-
-{previous_response[:45000]}
+{response}
 """
 
-
-# ==========================================
-# GENERATE AND VALIDATE
-# ==========================================
 
 def generate_content():
 
     today = datetime.now(
-        timezone.utc
+        ZoneInfo("Asia/Kolkata")
     ).strftime("%Y-%m-%d")
 
-    print("================================")
-    print("STARTING AI DIRECTOR")
-    print("================================")
-
-    print("Date:", today)
+    print("Starting AI Director...")
     print("Available models:", MODELS)
 
-    prompt = build_prompt(today)
-
     response = call_gemini(
-        prompt,
-        temperature=0.45
+        build_prompt(),
+        temperature=0.65
     )
 
     data = None
+    validated = False
     last_error = None
 
-    # Initial response + up to 3 repairs.
     for attempt in range(MAX_REPAIR_ATTEMPTS + 1):
 
         try:
@@ -785,6 +532,8 @@ def generate_content():
             data = parse_json(response)
 
             validate_content(data)
+
+            validated = True
 
             print("CONTENT VALIDATION SUCCESSFUL")
             break
@@ -794,52 +543,40 @@ def generate_content():
             last_error = error
 
             print(
-                "Content validation failed:",
-                str(error)
+                "Validation attempt",
+                attempt + 1,
+                "failed:",
+                error
             )
 
             if attempt >= MAX_REPAIR_ATTEMPTS:
                 break
 
-            print(
-                "Requesting repair:",
-                attempt + 1,
-                "of",
-                MAX_REPAIR_ATTEMPTS
-            )
+            print("Requesting content repair...")
 
             repair_prompt = build_repair_prompt(
                 response,
-                error,
-                today
+                error
             )
 
             response = call_gemini(
                 repair_prompt,
-                temperature=0.15
+                temperature=0.2
             )
 
-    if data is None:
-
+    if not validated:
         raise RuntimeError(
-            "AI failed to produce valid content after "
+            "AI content failed validation after "
             + str(MAX_REPAIR_ATTEMPTS)
             + " repair attempts. Last error: "
             + str(last_error)
         )
 
-    # Keep the actual current date.
     data["date"] = today
 
-    # Ensure output folder exists.
-    os.makedirs(
-        "output",
-        exist_ok=True
-    )
+    os.makedirs("output", exist_ok=True)
 
-    filename = (
-        f"output/content_{today}.json"
-    )
+    filename = f"output/content_{today}.json"
 
     with open(
         filename,
@@ -858,9 +595,11 @@ def generate_content():
     print("AI DIRECTOR STORYBOARD CREATED")
     print("--------------------------------")
 
+    print("Date:", today)
+
     print(
         "Recommended niche:",
-        data.get("recommended_niche", "Not specified")
+        data.get("recommended_niche")
     )
 
     for index, video in enumerate(
@@ -875,30 +614,20 @@ def generate_content():
             video["category"],
             "|",
             video["visual_style"],
-            "| words:",
-            len(video["script"].split()),
             "| scenes:",
-            len(video["scene_plan"])
+            len(video["scene_plan"]),
+            "| words:",
+            len(video["script"].split())
         )
 
-    print("--------------------------------")
     print("Saved:", filename)
-    print("ALL CONTENT VALIDATED")
-    print("--------------------------------")
 
-
-# ==========================================
-# MAIN
-# ==========================================
 
 if __name__ == "__main__":
 
     try:
-
         generate_content()
 
     except Exception as error:
-
         print("CONTENT GENERATION FAILED:", error)
-
         raise
