@@ -1,12 +1,15 @@
+
 import React from "react";
 import {
   AbsoluteFill,
   Composition,
   Sequence,
+  Img,
   interpolate,
   spring,
   useCurrentFrame,
   useVideoConfig,
+  staticFile,
   registerRoot,
 } from "remotion";
 
@@ -14,34 +17,22 @@ const FPS = 30;
 
 const DEMO_SCENES = [
   {
-    narration: "A story begins with a mystery.",
-    visual: "A mysterious cinematic environment",
-    action: "The light slowly appears",
-    camera: "Slow cinematic zoom",
-    on_screen_text: "THE UNKNOWN",
-    sound_effect: "suspense",
-    mood: "mysterious",
-    duration_seconds: 3,
-  },
-  {
-    narration: "Look closer at the details.",
-    visual: "Glowing objects in a dark environment",
-    action: "Objects move towards the camera",
-    camera: "Dynamic push in",
-    on_screen_text: "LOOK CLOSER",
-    sound_effect: "whoosh",
+    narration: "Every story begins with a mystery.",
+    visual: "A cinematic environment",
+    action: "The camera slowly moves forward",
+    camera: "Slow zoom",
+    on_screen_text: "THE MYSTERY BEGINS",
     mood: "dramatic",
-    duration_seconds: 3,
+    image: "",
   },
   {
-    narration: "Now everything becomes clear.",
-    visual: "A bright cinematic reveal",
-    action: "The light expands across the screen",
-    camera: "Smooth camera reveal",
-    on_screen_text: "THE BIG REVEAL",
-    sound_effect: "impact",
-    mood: "exciting",
-    duration_seconds: 3,
+    narration: "Look carefully at what happens next.",
+    visual: "A mysterious discovery",
+    action: "The scene gradually reveals its secret",
+    camera: "Pan right",
+    on_screen_text: "LOOK CLOSER",
+    mood: "suspense",
+    image: "",
   },
 ];
 
@@ -49,11 +40,12 @@ const DEFAULT_PROPS = {
   video: {
     title: "CINEMATIC STORY",
     category: "documentary",
-    visual_style: "cinematic",
+    topic: "Story",
     type: "short",
+    channel_label: "AI EXPLAINED",
   },
   scenes: DEMO_SCENES,
-  sceneDurations: [90, 90, 90],
+  sceneDurations: [90, 90],
 };
 
 const clamp = {
@@ -61,278 +53,128 @@ const clamp = {
   extrapolateRight: "clamp",
 };
 
-function text(value, fallback = "") {
-  return String(value || fallback)
-    .replace(/\s+/g, " ")
-    .trim();
+function clean(value, fallback = "") {
+  return String(value || fallback).replace(/\s+/g, " ").trim();
 }
 
-function classify(video, scene) {
+function getTheme(video, scene) {
   const source = [
     video?.category,
     video?.topic,
     video?.visual_style,
-    scene?.visual,
-    scene?.action,
     scene?.mood,
   ].join(" ").toLowerCase();
 
-  if (/horror|ghost|haunt|scary|fear|dark mystery/.test(source))
-    return "horror";
+  if (/horror|ghost|scary|mystery/.test(source)) {
+    return {
+      accent: "#e85b70",
+      overlay: "rgba(18,2,12,.45)",
+      background: "#100710",
+    };
+  }
 
-  if (/funny|comedy|humou?r|joke|comic/.test(source))
-    return "funny";
+  if (/funny|comedy|humour|joke/.test(source)) {
+    return {
+      accent: "#ffdc70",
+      overlay: "rgba(25,12,2,.18)",
+      background: "#26162b",
+    };
+  }
 
-  if (/space|planet|science|universe|galaxy/.test(source))
-    return "science";
+  if (/science|space|planet|universe/.test(source)) {
+    return {
+      accent: "#68d9ff",
+      overlay: "rgba(0,12,30,.32)",
+      background: "#06182a",
+    };
+  }
 
-  if (/history|documentary|ancient|historical/.test(source))
-    return "documentary";
+  if (/history|documentary|ancient/.test(source)) {
+    return {
+      accent: "#e5bd80",
+      overlay: "rgba(22,12,3,.34)",
+      background: "#20170e",
+    };
+  }
 
-  if (/education|explain|technology|psychology|artificial intelligence|\bai\b/.test(source))
-    return "education";
+  if (/education|technology|psychology|ai/.test(source)) {
+    return {
+      accent: "#65e6c0",
+      overlay: "rgba(2,18,24,.30)",
+      background: "#071a25",
+    };
+  }
 
-  return "general";
+  return {
+    accent: "#9daeff",
+    overlay: "rgba(4,8,25,.32)",
+    background: "#0b1026",
+  };
 }
 
-const THEMES = {
-  horror: {
-    a: "#08050e",
-    b: "#301020",
-    accent: "#ff456c",
-    symbol: "◉",
-    label: "MYSTERY",
-  },
-  funny: {
-    a: "#171039",
-    b: "#56318c",
-    accent: "#ffe36e",
-    symbol: "✦",
-    label: "FUN",
-  },
-  science: {
-    a: "#03152c",
-    b: "#07577b",
-    accent: "#63eaff",
-    symbol: "◎",
-    label: "SCIENCE",
-  },
-  documentary: {
-    a: "#111b27",
-    b: "#46515a",
-    accent: "#e6bd78",
-    symbol: "◈",
-    label: "DOCUMENTARY",
-  },
-  education: {
-    a: "#081a2b",
-    b: "#164c70",
-    accent: "#5df4c2",
-    symbol: "✧",
-    label: "EXPLAINED",
-  },
-  general: {
-    a: "#090e28",
-    b: "#29235d",
-    accent: "#8d9cff",
-    symbol: "✦",
-    label: "DISCOVER",
-  },
-};
+function SceneBackground({ scene, theme, frame, duration }) {
+  const zoom = interpolate(
+    frame,
+    [0, Math.max(1, duration)],
+    [1.02, 1.15],
+    clamp
+  );
 
-const PARTICLES = Array.from({ length: 28 }, (_, i) => ({
-  x: (i * 47 + 13) % 100,
-  y: (i * 71 + 19) % 100,
-  size: 3 + (i % 4) * 2,
-  speed: 0.3 + (i % 5) * 0.12,
-  phase: i * 0.8,
-}));
+  const camera = clean(scene.camera).toLowerCase();
 
-function Background({ theme, frame }) {
+  let translateX = 0;
+  let translateY = 0;
+
+  if (/pan right|move right/.test(camera)) {
+    translateX = interpolate(frame, [0, duration], [0, -45], clamp);
+  } else if (/pan left|move left/.test(camera)) {
+    translateX = interpolate(frame, [0, duration], [0, 45], clamp);
+  } else if (/pan up|tilt up/.test(camera)) {
+    translateY = interpolate(frame, [0, duration], [0, 35], clamp);
+  } else if (/pan down|tilt down/.test(camera)) {
+    translateY = interpolate(frame, [0, duration], [0, -35], clamp);
+  }
+
   return (
-    <AbsoluteFill
-      style={{
-        background: `linear-gradient(145deg, ${theme.a}, ${theme.b}, #050711)`,
-        overflow: "hidden",
-      }}
-    >
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(circle at ${50 + Math.sin(frame / 35) * 16}% ${40 + Math.cos(frame / 28) * 15}%, ${theme.accent}55, transparent 55%)`,
-          transform: `scale(${1 + Math.sin(frame / 40) * 0.12})`,
-        }}
-      />
-
-      {PARTICLES.map((p, i) => {
-        const y = (p.y - frame * p.speed * 0.5 + 120) % 110;
-        const x = p.x + Math.sin(frame / 22 + p.phase) * 4;
-
-        return (
+    <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}>
+      {scene.image ? (
+        <Img
+          src={staticFile(scene.image)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `scale(${zoom}) translate(${translateX}px, ${translateY}px)`,
+          }}
+        />
+      ) : (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(circle at 50% 40%, ${theme.accent}55, transparent 55%), linear-gradient(145deg, ${theme.background}, #03050c)`,
+            transform: `scale(${zoom})`,
+          }}
+        >
           <div
-            key={i}
             style={{
               position: "absolute",
-              left: `${x}%`,
-              top: `${y}%`,
-              width: p.size,
-              height: p.size,
+              width: "65%",
+              height: "65%",
+              left: "17%",
+              top: "17%",
+              border: `2px solid ${theme.accent}55`,
               borderRadius: "50%",
-              background: theme.accent,
-              opacity: 0.25 + Math.abs(Math.sin(frame / 12 + p.phase)) * 0.6,
-              boxShadow: `0 0 18px ${theme.accent}`,
+              transform: `rotate(${frame * 0.2}deg)`,
             }}
           />
-        );
-      })}
+        </AbsoluteFill>
+      )}
 
-      <div
+      <AbsoluteFill
         style={{
-          position: "absolute",
-          width: "140%",
-          height: "140%",
-          left: "-20%",
-          top: "-20%",
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px)",
-          backgroundSize: "70px 70px",
-          transform: `translateY(${(frame * 0.5) % 70}px) rotate(-5deg)`,
+          background: `linear-gradient(180deg, ${theme.overlay}, transparent 35%, transparent 55%, rgba(0,0,0,.75))`,
         }}
       />
     </AbsoluteFill>
-  );
-}
-
-function VisualObject({ kind, theme, frame }) {
-  const rotation = frame * 0.8;
-  const pulse = 1 + Math.sin(frame / 12) * 0.07;
-
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: "50%",
-        top: "46%",
-        width: 390,
-        height: 390,
-        transform: `translate(-50%, -50%) scale(${pulse})`,
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          inset: 10,
-          borderRadius: "50%",
-          border: `2px solid ${theme.accent}55`,
-          transform: `rotate(${rotation}deg) scaleX(.8)`,
-          boxShadow: `0 0 60px ${theme.accent}25`,
-        }}
-      />
-
-      <div
-        style={{
-          position: "absolute",
-          inset: 55,
-          borderRadius: "50%",
-          border: `2px dashed ${theme.accent}80`,
-          transform: `rotate(${-rotation * 1.8}deg)`,
-        }}
-      />
-
-      {kind === "horror" && (
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "50%",
-            width: 170,
-            height: 225,
-            transform: `translate(-50%, -50%) translateY(${Math.sin(frame / 9) * 12}px)`,
-            borderRadius: "50% 50% 35% 35%",
-            background: "linear-gradient(#c5d4e7, #52617d)",
-            boxShadow: "0 0 65px #a4c9ff55",
-          }}
-        >
-          <div style={{ position: "absolute", top: 85, left: 40, width: 20, height: 30, borderRadius: "50%", background: "#101020" }} />
-          <div style={{ position: "absolute", top: 85, right: 40, width: 20, height: 30, borderRadius: "50%", background: "#101020" }} />
-        </div>
-      )}
-
-      {kind === "funny" && (
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "50%",
-            width: 210,
-            height: 210,
-            transform: `translate(-50%, -50%) rotate(${Math.sin(frame / 12) * 8}deg)`,
-            borderRadius: "50%",
-            background: "#ffd66e",
-            border: "8px solid white",
-            boxShadow: "0 0 65px #ffcf6a65",
-          }}
-        >
-          <div style={{ position: "absolute", top: 65, left: 45, width: 20, height: 28, borderRadius: "50%", background: "#17152c" }} />
-          <div style={{ position: "absolute", top: 65, right: 45, width: 20, height: 28, borderRadius: "50%", background: "#17152c" }} />
-          <div style={{ position: "absolute", left: 70, top: 105, width: 65, height: 35, borderBottom: "8px solid #17152c", borderRadius: "50%" }} />
-        </div>
-      )}
-
-      {kind === "science" && (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              left: "50%",
-              top: "50%",
-              width: 175,
-              height: 175,
-              transform: "translate(-50%, -50%)",
-              borderRadius: "50%",
-              background: "radial-gradient(circle at 30% 30%, #c5f5ff, #1685c9 55%, #071e55)",
-              boxShadow: `0 0 75px ${theme.accent}80`,
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              left: 60,
-              top: 160,
-              width: 270,
-              height: 90,
-              border: `7px solid ${theme.accent}`,
-              borderRadius: "50%",
-              transform: `rotate(${rotation}deg)`,
-            }}
-          />
-        </>
-      )}
-
-      {(kind === "education" || kind === "documentary" || kind === "general") && (
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "50%",
-            width: 190,
-            height: 190,
-            transform: `translate(-50%, -50%) rotate(${rotation * 0.3}deg)`,
-            borderRadius: 38,
-            background: `linear-gradient(145deg, ${theme.accent}dd, ${theme.b}dd)`,
-            border: "3px solid #ffffffaa",
-            boxShadow: `0 0 75px ${theme.accent}60`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "white",
-            fontSize: 100,
-            fontWeight: 900,
-          }}
-        >
-          {theme.symbol}
-        </div>
-      )}
-    </div>
   );
 }
 
@@ -340,171 +182,126 @@ function CinematicScene({ video, scene, index, total }) {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
-  const kind = classify(video, scene);
-  const theme = THEMES[kind];
+  const theme = getTheme(video, scene);
 
   const entrance = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 85 },
+    config: { damping: 20, stiffness: 75 },
   });
 
   const opacity = interpolate(
     frame,
-    [0, 9, durationInFrames - 9, durationInFrames],
+    [0, 8, durationInFrames - 8, durationInFrames],
     [0, 1, 1, 0],
     clamp
   );
 
-  const zoom = interpolate(entrance, [0, 1], [0.82, 1]);
-  const title = text(scene.on_screen_text, video.title);
-  const visual = text(scene.visual, "A cinematic scene");
-  const action = text(scene.action, "A visual reveal");
-  const camera = text(scene.camera, "Cinematic camera movement");
-  const mood = text(scene.mood, kind);
+  const caption = clean(scene.on_screen_text);
+  const channel = clean(video.channel_label, "ORIGINAL VIDEO");
 
   return (
     <AbsoluteFill style={{ opacity, overflow: "hidden" }}>
-      <Background theme={theme} frame={frame} />
+      <SceneBackground
+        scene={scene}
+        theme={theme}
+        frame={frame}
+        duration={durationInFrames}
+      />
 
       <AbsoluteFill
         style={{
-          transform: `scale(${zoom}) translateY(${interpolate(entrance, [0, 1], [80, 0])}px)`,
-        }}
-      >
-        <VisualObject kind={kind} theme={theme} frame={frame} />
-      </AbsoluteFill>
-
-      <div
-        style={{
-          position: "absolute",
-          top: "7%",
-          left: "7%",
-          right: "7%",
-          display: "flex",
+          padding: "5.5%",
           justifyContent: "space-between",
-          color: theme.accent,
-          fontSize: 22,
-          fontWeight: 800,
-          letterSpacing: 4,
-        }}
-      >
-        <span>{theme.label}</span>
-        <span>{String(index + 1).padStart(2, "0")} / {total}</span>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          top: "17%",
-          left: "6%",
-          right: "6%",
-          textAlign: "center",
-          transform: `translateY(${interpolate(entrance, [0, 1], [55, 0])}px)`,
         }}
       >
         <div
           style={{
-            fontSize: "clamp(36px, 7vw, 84px)",
-            fontWeight: 950,
-            lineHeight: 1.12,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
             color: "white",
-            textShadow: `0 4px 30px ${theme.accent}70`,
-            overflowWrap: "anywhere",
-          }}
-        >
-          {title}
-        </div>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          bottom: "10%",
-          left: "6%",
-          right: "6%",
-          padding: "28px 30px",
-          borderRadius: 24,
-          background: "rgba(4, 7, 20, .82)",
-          border: `2px solid ${theme.accent}90`,
-          boxShadow: `0 0 35px ${theme.accent}25`,
-        }}
-      >
-        <div
-          style={{
-            color: theme.accent,
             fontSize: 19,
-            fontWeight: 900,
-            letterSpacing: 3,
-            marginBottom: 12,
+            fontWeight: 800,
+            letterSpacing: 2,
+            opacity: 0.9,
           }}
         >
-          {mood.toUpperCase()}
+          <span>{channel}</span>
+          <span>
+            {String(index + 1).padStart(2, "0")} / {total}
+          </span>
         </div>
 
         <div
           style={{
-            color: "white",
-            fontSize: 27,
-            lineHeight: 1.35,
-            fontWeight: 650,
+            alignSelf: "center",
+            width: "100%",
+            textAlign: "center",
+            transform: `translateY(${interpolate(entrance, [0, 1], [35, 0])}px)`,
           }}
         >
-          {visual}
+          {caption && (
+            <div
+              style={{
+                display: "inline-block",
+                maxWidth: "95%",
+                padding: "18px 28px",
+                borderRadius: 12,
+                background: "rgba(0,0,0,.65)",
+                borderLeft: `6px solid ${theme.accent}`,
+                color: "white",
+                fontSize: "clamp(34px, 6vw, 66px)",
+                fontWeight: 900,
+                lineHeight: 1.2,
+                textShadow: "0 3px 12px rgba(0,0,0,.8)",
+                overflowWrap: "anywhere",
+              }}
+            >
+              {caption}
+            </div>
+          )}
         </div>
 
         <div
           style={{
-            color: "#c9d4e8",
-            fontSize: 20,
-            marginTop: 14,
-            lineHeight: 1.3,
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
           }}
         >
-          {action}
+          <div
+            style={{
+              width: "100%",
+              height: 4,
+              background: "rgba(255,255,255,.3)",
+              borderRadius: 5,
+              overflow: "hidden",
+            }}
+          >
+            <div
+              style={{
+                height: "100%",
+                width: `${interpolate(frame, [0, durationInFrames], [0, 100], clamp)}%`,
+                background: theme.accent,
+              }}
+            />
+          </div>
         </div>
-
-        <div
-          style={{
-            color: theme.accent,
-            fontSize: 16,
-            marginTop: 14,
-            letterSpacing: 1,
-          }}
-        >
-          CAMERA: {camera}
-        </div>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          bottom: "5%",
-          left: "7%",
-          right: "7%",
-          height: 5,
-          background: "#ffffff35",
-          borderRadius: 5,
-        }}
-      >
-        <div
-          style={{
-            width: `${interpolate(frame, [0, durationInFrames], [0, 100], clamp)}%`,
-            height: "100%",
-            background: theme.accent,
-            boxShadow: `0 0 16px ${theme.accent}`,
-            borderRadius: 5,
-          }}
-        />
-      </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 }
 
-function DynamicVideo({ video = {}, scenes = DEMO_SCENES, sceneDurations = [] }) {
-  const safeScenes = Array.isArray(scenes) && scenes.length
-    ? scenes
-    : DEMO_SCENES;
+function DynamicVideo({
+  video = {},
+  scenes = DEMO_SCENES,
+  sceneDurations = [],
+}) {
+  const safeScenes =
+    Array.isArray(scenes) && scenes.length
+      ? scenes
+      : DEMO_SCENES;
 
   let start = 0;
 
@@ -514,7 +311,7 @@ function DynamicVideo({ video = {}, scenes = DEMO_SCENES, sceneDurations = [] })
         const duration = Math.max(
           15,
           Number(sceneDurations[index]) ||
-          Math.round((Number(scene.duration_seconds) || 3) * FPS)
+            Math.round((Number(scene.duration_seconds) || 3) * FPS)
         );
 
         const from = start;
@@ -540,17 +337,20 @@ function DynamicVideo({ video = {}, scenes = DEMO_SCENES, sceneDurations = [] })
 }
 
 function calculateDuration(props) {
-  const scenes = props.scenes?.length ? props.scenes : DEMO_SCENES;
+  const scenes = props.scenes?.length
+    ? props.scenes
+    : DEMO_SCENES;
 
-  const total = scenes.reduce((sum, scene, index) => {
-    const frames =
-      Number(props.sceneDurations?.[index]) ||
-      Math.round((Number(scene.duration_seconds) || 3) * FPS);
+  return Math.max(
+    FPS,
+    scenes.reduce((sum, scene, index) => {
+      const frames =
+        Number(props.sceneDurations?.[index]) ||
+        Math.round((Number(scene.duration_seconds) || 3) * FPS);
 
-    return sum + Math.max(15, frames);
-  }, 0);
-
-  return Math.max(FPS, total);
+      return sum + Math.max(15, frames);
+    }, 0)
+  );
 }
 
 function RemotionRoot() {
@@ -582,10 +382,7 @@ function RemotionRoot() {
       <Composition
         id="LongVideo"
         component={DynamicVideo}
-        defaultProps={{
-          ...DEFAULT_PROPS,
-          video: { ...DEFAULT_PROPS.video, type: "long" },
-        }}
+        defaultProps={DEFAULT_PROPS}
         durationInFrames={270}
         fps={FPS}
         width={1280}
