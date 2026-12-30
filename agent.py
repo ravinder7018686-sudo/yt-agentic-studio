@@ -3,6 +3,7 @@ import os
 import re
 import json
 import time
+import random
 import urllib.request
 import urllib.error
 
@@ -18,7 +19,10 @@ API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
 MODEL_LIST = os.getenv(
     "GEMINI_MODELS",
-    "gemini-3.5-flash-lite,gemini-3.8-flash"
+    os.getenv(
+        "GEMINI_MODEL",
+        "gemini-3.5-flash-lite,gemini-3.8-flash"
+    )
 )
 
 MODELS = list(dict.fromkeys(
@@ -28,11 +32,58 @@ MODELS = list(dict.fromkeys(
 ))
 
 MAX_REPAIR_ATTEMPTS = 3
+MAX_MODEL_RETRIES = 3
 MAX_OUTPUT_TOKENS = 16000
 REQUEST_TIMEOUT = 180
 
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
+
+if not MODELS:
+    raise RuntimeError("No Gemini models configured")
+
+
+# =========================================
+# GENERAL HELPERS
+# =========================================
+
+def clean_text(value, limit=1200):
+
+    if not isinstance(value, str):
+        return ""
+
+    return re.sub(
+        r"\s+",
+        " ",
+        value
+    ).strip()[:limit]
+
+
+def safe_list(value):
+
+    if isinstance(value, list):
+        return value
+
+    if isinstance(value, dict):
+        return list(value.values())
+
+    return []
+
+
+def get_today():
+
+    return datetime.now(
+        ZoneInfo("Asia/Kolkata")
+    ).strftime("%Y-%m-%d")
+
+
+def retry_delay(attempt):
+
+    delays = [10, 25, 45]
+
+    delay = delays[min(attempt, len(delays) - 1)]
+
+    return delay + random.uniform(0, 3)
 
 
 # =========================================
@@ -43,7 +94,9 @@ def call_gemini(prompt, temperature=0.5):
 
     payload = {
         "contents": [{
-            "parts": [{"text": prompt}]
+            "parts": [{
+                "text": prompt
+            }]
         }],
         "generationConfig": {
             "temperature": temperature,
@@ -69,14 +122,18 @@ def call_gemini(prompt, temperature=0.5):
             + API_KEY
         )
 
-        print("\nTrying Gemini model:", model)
+        print("\n================================")
+        print("Trying Gemini model:", model)
+        print("================================")
 
-        for attempt in range(3):
+        for attempt in range(MAX_MODEL_RETRIES):
 
             request = urllib.request.Request(
                 url,
                 data=request_data,
-                headers={"Content-Type": "application/json"},
+                headers={
+                    "Content-Type": "application/json"
+                },
                 method="POST"
             )
 
@@ -100,7 +157,9 @@ def call_gemini(prompt, temperature=0.5):
 
                 candidate = candidates[0]
 
-                if candidate.get("finishReason") == "MAX_TOKENS":
+                finish_reason = candidate.get("finishReason", "")
+
+                if finish_reason == "MAX_TOKENS":
                     raise RuntimeError(
                         "Gemini output was truncated"
                     )
@@ -112,6 +171,7 @@ def call_gemini(prompt, temperature=0.5):
                 answer = "".join(
                     part.get("text", "")
                     for part in parts
+                    if isinstance(part, dict)
                 ).strip()
 
                 if not answer:
@@ -120,6 +180,7 @@ def call_gemini(prompt, temperature=0.5):
                     )
 
                 print("Gemini success:", model)
+
                 return answer
 
             except urllib.error.HTTPError as error:
@@ -137,32 +198,57 @@ def call_gemini(prompt, temperature=0.5):
                     details[:700]
                 )
 
-                if error.code not in (
-                    400, 401, 403, 404,
-                    429, 500, 502, 503, 504
-                ):
-                    raise
-
-                # Do not retry authentication or invalid requests.
                 if error.code in (400, 401, 403):
                     break
 
-                if attempt < 2:
-                    wait = [10, 25][attempt]
-                    print("Retrying after", wait, "seconds")
+                if error.code not in (
+                    404,
+                    408,
+                    429,
+                    500,
+                    502,
+                    503,
+                    504
+                ):
+                    break
+
+                if attempt < MAX_MODEL_RETRIES - 1:
+
+                    wait = retry_delay(attempt)
+
+                    print(
+                        "Retrying after",
+                        round(wait, 1),
+                        "seconds"
+                    )
+
                     time.sleep(wait)
 
             except (
                 urllib.error.URLError,
                 TimeoutError,
-                RuntimeError
+                RuntimeError,
+                json.JSONDecodeError
             ) as error:
 
                 last_error = error
-                print("Gemini error:", str(error))
 
-                if attempt < 2:
-                    time.sleep([10, 25][attempt])
+                print(
+                    "Gemini error:",
+                    str(error)[:500]
+                )
+
+                if attempt < MAX_MODEL_RETRIES - 1:
+
+                    wait = retry_delay(attempt)
+
+                    print(
+                        "Retrying after",
+                        round(wait, 1),
+                        "seconds"
+                    )
+
+                    time.sleep(wait)
 
     raise RuntimeError(
         "All Gemini models failed: " + str(last_error)
@@ -176,7 +262,9 @@ def call_gemini(prompt, temperature=0.5):
 def parse_json(raw):
 
     if not isinstance(raw, str):
-        raise ValueError("Gemini response is not text")
+        raise ValueError(
+            "Gemini response is not text"
+        )
 
     raw = raw.strip()
 
@@ -187,9 +275,14 @@ def parse_json(raw):
         flags=re.IGNORECASE
     )
 
-    raw = re.sub(r"\s*```$", "", raw)
+    raw = re.sub(
+        r"\s*```$",
+        "",
+        raw
+    )
 
     try:
+
         data = json.loads(raw)
 
         if isinstance(data, dict):
@@ -206,7 +299,10 @@ def parse_json(raw):
             continue
 
         try:
-            data, _ = decoder.raw_decode(raw[index:])
+
+            data, _ = decoder.raw_decode(
+                raw[index:]
+            )
 
             if isinstance(data, dict):
                 return data
@@ -214,29 +310,18 @@ def parse_json(raw):
         except json.JSONDecodeError:
             continue
 
-    raise ValueError("Gemini did not return valid JSON")
+    raise ValueError(
+        "Gemini did not return valid JSON"
+    )
 
 
 # =========================================
 # TREND RESEARCH
 # =========================================
 
-def safe_list(value):
-
-    if isinstance(value, list):
-        return value
-
-    if isinstance(value, dict):
-        return list(value.values())
-
-    return []
-
-
 def load_trend_context():
 
-    today = datetime.now(
-        ZoneInfo("Asia/Kolkata")
-    ).strftime("%Y-%m-%d")
+    today = get_today()
 
     filename = os.path.join(
         "output",
@@ -245,11 +330,15 @@ def load_trend_context():
 
     if not os.path.exists(filename):
 
-        print("No trend report. Using evergreen research.")
+        print(
+            "No trend report. Using evergreen research."
+        )
 
         return """
 TREND DATA STATUS:
+
 No verified trend report is available today.
+
 Do not claim that any topic is currently trending.
 Use evergreen topics when appropriate.
 Never invent views, search volume or popularity.
@@ -257,17 +346,26 @@ Never invent views, search volume or popularity.
 
     try:
 
-        with open(filename, "r", encoding="utf-8") as file:
+        with open(
+            filename,
+            "r",
+            encoding="utf-8"
+        ) as file:
+
             report = json.load(file)
 
         if not isinstance(report, dict):
-            raise ValueError("Invalid trend report")
+            raise ValueError(
+                "Invalid trend report"
+            )
 
         lines = [
             "TODAY'S RESEARCH DATA",
-            "Research date: " + str(report.get("date", today)),
+            "Research date: " + str(
+                report.get("date", today)
+            ),
             "",
-            "Research rules:",
+            "RESEARCH RULES:",
             "- Treat this data as research signals.",
             "- Google Trends traffic is not YouTube search volume.",
             "- Views are observations, not guarantees.",
@@ -276,15 +374,22 @@ Never invent views, search volume or popularity.
             ""
         ]
 
-        summary = report.get("category_summary", {})
+        summary = report.get(
+            "category_summary",
+            {}
+        )
 
-        lines.append("CATEGORY PERFORMANCE")
+        lines.append(
+            "CATEGORY PERFORMANCE"
+        )
 
         if isinstance(summary, dict):
 
             for category, details in summary.items():
 
-                lines.append("\nCategory: " + str(category))
+                lines.append(
+                    "\nCategory: " + str(category)
+                )
 
                 if isinstance(details, dict):
 
@@ -301,12 +406,16 @@ Never invent views, search volume or popularity.
                         value = details.get(key)
 
                         if value not in (None, ""):
+
                             lines.append(
                                 f"{key}: {value}"
                             )
 
                 else:
-                    lines.append(str(details))
+
+                    lines.append(
+                        str(details)
+                    )
 
         lines.extend([
             "",
@@ -314,13 +423,20 @@ Never invent views, search volume or popularity.
         ])
 
         trends = safe_list(
-            report.get("live_google_trends", [])
+            report.get(
+                "live_google_trends",
+                []
+            )
         )
 
         for trend in trends[:15]:
 
             if isinstance(trend, str):
-                lines.append("- " + trend)
+
+                lines.append(
+                    "- " + trend
+                )
+
                 continue
 
             if not isinstance(trend, dict):
@@ -328,18 +444,29 @@ Never invent views, search volume or popularity.
 
             topic = trend.get(
                 "topic",
-                trend.get("title", trend.get("query", ""))
+                trend.get(
+                    "title",
+                    trend.get("query", "")
+                )
             )
 
             if topic:
-                lines.append("Topic: " + str(topic))
+
+                lines.append(
+                    "Topic: " + str(topic)
+                )
 
             traffic = trend.get(
                 "google_trend_traffic",
-                trend.get("traffic", "Not available")
+                trend.get(
+                    "traffic",
+                    "Not available"
+                )
             )
 
-            lines.append("Google traffic: " + str(traffic))
+            lines.append(
+                "Google traffic: " + str(traffic)
+            )
 
             videos = safe_list(
                 trend.get(
@@ -355,13 +482,20 @@ Never invent views, search volume or popularity.
 
                 title = video.get("title", "")
                 views = video.get("views", "")
-                velocity = video.get("views_per_day", "")
+                velocity = video.get(
+                    "views_per_day",
+                    ""
+                )
 
                 if title:
-                    lines.append("Video: " + str(title))
+                    lines.append(
+                        "Video: " + str(title)
+                    )
 
                 if views:
-                    lines.append("Views: " + str(views))
+                    lines.append(
+                        "Views: " + str(views)
+                    )
 
                 if velocity:
                     lines.append(
@@ -374,23 +508,32 @@ Never invent views, search volume or popularity.
         ])
 
         candidates = report.get(
-            "category_candidates", {}
+            "category_candidates",
+            {}
         )
 
         if isinstance(candidates, dict):
 
             for category, items in candidates.items():
 
-                lines.append("\nCategory: " + str(category))
+                lines.append(
+                    "\nCategory: " + str(category)
+                )
 
                 for item in safe_list(items)[:5]:
 
                     if isinstance(item, dict):
+
                         lines.append(
-                            "Title: " + str(item.get("title", ""))
+                            "Title: " + str(
+                                item.get("title", "")
+                            )
                         )
+
                         lines.append(
-                            "Views: " + str(item.get("views", ""))
+                            "Views: " + str(
+                                item.get("views", "")
+                            )
                         )
 
         lines.extend([
@@ -405,14 +548,24 @@ Never invent views, search volume or popularity.
             "- Create an original angle."
         ])
 
-        print("Trend research loaded:", filename)
-        print("Live trends:", len(trends))
+        print(
+            "Trend research loaded:",
+            filename
+        )
+
+        print(
+            "Live trends:",
+            len(trends)
+        )
 
         return "\n".join(lines)
 
     except Exception as error:
 
-        print("Trend report error:", str(error))
+        print(
+            "Trend report error:",
+            str(error)
+        )
 
         return """
 Trend report could not be read.
@@ -436,26 +589,19 @@ def split_script_into_scenes(script, count):
 
     for index in range(count):
 
-        start = round(index * len(words) / count)
-        end = round((index + 1) * len(words) / count)
+        start = round(
+            index * len(words) / count
+        )
+
+        end = round(
+            (index + 1) * len(words) / count
+        )
 
         segments.append(
             " ".join(words[start:end])
         )
 
     return segments
-
-
-def clean_text(value, limit=1200):
-
-    if not isinstance(value, str):
-        return ""
-
-    return re.sub(
-        r"\s+",
-        " ",
-        value
-    ).strip()[:limit]
 
 
 def normalize_scene_plans(data):
@@ -476,68 +622,158 @@ def normalize_scene_plans(data):
         video_type = video.get("type")
 
         if video_type == "short":
-            target_count = 5
+
+            min_scenes = 4
+            max_scenes = 6
+            default_scenes = 5
 
         elif video_type == "long":
-            target_count = 10
+
+            min_scenes = 8
+            max_scenes = 12
+            default_scenes = 10
 
         else:
             continue
 
-        script = video.get("script", "")
+        script = clean_text(
+            video.get("script"),
+            limit=30000
+        )
 
-        if not isinstance(script, str):
+        words = script.split()
+
+        if not words:
             continue
 
-        original_scenes = video.get("scene_plan", [])
+        original_scenes = video.get(
+            "scene_plan",
+            []
+        )
 
         if not isinstance(original_scenes, list):
             original_scenes = []
 
         old_scenes = [
-            scene for scene in original_scenes
+            dict(scene)
+            for scene in original_scenes
             if isinstance(scene, dict)
         ]
 
-        narration_segments = split_script_into_scenes(
-            script,
-            target_count
-        )
+        if min_scenes <= len(old_scenes) <= max_scenes:
+
+            target_count = len(old_scenes)
+
+        else:
+
+            target_count = default_scenes
+
+        # Use original narration lengths as scene weights.
+        weights = []
+
+        for scene in old_scenes[:target_count]:
+
+            old_narration = clean_text(
+                scene.get("narration"),
+                limit=10000
+            )
+
+            weights.append(
+                max(
+                    1,
+                    len(old_narration.split())
+                )
+            )
+
+        while len(weights) < target_count:
+            weights.append(1)
+
+        weights = weights[:target_count]
+
+        total_weight = sum(weights)
+
+        segments = []
+        cursor = 0
+
+        for index in range(target_count):
+
+            if index == target_count - 1:
+
+                end = len(words)
+
+            else:
+
+                end = cursor + round(
+                    len(words)
+                    * weights[index]
+                    / total_weight
+                )
+
+                end = max(
+                    cursor + 1,
+                    end
+                )
+
+                end = min(
+                    end,
+                    len(words)
+                )
+
+            segments.append(
+                " ".join(words[cursor:end])
+            )
+
+            cursor = end
+
+        if cursor < len(words):
+
+            segments[-1] += (
+                " " + " ".join(words[cursor:])
+            )
 
         rebuilt = []
 
-        for index, narration in enumerate(narration_segments):
+        for index, narration in enumerate(segments):
 
-            if old_scenes:
+            if index < len(old_scenes):
 
-                source_index = min(
-                    int(index * len(old_scenes) / target_count),
-                    len(old_scenes) - 1
+                scene = dict(
+                    old_scenes[index]
                 )
 
-                scene = dict(old_scenes[source_index])
-
             else:
+
                 scene = {}
 
-            visual = clean_text(scene.get("visual"))
-            action = clean_text(scene.get("action"))
-            camera = clean_text(scene.get("camera"))
-            sound = clean_text(scene.get("sound_effect"))
-            mood = clean_text(scene.get("mood"))
-
-            # Do not invent a specific subject when the AI omitted it.
-            # The validator will reject weak scene descriptions.
             rebuilt.append({
+
                 "narration": narration,
-                "visual": visual,
-                "action": action,
-                "camera": camera,
+
+                "visual": clean_text(
+                    scene.get("visual")
+                ),
+
+                "action": clean_text(
+                    scene.get("action")
+                ),
+
+                "camera": clean_text(
+                    scene.get("camera")
+                ),
+
                 "on_screen_text": "",
-                "sound_effect": sound,
-                "mood": mood
+
+                "sound_effect": clean_text(
+                    scene.get("sound_effect")
+                ) or "silence",
+
+                "mood": clean_text(
+                    scene.get("mood")
+                )
+
             })
 
+        video["script"] = script
         video["scene_plan"] = rebuilt
 
     return data
@@ -550,24 +786,39 @@ def normalize_scene_plans(data):
 def validate_content(data):
 
     if not isinstance(data, dict):
-        raise ValueError("Output must be a JSON object")
+
+        raise ValueError(
+            "Output must be a JSON object"
+        )
 
     videos = data.get("videos")
 
     if not isinstance(videos, list):
-        raise ValueError("videos must be a list")
+
+        raise ValueError(
+            "videos must be a list"
+        )
+
+    if len(videos) != 3:
+
+        raise ValueError(
+            "Expected exactly 3 videos"
+        )
 
     shorts = [
-        v for v in videos
-        if isinstance(v, dict) and v.get("type") == "short"
+        video for video in videos
+        if isinstance(video, dict)
+        and video.get("type") == "short"
     ]
 
     longs = [
-        v for v in videos
-        if isinstance(v, dict) and v.get("type") == "long"
+        video for video in videos
+        if isinstance(video, dict)
+        and video.get("type") == "long"
     ]
 
-    if len(videos) != 3 or len(shorts) != 2 or len(longs) != 1:
+    if len(shorts) != 2 or len(longs) != 1:
+
         raise ValueError(
             "Expected exactly 2 Shorts and 1 Long video"
         )
@@ -598,20 +849,48 @@ def validate_content(data):
     for video in videos:
 
         if not isinstance(video, dict):
-            raise ValueError("Each video must be an object")
+
+            raise ValueError(
+                "Each video must be an object"
+            )
 
         for field in required_video_fields:
 
-            if not clean_text(video.get(field)):
+            if not clean_text(
+                video.get(field),
+                limit=30000
+            ):
+
                 raise ValueError(
                     "Missing video field: " + field
                 )
 
-        if not isinstance(video.get("hashtags"), list):
-            raise ValueError("hashtags must be a list")
+        if video.get("type") not in (
+            "short",
+            "long"
+        ):
 
-        if not isinstance(video.get("claims_to_verify"), list):
-            raise ValueError("claims_to_verify must be a list")
+            raise ValueError(
+                "Invalid video type"
+            )
+
+        if not isinstance(
+            video.get("hashtags"),
+            list
+        ):
+
+            raise ValueError(
+                "hashtags must be a list"
+            )
+
+        if not isinstance(
+            video.get("claims_to_verify"),
+            list
+        ):
+
+            raise ValueError(
+                "claims_to_verify must be a list"
+            )
 
         script = video["script"]
         words = len(script.split())
@@ -619,49 +898,130 @@ def validate_content(data):
         scenes = video.get("scene_plan")
 
         if not isinstance(scenes, list):
-            raise ValueError("scene_plan must be a list")
+
+            raise ValueError(
+                "scene_plan must be a list"
+            )
 
         if video["type"] == "short":
 
             if not 4 <= len(scenes) <= 6:
-                raise ValueError("Short needs 4-6 scenes")
+
+                raise ValueError(
+                    "Short needs 4-6 scenes"
+                )
 
             if words < 50:
-                raise ValueError("Short script needs at least 50 words")
+
+                raise ValueError(
+                    "Short script needs at least 50 words"
+                )
+
+            if words > 150:
+
+                raise ValueError(
+                    "Short script is too long"
+                )
 
         elif video["type"] == "long":
 
             if not 8 <= len(scenes) <= 12:
-                raise ValueError("Long needs 8-12 scenes")
+
+                raise ValueError(
+                    "Long needs 8-12 scenes"
+                )
 
             if words < 500:
+
                 raise ValueError(
                     "Long script needs at least 500 words"
                 )
 
-        for index, scene in enumerate(scenes, start=1):
+        combined_narration = []
+
+        for index, scene in enumerate(
+            scenes,
+            start=1
+        ):
 
             if not isinstance(scene, dict):
-                raise ValueError("Scene must be an object")
+
+                raise ValueError(
+                    "Scene must be an object"
+                )
 
             for field in required_scene_fields:
 
-                if not clean_text(scene.get(field)):
+                if not clean_text(
+                    scene.get(field),
+                    limit=10000
+                ):
+
                     raise ValueError(
                         f"Scene {index} is missing: {field}"
                     )
 
-            visual = scene["visual"].strip()
+            narration = clean_text(
+                scene["narration"],
+                limit=10000
+            )
+
+            visual = clean_text(
+                scene["visual"],
+                limit=2000
+            )
 
             if len(visual.split()) < 7:
+
                 raise ValueError(
                     f"Scene {index} visual is too vague"
                 )
 
-            if len(scene["narration"].split()) < 3:
+            if len(narration.split()) < 3:
+
                 raise ValueError(
                     f"Scene {index} narration is too short"
                 )
+
+            # Never permit visible text in the storyboard.
+            scene["on_screen_text"] = ""
+
+            combined_narration.append(
+                narration
+            )
+
+        # Check that the scene narration covers the script.
+        original_words = re.findall(
+            r"\w+",
+            script.lower()
+        )
+
+        scene_words = re.findall(
+            r"\w+",
+            " ".join(combined_narration).lower()
+        )
+
+        if not original_words or not scene_words:
+
+            raise ValueError(
+                "Script or scene narration is empty"
+            )
+
+        if len(scene_words) < int(
+            len(original_words) * 0.90
+        ):
+
+            raise ValueError(
+                "Scene narration does not cover enough of the script"
+            )
+
+        if len(scene_words) > int(
+            len(original_words) * 1.10
+        ):
+
+            raise ValueError(
+                "Scene narration contains too much extra text"
+            )
 
     return True
 
@@ -773,12 +1133,10 @@ Do not invent channel analytics.
 ADVANCED VISUAL DIRECTOR
 ========================================
 
-THIS IS THE MOST IMPORTANT PRODUCTION RULE.
-
 Every scene must visually explain its own narration.
 
 The visual description must start with the exact
-primary subject, not with generic cinematic language.
+primary subject, not generic cinematic language.
 
 BAD:
 "Cinematic atmosphere with beautiful lighting."
@@ -1042,7 +1400,7 @@ Repair the complete JSON response.
 STRICT REQUIREMENTS:
 
 - Exactly 2 Shorts and 1 Long.
-- Each Short must contain at least 50 words.
+- Each Short must contain 50-150 words.
 - Long must contain at least 500 words.
 - Prefer 650-900 words for Long.
 - Shorts need 4-6 scenes each.
@@ -1075,9 +1433,7 @@ PREVIOUS RESPONSE:
 
 def generate_content():
 
-    today = datetime.now(
-        ZoneInfo("Asia/Kolkata")
-    ).strftime("%Y-%m-%d")
+    today = get_today()
 
     print("================================")
     print("STARTING AI CREATIVE DIRECTOR")
@@ -1101,9 +1457,14 @@ def generate_content():
     validated = False
     last_error = None
 
-    for attempt in range(MAX_REPAIR_ATTEMPTS + 1):
+    for attempt in range(
+        MAX_REPAIR_ATTEMPTS + 1
+    ):
 
-        print("\nValidation attempt:", attempt + 1)
+        print(
+            "\nValidation attempt:",
+            attempt + 1
+        )
 
         try:
 
@@ -1115,22 +1476,33 @@ def generate_content():
 
             validated = True
 
-            print("CONTENT VALIDATION SUCCESSFUL")
+            print(
+                "CONTENT VALIDATION SUCCESSFUL"
+            )
+
             break
 
         except Exception as error:
 
             last_error = error
 
-            print("Validation failed:", str(error))
+            print(
+                "Validation failed:",
+                str(error)
+            )
 
             if attempt >= MAX_REPAIR_ATTEMPTS:
                 break
 
-            print("Requesting AI content repair...")
+            print(
+                "Requesting AI content repair..."
+            )
 
             response = call_gemini(
-                build_repair_prompt(response, error),
+                build_repair_prompt(
+                    response,
+                    error
+                ),
                 temperature=0.2
             )
 
@@ -1143,11 +1515,22 @@ def generate_content():
 
     data["date"] = today
 
-    os.makedirs("output", exist_ok=True)
+    os.makedirs(
+        "output",
+        exist_ok=True
+    )
 
-    filename = f"output/content_{today}.json"
+    filename = (
+        f"output/content_{today}.json"
+    )
 
-    with open(filename, "w", encoding="utf-8") as file:
+    temporary_filename = filename + ".tmp"
+
+    with open(
+        temporary_filename,
+        "w",
+        encoding="utf-8"
+    ) as file:
 
         json.dump(
             data,
@@ -1156,22 +1539,61 @@ def generate_content():
             indent=2
         )
 
+    os.replace(
+        temporary_filename,
+        filename
+    )
+
     print("\n================================")
     print("AI STORYBOARD CREATED")
     print("================================")
 
-    print("Recommended niche:", data.get("recommended_niche"))
-    print("Reason:", data.get("reason"))
+    print(
+        "Recommended niche:",
+        data.get("recommended_niche")
+    )
 
-    for index, video in enumerate(data["videos"], start=1):
+    print(
+        "Reason:",
+        data.get("reason")
+    )
+
+    for index, video in enumerate(
+        data["videos"],
+        start=1
+    ):
 
         print("\nVIDEO:", index)
-        print("Type:", video["type"])
-        print("Category:", video["category"])
-        print("Title:", video["title"])
-        print("Style:", video["visual_style"])
-        print("Script words:", len(video["script"].split()))
-        print("Scenes:", len(video["scene_plan"]))
+
+        print(
+            "Type:",
+            video["type"]
+        )
+
+        print(
+            "Category:",
+            video["category"]
+        )
+
+        print(
+            "Title:",
+            video["title"]
+        )
+
+        print(
+            "Style:",
+            video["visual_style"]
+        )
+
+        print(
+            "Script words:",
+            len(video["script"].split())
+        )
+
+        print(
+            "Scenes:",
+            len(video["scene_plan"])
+        )
 
         for scene_number, scene in enumerate(
             video["scene_plan"],
@@ -1200,9 +1622,15 @@ if __name__ == "__main__":
 
         generate_content()
 
-        print("\nAI CONTENT GENERATION SUCCESSFUL")
+        print(
+            "\nAI CONTENT GENERATION SUCCESSFUL"
+        )
 
     except Exception as error:
 
-        print("\nCONTENT GENERATION FAILED:", str(error))
+        print(
+            "\nCONTENT GENERATION FAILED:",
+            str(error)
+        )
+
         raise
