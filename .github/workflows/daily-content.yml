@@ -76,7 +76,12 @@ jobs:
         run: |
           .venv/bin/python render_videos.py
 
-      - name: Upload generated videos
+      - name: Generate YouTube thumbnails
+        working-directory: project
+        run: |
+          .venv/bin/python create_thumbnails.py
+
+      - name: Upload generated videos and thumbnails
         uses: actions/upload-artifact@v4
         with:
           name: daily-ai-videos
