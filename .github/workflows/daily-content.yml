@@ -1,3 +1,4 @@
+
 name: Daily AI YouTube Production
 
 on:
@@ -18,10 +19,7 @@ jobs:
     timeout-minutes: 180
 
     steps:
-      # =====================================
-      # CHECKOUT
-      # =====================================
-
+      # 1. CHECKOUT
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -29,17 +27,13 @@ jobs:
           fetch-depth: 1
           path: project
 
-      # =====================================
-      # PYTHON
-      # =====================================
-
+      # 2. PYTHON SETUP
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: project/requirements.txt
 
+      # 3. SYSTEM VIDEO TOOLS
       - name: Install system video tools
         run: |
           sudo apt-get update
@@ -48,17 +42,15 @@ jobs:
             fonts-noto-core \
             fonts-noto-extra
 
-      - name: Create Python environment
+      # 4. PYTHON DEPENDENCIES
+      - name: Install Python dependencies
         working-directory: project
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/pip install -r requirements.txt
 
-      # =====================================
-      # TREND RESEARCH
-      # =====================================
-
+      # 5. TREND RESEARCH
       - name: Research trending topics
         working-directory: project
         env:
@@ -67,10 +59,7 @@ jobs:
         run: |
           .venv/bin/python trend_research.py
 
-      # =====================================
-      # AI CONTENT GENERATION
-      # =====================================
-
+      # 6. AI CONTENT GENERATION
       - name: Generate AI content
         working-directory: project
         env:
@@ -80,10 +69,7 @@ jobs:
         run: |
           .venv/bin/python agent.py
 
-      # =====================================
-      # SAVE SCRIPTS AND RESEARCH
-      # =====================================
-
+      # 7. SAVE RESEARCH AND SCRIPTS
       - name: Save generated scripts and research
         working-directory: project
         run: |
@@ -96,40 +82,30 @@ jobs:
             git commit -m "Generate daily AI content and trend research"
             git push
           else
-            echo "No new research or content changes to commit."
+            echo "No new output changes to commit."
           fi
 
-      # =====================================
-      # REMOTION
-      # =====================================
-
+      # 8. NODE SETUP
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: project/package-lock.json
 
+      # 9. REMOTION INSTALLATION
       - name: Install Remotion dependencies
         working-directory: project
         run: |
           npm install
           npx remotion browser ensure
 
-      # =====================================
-      # CLEAN OLD VIDEO OUTPUTS
-      # =====================================
-
+      # 10. CLEAN OLD VIDEO OUTPUTS
       - name: Prepare clean video output
         working-directory: project
         run: |
           rm -rf videos
           mkdir -p videos
 
-      # =====================================
-      # GEMINI VOICE AND VIDEO RENDERING
-      # =====================================
-
+      # 11. GEMINI VOICE AND VIDEO GENERATION
       - name: Create Gemini voiceovers and videos
         working-directory: project
         env:
@@ -141,19 +117,13 @@ jobs:
         run: |
           .venv/bin/python render_videos.py
 
-      # =====================================
-      # THUMBNAILS
-      # =====================================
-
+      # 12. THUMBNAILS
       - name: Generate YouTube thumbnails
         working-directory: project
         run: |
           .venv/bin/python create_thumbnails.py
 
-      # =====================================
-      # QUALITY VALIDATION
-      # =====================================
-
+      # 13. FINAL QUALITY VALIDATION
       - name: Validate final videos and thumbnails
         working-directory: project
         shell: bash
@@ -181,7 +151,7 @@ jobs:
           ]
 
           if not root.exists():
-              raise SystemExit("QUALITY CHECK FAILED: videos folder missing.")
+              raise SystemExit("QUALITY CHECK FAILED: videos folder missing")
 
           folders = [
               folder for folder in root.iterdir()
@@ -190,12 +160,12 @@ jobs:
 
           if len(folders) != 1:
               raise SystemExit(
-                  f"QUALITY CHECK FAILED: Expected exactly one output folder, found {len(folders)}"
+                  f"QUALITY CHECK FAILED: Expected one video folder, found {len(folders)}"
               )
 
           folder = folders[0]
 
-          # Ensure exactly three final video files.
+          # Exactly three MP4 files.
           video_files = list(folder.glob("*.mp4"))
 
           if len(video_files) != 3:
@@ -236,16 +206,16 @@ jobs:
 
               video = next(
                   (
-                      stream for stream in streams
-                      if stream.get("codec_type") == "video"
+                      s for s in streams
+                      if s.get("codec_type") == "video"
                   ),
                   None
               )
 
               audio = next(
                   (
-                      stream for stream in streams
-                      if stream.get("codec_type") == "audio"
+                      s for s in streams
+                      if s.get("codec_type") == "audio"
                   ),
                   None
               )
@@ -280,7 +250,7 @@ jobs:
                       or height <= width
                   ):
                       raise SystemExit(
-                          f"QUALITY CHECK FAILED: Invalid Shorts dimensions: {name} ({width}x{height})"
+                          f"QUALITY CHECK FAILED: Invalid Shorts dimensions: {name}"
                       )
 
                   if not 15 <= duration <= 180:
@@ -296,7 +266,7 @@ jobs:
                       or width <= height
                   ):
                       raise SystemExit(
-                          f"QUALITY CHECK FAILED: Invalid Long dimensions: {name} ({width}x{height})"
+                          f"QUALITY CHECK FAILED: Invalid Long dimensions: {name}"
                       )
 
                   if not 120 <= duration <= 3600:
@@ -304,7 +274,7 @@ jobs:
                           f"QUALITY CHECK FAILED: Long duration invalid: {name} ({duration:.1f}s)"
                       )
 
-              # Full video decode check.
+              # Full decode validation.
               decode = subprocess.run(
                   [
                       "ffmpeg",
@@ -319,7 +289,7 @@ jobs:
 
               if decode.returncode != 0:
                   raise SystemExit(
-                      f"QUALITY CHECK FAILED: Decode error in {name}\n{decode.stderr[-1500:]}"
+                      f"QUALITY CHECK FAILED: Decode error: {name}\n{decode.stderr[-1500:]}"
                   )
 
               print(
@@ -327,7 +297,7 @@ jobs:
                   f"{duration:.1f}s | Audio OK | Decode OK"
               )
 
-          # Thumbnail validation.
+          # Exactly three JPG thumbnails.
           thumbnails = list(folder.glob("*.jpg"))
 
           if len(thumbnails) != 3:
@@ -361,7 +331,7 @@ jobs:
 
               except Exception as error:
                   raise SystemExit(
-                      f"QUALITY CHECK FAILED: Invalid thumbnail {name}: {error}"
+                      f"QUALITY CHECK FAILED: {name}: {error}"
                   )
 
               print(
@@ -370,14 +340,11 @@ jobs:
 
           print("")
           print("ALL QUALITY GATES PASSED")
-          print("Exactly 2 Shorts + 1 Long + 3 thumbnails verified.")
+          print("2 Shorts + 1 Long + 3 thumbnails verified.")
           PY
 
-      # =====================================
-      # UPLOAD FINAL ARTIFACTS
-      # =====================================
-
-      - name: Upload validated final videos and thumbnails
+      # 14. UPLOAD FINAL ARTIFACTS
+      - name: Upload validated videos and thumbnails
         uses: actions/upload-artifact@v4
         with:
           name: daily-ai-videos
