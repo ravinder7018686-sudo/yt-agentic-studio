@@ -168,7 +168,12 @@ def call_gemini(prompt, temperature=0.5):
 
                     wait = [10, 20][attempt]
 
-                    print("Retrying after", wait, "seconds...")
+                    print(
+                        "Retrying after",
+                        wait,
+                        "seconds..."
+                    )
+
                     time.sleep(wait)
 
             except (
@@ -261,6 +266,7 @@ def format_video_research(video):
     lines = []
 
     title = video.get("title", "")
+
     channel = video.get(
         "channel",
         video.get("channel_title", "")
@@ -342,7 +348,9 @@ Do not invent search volume, views or popularity.
             report = json.load(file)
 
         if not isinstance(report, dict):
-            raise ValueError("Trend report must be a JSON object")
+            raise ValueError(
+                "Trend report must be a JSON object"
+            )
 
         lines = [
             "",
@@ -363,8 +371,6 @@ Do not invent search volume, views or popularity.
             "- Create original topics and storytelling.",
             ""
         ]
-
-        # CATEGORY SUMMARY
 
         category_summary = report.get(
             "category_summary",
@@ -396,6 +402,7 @@ Do not invent search volume, views or popularity.
                         value = details.get(key)
 
                         if value not in (None, ""):
+
                             lines.append(
                                 str(key) + ": " + str(value)
                             )
@@ -429,6 +436,7 @@ Do not invent search volume, views or popularity.
                     for key, value in item.items():
 
                         if key != "category":
+
                             lines.append(
                                 str(key) + ": " + str(value)
                             )
@@ -472,6 +480,7 @@ Do not invent search volume, views or popularity.
                 )
 
                 if topic:
+
                     lines.append("")
                     lines.append("Topic: " + str(topic))
 
@@ -479,7 +488,10 @@ Do not invent search volume, views or popularity.
                     "google_trend_traffic",
                     trend.get(
                         "traffic",
-                        trend.get("approx_traffic", "Not available")
+                        trend.get(
+                            "approx_traffic",
+                            "Not available"
+                        )
                     )
                 )
 
@@ -596,6 +608,7 @@ Do not invent search volume, views or popularity.
         print("Live trends found:", len(live_trends))
 
         if isinstance(category_summary, dict):
+
             print(
                 "Categories researched:",
                 len(category_summary)
@@ -732,6 +745,7 @@ def normalize_scene_plans(data):
                 )
 
             else:
+
                 scene = {}
 
             visual = scene.get("visual")
@@ -739,11 +753,11 @@ def normalize_scene_plans(data):
             if not isinstance(visual, str) or not visual.strip():
 
                 visual = (
-                    "Create a detailed "
-                    + visual_style
-                    + " visual showing "
+                    "Specific subject and environment: "
                     + topic
-                    + ". Clearly illustrate: "
+                    + ". "
+                    + visual_style
+                    + " illustration showing: "
                     + narration[:180]
                 )
 
@@ -752,8 +766,8 @@ def normalize_scene_plans(data):
             if not isinstance(action, str) or not action.strip():
 
                 action = (
-                    "Animate the main subject and "
-                    "important objects to illustrate "
+                    "Animate the exact primary subject "
+                    "and relevant objects to illustrate "
                     "the narration naturally."
                 )
 
@@ -762,8 +776,8 @@ def normalize_scene_plans(data):
             if not isinstance(camera, str) or not camera.strip():
 
                 camera = (
-                    "Use a smooth cinematic camera "
-                    "movement with clear framing."
+                    "Use clear subject-focused framing "
+                    "and smooth appropriate camera movement."
                 )
 
             text = scene.get("on_screen_text")
@@ -776,13 +790,13 @@ def normalize_scene_plans(data):
 
             if not isinstance(sound, str) or not sound.strip():
 
-                sound = "Subtle cinematic transition sound"
+                sound = "Subtle scene-appropriate sound"
 
             mood = scene.get("mood")
 
             if not isinstance(mood, str) or not mood.strip():
 
-                mood = "Engaging and cinematic"
+                mood = "Engaging and appropriate to the story"
 
             rebuilt_scenes.append({
 
@@ -1100,60 +1114,211 @@ HIGH CTR PACKAGING:
 - Do not use fake shocking claims.
 - Do not promise something the video does not deliver.
 
-VISUAL DIRECTOR RULES:
+========================================
+ADVANCED AI VISUAL DIRECTOR
+========================================
+
+CORE RULE — SUBJECT FIRST:
+
+Every scene must have one clearly identifiable
+primary visual subject.
+
+The FIRST meaningful words in the visual description
+must identify the actual subject and its environment.
+
+Do not begin with generic words such as:
+cinematic, atmosphere, beautiful, dramatic,
+animation, lighting or background.
+
+Every scene visual description must include:
+
+1. Exact primary subject.
+2. Specific environment or location.
+3. Visible action.
+4. Important objects and details.
+5. Appropriate framing or camera view.
+
+Write descriptions that can work as precise
+stock-footage search queries.
+
+Do not write vague descriptions.
+
+BAD:
+"Animated diagram showing a sports field."
+
+GOOD:
+"Cricket ground, central cricket pitch,
+wooden wickets, batsman, red cricket ball,
+green outfield and stadium."
+
+BAD:
+"Person using a phone in a dark room."
+
+GOOD:
+"Smartphone showing an incoming fake police
+video call, worried victim, home interior,
+close-up of the phone screen."
+
+BAD:
+"Animal running through nature."
+
+GOOD:
+"Wild rabbit near a rabbit burrow,
+green forest floor, fox approaching the nest."
+
+SCENE-SPECIFIC SEARCH QUALITY:
+
+The visual description must prioritise
+specific searchable nouns and actions.
+
+Use:
+- Exact animal species.
+- Exact sports and equipment.
+- Exact devices and technology.
+- Specific vehicles and machines.
+- Specific locations and environments.
+- Real objects relevant to the narration.
+
+Avoid relying on broad topic keywords alone.
+
+Do not use unrelated words merely to increase
+the number of search terms.
+
+Do not use generic words like:
+family, people, nature, sports, technology,
+animation, cinematic or background as the
+main subject when a specific subject is known.
+
+SUBJECT CONSISTENCY:
+
+A scene must not change the subject into
+a different object, animal, sport or activity.
+
+For cricket:
+Use cricket bat, cricket ball, wickets,
+cricket pitch, batsman, bowler, fielder,
+cricket stadium and actual cricket actions.
+
+Never use football, soccer or generic sports
+as substitutes for cricket.
+
+For animals:
+Identify the exact species and behaviour.
+A rabbit must not become a dog or fox.
+A fox must not become a wolf.
+
+For technology:
+Identify the actual device, software,
+screen or technology being discussed.
+
+For crime stories:
+Show relevant phones, documents, police
+stations, cybercrime interfaces and
+other relevant objects.
+
+For history:
+Identify the actual historical period,
+location, people and relevant objects.
+Do not invent archival footage.
+
+For science:
+Identify the exact scientific subject,
+experiment, molecule, planet or process.
+
+NARRATION MATCH:
+
+Every scene must visually illustrate
+its own narration segment.
+
+Do not select a visual merely because
+one or two words overlap with the topic.
+
+Do not repeat unrelated footage across scenes.
+
+Each scene must have a meaningful visual purpose.
+
+If exact footage is unavailable, prefer:
+- Original explanatory graphics.
+- Clearly labelled diagrams.
+- Maps and timelines.
+- Relevant illustrations.
+- Neutral establishing shots only when appropriate.
+
+Never pretend unrelated footage depicts
+a real event or person.
+
+VISUAL STYLE RULES:
 
 HORROR:
-Use suspense, shadows, fog, silhouettes,
-dramatic reveals and carefully timed sound cues.
+
+Use specific locations, original characters,
+objects, shadows, silhouettes, fog and
+suspenseful movement.
 
 ANIME OR MOVIE EXPLANATION:
-Use original commentary, analysis, story summaries
-and limited necessary references.
+
+Use original commentary, analysis,
+story summaries and original illustrations.
+
 Do not recreate copyrighted scenes or characters.
 Do not make a substitute for watching the original film.
 
 FUNNY:
-Use expressive original characters, reactions,
-visual jokes and comic effects.
+
+Use expressive original characters,
+reactions, physical comedy and visual jokes.
 
 EDUCATIONAL:
-Use diagrams, animated objects,
-labels, examples and demonstrations.
+
+Use accurate diagrams, labelled objects,
+step-by-step demonstrations and examples.
 
 SCIENCE:
-Use scientific illustrations,
-space scenes, molecules, planets or experiments.
-Do not invent scientific facts.
+
+Use accurate scientific illustrations,
+molecules, planets, experiments and processes.
+Never invent scientific facts.
 
 DOCUMENTARY:
-Use cinematic environments,
+
+Use relevant locations, real-world objects,
 maps, timelines and explanatory graphics.
 
 BUSINESS:
-Use company timelines, charts, examples,
-financial concepts and clear explanations.
-Avoid unsupported financial promises.
+
+Use relevant companies, workplaces, products,
+financial charts and timelines.
+Never invent company events or financial data.
 
 MOTIVATION:
-Use real examples, meaningful storytelling
-and practical lessons.
-Avoid fabricated quotations or achievements.
+
+Use meaningful real-world situations,
+specific activities and practical examples.
+Avoid unrelated inspirational stock footage.
 
 ANIMALS AND NATURE:
-Use accurate animal behaviour and environments.
+
+Identify the correct animal species,
+habitat, behaviour and physical action.
+
 Do not present fictional scenes as real footage.
 
 TUTORIALS:
-Use clear step-by-step screen demonstrations.
-Never invent software features or results.
+
+Show the actual software, device, interface
+or process being explained.
+
+Never invent software features.
 
 2D ANIMATION:
-Describe shapes, characters, expressions,
-poses and movement clearly.
+
+Describe original characters, shapes,
+expressions, poses and exact movements.
 
 3D ANIMATION:
-Describe depth, lighting, camera angle,
-environment and object movement clearly.
+
+Describe original 3D subjects, depth,
+lighting, environment and object movement.
 
 CHARACTER CONSISTENCY:
 
@@ -1162,11 +1327,17 @@ name, appearance, clothing and colours.
 
 SOUND DESIGN:
 
-Use suitable sound effects such as whoosh,
-impact, footsteps, ambience, wind, suspense riser,
-comic pop, transition or silence.
+Use sound effects appropriate to the actual action.
 
-CONTENT AND POLICY QUALITY:
+Examples:
+whoosh, impact, footsteps, ambience, wind,
+suspense riser, comic pop, transition or silence.
+
+Do not use random effects merely to fill silence.
+
+========================================
+CONTENT AND POLICY QUALITY
+========================================
 
 - Original scripts and meaningful commentary.
 - No copied scripts.
@@ -1189,6 +1360,7 @@ Write narration as natural spoken Hindi or Hinglish.
 Avoid robotic textbook language.
 Use short, clear sentences.
 Use natural transitions and storytelling.
+
 The Long video must have a complete beginning,
 middle and ending.
 
@@ -1209,7 +1381,10 @@ OUTPUT RULES:
 - Long script must have at least 500 words.
 - Each Short script must have at least 50 words.
 - Every scene must contain all seven required fields.
-- Do not leave scene fields empty.
+- Do not leave any required field empty.
+- Every visual must identify a specific primary subject.
+- Visuals must match their narration.
+- Avoid generic stock-footage descriptions.
 
 REQUIRED STRUCTURE:
 
@@ -1231,9 +1406,9 @@ REQUIRED STRUCTURE:
       "scene_plan": [
         {{
           "narration": "text",
-          "visual": "text",
-          "action": "text",
-          "camera": "text",
+          "visual": "Exact subject, environment and visible details",
+          "action": "Specific visible action",
+          "camera": "Camera framing or movement",
           "on_screen_text": "text",
           "sound_effect": "text",
           "mood": "text"
@@ -1286,6 +1461,14 @@ IMPORTANT RULES:
 - Every video needs all required video fields.
 - Every scene needs all seven required scene fields.
 - Scene narration must match the complete script.
+- Every scene visual must identify a specific subject.
+- Put the exact primary subject at the beginning
+  of each visual description.
+- Visuals must directly illustrate their narration.
+- Use specific objects, species, locations and actions.
+- Do not replace cricket with football or soccer.
+- Do not use generic visuals where exact subjects
+  are known.
 - Do not shorten the Long script.
 - Do not leave any required field empty.
 - Return JSON only.
@@ -1434,6 +1617,18 @@ def generate_content():
         print("Visual style:", video["visual_style"])
         print("Scenes:", len(video["scene_plan"]))
         print("Words:", len(video["script"].split()))
+
+        for scene_number, scene in enumerate(
+            video["scene_plan"],
+            start=1
+        ):
+
+            print(
+                "SCENE",
+                scene_number,
+                "VISUAL:",
+                scene["visual"][:180]
+            )
 
     print("\nSaved:", filename)
 
