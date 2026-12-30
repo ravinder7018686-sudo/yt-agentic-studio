@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-30",
+  "recommended_niche": "Knowledge and Mystery Hub",
+  "reason": "Diversified mix of engaging science, human psychology, and dark history tailored for Indian audiences.",
+  "videos": [
+    {
+      "type": "short",
+      "topic": "Why Time Slows Down When You Are Bored",
+      "category": "Psychology and human behaviour",
+      "title": "Time Kyun Slow Ho Jata Hai Jab Aap Bore Hote Hain?",
+      "hook": "Kya aapne notice kiya hai ki jab aap bore hote hain, toh ghadi ki sui rukh si jati hai?",
+      "script": "Kya aapne notice kiya hai ki jab aap bore hote hain, toh ghadi ki sui rukh si jati hai? Iska reason hamara brain hai! Jab hum exciting kaam karte hain, toh brain bohot saari memories record karta hai. Lekin boredom mein brain ke paas process karne ke liye kuch nahi hota. Jab aap baad mein us boring time ko yaad karte hain, toh lagta hai ki waqt bohot dheere chala. Isse subjective time dilation kehte hain!",
+      "visual_style": "2D motion graphics",
+      "character_design": "Minimalist human brain character with a glowing blue outline and expressive eyes.",
+      "environment_design": "A dark abstract space with floating clocks and ticking gears in the background.",
+      "scene_plan": [
+        {
+          "narration": "Kya aapne notice kiya hai ki jab aap bore hote hain, toh ghadi ki sui rukh si jati hai?",
+          "visual": "A wall clock ticking slowly with a bored stick figure sitting underneath it.",
+          "action": "The clock hands drag heavily and the stick figure sighs with a small thought bubble.",
+          "camera": "Close-up on the clock face, slowly zooming in.",
+          "on_screen_text": "Waqt Rukk Kyun Jata Hai?",
+          "sound_effect": "Clock ticking slowly",
+          "mood": "Curious"
+        },
+        {
+          "narration": "Iska reason hamara brain hai! Jab hum exciting kaam karte hain, toh brain bohot saari memories record karta hai.",
+          "visual": "The stick figure changes to a vibrant 2D brain icon with glowing synapses firing up.",
+          "action": "Bright yellow sparks and memory fragments fly around the brain graphic.",
+          "camera": "Quick pan right to the brain graphic.",
+          "on_screen_text": "Brain Memory Storage",
+          "sound_effect": "Whoosh",
+          "mood": "Energetic"
+        },
+        {
+          "narration": "Lekin boredom mein brain ke paas process karne ke liye kuch nahi hota.",
+          "visual": "The brain icon turns dull grey with lazy floating dust particles.",
+          "action": "The brain icon slowly nods off to sleep.",
+          "camera": "Static medium shot.",
+          "on_screen_text": "Zero Activity",
+          "sound_effect": "Low hum",
+          "mood": "Dull"
+        },
+        {
+          "narration": "Jab aap baad mein us boring time ko yaad karte hain, toh lagta hai ki waqt bohot dheere chala.",
+          "visual": "A timeline stretches across the screen showing empty gaps.",
+          "action": "A magnifying glass moves across the empty timeline, revealing stretched-out hours.",
+          "camera": "Tracking shot moving horizontally.",
+          "on_screen_text": "Subjective Time Dilation",
+          "sound_effect": "Suspense riser",
+          "mood": "Thoughtful"
+        },
+        {
+          "narration": "Isse subjective time dilation kehte hain!",
+          "visual": "Bold text pops up in the center with a glowing circle around it.",
+          "action": "Text pulses twice to emphasize the scientific term.",
+          "camera": "Zoom out to reveal the full title screen.",
+          "on_screen_text": "Mind = Blown",
+          "sound_effect": "Comic pop",
+          "mood": "Surprised"
+        }
+      ],
+      "description": "Janiye ki kyun boredom ke waqt ghadi ki sui chalna band ho jati hai. Science behind human perception of time in Hindi.",
+      "hashtags": [
+        "#Psychology",
+        "#ScienceFacts",
+        "#TimeDilation",
+        "#HindiShorts"
+      ],
+      "thumbnail_concept": "A melted clock over a bored human head with glowing question marks.",
+      "claims_to_verify": [
+        "Subjective time dilation during boredom is a widely studied psychological phenomenon linked to memory encoding density."
+      ]
+    },
+    {
+      "type": "short",
+      "topic": "The Mystery of the Voynich Manuscript",
+      "category": "Horror and mystery",
+      "title": "Duniya Ki Sabse Mysterious Kitab Jo Koi Pad Nahi Paya",
+      "hook": "Yeh duniya ki sabse rahasyamayi kitab hai, jise aaj tak koi pad nahi saka!",
+      "script": "Yeh duniya ki sabse rahasyamayi kitab hai, jise aaj tak koi pad nahi saka! Voynich Manuscript naam ki is 600 saal purani kitab mein aise paudhe aur aisi script hai jo duniya mein kahin nahi milti. Bade-bade cryptographers aur code-breakers ne apna poora jeevan laga diya, lekin iska ek sabad bhi decode nahi ho paya. Kya yeh kisi unknown alien civilisation ka message hai, ya fir ek bada dhokha? Aaj bhi yeh ek an suljhi paheli hai.",
+      "visual_style": "Documentary visual style",
+      "character_design": "No recurring character; focused on historical artifacts and manuscripts.",
+      "environment_design": "A dimly lit antique library with dust motes floating in old shafts of light.",
+      "scene_plan": [
+        {
+          "narration": "Yeh duniya ki sabse rahasyamayi kitab hai, jise aaj tak koi pad nahi saka!",
+          "visual": "An ancient, leather-bound book resting on a dark wooden table with faint eerie lighting.",
+          "action": "The book slowly opens by itself, revealing strange hand-drawn illustrations.",
+          "camera": "Slow push-in shot towards the glowing pages.",
+          "on_screen_text": "The Unreadable Book",
+          "sound_effect": "Creaking door and suspense riser",
+          "mood": "Mysterious"
+        },
+        {
+          "narration": "Voynich Manuscript naam ki is 600 saal purani kitab mein aise paudhe aur aisi script hai jo duniya mein kahin nahi milti.",
+          "visual": "Close up of bizarre botanical drawings of plants that do not exist in modern botany.",
+          "action": "Pages flip rapidly showing intricate, unidentifiable symbols next to the drawings.",
+          "camera": "Panning across the mysterious pages.",
+          "on_screen_text": "Unknown Plants & Language",
+          "sound_effect": "Page turn rustle",
+          "mood": "Eerie"
+        },
+        {
+          "narration": "Bade-bade cryptographers aur code-breakers ne apna poora jeevan laga diya, lekin iska ek sabad bhi decode nahi ho paya.",
+          "visual": "An old desk covered in magnifying glasses, scattered notes, and complex equations.",
+          "action": "A hand crosses the frame, scratching its head in frustration over a deciphered paper.",
+          "camera": "Overhead shot of the messy desk.",
+          "on_screen_text": "Unsolved Cryptogram",
+          "sound_effect": "Low wind ambience",
+          "mood": "Tense"
+        },
+        {
+          "narration": "Kya yeh kisi unknown alien civilisation ka message hai, ya fir ek bada dhokha?",
+          "visual": "The manuscript pages start glowing faintly with green light in the dark room.",
+          "action": "Symbols float off the page into the air, dissolving into mist.",
+          "camera": "Low angle looking up at the floating symbols.",
+          "on_screen_text": "Alien or Hoax?",
+          "sound_effect": "Mysterious synth pad",
+          "mood": "Suspenseful"
+        },
+        {
+          "narration": "Aaj bhi yeh ek an suljhi paheli hai.",
+          "visual": "The book snaps shut loudly as shadows close in around it.",
+          "action": "Complete darkness falls over the desk except for a single beam of light.",
+          "camera": "Fast pull back to wide shot, then cut to black.",
+          "on_screen_text": "The Mystery Remains",
+          "sound_effect": "Impact thud",
+          "mood": "Dark and chilling"
+        }
+      ],
+      "description": "Voynich Manuscript ke rahasya ke baare mein janiye jo aaj tak ek paheli bani hui hai.",
+      "hashtags": [
+        "#Mystery",
+        "#VoynichManuscript",
+        "#HistoryUnsolved",
+        "#Shorts"
+      ],
+      "thumbnail_concept": "An ancient glowing book with unreadable symbols and a question mark shadow.",
+      "claims_to_verify": [
+        "The Voynich Manuscript is carbon-dated to the early 15th century and remains undecoded."
+      ]
+    },
+    {
+      "type": "long",
+      "topic": "The Hidden Physics and Psychology of Habits",
+      "category": "Educational explainers",
+      "title": "Aapki Aadatain Aapko Kaise Control Karti Hain? (The Science of Habits)",
+      "hook": "Kya aapne kabhi socha hai ki subah uthte hi bina soche aap apna phone kyun utha lete hain?",
+      "script": "Kya aapne kabhi socha hai ki subah uthte hi bina soche aap apna phone kyun utha lete hain? Hum apni zindagi ka lagbhag chaalis pratishat hissa aisi aadato ke roop mein beete hain jo autopilot par chalti hain. Aaj is video mein hum samjhenge ki hamara dimag kaise aadatain banata hai, aur kaise aap apni buri aadato ko tod kar nayi aur acchi aadatain bana sakte hain. Science kehti hai ki har aadat ek loop par kaam karti hai—Cue, Routine, aur Reward. Sabse pehle aata hai Cue, yaani wo trigger jo aapke dimag ko signal deta hai. Jaise hi aap phone ki notification sound sunte hain, wo ek cue hai. Dusra step hota hai Routine, yani wo action jo aap lete hain—jaise phone ko uthana aur scroll karna. Aur teesra aur sabse important step hai Reward, jo aapke brain ko dopamine release karke khushi deta hai. Jab yeh loop baar-baar repeat hota hai, toh hamare brain ki neural pathways strong ho jati hain aur action automatic ho jata hai. Isko neuroplasticity kehte hain. Agar aapko apni koi buri aadat badalni hai, toh aapko puraani cue ko hatane ki zaroorat nahi hai, balki routine ko replace karna hoga. Jab agli baar aapko wahi trigger mile, toh koi doosra positive action lijiye. Dheere-dheere aapka dimag naye neural connections bana lega. Toh agli baar jab aap koi nayi aadat shuru karein, yaad rakhein ki chote steps hi lambe safar ki shuruat karte hain. Apne dimag ko samajhiye aur apni zindagi ko behtar banaiye! Human history mein jab bhi humne bade badlaav dekhe hain, wo kisi ek din mein nahi aaye, balki rojana ki choti choti aadatoki wajah se aaye hain. Chahe aapko ek nayi bhasha seekhni ho, fitness goal achieve karna ho, ya apne career mein aage badhna ho, sab kuch aapke daily routines par nirbhar karta hai. Hamara brain ek energy saving machine ki tarah kaam karta hai. Jab hum koi naya kaam karte hain, toh dimag ko bohot saari energy lagani padti hai. Lekin jab wahi kaam baar-baar repeat hota hai, toh brain usko ek automatic program mein badal deta hai jisse energy bache. Isiliye buri aadatain bhi itni jaldi pakad leti hain kyunki unka reward instant hota hai, jaise junk food khana ya social media scroll karna. Par achhi aadato ka reward lamba hota hai, isliye unke liye hamein conscious effort lagana padta hai. Is challenge ko overcome karne ke liye hum 'habit stacking' ka use kar sakte hain, jahan aap apni ek purani aadat ke sath nayi aadat jod dete hain. Jaise ki chai peete waqt 10 panne kitaab padhna. Is tarah se aap apne dimag ko trick karte hain aur naye neural pathways banana aasan ho jata hai. Isliye aaj hi apni un aadatoki list banaiye jo aapke liye faydemand nahi hain, aur unhe ek-ek karke badalna shuru kariye. Aapki yeh choti si koshish aane wale samay mein ek bada parivartan la sakti hai. Hamesha yaad rakhiye ki discipline aur consistency hi safalta ki asli kunji hain. Toh abhi se shuru ho jaiye, apne goals par focus rakhiye, aur apni zindagi ke captain khud baniye!",
+      "visual_style": "2D motion graphics",
+      "character_design": "A friendly avatar named 'Kabir', wearing a blue hoodie and casual glasses, representing an everyday learner.",
+      "environment_design": "A clean, modern co-working studio with floating infographics, brain schematics, and glowing particle effects.",
+      "scene_plan": [
+        {
+          "narration": "Kya aapne kabhi socha hai ki subah uthte hi bina soche aap apna phone kyun utha lete hain?",
+          "visual": "Kabir waking up in bed with an alarm ringing, immediately reaching out for his glowing smartphone on the nightstand.",
+          "action": "Kabir's hand grabs the phone while his eyes are still half-closed in sleep.",
+          "camera": "Medium side shot tracking the hand movement.",
+          "on_screen_text": "Automatic Habits",
+          "sound_effect": "Alarm beep transitioning to a soft whoosh",
+          "mood": "Relatable and engaging"
+        },
+        {
+          "narration": "Hum apni zindagi ka lagbhag chaalis pratishat hissa aisi aadato ke roop mein beete hain jo autopilot par chalti hain.",
+          "visual": "A pie chart pops up on screen filling up 40 percent with bright blue color, labeled 'Automatic Actions'.",
+          "action": "The chart pulses and Kabir looks at it with a surprised expression.",
+          "camera": "Zoom in on the infographic chart.",
+          "on_screen_text": "40% of Daily Life is Habits",
+          "sound_effect": "Digital notification chime",
+          "mood": "Informative"
+        },
+        {
+          "narration": "Aaj is video mein hum samjhenge ki hamara dimag kaise aadatain banata hai, aur kaise aap apni buri aadato ko tod kar nayi aur acchi aadatain bana sakte hain.",
+          "visual": "Kabir stands in front of a giant floating glowing brain diagram in the studio.",
+          "action": "Kabir points at different sections of the brain model as they light up in sequence.",
+          "camera": "Wide shot showing Kabir and the brain hologram.",
+          "on_screen_text": "The Habit Loop",
+          "sound_effect": "Tech sci-fi riser",
+          "mood": "Curious"
+        },
+        {
+          "narration": "Science kehti hai ki har aadat ek loop par kaam karti hai—Cue, Routine, aur Reward.",
+          "visual": "A circular infinity loop animation appears with three distinct glowing nodes: Cue, Routine, Reward.",
+          "action": "Arrows move continuously around the circle connecting the three nodes.",
+          "camera": "Top-down view of the rotating loop graphic.",
+          "on_screen_text": "Cue -> Routine -> Reward",
+          "sound_effect": "Whoosh transition",
+          "mood": "Educational"
+        },
+        {
+          "narration": "Sabse pehle aata hai Cue, yaani wo trigger jo aapke dimag ko signal deta hai. Jaise hi aap phone ki notification sound sunte hain, wo ek cue hai.",
+          "visual": "A smartphone graphic flashes with a notification bell icon ringing loudly.",
+          "action": "Sound waves ripple out from the phone toward a stylized brain icon.",
+          "camera": "Close-up on the phone screen.",
+          "on_screen_text": "Step 1: The Cue (Trigger)",
+          "sound_effect": "Phone notification ding",
+          "mood": "Focused"
+        },
+        {
+          "narration": "Dusra step hota hai Routine, yani wo action jo aap lete hain—jaise phone ko uthana aur scroll karna.",
+          "visual": "Kabir is shown tapping rapidly on a phone screen with bored yet engaged facial expressions.",
+          "action": "Thumbs swipe up repeatedly across social media post placeholders.",
+          "camera": "Over-the-shoulder framing showing phone UI.",
+          "on_screen_text": "Step 2: The Routine (Action)",
+          "sound_effect": "Swipe whoosh",
+          "mood": "Hypnotic"
+        },
+        {
+          "narration": "Aur teesra aur sabse important step hai Reward, jo aapke brain ko dopamine release karke khushi deta hai.",
+          "visual": "A burst of golden light explodes from the center of the brain graphic, with floating molecule symbols.",
+          "action": "Dopamine text label floats upward with glowing chemical structure bonds.",
+          "camera": "Dynamic push-in on the dopamine explosion.",
+          "on_screen_text": "Step 3: The Reward (Dopamine)",
+          "sound_effect": "Magical chime",
+          "mood": "Excited"
+        },
+        {
+          "narration": "Jab yeh loop baar-baar repeat hota hai, toh hamare brain ki neural pathways strong ho jati hain aur action automatic ho jata hai. Isko neuroplasticity kehte hain.",
+          "visual": "Neurons firing electric blue sparks across a web-like neural network in the brain.",
+          "action": "Thin paths thicken into glowing highways as energy pulses through them.",
+          "camera": "Macro shot flying through neural pathways.",
+          "on_screen_text": "Neuroplasticity",
+          "sound_effect": "Electric crackle",
+          "mood": "Scientific"
+        },
+        {
+          "narration": "Agar aapko apni koi buri aadat badalni hai, toh aapko puraani cue ko hatane ki zaroorat nahi hai, balki routine ko replace karna hoga.",
+          "visual": "The circular loop graphic splits open, and a new green pathway intercepts the old red one.",
+          "action": "The old routine node fades out while a positive habit node snaps into place.",
+          "camera": "Wide shot of the habit reconfiguration process.",
+          "on_screen_text": "Replace the Routine",
+          "sound_effect": "Transition chime",
+          "mood": "Empowering"
+        },
+        {
+          "narration": "Jab agli baar aapko wahi trigger mile, toh koi doosra positive action lijiye. Dheere-dheere aapka dimag naye neural connections bana lega.",
+          "visual": "Kabir smiles confidently, replacing his phone with a water bottle and taking a sip.",
+          "action": "Kabir takes a refreshing sip of water as green checkmark icons float around him.",
+          "camera": "Medium shot centered on Kabir.",
+          "on_screen_text": "Build Better Systems",
+          "sound_effect": "Soft positive ding",
+          "mood": "Motivating"
+        },
+        {
+          "narration": "Human history mein jab bhi humne bade badlaav dekhe hain, wo kisi ek din mein nahi aaye, balki rojana ki choti choti aadatoki wajah se aaye hain. Chahe aapko ek nayi bhasha seekhni ho, fitness goal achieve karna ho, ya apne career mein aage badhna ho, sab kuch aapke daily routines par nirbhar karta hai. Hamara brain ek energy saving machine ki tarah kaam karta hai. Jab hum koi naya kaam karte hain, toh dimag ko bohot saari energy lagani padti hai. Lekin jab wahi kaam baar-baar repeat hota hai, toh brain usko ek automatic program mein badal deta hai jisse energy bache.",
+          "visual": "An animated timeline of history transforming into gears turning smoothly.",
+          "action": "Gears mesh together smoothly, symbolizing consistency and daily progress.",
+          "camera": "Pan across the mechanical gear system.",
+          "on_screen_text": "Power of Consistency",
+          "sound_effect": "Mechanical click",
+          "mood": "Inspired"
+        },
+        {
+          "narration": "Isiliye buri aadatain bhi itni jaldi pakad leti hain kyunki unka reward instant hota hai, jaise junk food khana ya social media scroll karna. Par achhi aadato ka reward lamba hota hai, isliye unke liye hamein conscious effort lagana padta hai. Is challenge ko overcome karne ke liye hum 'habit stacking' ka use kar sakte hain, jahan aap apni ek purani aadat ke sath nayi aadat jod dete hain. Jaise ki chai peete waqt 10 panne kitaab padhna. Is tarah se aap apne dimag ko trick karte hain aur naye neural pathways banana aasan ho jata hai. Isliye aaj hi apni un aadatoki list banaiye jo aapke liye faydemand nahi hain, aur unhe ek-ek karke badalna shuru kariye. Aapki yeh choti si koshish aane wale samay mein ek bada parivartan la sakti hai. Hamesha yaad rakhiye ki discipline aur consistency hi safalta ki asli kunji hain. Toh abhi se shuru ho jaiye, apne goals par focus rakhiye, aur apni zindagi ke captain khud baniye!",
+          "visual": "A glowing progress bar fills up completely on screen with a star badge appearing at the end as Kabir waves goodbye.",
+          "action": "Kabir waves to the camera as the studio lights dim warmly and credits roll.",
+          "camera": "Pull back to wide shot, fading out to channel logo.",
+          "on_screen_text": "Consistency Wins",
+          "sound_effect": "Inspiring uplifting outro music",
+          "mood": "Inspiring"
+        }
+      ],
+      "description": "Janiye habit loop ki science aur kaise aap apne brain ki neuroplasticity ka use karke apni buri aadatain badal sakte hain. Complete Hindi educational guide.",
+      "hashtags": [
+        "#Habits",
+        "#Psychology",
+        "#SelfImprovement",
+        "#Neuroscience",
+        "#HindiEducation"
+      ],
+      "thumbnail_concept": "A split thumbnail showing a glowing brain on one side and a person breaking free from chains on the other with bold text 'Aadat Kaise Badlein?'",
+      "claims_to_verify": [
+        "The 40% habit statistic refers to general psychological research estimates on automatic daily behaviors."
+      ]
+    }
+  ]
+}
