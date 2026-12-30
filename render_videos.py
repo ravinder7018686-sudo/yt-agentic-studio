@@ -6,13 +6,20 @@ import html
 import asyncio
 import subprocess
 import tempfile
+import urllib.request
+import urllib.parse
+import urllib.error
+from io import BytesIO
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import edge_tts
+from PIL import Image
 
 ROOT = Path(__file__).parent
 OUTPUT = ROOT / "videos"
+PUBLIC = ROOT / "public"
 
 VOICE = os.getenv("TTS_VOICE", "hi-IN-MadhurNeural")
 BACKUP_VOICE = os.getenv("TTS_BACKUP_VOICE", "hi-IN-SwaraNeural")
@@ -21,6 +28,9 @@ CHANNEL_LABEL = os.getenv("CHANNEL_LABEL", "AI EXPLAINED")
 FPS = 30
 SHORT_SIZE = (720, 1280)
 LONG_SIZE = (1280, 720)
+
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+USER_AGENT = "YTAgenticStudio/1.0 (educational video project)"
 
 OUTPUT.mkdir(exist_ok=True)
 
@@ -47,6 +57,17 @@ def safe_text(value, limit=500):
         " ",
         str(value or "")
     ).strip()[:limit]
+
+
+def clean_html(value):
+    value = html.unescape(str(value or ""))
+    value = re.sub(r"<[^>]+>", " ", value)
+    return safe_text(value, 500)
+
+
+def slug(value):
+    value = re.sub(r"[^a-zA-Z0-9]+", "_", str(value))
+    return value.strip("_").lower()[:50] or "scene"
 
 
 def category_type(video):
@@ -83,6 +104,218 @@ def make_vtt_time(seconds):
         f"{hours:02d}:{minutes:02d}:"
         f"{remaining:06.3f}"
     )
+
+
+def commons_request(params):
+    query = urllib.parse.urlencode(params)
+    request = urllib.request.Request(
+        COMMONS_API + "?" + query,
+        headers={
+            "User-Agent": USER_AGENT
+        }
+    )
+
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def allowed_license(name):
+    license_name = safe_text(name, 100).lower()
+
+    if "noncommercial" in license_name or "nc " in license_name:
+        return False
+
+    if "no derivatives" in license_name or "nd " in license_name:
+        return False
+
+    return (
+        license_name.startswith("cc0")
+        or license_name.startswith("public domain")
+        or license_name.startswith("pd")
+        or license_name.startswith("cc by")
+    )
+
+
+def scene_search_text(video, scene):
+    parts = [
+        video.get("topic", ""),
+        scene.get("visual", ""),
+        scene.get("action", ""),
+        scene.get("on_screen_text", ""),
+        scene.get("narration", "")
+    ]
+
+    text = " ".join(safe_text(x, 180) for x in parts if x)
+    text = re.sub(r"[^\w\s-]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+
+    # Search with concise visual keywords, not the full narration.
+    words = text.split()
+    return " ".join(words[:12])[:180]
+
+
+def download_scene_image(video, scene, date, video_number, scene_number):
+    query = scene_search_text(video, scene)
+
+    if not query:
+        return None, None
+
+    try:
+        print("Searching Wikimedia:", query)
+
+        data = commons_request({
+            "action": "query",
+            "format": "json",
+            "generator": "search",
+            "gsrsearch": "filetype:bitmap " + query,
+            "gsrnamespace": 6,
+            "gsrlimit": 8,
+            "prop": "imageinfo",
+            "iiprop": "url|extmetadata",
+            "iiurlwidth": 1600
+        })
+
+        pages = data.get("query", {}).get("pages", {})
+        candidates = sorted(
+            pages.values(),
+            key=lambda item: item.get("index", 999)
+        )
+
+        for page in candidates:
+            info_list = page.get("imageinfo", [])
+
+            if not info_list:
+                continue
+
+            info = info_list[0]
+            metadata = info.get("extmetadata", {})
+
+            license_name = clean_html(
+                metadata.get("LicenseShortName", {}).get("value", "")
+            )
+
+            if not allowed_license(license_name):
+                continue
+
+            image_url = info.get("thumburl") or info.get("url")
+
+            if not image_url:
+                continue
+
+            request = urllib.request.Request(
+                image_url,
+                headers={"User-Agent": USER_AGENT}
+            )
+
+            with urllib.request.urlopen(request, timeout=30) as response:
+                raw = response.read(8 * 1024 * 1024 + 1)
+
+            if len(raw) > 8 * 1024 * 1024:
+                print("Image skipped: file too large")
+                continue
+
+            image = Image.open(BytesIO(raw))
+            image.verify()
+
+            image = Image.open(BytesIO(raw)).convert("RGB")
+
+            if image.width < 500 or image.height < 300:
+                continue
+
+            folder = PUBLIC / "media" / date
+            folder.mkdir(parents=True, exist_ok=True)
+
+            filename = (
+                f"video_{video_number}_scene_{scene_number}.jpg"
+            )
+
+            destination = folder / filename
+
+            image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+            image.save(
+                destination,
+                "JPEG",
+                quality=90,
+                optimize=True
+            )
+
+            relative_path = (
+                Path("media") / date / filename
+            ).as_posix()
+
+            title = clean_html(page.get("title", "Wikimedia image"))
+            artist = clean_html(
+                metadata.get("Artist", {}).get("value", "Unknown creator")
+            )
+            description = clean_html(
+                metadata.get("ImageDescription", {}).get("value", "")
+            )
+
+            source_page = (
+                "https://commons.wikimedia.org/wiki/"
+                + urllib.parse.quote(page.get("title", "").replace(" ", "_"))
+            )
+
+            license_url = clean_html(
+                metadata.get("LicenseUrl", {}).get("value", "")
+            )
+
+            attribution = (
+                f"Image: {title}\n"
+                f"Creator: {artist}\n"
+                f"License: {license_name}\n"
+                f"License URL: {license_url}\n"
+                f"Source: {source_page}\n"
+                f"Description: {description}\n"
+            )
+
+            print("Image downloaded:", relative_path)
+            print("Image license:", license_name)
+
+            return relative_path, attribution
+
+    except Exception as error:
+        print("Image search failed:", str(error)[:250])
+
+    return None, None
+
+
+def prepare_scene_images(video, date, video_number):
+    scenes = video.get("scene_plan", [])
+    credits = []
+
+    for index, scene in enumerate(scenes, start=1):
+        if not isinstance(scene, dict):
+            continue
+
+        image_path, attribution = download_scene_image(
+            video,
+            scene,
+            date,
+            video_number,
+            index
+        )
+
+        if image_path:
+            scene["image"] = image_path
+            credits.append(
+                f"VIDEO {video_number} — SCENE {index}\n"
+                + attribution
+            )
+        else:
+            scene["image"] = ""
+            print("Using visual fallback for scene:", index)
+
+    if credits:
+        folder = OUTPUT / date
+        folder.mkdir(parents=True, exist_ok=True)
+
+        credit_file = folder / "media_credits.txt"
+
+        with open(credit_file, "a", encoding="utf-8") as file:
+            file.write("\n\n" + "\n\n".join(credits))
+
+    return scenes
 
 
 async def create_voice(script, audio_path, vtt_path):
@@ -195,8 +428,7 @@ def allocate_scene_frames(scenes, duration):
 
 
 def create_music(path, duration, style):
-    # Temporary generated backing tone.
-    # A real licensed music library will be added in a later upgrade.
+    # Temporary generated backing tones; not a licensed music track.
     tones = {
         "horror": "0.035*sin(2*PI*55*t)+0.018*sin(2*PI*82*t)",
         "funny": "0.025*sin(2*PI*330*t)+0.015*sin(2*PI*440*t)",
@@ -251,7 +483,6 @@ def create_effect(path, cue):
 
 def render_remotion(video, scenes, scene_frames, output_path, is_short):
     composition = "ShortVideo" if is_short else "LongVideo"
-
     width, height = SHORT_SIZE if is_short else LONG_SIZE
 
     props = {
@@ -274,18 +505,19 @@ def render_remotion(video, scenes, scene_frames, output_path, is_short):
 
     print("Rendering with Remotion:", composition)
 
-    run([
-        "npx", "remotion", "render",
-        "src/index.jsx",
-        composition,
-        str(output_path),
-        "--props=" + str(props_path),
-        "--codec=h264",
-        "--crf=20",
-        "--log=error"
-    ])
-
-    props_path.unlink(missing_ok=True)
+    try:
+        run([
+            "npx", "remotion", "render",
+            "src/index.jsx",
+            composition,
+            str(output_path),
+            "--props=" + str(props_path),
+            "--codec=h264",
+            "--crf=20",
+            "--log=error"
+        ])
+    finally:
+        props_path.unlink(missing_ok=True)
 
     if not output_path.exists() or output_path.stat().st_size < 10000:
         raise RuntimeError("Remotion did not create a valid video")
@@ -395,6 +627,9 @@ def render_video(video, date, number):
     print("SCENES:", len(scenes))
     print("--------------------------------")
 
+    # Find and attach reusable-license images before rendering.
+    scenes = prepare_scene_images(video, date, number)
+
     with tempfile.TemporaryDirectory() as temporary:
         temp = Path(temporary)
 
@@ -456,11 +691,11 @@ def render_video(video, date, number):
 
 
 def main():
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = datetime.now(
+        ZoneInfo("Asia/Kolkata")
+    ).strftime("%Y-%m-%d")
 
-    content_file = (
-        ROOT / "output" / f"content_{today}.json"
-    )
+    content_file = ROOT / "output" / f"content_{today}.json"
 
     if not content_file.exists():
         raise FileNotFoundError(
@@ -486,10 +721,12 @@ def main():
         raise ValueError("Expected exactly 2 Shorts and 1 Long video")
 
     print("================================")
-    print("NYAYAAI? NO — CINEMATIC VIDEO ENGINE")
+    print("AGENTIC CINEMATIC VIDEO ENGINE")
     print("================================")
     print("Voice:", VOICE)
     print("Backup:", BACKUP_VOICE)
+    print("Image source: Wikimedia Commons")
+    print("Date:", today)
 
     for index, video in enumerate(shorts, start=1):
         render_video(video, today, index)
