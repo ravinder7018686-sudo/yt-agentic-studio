@@ -177,8 +177,6 @@ function SceneBackground({ scene, theme, frame, duration }) {
         <OffthreadVideo
           src={staticFile(scene.video_clip)}
           muted
-          loop
-          durationInFrames={safeDuration}
           playbackRate={1}
           style={mediaStyle}
         />
@@ -234,7 +232,6 @@ function CinematicScene({ video, scene, index, total }) {
   });
 
   const safeDuration = Math.max(1, durationInFrames);
-
   const fadeFrames = Math.min(8, Math.floor(safeDuration / 3));
 
   const opacity = interpolate(
@@ -480,4 +477,3 @@ function RemotionRoot() {
 }
 
 registerRoot(RemotionRoot);
-
