@@ -30,7 +30,6 @@ PUBLIC = ROOT / "public"
 
 FPS = 30
 
-# Gemini TTS configuration
 GEMINI_TTS_MODEL = os.getenv(
     "GEMINI_TTS_MODEL",
     "gemini-2.5-flash-preview-tts"
@@ -45,7 +44,7 @@ GEMINI_SAMPLE_RATE = 24000
 GEMINI_MAX_CHARS = 2500
 
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "YTAgenticStudio/1.0 (educational video project)"
+USER_AGENT = "YTAgenticStudio/3.0"
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -74,9 +73,7 @@ def run(command):
 
 def safe_text(value, limit=500):
     return re.sub(
-        r"\s+",
-        " ",
-        str(value or "")
+        r"\s+", " ", str(value or "")
     ).strip()[:limit]
 
 
@@ -84,15 +81,6 @@ def clean_html(value):
     value = html.unescape(str(value or ""))
     value = re.sub(r"<[^>]+>", " ", value)
     return safe_text(value, 500)
-
-
-def slug(value):
-    value = re.sub(
-        r"[^a-zA-Z0-9]+",
-        "_",
-        str(value)
-    )
-    return value.strip("_").lower()[:50] or "scene"
 
 
 def category_type(video):
@@ -193,16 +181,13 @@ def gemini_tts_chunk(text, api_key):
         "documentary narrator voice. Speak like a real "
         "professional presenter. Use natural breathing, "
         "human rhythm, clear pronunciation and meaningful "
-        "pauses. Avoid robotic, flat or synthetic-sounding "
-        "delivery. Do not add or remove words. "
-        "Transcript: " + text
+        "pauses. Avoid robotic or flat delivery. "
+        "Do not add or remove words. Transcript: " + text
     )
 
     payload = {
         "contents": [{
-            "parts": [{
-                "text": instruction
-            }]
+            "parts": [{"text": instruction}]
         }],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
@@ -231,8 +216,7 @@ def gemini_tts_chunk(text, api_key):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(
-                request,
-                timeout=240
+                request, timeout=240
             ) as response:
                 result = json.loads(
                     response.read().decode("utf-8")
@@ -252,9 +236,7 @@ def gemini_tts_chunk(text, api_key):
                 )
 
                 if audio.get("data"):
-                    pcm = base64.b64decode(
-                        audio["data"]
-                    )
+                    pcm = base64.b64decode(audio["data"])
 
                     if pcm.startswith(b"RIFF"):
                         return pcm
@@ -267,23 +249,19 @@ def gemini_tts_chunk(text, api_key):
                     return pcm
 
             raise RuntimeError(
-                "Gemini response contained no audio data"
+                "Gemini response contained no audio"
             )
 
         except urllib.error.HTTPError as error:
             detail = error.read().decode(
-                "utf-8",
-                errors="replace"
+                "utf-8", errors="replace"
             )
 
             last_error = RuntimeError(
-                f"Gemini TTS HTTP {error.code}: "
-                + detail[:1200]
+                f"Gemini TTS HTTP {error.code}: {detail[:1200]}"
             )
 
-            if error.code not in (
-                429, 500, 502, 503, 504
-            ):
+            if error.code not in (429, 500, 502, 503, 504):
                 raise last_error
 
         except Exception as error:
@@ -308,35 +286,24 @@ async def create_voice(script, audio_path, vtt_path):
     chunks = split_tts_text(script)
 
     if not chunks:
-        raise ValueError(
-            "Narration script is empty"
-        )
+        raise ValueError("Narration script is empty")
 
-    print("================================")
     print("GEMINI NATURAL VOICE")
     print("Model:", GEMINI_TTS_MODEL)
     print("Voice:", GEMINI_TTS_VOICE)
     print("Chunks:", len(chunks))
-    print("================================")
 
     audio_path.parent.mkdir(
-        parents=True,
-        exist_ok=True
+        parents=True, exist_ok=True
     )
 
     all_pcm = bytearray()
     wav_response = False
 
     for index, chunk in enumerate(chunks, start=1):
-        print(
-            f"Generating Gemini narration "
-            f"{index}/{len(chunks)}"
-        )
+        print(f"Generating narration {index}/{len(chunks)}")
 
-        audio = gemini_tts_chunk(
-            chunk,
-            api_key
-        )
+        audio = gemini_tts_chunk(chunk, api_key)
 
         if audio.startswith(b"RIFF"):
             wav_response = True
@@ -349,12 +316,9 @@ async def create_voice(script, audio_path, vtt_path):
         )
 
     if wav_response:
-        # A complete WAV response is only valid
-        # when the response contains one complete WAV.
         if len(chunks) != 1:
             raise RuntimeError(
-                "Gemini returned WAV instead of PCM "
-                "for multiple narration chunks"
+                "Gemini returned WAV for multiple chunks"
             )
 
         audio_path.write_bytes(bytes(all_pcm))
@@ -366,17 +330,12 @@ async def create_voice(script, audio_path, vtt_path):
             output.setframerate(GEMINI_SAMPLE_RATE)
             output.writeframes(bytes(all_pcm))
 
-    # Empty VTT retained for compatibility.
-    # No subtitles will be burned into the final video.
     Path(vtt_path).write_text(
         "WEBVTT\n",
         encoding="utf-8"
     )
 
-    print(
-        "Gemini voice created:",
-        audio_path
-    )
+    print("Gemini voice created:", audio_path)
 
 
 # --------------------------------------------------
@@ -384,16 +343,13 @@ async def create_voice(script, audio_path, vtt_path):
 # --------------------------------------------------
 
 def commons_request(params):
-    query = urllib.parse.urlencode(params)
-
     request = urllib.request.Request(
-        COMMONS_API + "?" + query,
+        COMMONS_API + "?" + urllib.parse.urlencode(params),
         headers={"User-Agent": USER_AGENT}
     )
 
     with urllib.request.urlopen(
-        request,
-        timeout=25
+        request, timeout=25
     ) as response:
         return json.loads(
             response.read().decode("utf-8")
@@ -401,17 +357,12 @@ def commons_request(params):
 
 
 def allowed_license(name):
-    license_name = safe_text(
-        name,
-        100
-    ).lower()
+    license_name = safe_text(name, 100).lower()
 
-    if (
-        "noncommercial" in license_name
-        or "no derivatives" in license_name
-        or "nc " in license_name
-        or "nd " in license_name
-    ):
+    if any(x in license_name for x in [
+        "noncommercial", "no derivatives",
+        "nc ", "nd "
+    ]):
         return False
 
     return (
@@ -432,47 +383,25 @@ def scene_search_text(video, scene):
 
     text = " ".join(
         safe_text(x, 180)
-        for x in parts
-        if x
+        for x in parts if x
     )
 
-    text = re.sub(
-        r"[^\w\s-]",
-        " ",
-        text
-    )
+    text = re.sub(r"[^\w\s-]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
 
-    text = re.sub(
-        r"\s+",
-        " ",
-        text
-    ).strip()
-
-    return " ".join(
-        text.split()[:12]
-    )[:180]
+    return " ".join(text.split()[:12])[:180]
 
 
 def download_scene_image(
-    video,
-    scene,
-    date,
-    video_number,
-    scene_number
+    video, scene, date, video_number, scene_number
 ):
-    query = scene_search_text(
-        video,
-        scene
-    )
+    query = scene_search_text(video, scene)
 
     if not query:
         return None, None
 
     try:
-        print(
-            "Searching Wikimedia:",
-            query
-        )
+        print("Searching Wikimedia:", query)
 
         data = commons_request({
             "action": "query",
@@ -514,8 +443,7 @@ def download_scene_image(
                 continue
 
             image_url = (
-                info.get("thumburl")
-                or info.get("url")
+                info.get("thumburl") or info.get("url")
             )
 
             if not image_url:
@@ -527,20 +455,14 @@ def download_scene_image(
             )
 
             with urllib.request.urlopen(
-                request,
-                timeout=30
+                request, timeout=30
             ) as response:
-                raw = response.read(
-                    8 * 1024 * 1024 + 1
-                )
+                raw = response.read(8 * 1024 * 1024 + 1)
 
             if len(raw) > 8 * 1024 * 1024:
                 continue
 
-            image = Image.open(
-                BytesIO(raw)
-            )
-
+            image = Image.open(BytesIO(raw))
             image.verify()
 
             image = Image.open(
@@ -550,14 +472,8 @@ def download_scene_image(
             if image.width < 500 or image.height < 300:
                 continue
 
-            folder = (
-                PUBLIC / "media" / date
-            )
-
-            folder.mkdir(
-                parents=True,
-                exist_ok=True
-            )
+            folder = PUBLIC / "media" / date
+            folder.mkdir(parents=True, exist_ok=True)
 
             filename = (
                 f"video_{video_number}_scene_{scene_number}.jpg"
@@ -619,18 +535,12 @@ def download_scene_image(
                 f"Description: {description}\n"
             )
 
-            print(
-                "Image downloaded:",
-                relative_path
-            )
+            print("Image downloaded:", relative_path)
 
             return relative_path, attribution
 
     except Exception as error:
-        print(
-            "Image search failed:",
-            str(error)[:250]
-        )
+        print("Image search failed:", str(error)[:250])
 
     return None, None
 
@@ -639,64 +549,39 @@ def prepare_scene_images(video, date, video_number):
     scenes = video.get("scene_plan", [])
     credits = []
 
-    for index, scene in enumerate(
-        scenes,
-        start=1
-    ):
+    for index, scene in enumerate(scenes, start=1):
         if not isinstance(scene, dict):
             continue
 
         if scene.get("video_clip"):
             scene["image"] = ""
-
-            print(
-                "Using Pixabay video:",
-                scene["video_clip"]
-            )
-
+            print("Using Pixabay video:", scene["video_clip"])
             continue
 
         image_path, attribution = download_scene_image(
-            video,
-            scene,
-            date,
-            video_number,
-            index
+            video, scene, date, video_number, index
         )
 
         if image_path:
             scene["image"] = image_path
-
             credits.append(
                 f"VIDEO {video_number} — SCENE {index}\n"
                 + attribution
             )
-
         else:
             scene["image"] = ""
-
-            print(
-                "Using visual fallback:",
-                index
-            )
+            print("Using visual fallback:", index)
 
     if credits:
         folder = OUTPUT / date
-        folder.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        credit_file = folder / "media_credits.txt"
+        folder.mkdir(parents=True, exist_ok=True)
 
         with open(
-            credit_file,
+            folder / "media_credits.txt",
             "a",
             encoding="utf-8"
         ) as file:
-            file.write(
-                "\n\n" + "\n\n".join(credits)
-            )
+            file.write("\n\n" + "\n\n".join(credits))
 
     return scenes
 
@@ -707,8 +592,7 @@ def prepare_scene_images(video, date, video_number):
 
 def get_duration(path):
     result = run([
-        "ffprobe",
-        "-v", "error",
+        "ffprobe", "-v", "error",
         "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1",
         str(path)
@@ -719,17 +603,12 @@ def get_duration(path):
 
 def allocate_scene_frames(scenes, duration):
     if not scenes:
-        raise ValueError(
-            "No scenes available"
-        )
+        raise ValueError("No scenes available")
 
     weights = [
-        max(
-            1,
-            len(
-                str(scene.get("narration", "")).split()
-            )
-        )
+        max(1, len(str(
+            scene.get("narration", "")
+        ).split()))
         for scene in scenes
     ]
 
@@ -744,9 +623,7 @@ def allocate_scene_frames(scenes, duration):
     frames = [
         max(
             15,
-            round(
-                total_frames * weight / total_weight
-            )
+            round(total_frames * weight / total_weight)
         )
         for weight in weights
     ]
@@ -764,139 +641,20 @@ def allocate_scene_frames(scenes, duration):
 
 
 # --------------------------------------------------
-# BACKGROUND MUSIC
-# --------------------------------------------------
-
-def create_music(path, duration, style):
-    tones = {
-        "horror":
-            "0.035*sin(2*PI*55*t)+0.018*sin(2*PI*82*t)",
-
-        "funny":
-            "0.025*sin(2*PI*330*t)+0.015*sin(2*PI*440*t)",
-
-        "science":
-            "0.025*sin(2*PI*196*t)+0.015*sin(2*PI*293*t)",
-
-        "documentary":
-            "0.025*sin(2*PI*146*t)+0.015*sin(2*PI*220*t)",
-
-        "education":
-            "0.022*sin(2*PI*196*t)+0.014*sin(2*PI*246*t)",
-
-        "general":
-            "0.022*sin(2*PI*196*t)+0.014*sin(2*PI*246*t)"
-    }
-
-    expression = tones.get(
-        style,
-        tones["general"]
-    )
-
-    run([
-        "ffmpeg", "-y",
-        "-f", "lavfi",
-        "-i",
-        f"aevalsrc={expression}:s=44100:d={duration}",
-        "-af",
-        "afade=t=in:st=0:d=2,"
-        f"afade=t=out:st={max(0, duration - 3)}:d=3",
-        "-c:a", "pcm_s16le",
-        str(path)
-    ])
-
-
-# --------------------------------------------------
-# SOUND EFFECTS
-# --------------------------------------------------
-
-def create_effect(path, cue):
-    cue = str(cue or "").lower()
-
-    if any(x in cue for x in [
-        "horror", "scary", "suspense", "ghost", "wind"
-    ]):
-        source = (
-            "anoisesrc=color=pink:duration=0.65:"
-            "sample_rate=44100"
-        )
-
-        filters = (
-            "highpass=f=80,lowpass=f=900,"
-            "afade=t=out:st=0.15:d=0.5,volume=0.7"
-        )
-
-    elif any(x in cue for x in [
-        "impact", "hit", "boom", "explosion"
-    ]):
-        source = (
-            "anoisesrc=color=white:duration=0.5:"
-            "sample_rate=44100"
-        )
-
-        filters = (
-            "lowpass=f=1600,"
-            "afade=t=out:st=0.05:d=0.4,volume=0.7"
-        )
-
-    elif any(x in cue for x in [
-        "funny", "comic", "pop", "boing"
-    ]):
-        source = (
-            "sine=frequency=620:duration=0.45:"
-            "sample_rate=44100"
-        )
-
-        filters = (
-            "afade=t=in:st=0:d=0.02,"
-            "afade=t=out:st=0.15:d=0.3,volume=0.6"
-        )
-
-    else:
-        source = (
-            "anoisesrc=color=pink:duration=0.5:"
-            "sample_rate=44100"
-        )
-
-        filters = (
-            "highpass=f=500,lowpass=f=5000,"
-            "afade=t=out:st=0.12:d=0.38,volume=0.45"
-        )
-
-    run([
-        "ffmpeg", "-y",
-        "-f", "lavfi",
-        "-i", source,
-        "-af", filters,
-        "-c:a", "pcm_s16le",
-        str(path)
-    ])
-
-
-# --------------------------------------------------
-# LICENSED AUDIO
+# LICENSED MUSIC AND SOUND EFFECTS ONLY
 # --------------------------------------------------
 
 def prepare_audio(video, scenes, date, number, temp, duration):
     style = category_type(video)
     credits = []
 
-    fallback_music = temp / "fallback_music.wav"
+    music = None
+    effects = []
 
-    create_music(
-        fallback_music,
-        duration,
-        style
-    )
-
-    music = fallback_music
-
+    # Music: never create artificial fallback music.
     try:
         licensed_music, music_credit = get_audio(
-            "music",
-            style,
-            date,
-            number
+            "music", style, date, number
         )
 
         if (
@@ -908,72 +666,49 @@ def prepare_audio(video, scenes, date, number, temp, duration):
             if music_credit:
                 credits.append(music_credit)
 
-            print(
-                "Using licensed music:",
-                music
-            )
+            print("Using licensed music:", music)
 
         else:
             print(
-                "No suitable licensed music found. "
-                "Using fallback music."
+                "No licensed music found. "
+                "Narration will play without background music."
             )
 
     except Exception as error:
-        print(
-            "Licensed music unavailable:",
-            str(error)[:250]
-        )
+        print("Music unavailable:", str(error)[:250])
 
-    effects = []
-    licensed_effect = None
-
+    # Effects: use a real licensed effect only.
+    # Do not generate synthetic noise, tones or boings.
     try:
         licensed_effect, effect_credit = get_audio(
-            "effect",
-            style,
-            date,
-            number
+            "effect", style, date, number
         )
 
-        if licensed_effect:
-            licensed_effect = Path(licensed_effect)
+        if (
+            licensed_effect
+            and Path(licensed_effect).exists()
+        ):
+            effects.append((
+                Path(licensed_effect),
+                min(0.7, max(0, duration * 0.05))
+            ))
 
-            if not licensed_effect.exists():
-                licensed_effect = None
-            elif effect_credit:
+            if effect_credit:
                 credits.append(effect_credit)
 
-    except Exception as error:
-        print(
-            "Licensed effect unavailable:",
-            str(error)[:250]
-        )
-
-    for index, scene in enumerate(scenes):
-        effect = temp / f"effect_{index}.wav"
-
-        if index == 0 and licensed_effect:
-            effects.append(licensed_effect)
-
-            print(
-                "Using licensed sound effect:",
-                licensed_effect
-            )
+            print("Using licensed sound effect:", licensed_effect)
 
         else:
-            create_effect(
-                effect,
-                scene.get("sound_effect", "whoosh")
+            print(
+                "No licensed sound effect found. "
+                "No artificial effect will be generated."
             )
 
-            effects.append(effect)
+    except Exception as error:
+        print("Sound effect unavailable:", str(error)[:250])
 
     if credits:
-        save_credits(
-            date,
-            credits
-        )
+        save_credits(date, credits)
 
     return music, effects, credits
 
@@ -983,45 +718,29 @@ def prepare_audio(video, scenes, date, number, temp, duration):
 # --------------------------------------------------
 
 def render_remotion(
-    video,
-    scenes,
-    scene_frames,
-    output_path,
-    is_short
+    video, scenes, scene_frames, output_path, is_short
 ):
     composition = (
-        "ShortVideo"
-        if is_short
-        else "LongVideo"
+        "ShortVideo" if is_short else "LongVideo"
     )
 
     props = {
         "video": {
             "title": safe_text(
-                video.get("title", "AI Video"),
-                180
+                video.get("title", "AI Video"), 180
             ),
-
             "category": safe_text(
-                video.get("category", "general"),
-                80
+                video.get("category", "general"), 80
             ),
-
             "topic": safe_text(
-                video.get("topic", ""),
-                180
+                video.get("topic", ""), 180
             ),
-
             "visual_style": safe_text(
-                video.get("visual_style", "cinematic"),
-                100
+                video.get("visual_style", "cinematic"), 100
             ),
-
             "type": video.get("type", "short"),
-
             "channel_label": ""
         },
-
         "scenes": scenes,
         "sceneDurations": scene_frames
     }
@@ -1031,21 +750,10 @@ def render_remotion(
         / (output_path.stem + "_props.json")
     )
 
-    with open(
-        props_path,
-        "w",
-        encoding="utf-8"
-    ) as file:
-        json.dump(
-            props,
-            file,
-            ensure_ascii=False
-        )
+    with open(props_path, "w", encoding="utf-8") as file:
+        json.dump(props, file, ensure_ascii=False)
 
-    print(
-        "Rendering with Remotion:",
-        composition
-    )
+    print("Rendering with Remotion:", composition)
 
     try:
         run([
@@ -1058,7 +766,6 @@ def render_remotion(
             "--crf=18",
             "--log=error"
         ])
-
     finally:
         props_path.unlink(missing_ok=True)
 
@@ -1077,75 +784,81 @@ def render_remotion(
 # FINAL AUDIO + VIDEO MIX
 # --------------------------------------------------
 
-def mix_final(
-    visual,
-    voice,
-    music,
-    effects,
-    offsets,
-    captions,
-    output
-):
+def mix_final(visual, voice, music, effects, output):
     inputs = [
         "-i", str(visual),
-        "-i", str(voice),
-        "-stream_loop", "-1",
-        "-i", str(music)
+        "-i", str(voice)
     ]
-
-    for effect in effects:
-        inputs += [
-            "-i", str(effect)
-        ]
 
     filters = [
-        "[1:a]volume=1.0[voice]",
-        "[2:a]volume=0.10[music]"
+        "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[voice]"
     ]
 
-    audio_labels = [
-        "[voice]",
-        "[music]"
-    ]
+    audio_labels = ["[voice]"]
+    next_input = 2
 
-    for i, offset in enumerate(offsets):
-        input_index = i + 3
-        delay = int(offset * 1000)
+    # Add music only when a real licensed track exists.
+    if music and Path(music).exists():
+        inputs += [
+            "-stream_loop", "-1",
+            "-i", str(music)
+        ]
 
         filters.append(
-            f"[{input_index}:a]"
+            f"[{next_input}:a]"
+            "volume=0.08[music]"
+        )
+
+        audio_labels.append("[music]")
+        next_input += 1
+
+    # Each licensed effect has its own selected offset.
+    for index, item in enumerate(effects):
+        effect_path, offset = item
+
+        if not Path(effect_path).exists():
+            continue
+
+        inputs += ["-i", str(effect_path)]
+
+        delay = int(max(0, offset) * 1000)
+
+        filters.append(
+            f"[{next_input}:a]"
             f"adelay={delay}|{delay},"
-            f"volume=0.20[sfx{i}]"
+            "volume=0.18,"
+            "afade=t=out:st=1.5:d=0.5"
+            f"[sfx{index}]"
         )
 
-        audio_labels.append(
-            f"[sfx{i}]"
-        )
+        audio_labels.append(f"[sfx{index}]")
+        next_input += 1
 
-    filters.append(
-        "".join(audio_labels)
-        + f"amix=inputs={len(audio_labels)}:"
-        "duration=first:dropout_transition=2,"
-        "alimiter=limit=0.95[a]"
-    )
+    # Mix only the audio sources that actually exist.
+    if len(audio_labels) > 1:
+        filters.append(
+            "".join(audio_labels)
+            + f"amix=inputs={len(audio_labels)}:"
+            "duration=first:dropout_transition=2,"
+            "alimiter=limit=0.95[a]"
+        )
+    else:
+        filters.append(
+            "[voice]alimiter=limit=0.95[a]"
+        )
 
     run([
         "ffmpeg", "-y",
         *inputs,
         "-filter_complex", ";".join(filters),
-
-        # No subtitle filter. No text burned into video.
         "-map", "0:v:0",
         "-map", "[a]",
-
         "-c:v", "libx264",
         "-preset", "medium",
         "-crf", "18",
         "-pix_fmt", "yuv420p",
-
         "-c:a", "aac",
         "-b:a", "192k",
-
         "-shortest",
         "-movflags", "+faststart",
         str(output)
@@ -1157,52 +870,33 @@ def mix_final(
 # --------------------------------------------------
 
 def render_video(video, date, number):
-    is_short = (
-        video.get("type") == "short"
-    )
+    is_short = video.get("type") == "short"
 
     title = safe_text(
-        video.get("title", "AI Video"),
-        180
+        video.get("title", "AI Video"), 180
     )
 
     script = str(
         video.get("script", "")
     ).strip()
 
-    scenes = video.get(
-        "scene_plan",
-        []
-    )
+    scenes = video.get("scene_plan", [])
 
     if not script or len(script.split()) < 20:
         raise ValueError(
             "Video script is missing or too short"
         )
 
-    if (
-        not isinstance(scenes, list)
-        or len(scenes) < 4
-    ):
+    if not isinstance(scenes, list) or len(scenes) < 4:
         raise ValueError(
             "At least four scene_plan scenes are required"
         )
 
     folder = OUTPUT / date
-    folder.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    folder.mkdir(parents=True, exist_ok=True)
 
-    kind = (
-        "short"
-        if is_short
-        else "long"
-    )
-
-    final_path = (
-        folder / f"{kind}_{number}.mp4"
-    )
+    kind = "short" if is_short else "long"
+    final_path = folder / f"{kind}_{number}.mp4"
 
     print("--------------------------------")
     print("VIDEO:", title)
@@ -1212,9 +906,7 @@ def render_video(video, date, number):
     print("--------------------------------")
 
     scenes = prepare_scene_images(
-        video,
-        date,
-        number
+        video, date, number
     )
 
     with tempfile.TemporaryDirectory() as temporary:
@@ -1225,18 +917,13 @@ def render_video(video, date, number):
         visual = temp / "visual.mp4"
 
         asyncio.run(
-            create_voice(
-                script,
-                voice,
-                captions
-            )
+            create_voice(script, voice, captions)
         )
 
         duration = get_duration(voice)
 
         scene_frames = allocate_scene_frames(
-            scenes,
-            duration
+            scenes, duration
         )
 
         render_remotion(
@@ -1256,29 +943,16 @@ def render_video(video, date, number):
             duration
         )
 
-        offsets = []
-        current_time = 0
-
-        for frames in scene_frames:
-            offsets.append(current_time)
-            current_time += frames / FPS
-
         mix_final(
             visual,
             voice,
             music,
             effects,
-            offsets,
-            captions,
             final_path
         )
 
     print("CREATED:", final_path)
-    print(
-        "VOICE DURATION:",
-        round(duration, 1),
-        "seconds"
-    )
+    print("VOICE DURATION:", round(duration, 1), "seconds")
 
     return final_path
 
@@ -1293,9 +967,7 @@ def main():
     ).strftime("%Y-%m-%d")
 
     content_file = (
-        ROOT
-        / "output"
-        / f"content_{today}.json"
+        ROOT / "output" / f"content_{today}.json"
     )
 
     if not content_file.exists():
@@ -1305,25 +977,15 @@ def main():
         )
 
     with open(
-        content_file,
-        "r",
-        encoding="utf-8"
+        content_file, "r", encoding="utf-8"
     ) as file:
         data = json.load(file)
 
-    videos = data.get(
-        "videos",
-        []
-    )
+    videos = data.get("videos", [])
 
-    print(
-        "Connecting Pixabay stock footage..."
-    )
+    print("Connecting Pixabay stock footage...")
 
-    videos = attach_stock_footage(
-        videos,
-        today
-    )
+    videos = attach_stock_footage(videos, today)
 
     shorts = [
         video for video in videos
@@ -1348,25 +1010,16 @@ def main():
     print("Gemini voice:", GEMINI_TTS_VOICE)
     print("Video source: Pixabay")
     print("Image fallback: Wikimedia Commons")
-    print("Audio source: Wikimedia Commons")
+    print("Audio source: Licensed Wikimedia Commons")
+    print("Synthetic music: DISABLED")
+    print("Synthetic sound effects: DISABLED")
     print("Subtitles: DISABLED")
     print("Date:", today)
 
-    for index, video in enumerate(
-        shorts,
-        start=1
-    ):
-        render_video(
-            video,
-            today,
-            index
-        )
+    for index, video in enumerate(shorts, start=1):
+        render_video(video, today, index)
 
-    render_video(
-        longs[0],
-        today,
-        1
-    )
+    render_video(longs[0], today, 1)
 
     print("================================")
     print("ALL VIDEOS RENDERED")
