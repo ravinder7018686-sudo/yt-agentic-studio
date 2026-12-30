@@ -6,435 +6,435 @@
   "youtube_categories_researched": 12,
   "category_summary": [
     {
-      "category": "Entertainment",
-      "videos_analyzed": 5,
-      "average_views_per_day": 558767,
-      "best_observed_views_per_day": 1984916,
-      "best_video_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
-      "best_video_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY",
-      "momentum_score": 91.3
-    },
-    {
       "category": "Animals and Nature",
       "videos_analyzed": 5,
-      "average_views_per_day": 525596,
-      "best_observed_views_per_day": 1099520,
+      "average_views_per_day": 527423,
+      "best_observed_views_per_day": 1103506,
       "best_video_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
       "best_video_url": "https://www.youtube.com/watch?v=OS1BEosUGhs",
-      "momentum_score": 90.8
+      "momentum_score": 92.2
+    },
+    {
+      "category": "Entertainment",
+      "videos_analyzed": 5,
+      "average_views_per_day": 481870,
+      "best_observed_views_per_day": 1597490,
+      "best_video_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+      "best_video_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY",
+      "momentum_score": 91.6
     },
     {
       "category": "Education",
       "videos_analyzed": 5,
-      "average_views_per_day": 375758,
-      "best_observed_views_per_day": 952498,
+      "average_views_per_day": 414490,
+      "best_observed_views_per_day": 905949,
       "best_video_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
       "best_video_url": "https://www.youtube.com/watch?v=lKkkz6FYcko",
-      "momentum_score": 88.5
+      "momentum_score": 90.6
     },
     {
       "category": "History and Documentary",
       "videos_analyzed": 5,
-      "average_views_per_day": 265977,
-      "best_observed_views_per_day": 669229,
+      "average_views_per_day": 261083,
+      "best_observed_views_per_day": 669391,
       "best_video_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
       "best_video_url": "https://www.youtube.com/watch?v=HWMCbNsEhBk",
-      "momentum_score": 86.1
+      "momentum_score": 87.3
     },
     {
       "category": "Current Affairs",
       "videos_analyzed": 5,
-      "average_views_per_day": 230909,
-      "best_observed_views_per_day": 719525,
+      "average_views_per_day": 247615,
+      "best_observed_views_per_day": 719557,
       "best_video_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
       "best_video_url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk",
-      "momentum_score": 85.2
+      "momentum_score": 86.9
     },
     {
       "category": "Anime and Movies",
       "videos_analyzed": 5,
-      "average_views_per_day": 152344,
-      "best_observed_views_per_day": 319264,
+      "average_views_per_day": 152049,
+      "best_observed_views_per_day": 319482,
       "best_video_title": "King Movie Review",
       "best_video_url": "https://www.youtube.com/watch?v=8WGCvcraJg4",
-      "momentum_score": 82.3
+      "momentum_score": 83.5
     },
     {
       "category": "Psychology",
       "videos_analyzed": 5,
-      "average_views_per_day": 78501,
-      "best_observed_views_per_day": 123056,
+      "average_views_per_day": 78336,
+      "best_observed_views_per_day": 123129,
       "best_video_title": "Psychology Tricks That Can Help You",
       "best_video_url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs",
-      "momentum_score": 77.7
+      "momentum_score": 78.9
     },
     {
       "category": "Business and Money",
       "videos_analyzed": 5,
-      "average_views_per_day": 41832,
-      "best_observed_views_per_day": 106048,
+      "average_views_per_day": 41854,
+      "best_observed_views_per_day": 106101,
       "best_video_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
       "best_video_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o",
-      "momentum_score": 73.4
+      "momentum_score": 74.5
     },
     {
       "category": "Mystery and Horror",
       "videos_analyzed": 5,
-      "average_views_per_day": 30974,
-      "best_observed_views_per_day": 80493,
+      "average_views_per_day": 31061,
+      "best_observed_views_per_day": 80880,
       "best_video_title": "Colaba Horror Story l Amaan Parkar ",
       "best_video_url": "https://www.youtube.com/watch?v=i9LdzwOWJNY",
-      "momentum_score": 71.3
+      "momentum_score": 72.4
     },
     {
       "category": "Motivation and Career",
       "videos_analyzed": 5,
-      "average_views_per_day": 10406,
-      "best_observed_views_per_day": 16648,
+      "average_views_per_day": 10414,
+      "best_observed_views_per_day": 16676,
       "best_video_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
       "best_video_url": "https://www.youtube.com/watch?v=FVF4PQoyGX4",
-      "momentum_score": 63.8
+      "momentum_score": 64.8
     },
     {
       "category": "Science and Space",
       "videos_analyzed": 5,
-      "average_views_per_day": 9370,
+      "average_views_per_day": 9373,
       "best_observed_views_per_day": 13518,
       "best_video_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
       "best_video_url": "https://www.youtube.com/watch?v=BVUoTYVZxhg",
-      "momentum_score": 63.1
+      "momentum_score": 64.0
     },
     {
       "category": "Technology",
       "videos_analyzed": 5,
-      "average_views_per_day": 82,
-      "best_observed_views_per_day": 153,
+      "average_views_per_day": 78,
+      "best_observed_views_per_day": 134,
       "best_video_title": "OpenAI’s New AI Device Could Replace Your Phone? 😳 #Shorts",
       "best_video_url": "https://www.youtube.com/watch?v=hS34JY86EJg",
-      "momentum_score": 30.5
+      "momentum_score": 30.6
     }
   ],
   "live_google_trends": [
     {
-      "topic": "क्रिकेट",
-      "category": "Unclassified",
-      "google_trend_traffic": "2000+",
-      "google_traffic_number": 2000,
-      "youtube_search_result_count": 1000000,
-      "youtube_videos": [
-        {
-          "title": "DSP Siraj on Inspection Duty 👀 🔥 #shorts #cricket #indvssl #viratkohli",
-          "channel": "Amazing Cricket 24x7",
-          "published_at": "2026-12-18T15:37:08Z",
-          "views": 9463092,
-          "age_days": 11,
-          "views_per_day": 860281,
-          "video_id": "JdEFc96rjBE",
-          "url": "https://www.youtube.com/watch?v=JdEFc96rjBE"
-        },
-        {
-          "title": "तेज़ बारिश के बाद भी क्रिकेट स्टेडियम का मैदान इतनी जल्दी कैसे सूख जाता है #shorts #shortsfeed",
-          "channel": "FACT RADAR",
-          "published_at": "2026-12-22T13:45:22Z",
-          "views": 5951660,
-          "age_days": 7,
-          "views_per_day": 850237,
-          "video_id": "4nhyDAFD42I",
-          "url": "https://www.youtube.com/watch?v=4nhyDAFD42I"
-        },
-        {
-          "title": "Australia v New Zealand 2026-27 | Second Test | Day Five Highlights",
-          "channel": "cricket.com.au",
-          "published_at": "2026-12-21T09:15:59Z",
-          "views": 7568005,
-          "age_days": 9,
-          "views_per_day": 840889,
-          "video_id": "6-6oZTb6zCI",
-          "url": "https://www.youtube.com/watch?v=6-6oZTb6zCI"
-        },
-        {
-          "title": "Bowler❌ Superman Bumrah 💀 #cricket #viral",
-          "channel": "Prasad Gaming",
-          "published_at": "2026-12-02T14:02:18Z",
-          "views": 10111874,
-          "age_days": 27,
-          "views_per_day": 374514,
-          "video_id": "KE3yghmcne8",
-          "url": "https://www.youtube.com/watch?v=KE3yghmcne8"
-        },
-        {
-          "title": "Virat Kohli vs Lasith Malinga, King Hit 18 Sixes Against Malinga.. 💀🕊 #shorts",
-          "channel": "Prit Edits",
-          "published_at": "2026-12-10T05:00:27Z",
-          "views": 6425172,
-          "age_days": 20,
-          "views_per_day": 321259,
-          "video_id": "bqoxWoxL9WE",
-          "url": "https://www.youtube.com/watch?v=bqoxWoxL9WE"
-        }
-      ]
-    },
-    {
-      "topic": "येस बैंक",
+      "topic": "fraud",
       "category": "Unclassified",
       "google_trend_traffic": "500+",
       "google_traffic_number": 500,
-      "youtube_search_result_count": 45643,
-      "youtube_videos": [
-        {
-          "title": "YES Bank Re-Rating Likely?|SMFG के प्रमोटर बनने से निवेशकों के घाटे की हो जाएगी छुट्टी?",
-          "channel": "Money9",
-          "published_at": "2026-12-28T07:28:23Z",
-          "views": 146771,
-          "age_days": 2,
-          "views_per_day": 73386,
-          "video_id": "5HJqf-LTyRs",
-          "url": "https://www.youtube.com/watch?v=5HJqf-LTyRs"
-        },
-        {
-          "title": "Modi राज में देश कंगाल, Banking System बर्बाद, बिकेगा Yes Bank, Adani हुए मालामाल ? || Ashok Pandey",
-          "channel": "The Credible News",
-          "published_at": "2026-12-28T12:30:00Z",
-          "views": 94708,
-          "age_days": 2,
-          "views_per_day": 47354,
-          "video_id": "xGan1Dz9Mxk",
-          "url": "https://www.youtube.com/watch?v=xGan1Dz9Mxk"
-        },
-        {
-          "title": "Why does Japan want to buy more of Yes Bank? 🇯🇵 #japan #finance #yesbank",
-          "channel": "Finance talks with Aman",
-          "published_at": "2026-12-28T10:52:51Z",
-          "views": 50914,
-          "age_days": 2,
-          "views_per_day": 25457,
-          "video_id": "GlbaO4A56FY",
-          "url": "https://www.youtube.com/watch?v=GlbaO4A56FY"
-        },
-        {
-          "title": "OLA, GROWW, Yes Bank, IFCI, RVNL समेत 50+ ₹200 से सस्ते Stocks में कौन बनेगा Multibagger?Vipul Singh",
-          "channel": "The Bonus",
-          "published_at": "2026-12-19T08:30:10Z",
-          "views": 89785,
-          "age_days": 11,
-          "views_per_day": 8162,
-          "video_id": "9GRrwgL7Rzo",
-          "url": "https://www.youtube.com/watch?v=9GRrwgL7Rzo"
-        },
-        {
-          "title": "Share Market LIVE : BSE, Paradeep, FACT, Adani Green, HEG, YES Bank, MTAR Share में क्या करें?",
-          "channel": "The Bonus",
-          "published_at": "2026-12-18T06:19:49Z",
-          "views": 56648,
-          "age_days": 12,
-          "views_per_day": 4721,
-          "video_id": "5shZrEWbtYI",
-          "url": "https://www.youtube.com/watch?v=5shZrEWbtYI"
-        }
-      ]
-    },
-    {
-      "topic": "digital arrest scam",
-      "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_search_result_count": 310811,
-      "youtube_videos": [
-        {
-          "title": "Digital Arrest Scam #shorts",
-          "channel": "Gautam Uncovers",
-          "published_at": "2026-12-28T10:14:29Z",
-          "views": 826742,
-          "age_days": 2,
-          "views_per_day": 413371,
-          "video_id": "DR2mTdBjZgk",
-          "url": "https://www.youtube.com/watch?v=DR2mTdBjZgk"
-        },
-        {
-          "title": "Raat 2 Baje, Beta Police Ke Paas: Paise Bhejoge? #shorts",
-          "channel": "Pen Labs",
-          "published_at": "2026-12-28T04:45:03Z",
-          "views": 528155,
-          "age_days": 2,
-          "views_per_day": 264078,
-          "video_id": "yeRmAcEUHgs",
-          "url": "https://www.youtube.com/watch?v=yeRmAcEUHgs"
-        },
-        {
-          "title": "Aap Digital Arrest Mein Hain\" 😰 Aap Kya Karte? #shorts",
-          "channel": "Aap Kya Karte",
-          "published_at": "2026-12-29T05:29:38Z",
-          "views": 92421,
-          "age_days": 1,
-          "views_per_day": 92421,
-          "video_id": "D6WBFOxIReM",
-          "url": "https://www.youtube.com/watch?v=D6WBFOxIReM"
-        },
-        {
-          "title": "मुंबई पोलिसांची मोठी कारवाई! ₹130 कोटींचं Digital Arrest रॅकेट उद्ध्वस्त | SIM Box Racket",
-          "channel": "Satte pe Satta",
-          "published_at": "2026-12-24T04:00:08Z",
-          "views": 256611,
-          "age_days": 6,
-          "views_per_day": 42768,
-          "video_id": "_vAjFxHitTs",
-          "url": "https://www.youtube.com/watch?v=_vAjFxHitTs"
-        },
-        {
-          "title": "इस बुज़ुर्ग कपल से हुई एक करोड़ 10 लाख रुपये की ठगी, 5 दिन तक Digital Arrest रखा गया । (BBC Hindi)",
-          "channel": "BBC News Hindi",
-          "published_at": "2026-12-13T13:32:39Z",
-          "views": 98295,
-          "age_days": 16,
-          "views_per_day": 6143,
-          "video_id": "TyRS7ag78tA",
-          "url": "https://www.youtube.com/watch?v=TyRS7ag78tA"
-        }
-      ]
-    },
-    {
-      "topic": "rockstar games gta vi",
-      "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
       "youtube_search_result_count": 1000000,
       "youtube_videos": [
         {
-          "title": "Every Time This Kid Crashes My Car in GTA 6, He Gets a Hot Wheels",
-          "channel": "Scalpo",
-          "published_at": "2026-12-21T06:30:27Z",
-          "views": 12699439,
-          "age_days": 9,
-          "views_per_day": 1411049,
-          "video_id": "UzDzW9UrukE",
-          "url": "https://www.youtube.com/watch?v=UzDzW9UrukE"
+          "title": "“Supernova Tower se chal raha tha ₹50 Lakh ka international scam!",
+          "channel": "Ashutosh Kumar",
+          "published_at": "2026-12-26T16:52:01Z",
+          "views": 5515989,
+          "age_days": 3,
+          "views_per_day": 1838663,
+          "video_id": "lzYF5tNNvpk",
+          "url": "https://www.youtube.com/watch?v=lzYF5tNNvpk"
         },
         {
-          "title": "The Weeknd, Michael McDonald, Justice “My Only Vice” & “Starting From Zero” GTAVI - The Game Awards",
-          "channel": "The Weeknd",
-          "published_at": "2026-12-11T05:32:32Z",
-          "views": 16605713,
-          "age_days": 19,
-          "views_per_day": 873985,
-          "video_id": "casgaAIJcSs",
-          "url": "https://www.youtube.com/watch?v=casgaAIJcSs"
+          "title": "Bina Order Aaya Parcel: Cancel OTP Doge Ya 112 Karoge? #shorts",
+          "channel": "TareekhLab",
+          "published_at": "2026-12-25T05:18:45Z",
+          "views": 8614706,
+          "age_days": 5,
+          "views_per_day": 1722941,
+          "video_id": "wDAWBs7aaKU",
+          "url": "https://www.youtube.com/watch?v=wDAWBs7aaKU"
         },
         {
-          "title": "GTA 6's Most Disturbing Island",
-          "channel": "toaster",
-          "published_at": "2026-12-13T20:49:33Z",
-          "views": 13739494,
-          "age_days": 16,
-          "views_per_day": 858718,
-          "video_id": "YBs987Fjp6E",
-          "url": "https://www.youtube.com/watch?v=YBs987Fjp6E"
+          "title": "Your Daughter Is Crying on the Phone. Would You Pay? 😰",
+          "channel": "Unthought Reality ",
+          "published_at": "2026-12-25T11:30:07Z",
+          "views": 8307944,
+          "age_days": 5,
+          "views_per_day": 1661589,
+          "video_id": "Ke-KJpT9cxo",
+          "url": "https://www.youtube.com/watch?v=Ke-KJpT9cxo"
         },
         {
-          "title": "I Called In SICK For GTA 6 🤒",
-          "channel": "Vice City Dispatch",
-          "published_at": "2026-12-09T16:26:15Z",
-          "views": 14774860,
-          "age_days": 20,
-          "views_per_day": 738743,
-          "video_id": "YWz8uwgGEao",
-          "url": "https://www.youtube.com/watch?v=YWz8uwgGEao"
+          "title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+          "channel": "Dhruv Rathee",
+          "published_at": "2026-12-01T12:29:55Z",
+          "views": 20867163,
+          "age_days": 29,
+          "views_per_day": 719557,
+          "video_id": "4IjQ0kw1rdk",
+          "url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk"
         },
         {
-          "title": "Every BMW My Brother Finds in GTA 6, I Give Him a Real BMW 😱",
-          "channel": "Scalpo",
-          "published_at": "2026-12-06T06:30:24Z",
-          "views": 10945257,
-          "age_days": 24,
-          "views_per_day": 456052,
-          "video_id": "Q9Y6rqdT8rM",
-          "url": "https://www.youtube.com/watch?v=Q9Y6rqdT8rM"
+          "title": "Premanand Maharaj New Controversy (3D) by Professor of How",
+          "channel": "Professor Of How",
+          "published_at": "2026-12-03T05:20:51Z",
+          "views": 9170815,
+          "age_days": 27,
+          "views_per_day": 339660,
+          "video_id": "d2laCPOu540",
+          "url": "https://www.youtube.com/watch?v=d2laCPOu540"
         }
       ]
     },
     {
-      "topic": "स्टॉक",
+      "topic": "ஷாருக் கான்",
       "category": "Unclassified",
-      "google_trend_traffic": "2000+",
-      "google_traffic_number": 2000,
-      "youtube_search_result_count": 1000000,
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 382886,
       "youtube_videos": [
         {
-          "title": "Shalimar Paints Stock: ₹4,054 Cr Deal, Kamath Brothers & Ashish Kacholia | What's Next?",
-          "channel": "Indian Markets Insights (IMI)",
-          "published_at": "2026-12-20T11:42:08Z",
-          "views": 14169395,
+          "title": "ShahRukh Khan Cool Trending Dance performance | Daddy Cool Song #srk #king #shorts #viralvideo",
+          "channel": "Trendy Dance7",
+          "published_at": "2026-12-20T12:35:05Z",
+          "views": 261553230,
           "age_days": 10,
-          "views_per_day": 1416940,
-          "video_id": "Dsl0GCB3wLw",
-          "url": "https://www.youtube.com/watch?v=Dsl0GCB3wLw"
+          "views_per_day": 26155323,
+          "video_id": "8nBt2YVMRr0",
+          "url": "https://www.youtube.com/watch?v=8nBt2YVMRr0"
         },
         {
-          "title": "Index Funds Explained: A Smarter Way to Approach Investing?",
-          "channel": "Fintech Neeraj",
-          "published_at": "2026-12-17T07:05:20Z",
-          "views": 11993869,
-          "age_days": 13,
-          "views_per_day": 922605,
-          "video_id": "NLteVN81sp8",
-          "url": "https://www.youtube.com/watch?v=NLteVN81sp8"
+          "title": "King Ka Music Spotify Pe Chalao",
+          "channel": "Spotify India",
+          "published_at": "2026-12-15T10:30:02Z",
+          "views": 227326129,
+          "age_days": 15,
+          "views_per_day": 15155075,
+          "video_id": "F2ZHK2S8-I0",
+          "url": "https://www.youtube.com/watch?v=F2ZHK2S8-I0"
         },
         {
-          "title": "iPhone Duo’s stock to eachother??",
-          "channel": "CarterPCs",
-          "published_at": "2026-12-05T06:44:52Z",
-          "views": 8701509,
-          "age_days": 25,
-          "views_per_day": 348060,
-          "video_id": "i6XzRdRXSpc",
-          "url": "https://www.youtube.com/watch?v=i6XzRdRXSpc"
+          "title": "KING | Official Hindi Trailer | Shah Rukh Khan | Siddharth Anand #Shorts",
+          "channel": "B K Venky",
+          "published_at": "2026-12-21T17:30:30Z",
+          "views": 88020836,
+          "age_days": 8,
+          "views_per_day": 11002604,
+          "video_id": "RVfB39bCKvo",
+          "url": "https://www.youtube.com/watch?v=RVfB39bCKvo"
         },
         {
-          "title": "Richest logon ka paisa kahan INVESTED hota hai",
-          "channel": "stock sense",
-          "published_at": "2026-12-14T02:30:01Z",
-          "views": 1862054,
+          "title": "Shah Rukh Khan Viral dance performance | Tu Mil Jaaye Song #srk #king #shorts #viralshorts #aliabhat",
+          "channel": "Trendy Dance7",
+          "published_at": "2026-12-19T10:18:09Z",
+          "views": 92294407,
+          "age_days": 11,
+          "views_per_day": 8390401,
+          "video_id": "vReDf-ZvEN8",
+          "url": "https://www.youtube.com/watch?v=vReDf-ZvEN8"
+        },
+        {
+          "title": "KING | Official Hindi Trailer | Shah Rukh Khan | Siddharth Anand #Shorts",
+          "channel": "B K Venky",
+          "published_at": "2026-12-15T14:27:53Z",
+          "views": 89327456,
+          "age_days": 14,
+          "views_per_day": 6380533,
+          "video_id": "xItT8d4b3ds",
+          "url": "https://www.youtube.com/watch?v=xItT8d4b3ds"
+        }
+      ]
+    },
+    {
+      "topic": "robert pattinson",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 1000000,
+      "youtube_videos": [
+        {
+          "title": "Robert Pattinson is coming back as Cedric Diggory 🔥 | Song: ZAZU - Slowed | ib @flashwz",
+          "channel": "Edits",
+          "published_at": "2026-12-29T09:17:57Z",
+          "views": 8111993,
+          "age_days": 1,
+          "views_per_day": 8111993,
+          "video_id": "XelERdVQFl8",
+          "url": "https://www.youtube.com/watch?v=XelERdVQFl8"
+        },
+        {
+          "title": "The Take | Official Teaser | Netflix",
+          "channel": "Netflix",
+          "published_at": "2026-12-01T14:00:00Z",
+          "views": 16754231,
+          "age_days": 29,
+          "views_per_day": 577732,
+          "video_id": "XR0zx5NUu-I",
+          "url": "https://www.youtube.com/watch?v=XR0zx5NUu-I"
+        },
+        {
+          "title": "ROBERT PATTINSON SINGS TWO SONGS IN TWILIGHT?! 😮",
+          "channel": "Please Relate To This",
+          "published_at": "2026-12-15T07:04:40Z",
+          "views": 7851639,
+          "age_days": 15,
+          "views_per_day": 523443,
+          "video_id": "RnooaA3nWQk",
+          "url": "https://www.youtube.com/watch?v=RnooaA3nWQk"
+        },
+        {
+          "title": "Today the best Robert Pattinson lookalike won fifty dollars Tag a Rob lover",
+          "channel": "New York Bucket List",
+          "published_at": "2026-12-06T21:15:31Z",
+          "views": 6268474,
+          "age_days": 23,
+          "views_per_day": 272542,
+          "video_id": "O65qTynn3Eo",
+          "url": "https://www.youtube.com/watch?v=O65qTynn3Eo"
+        },
+        {
+          "title": "robert pattison will return in Avengers: Doomsday #shorts #robertpattinson #jamesbond",
+          "channel": "randomly 2.0",
+          "published_at": "2026-12-12T15:00:20Z",
+          "views": 4535792,
+          "age_days": 17,
+          "views_per_day": 266811,
+          "video_id": "DZF5-tOuHeE",
+          "url": "https://www.youtube.com/watch?v=DZF5-tOuHeE"
+        }
+      ]
+    },
+    {
+      "topic": "salary",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 1000000,
+      "youtube_videos": [
+        {
+          "title": "Zam'lı maaşın erime hızı 💸",
+          "channel": "Hüseyin Akça",
+          "published_at": "2026-12-23T15:45:29Z",
+          "views": 5258240,
+          "age_days": 6,
+          "views_per_day": 876373,
+          "video_id": "ywDIFb77c-o",
+          "url": "https://www.youtube.com/watch?v=ywDIFb77c-o"
+        },
+        {
+          "title": "Avengers: Doomsday Cast Salaries: How Much Were the Actors Paid? 💰",
+          "channel": "Terr | Movies & Series News",
+          "published_at": "2026-12-18T00:30:18Z",
+          "views": 9746127,
+          "age_days": 12,
+          "views_per_day": 812177,
+          "video_id": "gRnrh77z9FI",
+          "url": "https://www.youtube.com/watch?v=gRnrh77z9FI"
+        },
+        {
+          "title": "🤯😱 Top 5 Highest Paid Bigg Boss Tamil Title Winners 🏆 🔥 |  TTF vasan | #biggboss #shorts",
+          "channel": "Star Talks Tamil",
+          "published_at": "2026-12-22T19:11:17Z",
+          "views": 5542408,
+          "age_days": 7,
+          "views_per_day": 791773,
+          "video_id": "-x4iTRlUxNM",
+          "url": "https://www.youtube.com/watch?v=-x4iTRlUxNM"
+        },
+        {
+          "title": "India Ke Judges Ki Salary Aur Power #shorts #facts #judge #3danimation #viral #documentary",
+          "channel": "Factz Verse",
+          "published_at": "2026-12-14T04:51:25Z",
+          "views": 5373819,
           "age_days": 16,
-          "views_per_day": 116378,
-          "video_id": "sWOGgUVp1Sk",
-          "url": "https://www.youtube.com/watch?v=sWOGgUVp1Sk"
+          "views_per_day": 335864,
+          "video_id": "k5ZA3BxcKo4",
+          "url": "https://www.youtube.com/watch?v=k5ZA3BxcKo4"
         },
         {
-          "title": "गायों का ये खेल शेयर बाज़ार तक कैसे पहुँचा?",
-          "channel": "𝙈𝙞𝙣𝙙 𝘽𝙞𝙩𝙚𝙨",
-          "published_at": "2026-12-10T17:18:33Z",
-          "views": 1434350,
-          "age_days": 19,
-          "views_per_day": 75492,
-          "video_id": "izXgVUNTnbM",
-          "url": "https://www.youtube.com/watch?v=izXgVUNTnbM"
+          "title": "Wife & Husband salary ..🤣🤣 #shorts",
+          "channel": "Hum2Humare3",
+          "published_at": "2026-12-08T06:38:14Z",
+          "views": 5914650,
+          "age_days": 22,
+          "views_per_day": 268848,
+          "video_id": "iAGbMjl0tmw",
+          "url": "https://www.youtube.com/watch?v=iAGbMjl0tmw"
+        }
+      ]
+    },
+    {
+      "topic": "பொங்கல்",
+      "category": "Unclassified",
+      "google_trend_traffic": "10000+",
+      "google_traffic_number": 10000,
+      "youtube_search_result_count": 389672,
+      "youtube_videos": [
+        {
+          "title": "1990s Rainy Day In Indian Village 🌧️| Cooking Trational Ghee Pongal & Sambhar, Vada| Ghibli ASMR",
+          "channel": "Miss Those Days  Ghibli Tales ",
+          "published_at": "2026-12-02T12:50:52Z",
+          "views": 13711100,
+          "age_days": 28,
+          "views_per_day": 489682,
+          "video_id": "Mv1kXKd-7sA",
+          "url": "https://www.youtube.com/watch?v=Mv1kXKd-7sA"
+        },
+        {
+          "title": "பொங்கல் பரிசு அறிவிப்பு எப்போது? #shorts",
+          "channel": "PuthiyathalaimuraiTV",
+          "published_at": "2026-12-22T02:11:27Z",
+          "views": 3433377,
+          "age_days": 8,
+          "views_per_day": 429172,
+          "video_id": "hadbhO2BXkE",
+          "url": "https://www.youtube.com/watch?v=hadbhO2BXkE"
+        },
+        {
+          "title": "Madurai Super Mom & Son Serving Breakfast | Panniyaram, Ghee Pongal, Idli & PodiDosa | Street Food",
+          "channel": "Makingbite",
+          "published_at": "2026-12-20T00:30:28Z",
+          "views": 3489215,
+          "age_days": 10,
+          "views_per_day": 348922,
+          "video_id": "iuOdPWfWwYM",
+          "url": "https://www.youtube.com/watch?v=iuOdPWfWwYM"
+        },
+        {
+          "title": "GRT Jewellers | Pon Pongal | Tamil",
+          "channel": "GRT Jewellers",
+          "published_at": "2026-12-19T02:11:02Z",
+          "views": 3300370,
+          "age_days": 11,
+          "views_per_day": 300034,
+          "video_id": "EnvM52TqTrE",
+          "url": "https://www.youtube.com/watch?v=EnvM52TqTrE"
+        },
+        {
+          "title": "Epudi da ! 🤯 Epudi !!🤯🤯  #pongal #challenge #shorts #funny",
+          "channel": "Pongal *",
+          "published_at": "2026-12-12T14:03:57Z",
+          "views": 4138068,
+          "age_days": 18,
+          "views_per_day": 229893,
+          "video_id": "Ox7DEh85n4U",
+          "url": "https://www.youtube.com/watch?v=Ox7DEh85n4U"
         }
       ]
     }
   ],
   "category_candidates": [
     {
-      "topic_direction": "Entertainment",
-      "category": "Entertainment",
-      "observed_average_views_per_day": 558767,
-      "momentum_score": 91.3,
-      "research_basis": "Recent YouTube video observations",
-      "best_example_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
-      "best_example_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY"
-    },
-    {
       "topic_direction": "Animals and Nature",
       "category": "Animals and Nature",
-      "observed_average_views_per_day": 525596,
-      "momentum_score": 90.8,
+      "observed_average_views_per_day": 527423,
+      "momentum_score": 92.2,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
       "best_example_url": "https://www.youtube.com/watch?v=OS1BEosUGhs"
     },
     {
+      "topic_direction": "Entertainment",
+      "category": "Entertainment",
+      "observed_average_views_per_day": 481870,
+      "momentum_score": 91.6,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+      "best_example_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY"
+    },
+    {
       "topic_direction": "Education",
       "category": "Education",
-      "observed_average_views_per_day": 375758,
-      "momentum_score": 88.5,
+      "observed_average_views_per_day": 414490,
+      "momentum_score": 90.6,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
       "best_example_url": "https://www.youtube.com/watch?v=lKkkz6FYcko"
@@ -442,8 +442,8 @@
     {
       "topic_direction": "History and Documentary",
       "category": "History and Documentary",
-      "observed_average_views_per_day": 265977,
-      "momentum_score": 86.1,
+      "observed_average_views_per_day": 261083,
+      "momentum_score": 87.3,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
       "best_example_url": "https://www.youtube.com/watch?v=HWMCbNsEhBk"
@@ -451,8 +451,8 @@
     {
       "topic_direction": "Current Affairs",
       "category": "Current Affairs",
-      "observed_average_views_per_day": 230909,
-      "momentum_score": 85.2,
+      "observed_average_views_per_day": 247615,
+      "momentum_score": 86.9,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
       "best_example_url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk"
@@ -460,8 +460,8 @@
     {
       "topic_direction": "Anime and Movies",
       "category": "Anime and Movies",
-      "observed_average_views_per_day": 152344,
-      "momentum_score": 82.3,
+      "observed_average_views_per_day": 152049,
+      "momentum_score": 83.5,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "King Movie Review",
       "best_example_url": "https://www.youtube.com/watch?v=8WGCvcraJg4"
@@ -469,8 +469,8 @@
     {
       "topic_direction": "Psychology",
       "category": "Psychology",
-      "observed_average_views_per_day": 78501,
-      "momentum_score": 77.7,
+      "observed_average_views_per_day": 78336,
+      "momentum_score": 78.9,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Psychology Tricks That Can Help You",
       "best_example_url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs"
@@ -478,8 +478,8 @@
     {
       "topic_direction": "Business and Money",
       "category": "Business and Money",
-      "observed_average_views_per_day": 41832,
-      "momentum_score": 73.4,
+      "observed_average_views_per_day": 41854,
+      "momentum_score": 74.5,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
       "best_example_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o"
@@ -487,8 +487,8 @@
     {
       "topic_direction": "Mystery and Horror",
       "category": "Mystery and Horror",
-      "observed_average_views_per_day": 30974,
-      "momentum_score": 71.3,
+      "observed_average_views_per_day": 31061,
+      "momentum_score": 72.4,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Colaba Horror Story l Amaan Parkar ",
       "best_example_url": "https://www.youtube.com/watch?v=i9LdzwOWJNY"
@@ -496,8 +496,8 @@
     {
       "topic_direction": "Motivation and Career",
       "category": "Motivation and Career",
-      "observed_average_views_per_day": 10406,
-      "momentum_score": 63.8,
+      "observed_average_views_per_day": 10414,
+      "momentum_score": 64.8,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
       "best_example_url": "https://www.youtube.com/watch?v=FVF4PQoyGX4"
@@ -505,8 +505,8 @@
     {
       "topic_direction": "Science and Space",
       "category": "Science and Space",
-      "observed_average_views_per_day": 9370,
-      "momentum_score": 63.1,
+      "observed_average_views_per_day": 9373,
+      "momentum_score": 64.0,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
       "best_example_url": "https://www.youtube.com/watch?v=BVUoTYVZxhg"
@@ -514,303 +514,303 @@
     {
       "topic_direction": "Technology",
       "category": "Technology",
-      "observed_average_views_per_day": 82,
-      "momentum_score": 30.5,
+      "observed_average_views_per_day": 78,
+      "momentum_score": 30.6,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "OpenAI’s New AI Device Could Replace Your Phone? 😳 #Shorts",
       "best_example_url": "https://www.youtube.com/watch?v=hS34JY86EJg"
     },
     {
-      "topic_direction": "क्रिकेट",
-      "category": "Unclassified",
-      "google_trend_traffic": "2000+",
-      "google_traffic_number": 2000,
-      "youtube_videos": [
-        {
-          "title": "DSP Siraj on Inspection Duty 👀 🔥 #shorts #cricket #indvssl #viratkohli",
-          "channel": "Amazing Cricket 24x7",
-          "published_at": "2026-12-18T15:37:08Z",
-          "views": 9463092,
-          "age_days": 11,
-          "views_per_day": 860281,
-          "video_id": "JdEFc96rjBE",
-          "url": "https://www.youtube.com/watch?v=JdEFc96rjBE"
-        },
-        {
-          "title": "तेज़ बारिश के बाद भी क्रिकेट स्टेडियम का मैदान इतनी जल्दी कैसे सूख जाता है #shorts #shortsfeed",
-          "channel": "FACT RADAR",
-          "published_at": "2026-12-22T13:45:22Z",
-          "views": 5951660,
-          "age_days": 7,
-          "views_per_day": 850237,
-          "video_id": "4nhyDAFD42I",
-          "url": "https://www.youtube.com/watch?v=4nhyDAFD42I"
-        },
-        {
-          "title": "Australia v New Zealand 2026-27 | Second Test | Day Five Highlights",
-          "channel": "cricket.com.au",
-          "published_at": "2026-12-21T09:15:59Z",
-          "views": 7568005,
-          "age_days": 9,
-          "views_per_day": 840889,
-          "video_id": "6-6oZTb6zCI",
-          "url": "https://www.youtube.com/watch?v=6-6oZTb6zCI"
-        },
-        {
-          "title": "Bowler❌ Superman Bumrah 💀 #cricket #viral",
-          "channel": "Prasad Gaming",
-          "published_at": "2026-12-02T14:02:18Z",
-          "views": 10111874,
-          "age_days": 27,
-          "views_per_day": 374514,
-          "video_id": "KE3yghmcne8",
-          "url": "https://www.youtube.com/watch?v=KE3yghmcne8"
-        },
-        {
-          "title": "Virat Kohli vs Lasith Malinga, King Hit 18 Sixes Against Malinga.. 💀🕊 #shorts",
-          "channel": "Prit Edits",
-          "published_at": "2026-12-10T05:00:27Z",
-          "views": 6425172,
-          "age_days": 20,
-          "views_per_day": 321259,
-          "video_id": "bqoxWoxL9WE",
-          "url": "https://www.youtube.com/watch?v=bqoxWoxL9WE"
-        }
-      ],
-      "research_basis": "Google Trends India"
-    },
-    {
-      "topic_direction": "येस बैंक",
+      "topic_direction": "fraud",
       "category": "Unclassified",
       "google_trend_traffic": "500+",
       "google_traffic_number": 500,
       "youtube_videos": [
         {
-          "title": "YES Bank Re-Rating Likely?|SMFG के प्रमोटर बनने से निवेशकों के घाटे की हो जाएगी छुट्टी?",
-          "channel": "Money9",
-          "published_at": "2026-12-28T07:28:23Z",
-          "views": 146771,
-          "age_days": 2,
-          "views_per_day": 73386,
-          "video_id": "5HJqf-LTyRs",
-          "url": "https://www.youtube.com/watch?v=5HJqf-LTyRs"
+          "title": "“Supernova Tower se chal raha tha ₹50 Lakh ka international scam!",
+          "channel": "Ashutosh Kumar",
+          "published_at": "2026-12-26T16:52:01Z",
+          "views": 5515989,
+          "age_days": 3,
+          "views_per_day": 1838663,
+          "video_id": "lzYF5tNNvpk",
+          "url": "https://www.youtube.com/watch?v=lzYF5tNNvpk"
         },
         {
-          "title": "Modi राज में देश कंगाल, Banking System बर्बाद, बिकेगा Yes Bank, Adani हुए मालामाल ? || Ashok Pandey",
-          "channel": "The Credible News",
-          "published_at": "2026-12-28T12:30:00Z",
-          "views": 94708,
-          "age_days": 2,
-          "views_per_day": 47354,
-          "video_id": "xGan1Dz9Mxk",
-          "url": "https://www.youtube.com/watch?v=xGan1Dz9Mxk"
+          "title": "Bina Order Aaya Parcel: Cancel OTP Doge Ya 112 Karoge? #shorts",
+          "channel": "TareekhLab",
+          "published_at": "2026-12-25T05:18:45Z",
+          "views": 8614706,
+          "age_days": 5,
+          "views_per_day": 1722941,
+          "video_id": "wDAWBs7aaKU",
+          "url": "https://www.youtube.com/watch?v=wDAWBs7aaKU"
         },
         {
-          "title": "Why does Japan want to buy more of Yes Bank? 🇯🇵 #japan #finance #yesbank",
-          "channel": "Finance talks with Aman",
-          "published_at": "2026-12-28T10:52:51Z",
-          "views": 50914,
-          "age_days": 2,
-          "views_per_day": 25457,
-          "video_id": "GlbaO4A56FY",
-          "url": "https://www.youtube.com/watch?v=GlbaO4A56FY"
+          "title": "Your Daughter Is Crying on the Phone. Would You Pay? 😰",
+          "channel": "Unthought Reality ",
+          "published_at": "2026-12-25T11:30:07Z",
+          "views": 8307944,
+          "age_days": 5,
+          "views_per_day": 1661589,
+          "video_id": "Ke-KJpT9cxo",
+          "url": "https://www.youtube.com/watch?v=Ke-KJpT9cxo"
         },
         {
-          "title": "OLA, GROWW, Yes Bank, IFCI, RVNL समेत 50+ ₹200 से सस्ते Stocks में कौन बनेगा Multibagger?Vipul Singh",
-          "channel": "The Bonus",
-          "published_at": "2026-12-19T08:30:10Z",
-          "views": 89785,
-          "age_days": 11,
-          "views_per_day": 8162,
-          "video_id": "9GRrwgL7Rzo",
-          "url": "https://www.youtube.com/watch?v=9GRrwgL7Rzo"
+          "title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+          "channel": "Dhruv Rathee",
+          "published_at": "2026-12-01T12:29:55Z",
+          "views": 20867163,
+          "age_days": 29,
+          "views_per_day": 719557,
+          "video_id": "4IjQ0kw1rdk",
+          "url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk"
         },
         {
-          "title": "Share Market LIVE : BSE, Paradeep, FACT, Adani Green, HEG, YES Bank, MTAR Share में क्या करें?",
-          "channel": "The Bonus",
-          "published_at": "2026-12-18T06:19:49Z",
-          "views": 56648,
-          "age_days": 12,
-          "views_per_day": 4721,
-          "video_id": "5shZrEWbtYI",
-          "url": "https://www.youtube.com/watch?v=5shZrEWbtYI"
+          "title": "Premanand Maharaj New Controversy (3D) by Professor of How",
+          "channel": "Professor Of How",
+          "published_at": "2026-12-03T05:20:51Z",
+          "views": 9170815,
+          "age_days": 27,
+          "views_per_day": 339660,
+          "video_id": "d2laCPOu540",
+          "url": "https://www.youtube.com/watch?v=d2laCPOu540"
         }
       ],
       "research_basis": "Google Trends India"
     },
     {
-      "topic_direction": "digital arrest scam",
+      "topic_direction": "ஷாருக் கான்",
       "category": "Unclassified",
       "google_trend_traffic": "200+",
       "google_traffic_number": 200,
       "youtube_videos": [
         {
-          "title": "Digital Arrest Scam #shorts",
-          "channel": "Gautam Uncovers",
-          "published_at": "2026-12-28T10:14:29Z",
-          "views": 826742,
-          "age_days": 2,
-          "views_per_day": 413371,
-          "video_id": "DR2mTdBjZgk",
-          "url": "https://www.youtube.com/watch?v=DR2mTdBjZgk"
-        },
-        {
-          "title": "Raat 2 Baje, Beta Police Ke Paas: Paise Bhejoge? #shorts",
-          "channel": "Pen Labs",
-          "published_at": "2026-12-28T04:45:03Z",
-          "views": 528155,
-          "age_days": 2,
-          "views_per_day": 264078,
-          "video_id": "yeRmAcEUHgs",
-          "url": "https://www.youtube.com/watch?v=yeRmAcEUHgs"
-        },
-        {
-          "title": "Aap Digital Arrest Mein Hain\" 😰 Aap Kya Karte? #shorts",
-          "channel": "Aap Kya Karte",
-          "published_at": "2026-12-29T05:29:38Z",
-          "views": 92421,
-          "age_days": 1,
-          "views_per_day": 92421,
-          "video_id": "D6WBFOxIReM",
-          "url": "https://www.youtube.com/watch?v=D6WBFOxIReM"
-        },
-        {
-          "title": "मुंबई पोलिसांची मोठी कारवाई! ₹130 कोटींचं Digital Arrest रॅकेट उद्ध्वस्त | SIM Box Racket",
-          "channel": "Satte pe Satta",
-          "published_at": "2026-12-24T04:00:08Z",
-          "views": 256611,
-          "age_days": 6,
-          "views_per_day": 42768,
-          "video_id": "_vAjFxHitTs",
-          "url": "https://www.youtube.com/watch?v=_vAjFxHitTs"
-        },
-        {
-          "title": "इस बुज़ुर्ग कपल से हुई एक करोड़ 10 लाख रुपये की ठगी, 5 दिन तक Digital Arrest रखा गया । (BBC Hindi)",
-          "channel": "BBC News Hindi",
-          "published_at": "2026-12-13T13:32:39Z",
-          "views": 98295,
-          "age_days": 16,
-          "views_per_day": 6143,
-          "video_id": "TyRS7ag78tA",
-          "url": "https://www.youtube.com/watch?v=TyRS7ag78tA"
-        }
-      ],
-      "research_basis": "Google Trends India"
-    },
-    {
-      "topic_direction": "rockstar games gta vi",
-      "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_videos": [
-        {
-          "title": "Every Time This Kid Crashes My Car in GTA 6, He Gets a Hot Wheels",
-          "channel": "Scalpo",
-          "published_at": "2026-12-21T06:30:27Z",
-          "views": 12699439,
-          "age_days": 9,
-          "views_per_day": 1411049,
-          "video_id": "UzDzW9UrukE",
-          "url": "https://www.youtube.com/watch?v=UzDzW9UrukE"
-        },
-        {
-          "title": "The Weeknd, Michael McDonald, Justice “My Only Vice” & “Starting From Zero” GTAVI - The Game Awards",
-          "channel": "The Weeknd",
-          "published_at": "2026-12-11T05:32:32Z",
-          "views": 16605713,
-          "age_days": 19,
-          "views_per_day": 873985,
-          "video_id": "casgaAIJcSs",
-          "url": "https://www.youtube.com/watch?v=casgaAIJcSs"
-        },
-        {
-          "title": "GTA 6's Most Disturbing Island",
-          "channel": "toaster",
-          "published_at": "2026-12-13T20:49:33Z",
-          "views": 13739494,
-          "age_days": 16,
-          "views_per_day": 858718,
-          "video_id": "YBs987Fjp6E",
-          "url": "https://www.youtube.com/watch?v=YBs987Fjp6E"
-        },
-        {
-          "title": "I Called In SICK For GTA 6 🤒",
-          "channel": "Vice City Dispatch",
-          "published_at": "2026-12-09T16:26:15Z",
-          "views": 14774860,
-          "age_days": 20,
-          "views_per_day": 738743,
-          "video_id": "YWz8uwgGEao",
-          "url": "https://www.youtube.com/watch?v=YWz8uwgGEao"
-        },
-        {
-          "title": "Every BMW My Brother Finds in GTA 6, I Give Him a Real BMW 😱",
-          "channel": "Scalpo",
-          "published_at": "2026-12-06T06:30:24Z",
-          "views": 10945257,
-          "age_days": 24,
-          "views_per_day": 456052,
-          "video_id": "Q9Y6rqdT8rM",
-          "url": "https://www.youtube.com/watch?v=Q9Y6rqdT8rM"
-        }
-      ],
-      "research_basis": "Google Trends India"
-    },
-    {
-      "topic_direction": "स्टॉक",
-      "category": "Unclassified",
-      "google_trend_traffic": "2000+",
-      "google_traffic_number": 2000,
-      "youtube_videos": [
-        {
-          "title": "Shalimar Paints Stock: ₹4,054 Cr Deal, Kamath Brothers & Ashish Kacholia | What's Next?",
-          "channel": "Indian Markets Insights (IMI)",
-          "published_at": "2026-12-20T11:42:08Z",
-          "views": 14169395,
+          "title": "ShahRukh Khan Cool Trending Dance performance | Daddy Cool Song #srk #king #shorts #viralvideo",
+          "channel": "Trendy Dance7",
+          "published_at": "2026-12-20T12:35:05Z",
+          "views": 261553230,
           "age_days": 10,
-          "views_per_day": 1416940,
-          "video_id": "Dsl0GCB3wLw",
-          "url": "https://www.youtube.com/watch?v=Dsl0GCB3wLw"
+          "views_per_day": 26155323,
+          "video_id": "8nBt2YVMRr0",
+          "url": "https://www.youtube.com/watch?v=8nBt2YVMRr0"
         },
         {
-          "title": "Index Funds Explained: A Smarter Way to Approach Investing?",
-          "channel": "Fintech Neeraj",
-          "published_at": "2026-12-17T07:05:20Z",
-          "views": 11993869,
-          "age_days": 13,
-          "views_per_day": 922605,
-          "video_id": "NLteVN81sp8",
-          "url": "https://www.youtube.com/watch?v=NLteVN81sp8"
+          "title": "King Ka Music Spotify Pe Chalao",
+          "channel": "Spotify India",
+          "published_at": "2026-12-15T10:30:02Z",
+          "views": 227326129,
+          "age_days": 15,
+          "views_per_day": 15155075,
+          "video_id": "F2ZHK2S8-I0",
+          "url": "https://www.youtube.com/watch?v=F2ZHK2S8-I0"
         },
         {
-          "title": "iPhone Duo’s stock to eachother??",
-          "channel": "CarterPCs",
-          "published_at": "2026-12-05T06:44:52Z",
-          "views": 8701509,
-          "age_days": 25,
-          "views_per_day": 348060,
-          "video_id": "i6XzRdRXSpc",
-          "url": "https://www.youtube.com/watch?v=i6XzRdRXSpc"
+          "title": "KING | Official Hindi Trailer | Shah Rukh Khan | Siddharth Anand #Shorts",
+          "channel": "B K Venky",
+          "published_at": "2026-12-21T17:30:30Z",
+          "views": 88020836,
+          "age_days": 8,
+          "views_per_day": 11002604,
+          "video_id": "RVfB39bCKvo",
+          "url": "https://www.youtube.com/watch?v=RVfB39bCKvo"
         },
         {
-          "title": "Richest logon ka paisa kahan INVESTED hota hai",
-          "channel": "stock sense",
-          "published_at": "2026-12-14T02:30:01Z",
-          "views": 1862054,
+          "title": "Shah Rukh Khan Viral dance performance | Tu Mil Jaaye Song #srk #king #shorts #viralshorts #aliabhat",
+          "channel": "Trendy Dance7",
+          "published_at": "2026-12-19T10:18:09Z",
+          "views": 92294407,
+          "age_days": 11,
+          "views_per_day": 8390401,
+          "video_id": "vReDf-ZvEN8",
+          "url": "https://www.youtube.com/watch?v=vReDf-ZvEN8"
+        },
+        {
+          "title": "KING | Official Hindi Trailer | Shah Rukh Khan | Siddharth Anand #Shorts",
+          "channel": "B K Venky",
+          "published_at": "2026-12-15T14:27:53Z",
+          "views": 89327456,
+          "age_days": 14,
+          "views_per_day": 6380533,
+          "video_id": "xItT8d4b3ds",
+          "url": "https://www.youtube.com/watch?v=xItT8d4b3ds"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "robert pattinson",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_videos": [
+        {
+          "title": "Robert Pattinson is coming back as Cedric Diggory 🔥 | Song: ZAZU - Slowed | ib @flashwz",
+          "channel": "Edits",
+          "published_at": "2026-12-29T09:17:57Z",
+          "views": 8111993,
+          "age_days": 1,
+          "views_per_day": 8111993,
+          "video_id": "XelERdVQFl8",
+          "url": "https://www.youtube.com/watch?v=XelERdVQFl8"
+        },
+        {
+          "title": "The Take | Official Teaser | Netflix",
+          "channel": "Netflix",
+          "published_at": "2026-12-01T14:00:00Z",
+          "views": 16754231,
+          "age_days": 29,
+          "views_per_day": 577732,
+          "video_id": "XR0zx5NUu-I",
+          "url": "https://www.youtube.com/watch?v=XR0zx5NUu-I"
+        },
+        {
+          "title": "ROBERT PATTINSON SINGS TWO SONGS IN TWILIGHT?! 😮",
+          "channel": "Please Relate To This",
+          "published_at": "2026-12-15T07:04:40Z",
+          "views": 7851639,
+          "age_days": 15,
+          "views_per_day": 523443,
+          "video_id": "RnooaA3nWQk",
+          "url": "https://www.youtube.com/watch?v=RnooaA3nWQk"
+        },
+        {
+          "title": "Today the best Robert Pattinson lookalike won fifty dollars Tag a Rob lover",
+          "channel": "New York Bucket List",
+          "published_at": "2026-12-06T21:15:31Z",
+          "views": 6268474,
+          "age_days": 23,
+          "views_per_day": 272542,
+          "video_id": "O65qTynn3Eo",
+          "url": "https://www.youtube.com/watch?v=O65qTynn3Eo"
+        },
+        {
+          "title": "robert pattison will return in Avengers: Doomsday #shorts #robertpattinson #jamesbond",
+          "channel": "randomly 2.0",
+          "published_at": "2026-12-12T15:00:20Z",
+          "views": 4535792,
+          "age_days": 17,
+          "views_per_day": 266811,
+          "video_id": "DZF5-tOuHeE",
+          "url": "https://www.youtube.com/watch?v=DZF5-tOuHeE"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "salary",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_videos": [
+        {
+          "title": "Zam'lı maaşın erime hızı 💸",
+          "channel": "Hüseyin Akça",
+          "published_at": "2026-12-23T15:45:29Z",
+          "views": 5258240,
+          "age_days": 6,
+          "views_per_day": 876373,
+          "video_id": "ywDIFb77c-o",
+          "url": "https://www.youtube.com/watch?v=ywDIFb77c-o"
+        },
+        {
+          "title": "Avengers: Doomsday Cast Salaries: How Much Were the Actors Paid? 💰",
+          "channel": "Terr | Movies & Series News",
+          "published_at": "2026-12-18T00:30:18Z",
+          "views": 9746127,
+          "age_days": 12,
+          "views_per_day": 812177,
+          "video_id": "gRnrh77z9FI",
+          "url": "https://www.youtube.com/watch?v=gRnrh77z9FI"
+        },
+        {
+          "title": "🤯😱 Top 5 Highest Paid Bigg Boss Tamil Title Winners 🏆 🔥 |  TTF vasan | #biggboss #shorts",
+          "channel": "Star Talks Tamil",
+          "published_at": "2026-12-22T19:11:17Z",
+          "views": 5542408,
+          "age_days": 7,
+          "views_per_day": 791773,
+          "video_id": "-x4iTRlUxNM",
+          "url": "https://www.youtube.com/watch?v=-x4iTRlUxNM"
+        },
+        {
+          "title": "India Ke Judges Ki Salary Aur Power #shorts #facts #judge #3danimation #viral #documentary",
+          "channel": "Factz Verse",
+          "published_at": "2026-12-14T04:51:25Z",
+          "views": 5373819,
           "age_days": 16,
-          "views_per_day": 116378,
-          "video_id": "sWOGgUVp1Sk",
-          "url": "https://www.youtube.com/watch?v=sWOGgUVp1Sk"
+          "views_per_day": 335864,
+          "video_id": "k5ZA3BxcKo4",
+          "url": "https://www.youtube.com/watch?v=k5ZA3BxcKo4"
         },
         {
-          "title": "गायों का ये खेल शेयर बाज़ार तक कैसे पहुँचा?",
-          "channel": "𝙈𝙞𝙣𝙙 𝘽𝙞𝙩𝙚𝙨",
-          "published_at": "2026-12-10T17:18:33Z",
-          "views": 1434350,
-          "age_days": 19,
-          "views_per_day": 75492,
-          "video_id": "izXgVUNTnbM",
-          "url": "https://www.youtube.com/watch?v=izXgVUNTnbM"
+          "title": "Wife & Husband salary ..🤣🤣 #shorts",
+          "channel": "Hum2Humare3",
+          "published_at": "2026-12-08T06:38:14Z",
+          "views": 5914650,
+          "age_days": 22,
+          "views_per_day": 268848,
+          "video_id": "iAGbMjl0tmw",
+          "url": "https://www.youtube.com/watch?v=iAGbMjl0tmw"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "பொங்கல்",
+      "category": "Unclassified",
+      "google_trend_traffic": "10000+",
+      "google_traffic_number": 10000,
+      "youtube_videos": [
+        {
+          "title": "1990s Rainy Day In Indian Village 🌧️| Cooking Trational Ghee Pongal & Sambhar, Vada| Ghibli ASMR",
+          "channel": "Miss Those Days  Ghibli Tales ",
+          "published_at": "2026-12-02T12:50:52Z",
+          "views": 13711100,
+          "age_days": 28,
+          "views_per_day": 489682,
+          "video_id": "Mv1kXKd-7sA",
+          "url": "https://www.youtube.com/watch?v=Mv1kXKd-7sA"
+        },
+        {
+          "title": "பொங்கல் பரிசு அறிவிப்பு எப்போது? #shorts",
+          "channel": "PuthiyathalaimuraiTV",
+          "published_at": "2026-12-22T02:11:27Z",
+          "views": 3433377,
+          "age_days": 8,
+          "views_per_day": 429172,
+          "video_id": "hadbhO2BXkE",
+          "url": "https://www.youtube.com/watch?v=hadbhO2BXkE"
+        },
+        {
+          "title": "Madurai Super Mom & Son Serving Breakfast | Panniyaram, Ghee Pongal, Idli & PodiDosa | Street Food",
+          "channel": "Makingbite",
+          "published_at": "2026-12-20T00:30:28Z",
+          "views": 3489215,
+          "age_days": 10,
+          "views_per_day": 348922,
+          "video_id": "iuOdPWfWwYM",
+          "url": "https://www.youtube.com/watch?v=iuOdPWfWwYM"
+        },
+        {
+          "title": "GRT Jewellers | Pon Pongal | Tamil",
+          "channel": "GRT Jewellers",
+          "published_at": "2026-12-19T02:11:02Z",
+          "views": 3300370,
+          "age_days": 11,
+          "views_per_day": 300034,
+          "video_id": "EnvM52TqTrE",
+          "url": "https://www.youtube.com/watch?v=EnvM52TqTrE"
+        },
+        {
+          "title": "Epudi da ! 🤯 Epudi !!🤯🤯  #pongal #challenge #shorts #funny",
+          "channel": "Pongal *",
+          "published_at": "2026-12-12T14:03:57Z",
+          "views": 4138068,
+          "age_days": 18,
+          "views_per_day": 229893,
+          "video_id": "Ox7DEh85n4U",
+          "url": "https://www.youtube.com/watch?v=Ox7DEh85n4U"
         }
       ],
       "research_basis": "Google Trends India"

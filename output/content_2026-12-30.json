@@ -1,262 +1,262 @@
 {
   "date": "2026-12-30",
-  "recommended_niche": "Animals, Education, and Entertainment",
-  "reason": "Leveraging high momentum observed in Animals and Nature, Education/Science, and Entertainment categories from the trend research, focusing on unique angles like animal survival instincts, hidden science behind daily life, and suspenseful storytelling.",
+  "recommended_niche": "Cybercrime Explainers & Modern Scams",
+  "reason": "Google Trends and YouTube daily view velocity indicate massive viewer urgency and search momentum around courier delivery fraud and cyber extortion calls in India, showing view rates exceeding 1.8M views per day. Pairing this urgent awareness topic with high-performing educational health breakdowns and animal survival stories provides a diversified high-retention content slate.",
   "videos": [
     {
       "type": "short",
-      "topic": "Animal Survival Instincts against Predators",
-      "category": "Animals and Nature",
-      "title": "माँ ख़रगोश ने ऐसे बचाए अपने बच्चे! 🐰🦊",
-      "hook": "लोमड़ी से अपने बच्चों को बचाने के लिए इस माँ ख़रगोश ने जो किया, वह देखकर आपके होश उड़ जाएंगे!",
-      "script": "लोमड़ी जैसे खतरनाक शिकारी जब ख़रगोश के बिल पर हमला करते हैं, तो आम तौर पर बच्चों का बचना नामुमकिन होता है। लेकिन एक माँ ख़रगोश ने हार नहीं मानी। उसने चालाकी से लोमड़ी का ध्यान भटकाने के लिए खुद को खतरे में डाला और उसे बिल से दूर भगा ले गई। जैसे ही लोमड़ी पास आई, माँ ने एक ज़ोरदार छलांग लगाई और गढ्ढे में छिप गई। प्रकृति का यह अद्भुत नजारा वाकई रोंगटे खड़े कर देता है!",
-      "visual_style": "3D cinematic scenes",
-      "character_design": "Detailed furry mother rabbit and a sleek red fox with realistic textures.",
-      "environment_design": "A lush green forest floor with dense bushes and a hidden underground burrow.",
+      "topic": "Wild rabbit maternal nest defense against red fox",
+      "category": "Animal and nature stories",
+      "title": "Maa Khargosh Lomdi Se Bachhe Kaise Bachati Hai?",
+      "hook": "Ek chhota sa khargosh ek shikaari lomdi par hamla kyu karega?",
+      "script": "Ek chhota sa khargosh ek shikaari lomdi par hamla kyu karega? Jungle mein wild rabbit apne underground burrow yaani bil ko mitti aur sookhi ghaas se poori tarah seal kar deti hai taaki lomdi ko bachhon ki boo na aaye. Lekin agar red fox bil ke bilkul kareeb pahunch jaye, toh maa khargosh bhaagne ke bajaye seedhe shikaari ke aage koodti hai. Woh lomdi ka dhyan bhatkaane ke liye khud ko aasan shikaar dikhati hai aur tez daud lagakar lomdi ko apne ghosle se door le jaati hai. Apne bachhon ki hifazat ke liye ye nanha jeev apni jaan dao par laga deta hai.",
+      "visual_style": "3D realistic nature animation",
+      "character_design": "Female European wild rabbit with mottled brown fur and alert ears; red fox with reddish-orange coat, bushy tail, and predatory amber eyes.",
+      "environment_design": "Temperate woodland floor with dense green ferns, fallen oak leaves, mossy tree trunks, and concealed underground soil burrow.",
       "scene_plan": [
         {
-          "narration": "लोमड़ी जैसे खतरनाक शिकारी जब ख़रगोश के बिल पर हमला करते हैं, तो आम तौर पर",
-          "visual": "A sleek red fox slowly creeping towards a hidden rabbit burrow in the grass.",
-          "action": "The fox sniffs the ground, ears twitching sharply in alert mode.",
-          "camera": "Low angle close-up tracking shot moving towards the fox's face.",
-          "on_screen_text": "खतरनाक हमला!",
-          "sound_effect": "Suspense riser and rustling leaves",
-          "mood": "Tense and dangerous"
+          "narration": "Ek chhota sa khargosh ek shikaari lomdi par hamla kyu karega? Jungle mein wild rabbit apne underground burrow yaani bil ko",
+          "visual": "European wild rabbit standing upright on hind legs on mossy forest soil facing a stalking red fox.",
+          "action": "Rabbit thumps hind foot firmly on the soil while fox freezes mid-step.",
+          "camera": "Low-angle eye-level shot focused on rabbit with fox in soft focus background.",
+          "on_screen_text": "Rabbit vs Fox",
+          "sound_effect": "Ground thump vibration with tense forest wind",
+          "mood": "Suspenseful"
         },
         {
-          "narration": "बच्चों का बचना नामुमकिन होता है। लेकिन एक माँ ख़रगोश ने हार नहीं मानी। उसने चालाकी",
-          "visual": "A mother rabbit suddenly pops out of a side bush, thumping her back legs loudly.",
-          "action": "The rabbit jumps sideways to catch the fox's attention deliberately.",
-          "camera": "Quick pan shot following the rabbit's sudden movement.",
-          "on_screen_text": "मास्टरप्लान!",
-          "sound_effect": "Comic pop and whoosh",
-          "mood": "Surprising and bold"
+          "narration": "mitti aur sookhi ghaas se poori tarah seal kar deti hai taaki lomdi ko bachhon ki boo na aaye. Lekin agar",
+          "visual": "Underground burrow cross-section showing three newborn rabbit kits nestled inside dry moss, with tunnel entrance tightly packed with dry leaves and soil.",
+          "action": "Mother rabbit packs topsoil and dry pine needles with forepaws over burrow entrance.",
+          "camera": "Split-view cross-section moving from underground nest to surface opening.",
+          "on_screen_text": "Secret Underground Burrow",
+          "sound_effect": "Soil scraping and paw patting sound",
+          "mood": "Protective"
         },
         {
-          "narration": "से लोमड़ी का ध्यान भटकाने के लिए खुद को खतरे में डाला और उसे बिल",
-          "visual": "The mother rabbit sprints across an open patch, with the fox chasing closely behind.",
-          "action": "The rabbit zig-zags rapidly to confuse the pursuing predator.",
-          "camera": "Dynamic side-tracking shot matching their high running speed.",
-          "on_screen_text": "जान की बाजी!",
-          "sound_effect": "Fast pounding footsteps",
-          "mood": "High-octane action"
+          "narration": "red fox bil ke bilkul kareeb pahunch jaye, toh maa khargosh bhaagne ke bajaye seedhe shikaari ke aage koodti hai.",
+          "visual": "Red fox sniffing damp soil two inches from concealed burrow entrance as mother rabbit leaps directly across the fox snout.",
+          "action": "Mother rabbit lunges in front of the fox and lands deliberately in plain view.",
+          "camera": "Close-up tracking shot tracking the sudden leaping motion.",
+          "on_screen_text": "Distraction Tactic",
+          "sound_effect": "Sharp whoosh and sudden fox snort",
+          "mood": "High tension"
         },
         {
-          "narration": "से दूर भगा ले गई। जैसे ही लोमड़ी पास आई, माँ ने एक ज़ोरदार छलांग लगाई",
-          "visual": "The rabbit leaps over a narrow stream while the fox slips on the muddy bank.",
-          "action": "The fox loses balance and falls short, missing its target completely.",
-          "camera": "Slow-motion shot emphasizing the dramatic leap.",
-          "on_screen_text": "बाल-बाल बचे!",
-          "sound_effect": "Heavy impact and splash",
-          "mood": "Triumphant relief"
+          "narration": "Woh lomdi ka dhyan bhatkaane ke liye khud ko aasan shikaar dikhati hai aur tez daud lagakar lomdi ko apne ghosle",
+          "visual": "Mother rabbit zig-zag sprinting through dense bracken fern, with red fox pursuing directly behind away from the hidden nest.",
+          "action": "Rabbit weaves between tree roots while fox turns and chases her.",
+          "camera": "Wide dynamic tracking tracking shot parallel to the sprint.",
+          "on_screen_text": "Luring The Predator Away",
+          "sound_effect": "Rapid footfalls on dry leaves and panting breath",
+          "mood": "Urgent"
         },
         {
-          "narration": "और गढ्ढे में छिप गई। प्रकृति का यह अद्भुत नजारा वाकई रोंगटे खड़े कर देता है!",
-          "visual": "The mother rabbit safely returning to her underground babies in the warm burrow.",
-          "action": "The baby rabbits nudge happily against their mother.",
-          "camera": "Warm lighting close-up shot inside the cozy burrow.",
-          "on_screen_text": "अद्भुत माँ!",
-          "sound_effect": "Soft ambient chimes",
-          "mood": "Heartwarming conclusion"
+          "narration": "se door le jaati hai. Apne bachhon ki hifazat ke liye ye nanha jeev apni jaan dao par laga deta hai.",
+          "visual": "Mother rabbit sitting safe behind dense thorn bushes looking back at the empty trail as fox searches in wrong direction.",
+          "action": "Rabbit pauses breathing steadily while kits remain undisturbed in buried nest.",
+          "camera": "Medium close-up tilting down toward safe underground chamber.",
+          "on_screen_text": "Mother Instinct Wins",
+          "sound_effect": "Gentle nature ambience and soft chirping",
+          "mood": "Relieved and victorious"
         }
       ],
-      "description": "देखिए कैसे एक माँ ख़रगोश ने अपनी सूझबूझ और बहादुरी से लोमड़ी के चंगुल से अपने बच्चों की जान बचाई। प्रकृति के ऐसे ही अनोखे रहस्यों के लिए सब्सक्राइब करें!",
+      "description": "Janiye kaise ek maa khargosh shikaari lomdi se apne bachhon ki jaan bachane ke liye khud ki jaan khatre mein daalti hai. Wild rabbit defensive behavior explained in Hindi.",
       "hashtags": [
-        "shorts",
-        "animals",
         "wildlife",
+        "animalfacts",
         "nature",
-        "rabbit",
-        "facts"
+        "shorts",
+        "rabbit"
       ],
-      "thumbnail_concept": "A close-up of a fierce mother rabbit facing off against a sharp-eyed red fox with bold Hindi text 'जान बचाई!'.",
-      "claims_to_verify": []
+      "thumbnail_concept": "Split composition showing red fox predatory face on left and brave wild rabbit guarding hidden burrow entrance on right.",
+      "claims_to_verify": [
+        "Wild European rabbits conceal nursery burrows (stops) with earth and vegetation when leaving kits."
+      ]
     },
     {
       "type": "short",
-      "topic": "Why Cricket Stadiums Dry Up So Fast",
+      "topic": "Why non-drinkers get Fatty Liver (NAFLD)",
       "category": "Education",
-      "title": "तेज़ बारिश के बाद भी क्रिकेट मैदान इतनी जल्दी क्यों सूख जाते हैं? 🏏",
-      "hook": "महीनों की बारिश के बाद भी क्रिकेट मैच सिर्फ 30 मिनट में कैसे शुरू हो जाता है? जानिए इसके पीछे का विज्ञान!",
-      "script": "मैच के दौरान अचानक भारी बारिश होने पर भी मैदान इतनी जल्दी कैसे सूख जाता है? जादू नहीं, यह बेहतरीन इंजीनियरिंग है! मॉडर्न स्टेडियम्स में सब-एयर सिस्टम लगा होता है, जो स्पंज की तरह पानी को तेजी से नीचे खींच लेता है। इसके अलावा, मैदान की मिट्टी में खास रेतीली परत होती है और पूरा ग्राउंड इस तरह ढलान पर बना होता है कि पानी किनारों की तरफ बह जाए। अगली बार मैच देखें, तो इस कमाल के विज्ञान को जरूर याद रखें!",
-      "visual_style": "2D motion graphics",
-      "character_design": "Clean vector icons of cricket stadiums, rain clouds, and drainage pipes.",
-      "environment_design": "Bright blue and green animated infographics showing cross-sections of a cricket pitch.",
+      "title": "Bina Sharab Piye Fatty Liver Kaise Hota Hai?",
+      "hook": "Agar aapne zindagi mein kabhi sharab ko haath nahi lagaya, fir bhi fatty liver kaise ho sakta hai?",
+      "script": "Agar aapne zindagi mein kabhi sharab ko haath nahi lagaya, fir bhi fatty liver kaise ho sakta hai? Ise medical science mein Non-Alcoholic Fatty Liver Disease yaani NAFLD kehte hain. Asli mujrim sharab nahi, balki refined sugar, high-fructose corn syrup aur processed carbohydrates hain. Jab aap meethi cold drinks, packed juices ya bakery products khate hain, toh liver is extra fructose ko seedhe triglycerides yaani fat mein convert karta hai. Dhire-dhire liver cells ke andar fat deposit hone lagta hai, jisse liver swelling aur inflammation paida hoti hai. Soda aur excessive maida chhodkar fiber badhana hi iska sabse bada bachaav hai.",
+      "visual_style": "2D infographic animation",
+      "character_design": "Clean 2D anatomical human body silhouette with clearly defined red-brown liver organ and lipid molecules.",
+      "environment_design": "Minimalist medical laboratory aesthetic with clean slate grey background, teal gridlines, and bold amber warning labels.",
       "scene_plan": [
         {
-          "narration": "मैच के दौरान अचानक भारी बारिश होने पर भी मैदान इतनी जल्दी कैसे सूख जाता है? जादू",
-          "visual": "An animated cricket stadium under heavy dark rain clouds with water puddles on the pitch.",
-          "action": "Raindrops rapidly falling onto the green turf while groundsmen run with covers.",
-          "camera": "High-angle drone-style animated opening shot.",
-          "on_screen_text": "बरसात का खेल?",
-          "sound_effect": "Heavy rain ambience and thunder",
-          "mood": "Curious and suspenseful"
+          "narration": "Agar aapne zindagi mein kabhi sharab ko haath nahi lagaya, fir bhi fatty liver kaise ho sakta hai? Ise medical",
+          "visual": "Human liver anatomical model shown half healthy dark red-brown and half pale yellow with visible lipid droplets.",
+          "action": "A red prohibition slash symbol flashes over a glass of alcohol, while the liver pulses with a yellow caution outline.",
+          "camera": "Frontal medium close-up focused on liver organ.",
+          "on_screen_text": "Alcohol = 0, Fatty Liver = ?",
+          "sound_effect": "Subtle medical monitor ping and warning hum",
+          "mood": "Intriguing"
         },
         {
-          "narration": "नहीं, यह बेहतरीन इंजीनियरिंग है! मॉडर्न स्टेडियम्स में सब-एयर सिस्टम लगा होता है, जो स्पंज की",
-          "visual": "A cross-section cutaway animation showing underground pipes beneath the grass layer.",
-          "action": "Pipes activating with vacuum suction pulling water downwards.",
-          "camera": "Smooth zoom-in into the underground soil layers.",
-          "on_screen_text": "सब-एयर वैक्यूम सिस्टम",
-          "sound_effect": "Whoosh and suction hum",
-          "mood": "Informative and high-tech"
+          "narration": "science mein Non-Alcoholic Fatty Liver Disease yaani NAFLD kehte hain. Asli mujrim sharab nahi, balki refined sugar, high-fructose corn syrup",
+          "visual": "Medical report clipboard graphic displaying bold typography NAFLD beside an illustrated microscopic hepatic cell structure.",
+          "action": "Clipboard slides into screen center as text underlines smoothly.",
+          "camera": "Slight zoom-in on diagnostic medical board.",
+          "on_screen_text": "NAFLD Explained",
+          "sound_effect": "Paper snap whoosh",
+          "mood": "Informative"
         },
         {
-          "narration": "तरह पानी को तेजी से नीचे खींच लेता है। इसके अलावा, मैदान की मिट्टी में खास रेतीली",
-          "visual": "Water droplets being actively sucked through porous sand and gravel layers into pipes.",
-          "action": "Puddles on the surface disappearing in seconds as water drains down.",
-          "camera": "Side split-screen showing surface drying alongside underground suction.",
-          "on_screen_text": "पलक झपकते सूखा",
-          "sound_effect": "Liquid gushing sound effect",
-          "mood": "Amazed"
+          "narration": "aur processed carbohydrates hain. Jab aap meethi cold drinks, packed juices ya bakery products khate hain, toh liver is extra fructose",
+          "visual": "Sugar cubes, sweetened carbonated soda bottle, commercial fruit beverage carton, and white bakery pastry on white table.",
+          "action": "Items highlight with red glow outlines as chemical label Fructose pops above them.",
+          "camera": "Pan shot across the four refined food items.",
+          "on_screen_text": "Hidden Sugar & Refined Carbs",
+          "sound_effect": "Warning beep and rapid digital pop",
+          "mood": "Serious"
         },
         {
-          "narration": "परत होती है और पूरा ग्राउंड इस तरह ढलान पर बना होता है कि पानी किनारों",
-          "visual": "An animated diagram highlighting the slight slope from the pitch center to the boundaries.",
-          "action": "Arrows showing water flowing smoothly towards perimeter drainage trenches.",
-          "camera": "Rotating 3D perspective shot of the stadium terrain.",
-          "on_screen_text": "स्मार्ट स्लोप डिज़ाइन",
-          "sound_effect": "Transition chime",
-          "mood": "Clever discovery"
+          "narration": "ko seedhe triglycerides yaani fat mein convert karta hai. Dhire-dhire liver cells ke andar fat deposit hone lagta hai, jisse",
+          "visual": "Liver cell interior diagram showing hexagonal fructose molecules transforming into golden yellow fat droplets via de novo lipogenesis graphic.",
+          "action": "Sugar particles enter portal vein graphic and transform into yellow globule clusters.",
+          "camera": "Microscopic zoom into hepatocyte cell interior.",
+          "on_screen_text": "Fructose to Fat Conversion",
+          "sound_effect": "Liquid bubbling conversion sound",
+          "mood": "Analytical"
         },
         {
-          "narration": "की तरफ बह जाए। अगली बार मैच देखें, तो इस कमाल के विज्ञान को जरूर याद रखें!",
-          "visual": "A cheerful cricket match underway under bright sunny stadium lights.",
-          "action": "Batsman hitting a boundary while fans cheer in the stands.",
-          "camera": "Dynamic celebratory wide shot.",
-          "on_screen_text": "साइंस बिहाइंड स्पोर्ट्स",
-          "sound_effect": "Crowd cheering and bat hit sound",
-          "mood": "Exciting conclusion"
+          "narration": "liver swelling aur inflammation paida hoti hai. Soda aur excessive maida chhodkar fiber badhana hi iska sabse bada bachaav hai.",
+          "visual": "Split graphic: Left shows inflamed liver turning back to healthy pink, while right displays fresh green vegetables, chia seeds, and plain water glass.",
+          "action": "Healthy dietary items replace soda bottles while liver inflammation markers diminish.",
+          "camera": "Wide screen transition sliding from left warning to right solution.",
+          "on_screen_text": "Reduce Sugar + Add Fiber",
+          "sound_effect": "Positive clean chime and chime transition",
+          "mood": "Empowering"
         }
       ],
-      "description": "क्या आप जानते हैं कि भारी बारिश के बाद भी क्रिकेट स्टेडियम का मैदान कुछ ही मिनटों में खेलने लायक कैसे बन जाता है? जानिए इसका राज इस शॉर्ट में!",
+      "description": "Kyu bina alcohol piye bhi log fatty liver ke shikaar ho rahe hain? Janiye NAFLD ke peeche ka scientific reason aur bachne ke practical tareeqe Hindi mein.",
       "hashtags": [
-        "shorts",
-        "cricket",
+        "healthfacts",
+        "fattyliver",
         "science",
-        "facts",
-        "engineering",
-        "stadium"
+        "nutrition",
+        "shorts"
       ],
-      "thumbnail_concept": "Split thumbnail showing heavy rain on one side and a dry cricket pitch on the other with text 'मैदान इतनी जल्दी सूखा कैसे?'.",
+      "thumbnail_concept": "Bold split visual showing crossed-out liquor bottle next to sugar-loaded soda and an illustrated swollen liver with text 'No Alcohol Still Fatty Liver?'",
       "claims_to_verify": [
-        "Sub-air drainage systems can drain a full ground within minutes in modern stadiums."
+        "Excess dietary fructose is metabolized predominantly by hepatocytes into triglycerides via de novo lipogenesis."
       ]
     },
     {
       "type": "long",
-      "topic": "The Psychology and History of Financial Fraud and Scams in India",
-      "category": "Business and Money",
-      "title": "डिजिटल अरेस्ट और बड़े घोटालों का काला सच: कैसे फंसते हैं लोग?",
-      "hook": "अगर आपको आज रात एक अनजान कॉल आए जिसमें कहा जाए कि आप 'डिजिटल अरेस्ट' हो चुके हैं, तो क्या आप पहचान पाएंगे कि यह एक खतरनाक स्कैम है?",
-      "script": "कल्पना कीजिए कि आप अपने कमरे में चैन से बैठे हैं। अचानक आपके फोन पर एक वीडियो कॉल आती है। स्क्रीन पर पुलिस की वर्दी पहने कुछ लोग दिखाई देते हैं जो बेहद गंभीर आवाज में कहते हैं—'आप डिजिटल अरेस्ट की स्थिति में हैं। आपके नाम पर एक पार्सल आया है जिसमें ड्रग्स और अवैध पासपोर्ट मिले हैं।' आपके पैरों तले जमीन खिसक जाती है। यह कोई फिल्मी सीन नहीं है, बल्कि आज के भारत में सबसे तेजी से फैल रहा डिजिटल अरेस्ट स्कैम है। पिछले कुछ महीनों में ऐसे हजारों मामले सामने आए हैं जहां आम नागरिकों, डॉक्टरों और बुजुर्गों को घंटों तक ऑनलाइन बंधक बनाकर करोड़ों रुपये ऐंठे गए हैं। लेकिन सवाल यह है कि आखिर पढ़े-लिखे लोग भी इन शातिर ठगों के जाल में कैसे फंस जाते हैं? आज की इस वीडियो में हम इसी मानसिक खेल और फ्रॉड की पूरी सच्चाई को डिकोड करेंगे।\n\nआइए शुरुआत करते हैं इसके मनोविज्ञान से। स्कैमर्स कभी भी सीधे पैसे नहीं मांगते। वे शुरुआत करते हैं डर और अथॉरिटी के खौफ से। ह्यूमन साइकोलॉजी यह कहती है कि जब भी किसी इंसान को अचानक किसी कानूनी कार्रवाई या जेल जाने का भारी खतरा दिखाया जाता है, तो उसका तार्किक दिमाग यानी प्रीफ्रंटल कॉर्टेक्स काम करना बंद कर देता है। उस वक्त इंसान का फाइट या फ्लाइट रिस्पांस एक्टिव हो जाता है। स्कैमर्स इसी घबराहट का फायदा उठाते हैं। वे आपको किसी से बात करने नहीं देते, कमरे का दरवाजा बंद करने को कहते हैं और लगातार वीडियो कॉल पर नजर रखते हैं। इसे आधुनिक समय का मनोवैज्ञानिक टॉर्चर कहा जा सकता है।\n\nलेकिन यह सिंड्रोम सिर्फ डिजिटल अरेस्ट तक सीमित नहीं है। अगर हम भारतीय वित्तीय इतिहास को देखें, तो हर दशक में ठगी का एक नया रूप सामने आया है। नब्बे के दशक में हर्षद मेहता का घोटाला हो, या फिर हाल के वर्षों में फर्जी स्टॉक ट्रेडिंग ऐप्स और पोंजी स्कीम्स का जाल, हर बार फॉर्मूला एक ही होता है—लालच या डर। फर्क सिर्फ इतना है कि पहले धोखेबाज कागजों और फर्जी कंपनियों का सहारा लेते थे, और आज वे आर्टिफिशियल इंटेलिजेंस, डीपफेक तकनीक और फर्जी पुलिस यूनिफॉर्म का इस्तेमाल करते हैं। ठगों ने अब एआई वॉयस क्लोनिंग तकनीक अपना ली है। यानी वे आपके किसी करीबी की आवाज की नकल करके आपको यह यकीन दिला सकते हैं कि आपका बेटा या बेटी मुसीबत में है और तुरंत पैसे ट्रांसफर करने की जरूरत है।\n\nअब सवाल यह उठता है कि इस डिजिटल चक्रव्यूह से खुद को कैसे बचाएं? सबसे पहला और सबसे महत्वपूर्ण नियम है: भारतीय कानून या पुलिस कभी भी व्हाट्सएप या स्काइप कॉल पर किसी को डिजिटल अरेस्ट नहीं करती। अगर कोई अधिकारी ऐसा दावा करे, तो तुरंत समझ जाइए कि वह एक फ्रॉड है। दूसरा नियम है पॉज और वेरीफाई। जब भी कोई कॉल आपको घबराए या दबाव बनाए, तो तुरंत फोन काट दें। अपने परिवार के किसी समझदार सदस्य या स्थानीय पुलिस से संपर्क करें। तीसरा, कभी भी अपनी निजी जानकारी, आधार नंबर या बैंक विवरण किसी अनजान वीडियो कॉल पर साझा न करें।\n\nनिष्कर्ष के तौर पर, तकनीक ने हमारी जिंदगी को जितना आसान बनाया है, उसने साइबर अपराधियों के लिए रास्ते उतने ही चौड़े कर दिए हैं। जागरूकता ही इस आधुनिक दौर का सबसे मजबूत कवच है। अगर आप खुद सुरक्षित रहेंगे, तो अपने परिवार और बुजुर्गों को भी बचा पाएंगे। उम्मीद है आपको यह जानकारी उपयोगी लगी होगी। अगर यह वीडियो पसंद आया हो, तो लाइक करें, चैनल को सब्सक्राइब करें और इस जरूरी संदेश को हर भारतीय तक शेयर करें। मिलते हैं अगले वीडियो में एक नए और महत्वपूर्ण विषय के साथ।",
-      "visual_style": "Documentary visual style",
-      "character_design": "A professional digital narrator avatar dressed in business casual attire with realistic lighting and friendly expressions.",
-      "environment_design": "A modern minimalist studio set with dark blue tones, subtle glowing charts, and holographic cybersecurity graphics in the background.",
+      "topic": "Modus Operandi of Fake Courier and Digital Arrest Cyber Extortion in India",
+      "category": "Crime and investigation explainers",
+      "title": "Bina Order Aaya Parcel Scam: Digital Arrest Ka Asli Khel Kaise Chalta Hai?",
+      "hook": "Aapke darwaze par ek parcel delivery aati hai jo aapne kabhi order hi nahi ki, aur agle hi minute phone par ek police officer aapko narcotics case mein digital arrest karne ki dhamki deta hai. Kya sach mein koi aapko video call par arrest kar sakta hai?",
+      "script": "Kal subah agar aapke darwaze ki ghanti baje aur delivery boy ek sealed courier box thama kar kahe ki iska payment baaki hai ya aapko ise cancel karna hoga, toh shant rahiye. Kyunki agle paanch minute mein aapke sath jo hone wala hai, woh India ke sabse organised cyber syndicates ka standard extortion script hai. Yeh scam kisi anpadh chor ka kaam nahi hai. Iske peeche multi-crore international gangs kaam kar rahe hain jo human psychology, dar aur Indian legal system ke confusion ka faayda uthate hain. Aaj hum is scam ke har ek stage ko expose karenge taaki aap aur aapka parivaar hamesha surakshit rahe.\n\nStage number ek: Bait yaani chaara. Shuruat hoti hai ek fake SMS, automated IVR phone call, ya seedhe physical delivery se. Aapko message milta hai ki FedEx ya Customs ne aapke naam par Taiwan ya Cambodia bheja gaya ek parcel intercept kiya hai. Jab aap ghabra kar call back karte hain ya delivered box ko reject karne ke liye unke fake customer support par dial karte hain, toh samne se operator behad professional tone mein baat karta hai. Woh aapka poora naam, Aadhaar number ke aakhri char digits aur purana address confirm karta hai. Yeh personal data unhone dark web ya purane data breaches se khareeda hota hai. Jaise hi aapko lagta hai ki samne wala sach bol raha hai, trap band ho jata hai.\n\nStage number do: The Legal Terror. Customer care executive achanak aawaz serious karke kehta hai ki parcel ke andar chaar fake passports, paanch credit cards aur 140 gram MDMA ya narcotics baramad hui hai. Iske baad call ko supposedly Mumbai Crime Branch ya CBI officer ko transfer kar diya jata hai. Yeh fake police officer Skype, WhatsApp ya Telegram par video call shuru karta hai. Screen par aapko ek official dikhne wala police station setup nazar aata hai, jahan peeche state police ka logo, Indian flag aur wireless walkie-talkie ki aawazein chal rahi hoti hain. Uniform pehna fraudster strict aawaz mein kehta hai ki aap money laundering aur national security act ke shaq ke daayre mein hain.\n\nStage number teen: The Digital Arrest Illusion. Yahan fraudster ek aisa shabd use karta hai jiska Indian law mein koi astitva hi nahi hai: Digital Arrest. Woh victim ko aadesh deta hai ki woh room ka darwaza band kare, kisi family member se baat na kare aur 24 ghante camera ke samne live rahe. Victim ko fake Supreme Court arrest warrant, CBI summons aur RBI ke forged letters WhatsApp par bheje jaate hain. In letters par official seal aur fake judge ke signature hote hain. Shikaar itna saham jata hai ki woh rational sochna band kar deta hai.\n\nStage number char: Fund Verification Extortion. Jab dar apne peak par hota hai, tab entry hoti hai solution ki. Fraudster kehta hai ki agar aap nirdosh hain, toh aapko apna sara bank balance ek secure government verification account mein transfer karna hoga. Woh wada karte hain ki RBI aur Financial Intelligence Unit aapke funds ko do ghante verify karegi aur clean chit milte hi poora paisa wapas aa jayega. Darr ke maare log apni zindagi bhar ki savings, fixed deposits todkar unke bataye hue fake current accounts mein RTGS kar dete hain. Aur jaise hi paisa transfer hota hai, calls disconnect ho jaati hain aur paisa mule accounts ke zariye instant cryptocurrency mein convert ho jata hai.\n\nAb aate hain sabse zaroori sawal par: Agar aapke sath aisa call aaye toh kya karein? Pehli baat, Bharat ke Kanoon ya Code of Criminal Procedure mein Digital Arrest jaisa koi kanoon nahi hai. Koi bhi police agency, CBI ya Enforcement Directorate video call par kisi ko arrest nahi karti aur na hi verification ke naam par bank transfer maangti hai. Agar koi courier cancellation ke liye OTP maange ya parcel mein illegal drugs ka dawa kare, toh call turant kaat dijiye. Kabhi bhi anjaan link par click na karein. Aur sabse pehle National Cyber Crime Helpline number 1930 par call karein ya cybercrime.gov.in par complaint darj karein. Apne dar ko in thagon ka hathiyaar mat banne dijiye.",
+      "visual_style": "Cinematic documentary with 2D motion graphics overlays",
+      "character_design": "Middle-aged Indian professional victim wearing casual shirt; cyber scammer dressed in counterfeit Indian police sub-inspector khaki uniform with visible fake insignia badges.",
+      "environment_design": "Modern Indian residential living room with home sofa and smartphone; contrasting dark underground cyber operation room with illuminated monitors displaying routing scripts.",
       "scene_plan": [
         {
-          "narration": "कल्पना कीजिए कि आप अपने कमरे में चैन से बैठे हैं। अचानक आपके फोन पर एक वीडियो कॉल आती है। स्क्रीन पर पुलिस की वर्दी पहने कुछ लोग दिखाई देते हैं जो बेहद गंभीर आवाज में कहते हैं—'आप डिजिटल अरेस्ट की स्थिति में हैं। आपके नाम पर एक पार्सल आया है जिसमें ड्रग्स और अवैध पासपोर्ट मिले हैं।' आपके",
-          "visual": "A person sitting calmly on a sofa holding a smartphone that suddenly lights up with an incoming video call.",
-          "action": "The phone screen displays flashing police insignia and a warning badge.",
-          "camera": "Medium shot slowly pushing in towards the smartphone screen.",
-          "on_screen_text": "डिजिटल अरेस्ट का खतरा",
-          "sound_effect": "Suspenseful drone and harsh phone ring",
-          "mood": "Eerie and suspenseful"
+          "narration": "Kal subah agar aapke darwaze ki ghanti baje aur delivery boy ek sealed courier box thama kar kahe ki iska payment baaki hai ya aapko ise cancel karna hoga, toh shant rahiye. Kyunki agle paanch minute mein aapke sath jo hone wala hai, woh India ke sabse organised cyber syndicates ka standard extortion script hai. Yeh scam kisi anpadh chor ka kaam nahi hai. Iske peeche multi-crore international",
+          "visual": "Cardboard parcel box held by delivery courier at an apartment front doorway with bold red warning graphic stamp overlaying the package.",
+          "action": "Resident opens wooden doorway to take mysterious package while camera pushes closer toward suspicious barcode sticker.",
+          "camera": "Eye-level cinematic tracking shot moving from resident face to the courier label.",
+          "on_screen_text": "The Unordered Parcel Trap",
+          "sound_effect": "Doorbell ring followed by ambient hallway murmur and low sub-bass hum",
+          "mood": "Suspenseful"
         },
         {
-          "narration": "पैरों तले जमीन खिसक जाती है। यह कोई फिल्मी सीन नहीं है, बल्कि आज के भारत में सबसे तेजी से फैल रहा डिजिटल अरेस्ट स्कैम है। पिछले कुछ महीनों में ऐसे हजारों मामले सामने आए हैं जहां आम नागरिकों, डॉक्टरों और बुजुर्गों को घंटों तक ऑनलाइन बंधक बनाकर करोड़ों रुपये ऐंठे गए हैं। लेकिन सवाल यह है कि आखिर",
-          "visual": "A simulated video call window showing a stern person in a fake high-ranking police uniform sitting in front of national emblems.",
-          "action": "The fake officer points a finger angrily towards the camera lens.",
-          "camera": "Over-the-shoulder shot looking at the panicked victim's phone screen.",
-          "on_screen_text": "आप गिरफ्तार हैं!",
-          "sound_effect": "Low bass drop and tense heartbeat",
-          "mood": "Alarming and terrifying"
+          "narration": "gangs kaam kar rahe hain jo human psychology, dar aur Indian legal system ke confusion ka faayda uthate hain. Aaj hum is scam ke har ek stage ko expose karenge taaki aap aur aapka parivaar hamesha surakshit rahe. Stage number ek: Bait yaani chaara. Shuruat hoti hai ek fake SMS, automated IVR phone call, ya seedhe physical delivery se. Aapko message milta hai ki FedEx ya Customs ne",
+          "visual": "Cardboard parcel box held by delivery courier at an apartment front doorway with bold red warning graphic stamp overlaying the package.",
+          "action": "Resident opens wooden doorway to take mysterious package while camera pushes closer toward suspicious barcode sticker.",
+          "camera": "Eye-level cinematic tracking shot moving from resident face to the courier label.",
+          "on_screen_text": "The Unordered Parcel Trap",
+          "sound_effect": "Doorbell ring followed by ambient hallway murmur and low sub-bass hum",
+          "mood": "Suspenseful"
         },
         {
-          "narration": "पढ़े-लिखे लोग भी इन शातिर ठगों के जाल में कैसे फंस जाते हैं? आज की इस वीडियो में हम इसी मानसिक खेल और फ्रॉड की पूरी सच्चाई को डिकोड करेंगे। आइए शुरुआत करते हैं इसके मनोविज्ञान से। स्कैमर्स कभी भी सीधे पैसे नहीं मांगते। वे शुरुआत करते हैं डर और अथॉरिटी के खौफ से। ह्यूमन साइकोलॉजी यह कहती है कि",
-          "visual": "A montage of news headlines and cyber cell warning reports flashing on screen with data charts.",
-          "action": "Bold headline text pops up highlighting thousands of victims losing crores of rupees.",
-          "camera": "Fast-paced documentary montage cuts.",
-          "on_screen_text": "करोड़ों की ठगी",
-          "sound_effect": "Whoosh transition",
-          "mood": "Serious and eye-opening"
+          "narration": "aapke naam par Taiwan ya Cambodia bheja gaya ek parcel intercept kiya hai. Jab aap ghabra kar call back karte hain ya delivered box ko reject karne ke liye unke fake customer support par dial karte hain, toh samne se operator behad professional tone mein baat karta hai. Woh aapka poora naam, Aadhaar number ke aakhri char digits aur purana address confirm karta hai. Yeh personal data unhone",
+          "visual": "Smartphone screen showing incoming automated phone call interface with fake courier logistics logo and spoofed helpline digits.",
+          "action": "Victim thumb taps speakerphone icon while dark web data terminal graphic shows personal ID records matching the user.",
+          "camera": "Top-down macro shot of illuminated smartphone screen rotating 15 degrees.",
+          "on_screen_text": "Stage 1: The Personal Data Bait",
+          "sound_effect": "Phone ringtone, call connect chime, and background call center murmur",
+          "mood": "Tense"
         },
         {
-          "narration": "जब भी किसी इंसान को अचानक किसी कानूनी कार्रवाई या जेल जाने का भारी खतरा दिखाया जाता है, तो उसका तार्किक दिमाग यानी प्रीफ्रंटल कॉर्टेक्स काम करना बंद कर देता है। उस वक्त इंसान का फाइट या फ्लाइट रिस्पांस एक्टिव हो जाता है। स्कैमर्स इसी घबराहट का फायदा उठाते हैं। वे आपको किसी से बात करने नहीं देते, कमरे",
-          "visual": "The host narrator standing in a modern studio environment pointing towards a large transparent screen.",
-          "action": "The host gestures towards psychological brain diagrams appearing on the screen.",
-          "camera": "Medium wide studio shot with professional depth of field.",
-          "on_screen_text": "मानसिक खेल",
-          "sound_effect": "Soft intellectual hum",
-          "mood": "Analytical and inquisitive"
+          "narration": "dark web ya purane data breaches se khareeda hota hai. Jaise hi aapko lagta hai ki samne wala sach bol raha hai, trap band ho jata hai. Stage number do: The Legal Terror. Customer care executive achanak aawaz serious karke kehta hai ki parcel ke andar chaar fake passports, paanch credit cards aur 140 gram MDMA ya narcotics baramad hui hai. Iske baad call ko supposedly Mumbai Crime",
+          "visual": "Laptop monitor showing Skype video call interface with man in counterfeit khaki police uniform seated before painted police emblem backdrop.",
+          "action": "Imposter police officer points index finger toward camera lens while walkie-talkie prop sits on desk.",
+          "camera": "Medium frontal shot looking directly at glowing video call monitor.",
+          "on_screen_text": "Stage 2: Counterfeit Police Video Call",
+          "sound_effect": "Static walkie-talkie radio chirp and harsh desk bang",
+          "mood": "Intimidating"
         },
         {
-          "narration": "का दरवाजा बंद करने को कहते हैं और लगातार वीडियो कॉल पर नजर रखते हैं। इसे आधुनिक समय का मनोवैज्ञानिक टॉर्चर कहा जा सकता है। लेकिन यह सिंड्रोम सिर्फ डिजिटल अरेस्ट तक सीमित नहीं है। अगर हम भारतीय वित्तीय इतिहास को देखें, तो हर दशक में ठगी का एक नया रूप सामने आया है। नब्बे के दशक में हर्षद",
-          "visual": "An animated infographic showing how fear disables logical thinking in the human brain.",
-          "action": "Brain regions lighting up in red under panic stimulus while rational areas shut down.",
-          "camera": "Close-up macro animation of brain neurology.",
-          "on_screen_text": "डर और पैनिक",
-          "sound_effect": "Tension riser",
-          "mood": "Psychological tension"
+          "narration": "Branch ya CBI officer ko transfer kar diya jata hai. Yeh fake police officer Skype, WhatsApp ya Telegram par video call shuru karta hai. Screen par aapko ek official dikhne wala police station setup nazar aata hai, jahan peeche state police ka logo, Indian flag aur wireless walkie-talkie ki aawazein chal rahi hoti hain. Uniform pehna fraudster strict aawaz mein kehta hai ki aap money laundering aur national",
+          "visual": "Laptop monitor showing Skype video call interface with man in counterfeit khaki police uniform seated before painted police emblem backdrop.",
+          "action": "Imposter police officer points index finger toward camera lens while walkie-talkie prop sits on desk.",
+          "camera": "Medium frontal shot looking directly at glowing video call monitor.",
+          "on_screen_text": "Stage 2: Counterfeit Police Video Call",
+          "sound_effect": "Static walkie-talkie radio chirp and harsh desk bang",
+          "mood": "Intimidating"
         },
         {
-          "narration": "मेहता का घोटाला हो, या फिर हाल के वर्षों में फर्जी स्टॉक ट्रेडिंग ऐप्स और पोंजी स्कीम्स का जाल, हर बार फॉर्मूला एक ही होता है—लालच या डर। फर्क सिर्फ इतना है कि पहले धोखेबाज कागजों और फर्जी कंपनियों का सहारा लेते थे, और आज वे आर्टिफिशियल इंटेलिजेंस, डीपफेक तकनीक और फर्जी पुलिस यूनिफॉर्म का इस्तेमाल करते हैं। ठगों",
-          "visual": "A historical timeline graphic scrolling from the 1990s Harshad Mehta era to modern AI deepfake scams.",
-          "action": "Vintage newspaper cutouts transforming into sleek modern smartphone warning alerts.",
-          "camera": "Horizontal tracking shot across the historical financial timeline.",
-          "on_screen_text": "घोटालों का इतिहास",
-          "sound_effect": "Clock ticking effect",
-          "mood": "Reflective and historical"
+          "narration": "security act ke shaq ke daayre mein hain. Stage number teen: The Digital Arrest Illusion. Yahan fraudster ek aisa shabd use karta hai jiska Indian law mein koi astitva hi nahi hai: Digital Arrest. Woh victim ko aadesh deta hai ki woh room ka darwaza band kare, kisi family member se baat na kare aur 24 ghante camera ke samne live rahe. Victim ko fake Supreme Court arrest warrant,",
+          "visual": "Forged legal document graphic with fabricated national emblem, fake judicial stamp, and red bold text reading Arrest Warrant on WhatsApp chat screen.",
+          "action": "Document expands across screen as red digital surveillance grid lines frame the terrified victim face in dark bedroom.",
+          "camera": "Slow cinematic dolly zoom on victim clutching smartphone in isolation.",
+          "on_screen_text": "Stage 3: The Myth of 'Digital Arrest'",
+          "sound_effect": "Ominous drone riser and digital message notification ping",
+          "mood": "Claustrophobic"
         },
         {
-          "narration": "ने अब एआई वॉयस क्लोनिंग तकनीक अपना ली है। यानी वे आपके किसी करीबी की आवाज की नकल करके आपको यह यकीन दिला सकते हैं कि आपका बेटा या बेटी मुसीबत में है और तुरंत पैसे ट्रांसफर करने की जरूरत है। अब सवाल यह उठता है कि इस डिजिटल चक्रव्यूह से खुद को कैसे बचाएं? सबसे पहला और सबसे",
-          "visual": "An audio wave graphic splitting and replicating on screen, transforming into a familiar voice profile.",
-          "action": "A sound wave matching a person's speech pattern to show deepfake audio generation.",
-          "camera": "Macro zoom into digital audio frequencies.",
-          "on_screen_text": "AI वॉयस क्लोनिंग",
-          "sound_effect": "Digital glitch and distortion",
-          "mood": "Futuristic and unsettling"
+          "narration": "CBI summons aur RBI ke forged letters WhatsApp par bheje jaate hain. In letters par official seal aur fake judge ke signature hote hain. Shikaar itna saham jata hai ki woh rational sochna band kar deta hai. Stage number char: Fund Verification Extortion. Jab dar apne peak par hota hai, tab entry hoti hai solution ki. Fraudster kehta hai ki agar aap nirdosh hain, toh aapko apna sara",
+          "visual": "Mobile net banking payment interface executing large RTGS money transfer, transitioning into graphic map showing funds splitting across multiple mule bank accounts.",
+          "action": "Screen button 'Transfer Confirmed' lights up green, followed immediately by network nodes routing funds into offshore cryptocurrency icons.",
+          "camera": "Dynamic infographic flow motion moving from phone screen to nationwide mule account network map.",
+          "on_screen_text": "Stage 4: Siphoning Life Savings",
+          "sound_effect": "Bank transaction beep followed by sudden dead call disconnect tone",
+          "mood": "Shocking"
         },
         {
-          "narration": "महत्वपूर्ण नियम है: भारतीय कानून या पुलिस कभी भी व्हाट्सएप या स्काइप कॉल पर किसी को डिजिटल अरेस्ट नहीं करती। अगर कोई अधिकारी ऐसा दावा करे, तो तुरंत समझ जाइए कि वह एक फ्रॉड है। दूसरा नियम है पॉज और वेरीफाई। जब भी कोई कॉल आपको घबराए या दबाव बनाए, तो तुरंत फोन काट दें। अपने परिवार के किसी समझदार",
-          "visual": "Big bold warning checkmarks appearing on screen with practical defensive guidelines.",
-          "action": "Checklist items highlighting official police protocols versus scam tactics.",
-          "camera": "Clean frontal presenter shot with clear graphic overlays.",
-          "on_screen_text": "सुरक्षा के 3 नियम",
-          "sound_effect": "Positive success chime",
-          "mood": "Reassuring and educational"
+          "narration": "bank balance ek secure government verification account mein transfer karna hoga. Woh wada karte hain ki RBI aur Financial Intelligence Unit aapke funds ko do ghante verify karegi aur clean chit milte hi poora paisa wapas aa jayega. Darr ke maare log apni zindagi bhar ki savings, fixed deposits todkar unke bataye hue fake current accounts mein RTGS kar dete hain. Aur jaise hi paisa transfer hota hai,",
+          "visual": "Mobile net banking payment interface executing large RTGS money transfer, transitioning into graphic map showing funds splitting across multiple mule bank accounts.",
+          "action": "Screen button 'Transfer Confirmed' lights up green, followed immediately by network nodes routing funds into offshore cryptocurrency icons.",
+          "camera": "Dynamic infographic flow motion moving from phone screen to nationwide mule account network map.",
+          "on_screen_text": "Stage 4: Siphoning Life Savings",
+          "sound_effect": "Bank transaction beep followed by sudden dead call disconnect tone",
+          "mood": "Shocking"
         },
         {
-          "narration": "सदस्य या स्थानीय पुलिस से संपर्क करें। तीसरा, कभी भी अपनी निजी जानकारी, आधार नंबर या बैंक विवरण किसी अनजान वीडियो कॉल पर साझा न करें। निष्कर्ष के तौर पर, तकनीक ने हमारी जिंदगी को जितना आसान बनाया है, उसने साइबर अपराधियों के लिए रास्ते उतने ही चौड़े कर दिए हैं। जागरूकता ही इस आधुनिक दौर का सबसे मजबूत",
-          "visual": "A smartphone screen showing a call being disconnected with a red hang-up button pressed firmly.",
-          "action": "The scam alert disappears, replaced by a secure home safety shield icon.",
-          "camera": "Close-up on smartphone interface.",
-          "on_screen_text": "पॉज़ और वेरीफाई",
-          "sound_effect": "Click and safe confirmation tone",
+          "narration": "calls disconnect ho jaati hain aur paisa mule accounts ke zariye instant cryptocurrency mein convert ho jata hai. Ab aate hain sabse zaroori sawal par: Agar aapke sath aisa call aaye toh kya karein? Pehli baat, Bharat ke Kanoon ya Code of Criminal Procedure mein Digital Arrest jaisa koi kanoon nahi hai. Koi bhi police agency, CBI ya Enforcement Directorate video call par kisi ko arrest nahi karti",
+          "visual": "Code of Criminal Procedure law book graphic opening beside prominent red crossed-out sign over text 'Digital Arrest'.",
+          "action": "Official legal badge stamp confirms 'No Legal Validity' over digital arrest text.",
+          "camera": "Clean centered educational graphic presentation.",
+          "on_screen_text": "Fact: Digital Arrest Does Not Exist In Law",
+          "sound_effect": "Clean authoritative gavel strike sound",
+          "mood": "Authoritative"
+        },
+        {
+          "narration": "aur na hi verification ke naam par bank transfer maangti hai. Agar koi courier cancellation ke liye OTP maange ya parcel mein illegal drugs ka dawa kare, toh call turant kaat dijiye. Kabhi bhi anjaan link par click na karein. Aur sabse pehle National Cyber Crime Helpline number 1930 par call karein ya cybercrime.gov.in par complaint darj karein. Apne dar ko in thagon ka hathiyaar mat banne dijiye.",
+          "visual": "Smartphone dial pad with finger typing 1930 beside the official Indian Cyber Crime portal website interface www.cybercrime.gov.in.",
+          "action": "Call connects to cyber helpline 1930 as secure shield icon locks into position.",
+          "camera": "Medium close-up tilting up to secure cyber safety checklist.",
+          "on_screen_text": "Dial 1930 | cybercrime.gov.in",
+          "sound_effect": "Phone dial clicks and reassuring positive chime",
           "mood": "Empowering"
-        },
-        {
-          "narration": "कवच है। अगर आप खुद सुरक्षित रहेंगे, तो अपने परिवार और बुजुर्गों को भी बचा पाएंगे। उम्मीद है आपको यह जानकारी उपयोगी लगी होगी। अगर यह वीडियो पसंद आया हो, तो लाइक करें, चैनल को सब्सक्राइब करें और इस जरूरी संदेश को हर भारतीय तक शेयर करें। मिलते हैं अगले वीडियो में एक नए और महत्वपूर्ण विषय के साथ।",
-          "visual": "The host smiling confidently in the studio with the channel branding and subscribe button displayed.",
-          "action": "The host gives a thumbs up while call-to-action graphics pulse smoothly.",
-          "camera": "Wide cinematic studio shot with warm professional lighting.",
-          "on_screen_text": "सुरक्षित रहें, जागरूक रहें",
-          "sound_effect": "Inspiring uplifting outro music",
-          "mood": "Positive and inspiring"
         }
       ],
-      "description": "डिजिटल अरेस्ट और ऑनलाइन स्कैम्स का यह जाल भारत में तेजी से फैल रहा है। जानिए कैसे ठग एआई और डर का इस्तेमाल करके लोगों को फंसा रहे हैं और खुद को कैसे सुरक्षित रखें। पूरा वीडियो देखें!",
+      "description": "Bharat mein chal rahe fake courier aur digital arrest scams ki poori reality janiye. Is video mein samjhiye kaise cyber criminals fake police ban kar extortion karte hain aur 1930 helpline ka use karke khud ko kaise bachayein.",
       "hashtags": [
-        "digitalarrest",
         "cybercrime",
-        "scams",
-        "finance",
-        "awareness",
-        "documentary"
+        "digitalarrest",
+        "scamalert",
+        "india",
+        "consumerawareness"
       ],
-      "thumbnail_concept": "A shocked person looking at a smartphone displaying a fake police badge and handcuffs with bold Hindi text 'डिजिटल अरेस्ट: असली सच!'.",
+      "thumbnail_concept": "High contrast thumbnail with fake police officer on laptop screen demanding money, an Indian citizen holding head in disbelief, and bold text 'Digital Arrest Ka Sach - Dial 1930'.",
       "claims_to_verify": [
-        "Indian law enforcement agencies do not conduct arrests via WhatsApp or Skype video calls."
+        "Under the Indian Code of Criminal Procedure / Bharatiya Nagarik Suraksha Sanhita, there is no legal concept called 'Digital Arrest'.",
+        "National Cyber Crime Helpline number in India is 1930."
       ]
     }
   ]
