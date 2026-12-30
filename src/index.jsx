@@ -19,6 +19,7 @@ import {
 
 const FPS = 30;
 const TRANSITION_FRAMES = 12;
+const MIN_SCENE_FRAMES = 30;
 
 const CLAMP = {
   extrapolateLeft: "clamp",
@@ -49,7 +50,7 @@ const DEFAULT_PROPS = {
 };
 
 // ==================================================
-// THEMES
+// THEME
 // ==================================================
 
 function getTheme(video = {}) {
@@ -57,7 +58,10 @@ function getTheme(video = {}) {
     video.category,
     video.topic,
     video.visual_style,
-  ].join(" ").toLowerCase();
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 
   if (/horror|ghost|mystery|thriller/.test(value)) {
     return {
@@ -83,14 +87,6 @@ function getTheme(video = {}) {
     };
   }
 
-  if (/anime|cartoon|2d|3d/.test(value)) {
-    return {
-      background: "#160f20",
-      secondary: "#38244b",
-      filter: "saturate(1.20) contrast(1.08)",
-    };
-  }
-
   if (/nature|travel|wildlife/.test(value)) {
     return {
       background: "#07140e",
@@ -107,13 +103,90 @@ function getTheme(video = {}) {
 }
 
 // ==================================================
+// VISUAL STYLE TREATMENT
+// Note: CSS treatment enhances footage.
+// It does not generate actual 2D/3D animation.
+// ==================================================
+
+function getVisualFilter(style, theme) {
+  const value = String(style || "cinematic").toLowerCase();
+
+  if (/anime/.test(value)) {
+    return "saturate(1.38) contrast(1.13) brightness(1.03)";
+  }
+
+  if (/cartoon|2d/.test(value)) {
+    return "saturate(1.42) contrast(1.24)";
+  }
+
+  if (/3d/.test(value)) {
+    return "saturate(1.20) contrast(1.16) brightness(1.02)";
+  }
+
+  if (/realistic|photoreal/.test(value)) {
+    return "saturate(1.04) contrast(1.08)";
+  }
+
+  if (/documentary/.test(value)) {
+    return "saturate(0.94) contrast(1.10)";
+  }
+
+  return theme.filter;
+}
+
+// ==================================================
+// SAFE MEDIA PATH
+// ==================================================
+
+function getSafeMediaPath(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    return null;
+  }
+
+  const path = value.trim().replace(/\\/g, "/");
+
+  if (
+    path.startsWith("/") ||
+    /^[a-zA-Z]:/.test(path) ||
+    path.split("/").some((part) => part === "..") ||
+    path.includes("\0")
+  ) {
+    return null;
+  }
+
+  return path;
+}
+
+function getMediaSource(scene) {
+  const videoPath = getSafeMediaPath(scene?.video_clip);
+
+  if (videoPath) {
+    return {
+      type: "video",
+      src: staticFile(videoPath),
+    };
+  }
+
+  const imagePath = getSafeMediaPath(scene?.image);
+
+  if (imagePath) {
+    return {
+      type: "image",
+      src: staticFile(imagePath),
+    };
+  }
+
+  return null;
+}
+
+// ==================================================
 // CAMERA MOVEMENT
 // ==================================================
 
 function cameraTransform(camera, frame, duration) {
   const progress = interpolate(
     frame,
-    [0, Math.max(1, duration)],
+    [0, Math.max(1, duration - 1)],
     [0, 1],
     CLAMP
   );
@@ -124,21 +197,21 @@ function cameraTransform(camera, frame, duration) {
   let y = 0;
 
   if (/pan left|move left/.test(type)) {
-    x = interpolate(progress, [0, 1], [1.5, -1.5]);
+    x = interpolate(progress, [0, 1], [1.2, -1.2]);
   } else if (/pan right|move right/.test(type)) {
-    x = interpolate(progress, [0, 1], [-1.5, 1.5]);
+    x = interpolate(progress, [0, 1], [-1.2, 1.2]);
   } else if (/pan up|tilt up/.test(type)) {
-    y = interpolate(progress, [0, 1], [1.2, -1.2]);
+    y = interpolate(progress, [0, 1], [1.0, -1.0]);
   } else if (/pan down|tilt down/.test(type)) {
-    y = interpolate(progress, [0, 1], [-1.2, 1.2]);
+    y = interpolate(progress, [0, 1], [-1.0, 1.0]);
   }
 
-  let startScale = 1.04;
+  let startScale = 1.035;
   let endScale = 1.12;
 
   if (/zoom out|pull back/.test(type)) {
     startScale = 1.12;
-    endScale = 1.04;
+    endScale = 1.035;
   }
 
   if (/static|locked/.test(type)) {
@@ -157,41 +230,11 @@ function cameraTransform(camera, frame, duration) {
 }
 
 // ==================================================
-// SCENE MEDIA
-// ==================================================
-
-function getMediaSource(scene) {
-  if (scene?.video_clip) {
-    return {
-      type: "video",
-      src: staticFile(scene.video_clip),
-    };
-  }
-
-  if (scene?.image) {
-    return {
-      type: "image",
-      src: staticFile(scene.image),
-    };
-  }
-
-  return null;
-}
-
-// ==================================================
 // MEDIA RENDERING
 // ==================================================
 
-function SceneMedia({
-  source,
-  video,
-  scene,
-  duration,
-  isFirst,
-  isLast,
-}) {
+function SceneMedia({ source, video, scene, duration }) {
   const frame = useCurrentFrame();
-
   const theme = getTheme(video);
 
   const transform = cameraTransform(
@@ -200,34 +243,10 @@ function SceneMedia({
     duration
   );
 
-  const fadeIn = isFirst
-    ? 1
-    : interpolate(
-        frame,
-        [0, TRANSITION_FRAMES],
-        [0, 1],
-        CLAMP
-      );
-
-  const fadeOut = isLast
-    ? 1
-    : interpolate(
-        frame,
-        [
-          Math.max(0, duration - TRANSITION_FRAMES),
-          duration,
-        ],
-        [1, 0],
-        CLAMP
-      );
-
-  const opacity = Math.min(fadeIn, fadeOut);
-
-  const visualStyle = String(
-    video?.visual_style || ""
-  ).toLowerCase();
-
-  const filter = theme.filter;
+  const filter = getVisualFilter(
+    video?.visual_style,
+    theme
+  );
 
   const mediaStyle = {
     width: "100%",
@@ -238,14 +257,15 @@ function SceneMedia({
     filter,
   };
 
+  // Fallback when no media exists.
   if (!source) {
     return (
       <AbsoluteFill
         style={{
-          opacity,
+          overflow: "hidden",
           background: `
             radial-gradient(
-              ellipse at center,
+              ellipse at 50% 40%,
               ${theme.secondary},
               ${theme.background}
             )
@@ -255,20 +275,20 @@ function SceneMedia({
         <AbsoluteFill
           style={{
             background:
-              "radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,.45) 100%)",
+              "radial-gradient(ellipse at center, transparent 15%, rgba(0,0,0,.48) 100%)",
           }}
         />
       </AbsoluteFill>
     );
   }
 
+  // Video footage.
   if (source.type === "video") {
     return (
       <AbsoluteFill
         style={{
-          background: theme.background,
           overflow: "hidden",
-          opacity,
+          background: theme.background,
         }}
       >
         <OffthreadVideo
@@ -281,15 +301,14 @@ function SceneMedia({
     );
   }
 
+  // Image with blurred background fill.
   return (
     <AbsoluteFill
       style={{
-        background: theme.background,
         overflow: "hidden",
-        opacity,
+        background: theme.background,
       }}
     >
-      {/* Background fill */}
       <AbsoluteFill>
         <Img
           src={source.src}
@@ -297,20 +316,16 @@ function SceneMedia({
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            transform: "scale(1.18)",
+            transform: "scale(1.20)",
             filter: "blur(28px) brightness(.38)",
           }}
         />
       </AbsoluteFill>
 
-      {/* Main image */}
       <AbsoluteFill>
         <Img
           src={source.src}
-          style={{
-            ...mediaStyle,
-            filter: `${filter} brightness(1.02)`,
-          }}
+          style={mediaStyle}
         />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -330,7 +345,7 @@ function CinematicLighting({ video }) {
         style={{
           pointerEvents: "none",
           background:
-            "linear-gradient(180deg, rgba(0,0,0,.16), transparent 24%, transparent 75%, rgba(0,0,0,.30))",
+            "linear-gradient(180deg, rgba(0,0,0,.15), transparent 24%, transparent 75%, rgba(0,0,0,.30))",
         }}
       />
 
@@ -366,6 +381,35 @@ function CinematicLighting({ video }) {
 }
 
 // ==================================================
+// SCENE TRANSITIONS
+// ==================================================
+
+function getSceneOpacity(frame, duration, isFirst, isLast) {
+  const fadeIn = isFirst
+    ? 1
+    : interpolate(
+        frame,
+        [0, TRANSITION_FRAMES],
+        [0, 1],
+        CLAMP
+      );
+
+  const fadeOut = isLast
+    ? 1
+    : interpolate(
+        frame,
+        [
+          Math.max(0, duration - TRANSITION_FRAMES),
+          duration,
+        ],
+        [1, 0],
+        CLAMP
+      );
+
+  return Math.min(fadeIn, fadeOut);
+}
+
+// ==================================================
 // CINEMATIC SCENE
 // ==================================================
 
@@ -379,22 +423,21 @@ function CinematicScene({
   const frame = useCurrentFrame();
 
   const theme = getTheme(video);
-
   const source = getMediaSource(scene);
 
-  const entryScale = interpolate(
+  const opacity = getSceneOpacity(
     frame,
-    [0, 20],
-    [1.025, 1],
-    CLAMP
+    duration,
+    isFirst,
+    isLast
   );
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: theme.background,
+        backgroundColor: "transparent",
         overflow: "hidden",
-        transform: `scale(${entryScale})`,
+        opacity,
       }}
     >
       <SceneMedia
@@ -402,8 +445,6 @@ function CinematicScene({
         video={video}
         scene={scene}
         duration={duration}
-        isFirst={isFirst}
-        isLast={isLast}
       />
 
       <CinematicLighting video={video} />
@@ -412,13 +453,15 @@ function CinematicScene({
 }
 
 // ==================================================
-// SCENE DURATION HELPERS
+// SCENE HELPERS
 // ==================================================
 
 function getScenes(props) {
   return (
-    Array.isArray(props.scenes) && props.scenes.length
-      ? props.scenes
+    Array.isArray(props.scenes) && props.scenes.length > 0
+      ? props.scenes.filter(
+          (scene) => scene && typeof scene === "object"
+        )
       : DEMO_SCENES
   );
 }
@@ -431,15 +474,20 @@ function getSceneDuration(props, scene, index) {
   const fallback =
     Number(scene?.duration_seconds || 3) * FPS;
 
+  const duration =
+    Number.isFinite(supplied) && supplied > 0
+      ? supplied
+      : fallback;
+
   return Math.max(
-    15,
-    Math.round(
-      Number.isFinite(supplied) && supplied > 0
-        ? supplied
-        : fallback
-    )
+    MIN_SCENE_FRAMES,
+    Math.round(duration)
   );
 }
+
+// ==================================================
+// TOTAL VIDEO DURATION
+// ==================================================
 
 function calculateDuration(props) {
   const scenes = getScenes(props);
@@ -461,7 +509,7 @@ function calculateDuration(props) {
 }
 
 // ==================================================
-// MAIN VIDEO
+// MAIN VIDEO COMPOSITION
 // ==================================================
 
 function DynamicVideo({
