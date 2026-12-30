@@ -6,28 +6,28 @@
   "youtube_categories_researched": 12,
   "category_summary": [
     {
-      "category": "Animals and Nature",
-      "videos_analyzed": 5,
-      "average_views_per_day": 528535,
-      "best_observed_views_per_day": 1106219,
-      "best_video_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
-      "best_video_url": "https://www.youtube.com/watch?v=OS1BEosUGhs",
-      "momentum_score": 92.2
-    },
-    {
       "category": "Entertainment",
       "videos_analyzed": 5,
-      "average_views_per_day": 484098,
-      "best_observed_views_per_day": 1606174,
+      "average_views_per_day": 578594,
+      "best_observed_views_per_day": 1610889,
       "best_video_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
       "best_video_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY",
-      "momentum_score": 91.6
+      "momentum_score": 92.8
+    },
+    {
+      "category": "Animals and Nature",
+      "videos_analyzed": 5,
+      "average_views_per_day": 513849,
+      "best_observed_views_per_day": 1107242,
+      "best_video_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+      "best_video_url": "https://www.youtube.com/watch?v=OS1BEosUGhs",
+      "momentum_score": 92.0
     },
     {
       "category": "Education",
       "videos_analyzed": 5,
-      "average_views_per_day": 415251,
-      "best_observed_views_per_day": 906633,
+      "average_views_per_day": 415810,
+      "best_observed_views_per_day": 907104,
       "best_video_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
       "best_video_url": "https://www.youtube.com/watch?v=lKkkz6FYcko",
       "momentum_score": 90.5
@@ -35,8 +35,8 @@
     {
       "category": "History and Documentary",
       "videos_analyzed": 5,
-      "average_views_per_day": 261203,
-      "best_observed_views_per_day": 669514,
+      "average_views_per_day": 261279,
+      "best_observed_views_per_day": 669584,
       "best_video_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
       "best_video_url": "https://www.youtube.com/watch?v=HWMCbNsEhBk",
       "momentum_score": 87.3
@@ -44,8 +44,8 @@
     {
       "category": "Current Affairs",
       "videos_analyzed": 5,
-      "average_views_per_day": 247636,
-      "best_observed_views_per_day": 719579,
+      "average_views_per_day": 247647,
+      "best_observed_views_per_day": 719594,
       "best_video_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
       "best_video_url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk",
       "momentum_score": 86.9
@@ -53,8 +53,8 @@
     {
       "category": "Anime and Movies",
       "videos_analyzed": 5,
-      "average_views_per_day": 152122,
-      "best_observed_views_per_day": 319621,
+      "average_views_per_day": 152160,
+      "best_observed_views_per_day": 319690,
       "best_video_title": "King Movie Review",
       "best_video_url": "https://www.youtube.com/watch?v=8WGCvcraJg4",
       "momentum_score": 83.5
@@ -62,8 +62,8 @@
     {
       "category": "Psychology",
       "videos_analyzed": 5,
-      "average_views_per_day": 78414,
-      "best_observed_views_per_day": 123179,
+      "average_views_per_day": 78460,
+      "best_observed_views_per_day": 123211,
       "best_video_title": "Psychology Tricks That Can Help You",
       "best_video_url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs",
       "momentum_score": 78.9
@@ -71,17 +71,17 @@
     {
       "category": "Business and Money",
       "videos_analyzed": 5,
-      "average_views_per_day": 60007,
-      "best_observed_views_per_day": 106134,
+      "average_views_per_day": 59720,
+      "best_observed_views_per_day": 106151,
       "best_video_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
       "best_video_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o",
-      "momentum_score": 77.0
+      "momentum_score": 76.9
     },
     {
       "category": "Mystery and Horror",
       "videos_analyzed": 5,
-      "average_views_per_day": 31102,
-      "best_observed_views_per_day": 81058,
+      "average_views_per_day": 31124,
+      "best_observed_views_per_day": 81154,
       "best_video_title": "Colaba Horror Story l Amaan Parkar ",
       "best_video_url": "https://www.youtube.com/watch?v=i9LdzwOWJNY",
       "momentum_score": 72.4
@@ -89,8 +89,8 @@
     {
       "category": "Motivation and Career",
       "videos_analyzed": 5,
-      "average_views_per_day": 10047,
-      "best_observed_views_per_day": 15712,
+      "average_views_per_day": 10050,
+      "best_observed_views_per_day": 15722,
       "best_video_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
       "best_video_url": "https://www.youtube.com/watch?v=FVF4PQoyGX4",
       "momentum_score": 64.5
@@ -98,7 +98,7 @@
     {
       "category": "Science and Space",
       "videos_analyzed": 5,
-      "average_views_per_day": 9216,
+      "average_views_per_day": 9217,
       "best_observed_views_per_day": 12724,
       "best_video_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
       "best_video_url": "https://www.youtube.com/watch?v=BVUoTYVZxhg",
@@ -116,324 +116,272 @@
   ],
   "live_google_trends": [
     {
-      "topic": "സബ്സിഡി",
+      "topic": "friday ott releases",
       "category": "Unclassified",
       "google_trend_traffic": "500+",
       "google_traffic_number": 500,
-      "youtube_search_result_count": 271655,
+      "youtube_search_result_count": 1000000,
       "youtube_videos": [
         {
-          "title": ": College Couples Ki 😂Subsidy La Free Illu?! 😂",
-          "channel": "Brainfart Studios",
-          "published_at": "2026-12-28T16:24:21Z",
-          "views": 383089,
-          "age_days": 1,
-          "views_per_day": 383089,
-          "video_id": "STqD960iPiY",
-          "url": "https://www.youtube.com/watch?v=STqD960iPiY"
+          "title": "ఈ వారం OTTలోకి వచ్చేసిన 9 క్రేజీ సినిమాలు 🔥 GOAT నుంచి HAIWAAN వరకు!",
+          "channel": "𝐌𝐨𝐯𝐢𝐞𝐌𝐢𝐧𝐭 𝐇𝐮𝐛",
+          "published_at": "2026-12-24T11:50:01Z",
+          "views": 689005,
+          "age_days": 6,
+          "views_per_day": 114834,
+          "video_id": "VFvFu8wMbTw",
+          "url": "https://www.youtube.com/watch?v=VFvFu8wMbTw"
         },
         {
-          "title": "⚠️ കാട്ടുപന്നി ശല്യം കാരണം കൃഷി നശിക്കുന്നുണ്ടോ? വേലി കെട്ടാൻ കൃഷിഭവനിൽ നിന്ന് സബ്സിഡി ലഭിക്കും! 🌱",
-          "channel": "MSvlog",
-          "published_at": "2026-12-29T11:05:27Z",
-          "views": 209860,
-          "age_days": 1,
-          "views_per_day": 209860,
-          "video_id": "5gSEUmLH0Qs",
-          "url": "https://www.youtube.com/watch?v=5gSEUmLH0Qs"
-        },
-        {
-          "title": "ഗ്യാസ് സിലിണ്ടർ ഉള്ളവർക്ക് സബ്‌സിഡി 325 രൂപ വീതം കിട്ടുന്നത് ഈ രീതിയിൽ|EKYC ചെയ്തോ|LPG eKYC update",
-          "channel": "Media Companion",
-          "published_at": "2026-12-23T15:00:02Z",
-          "views": 203961,
-          "age_days": 7,
-          "views_per_day": 29137,
-          "video_id": "JU_uG-DnZ5c",
-          "url": "https://www.youtube.com/watch?v=JU_uG-DnZ5c"
-        },
-        {
-          "title": "10 December Solar Subsidy BIG Update | PM Surya Ghar Yojana | Gujarat 2.18 kW Solar | Solarium",
-          "channel": "Solarium Green Energy Limited ",
-          "published_at": "2026-12-08T14:30:27Z",
-          "views": 294307,
-          "age_days": 22,
-          "views_per_day": 13378,
-          "video_id": "J61XDViDooM",
-          "url": "https://www.youtube.com/watch?v=J61XDViDooM"
-        },
-        {
-          "title": "#Shorts സപ്ലൈകോ ഡിസംബർ മാസത്തെ സബ്സിഡി ഉൽപ്പന്നങ്ങളുടെ വിലവിവര പട്ടിക പുറത്ത് #Supplyco",
-          "channel": "Zee Malayalam News",
-          "published_at": "2026-12-11T11:37:20Z",
-          "views": 233871,
+          "title": "Ramayana OTT Release with EXTENDED Cut 🤯 | Yogi Bolta Hai",
+          "channel": "YOGI BOLTA HAI",
+          "published_at": "2026-12-11T15:33:31Z",
+          "views": 964823,
           "age_days": 19,
-          "views_per_day": 12309,
-          "video_id": "yPAFa7XhJng",
-          "url": "https://www.youtube.com/watch?v=yPAFa7XhJng"
-        }
-      ]
-    },
-    {
-      "topic": "iscl",
-      "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_search_result_count": 1000000,
-      "youtube_videos": [
+          "views_per_day": 50780,
+          "video_id": "U8Va07E47AI",
+          "url": "https://www.youtube.com/watch?v=U8Va07E47AI"
+        },
         {
-          "title": "ISPL Season 4 Match 6 Highlights - Mumbai vs Chennai | Mumbai’s Record-Breaking Win",
-          "channel": "Indian Street Premier League",
-          "published_at": "2026-12-10T10:02:04Z",
-          "views": 789778,
+          "title": "13 New OTT Movies This Week 🔥 Theatre to OTT | Telugu Movies | Netflix, Prime Video",
+          "channel": "Mayabazar 2.0",
+          "published_at": "2026-12-18T02:00:22Z",
+          "views": 358633,
+          "age_days": 12,
+          "views_per_day": 29886,
+          "video_id": "19ntHdKSIJk",
+          "url": "https://www.youtube.com/watch?v=19ntHdKSIJk"
+        },
+        {
+          "title": "ఈ వారం OTTలోకి వచ్చేసిన 5 కొత్త సినిమాలు 🔥 అస్సలు మిస్ అవ్వకండి!",
+          "channel": "𝐌𝐨𝐯𝐢𝐞𝐌𝐢𝐧𝐭 𝐇𝐮𝐛",
+          "published_at": "2026-12-10T11:27:47Z",
+          "views": 497199,
           "age_days": 20,
-          "views_per_day": 39489,
-          "video_id": "aG0uac3D8gw",
-          "url": "https://www.youtube.com/watch?v=aG0uac3D8gw"
+          "views_per_day": 24860,
+          "video_id": "b1kM9gZjZsc",
+          "url": "https://www.youtube.com/watch?v=b1kM9gZjZsc"
         },
         {
-          "title": "KALINGA KNIGHTS ODISHA COMEBACK 🔥 #shorts #iscl #tenniscricket",
-          "channel": "Arindam Dev Facts",
-          "published_at": "2026-12-07T16:46:34Z",
-          "views": 585868,
-          "age_days": 22,
-          "views_per_day": 26630,
-          "video_id": "9m_Y_Tkfu0g",
-          "url": "https://www.youtube.com/watch?v=9m_Y_Tkfu0g"
-        },
-        {
-          "title": "DEBASISH PATSANI 💥 POWERHOUSE IS BACK 💥 ISCL SHOT 🏏 HARD SHOT 🏏 PULL MASTER 😍",
-          "channel": "TENNIS CRICKET LOV2",
-          "published_at": "2026-12-03T14:37:29Z",
-          "views": 589212,
-          "age_days": 27,
-          "views_per_day": 21823,
-          "video_id": "CjmTyWI3u9I",
-          "url": "https://www.youtube.com/watch?v=CjmTyWI3u9I"
-        },
-        {
-          "title": "Yashobant Majhi Mayurbhanj Express In ISCL Bowling 🔥🔥",
-          "channel": "Just Anshuman ",
-          "published_at": "2026-12-04T13:20:23Z",
-          "views": 480859,
-          "age_days": 26,
-          "views_per_day": 18495,
-          "video_id": "b3zPzCBys4c",
-          "url": "https://www.youtube.com/watch?v=b3zPzCBys4c"
-        },
-        {
-          "title": "DEBASISH PATSANI AT ISCL SEASON3 WHAT A SIXES#tenniscricket #viral #like #comment #subscribe #odisha",
-          "channel": " Ayusheditz0717",
-          "published_at": "2026-12-03T23:56:20Z",
-          "views": 384739,
-          "age_days": 26,
-          "views_per_day": 14798,
-          "video_id": "bX6RW8b30RQ",
-          "url": "https://www.youtube.com/watch?v=bX6RW8b30RQ"
+          "title": "Aakasamlo Oka Tara OTT Release Date CONFIRMED? | AOT Movie OTT Release Date | Dulquer Salmaan",
+          "channel": "BRTV",
+          "published_at": "2026-12-14T09:16:09Z",
+          "views": 328183,
+          "age_days": 16,
+          "views_per_day": 20511,
+          "video_id": "RSkW2tqY6fQ",
+          "url": "https://www.youtube.com/watch?v=RSkW2tqY6fQ"
         }
       ]
     },
     {
-      "topic": "वेदांत सहवाग",
+      "topic": "paolo maldini",
       "category": "Unclassified",
-      "google_trend_traffic": "500+",
-      "google_traffic_number": 500,
-      "youtube_search_result_count": 440,
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 202489,
       "youtube_videos": [
         {
-          "title": "Aryavir Sehwag & Vedant Sehwag made Virender Sehwag proud again 🥳🥳#aryavirsehwag",
-          "channel": "DAILY CRICKET SHORTS ",
-          "published_at": "2026-12-09T07:11:48Z",
-          "views": 3301312,
-          "age_days": 21,
-          "views_per_day": 157205,
-          "video_id": "7NfF-dyKcxw",
-          "url": "https://www.youtube.com/watch?v=7NfF-dyKcxw"
+          "title": "Ronaldo 🆚 Prime Maldini Part 2 #shorts #football",
+          "channel": "iStephan Clips",
+          "published_at": "2026-12-25T15:00:31Z",
+          "views": 5517683,
+          "age_days": 5,
+          "views_per_day": 1103537,
+          "video_id": "L44UFL-bwuE",
+          "url": "https://www.youtube.com/watch?v=L44UFL-bwuE"
         },
         {
-          "title": "Sehwag के दोनों बेटे का कमाल...बड़ा शेर तो छोटा सवा शेर #sehwag #vedantsehwag #shorts #trending",
-          "channel": "X फैक्टर कहानियां",
-          "published_at": "2026-12-15T14:01:44Z",
-          "views": 415959,
-          "age_days": 15,
-          "views_per_day": 27731,
-          "video_id": "qHFIFq18FVM",
-          "url": "https://www.youtube.com/watch?v=qHFIFq18FVM"
+          "title": "El mejor gol de la historia según Maldini…",
+          "channel": "Futboleros Prime",
+          "published_at": "2026-12-25T18:30:16Z",
+          "views": 1984236,
+          "age_days": 4,
+          "views_per_day": 496059,
+          "video_id": "g2R-CKPACLo",
+          "url": "https://www.youtube.com/watch?v=g2R-CKPACLo"
         },
         {
-          "title": "Siddharth Joon with Aryavir Sehwag & Vedant Sehwag 🔥🔥#aryavirsehwag",
-          "channel": "DAILY CRICKET SHORTS ",
-          "published_at": "2026-12-17T12:40:57Z",
-          "views": 113776,
-          "age_days": 13,
-          "views_per_day": 8752,
-          "video_id": "505FPNv1Chk",
-          "url": "https://www.youtube.com/watch?v=505FPNv1Chk"
+          "title": "MALDINI 🥶 VS CHIELLINI 💀| WHO WAS THE BETTER DEFENDER? 🤯😳#cr7 #shorts",
+          "channel": "F2V",
+          "published_at": "2026-12-05T17:42:11Z",
+          "views": 7136236,
+          "age_days": 24,
+          "views_per_day": 297343,
+          "video_id": "ItCfU1hoYG0",
+          "url": "https://www.youtube.com/watch?v=ItCfU1hoYG0"
         },
         {
-          "title": "'ऑफ स्पिनर भी बॉलर होता है'बेटे वेदांत को तहलका मचाते देख अपने पुराने बयान से पलटे सहवाग!",
-          "channel": "GameOnyt",
-          "published_at": "2026-12-16T08:00:05Z",
-          "views": 82470,
-          "age_days": 14,
-          "views_per_day": 5891,
-          "video_id": "NAktfjNiHpY",
-          "url": "https://www.youtube.com/watch?v=NAktfjNiHpY"
+          "title": "Klopp's All-Time XI has NO Liverpool players?! 😳 #efootball #klopp",
+          "channel": "FC Ball knowledge",
+          "published_at": "2026-12-12T06:30:15Z",
+          "views": 2605974,
+          "age_days": 18,
+          "views_per_day": 144776,
+          "video_id": "EqmzECFCCyw",
+          "url": "https://www.youtube.com/watch?v=EqmzECFCCyw"
         },
         {
-          "title": "మరో సెహ్వాగ్ వచ్చేశాడా? | Two Youngsters, One Sehwag Attitude! | #AshokImpacts",
-          "channel": "Ashok Impacts",
-          "published_at": "2026-12-17T11:48:52Z",
-          "views": 49379,
-          "age_days": 13,
-          "views_per_day": 3798,
-          "video_id": "6lMG0JpisKw",
-          "url": "https://www.youtube.com/watch?v=6lMG0JpisKw"
+          "title": "Maldini picks DIMARCO in his All-Time XI?! 😳 #efootball #maldini",
+          "channel": "FC Ball knowledge",
+          "published_at": "2026-12-13T06:30:20Z",
+          "views": 1772532,
+          "age_days": 17,
+          "views_per_day": 104267,
+          "video_id": "LNJ-X89Wbpk",
+          "url": "https://www.youtube.com/watch?v=LNJ-X89Wbpk"
         }
       ]
     },
     {
-      "topic": "dhurandhar 2",
+      "topic": "ps5 price",
       "category": "Unclassified",
       "google_trend_traffic": "200+",
       "google_traffic_number": 200,
       "youtube_search_result_count": 1000000,
       "youtube_videos": [
         {
-          "title": "Dil Ka Kya Kare 2.0 | Mahira Sharma | BLUK | Sid Paul | Anmol Malik, Kavita K | Akanksha Sethi",
-          "channel": "Tips Official",
-          "published_at": "2026-12-01T05:41:01Z",
-          "views": 34739668,
+          "title": "I tried buying a PS5 PRO and GTA6 🥺❤️",
+          "channel": "Keenan Bank",
+          "published_at": "2026-12-23T00:43:04Z",
+          "views": 23345421,
+          "age_days": 7,
+          "views_per_day": 3335060,
+          "video_id": "qC8-7fxblm4",
+          "url": "https://www.youtube.com/watch?v=qC8-7fxblm4"
+        },
+        {
+          "title": "I tried to buy a PS5 PRO! 🥺❤️",
+          "channel": "Keenan Bank",
+          "published_at": "2026-11-30T17:24:51Z",
+          "views": 12509275,
           "age_days": 29,
-          "views_per_day": 1197920,
-          "video_id": "gLlA2EovYDg",
-          "url": "https://www.youtube.com/watch?v=gLlA2EovYDg"
+          "views_per_day": 431354,
+          "video_id": "B8sWGtfkT7o",
+          "url": "https://www.youtube.com/watch?v=B8sWGtfkT7o"
         },
         {
-          "title": "Ishq Jalakar - Karvaan Full Version | Dhurandhar | Ranveer Singh, Shashwat Sachdev, Shahzad Ali",
-          "channel": "Saregama Music",
-          "published_at": "2026-12-02T06:30:19Z",
-          "views": 6349186,
-          "age_days": 28,
-          "views_per_day": 226757,
-          "video_id": "3AYEIes83I8",
-          "url": "https://www.youtube.com/watch?v=3AYEIes83I8"
+          "title": "Console Features Battle🔥",
+          "channel": "Memezzzz",
+          "published_at": "2026-12-11T18:30:36Z",
+          "views": 7736298,
+          "age_days": 18,
+          "views_per_day": 429794,
+          "video_id": "V03_ZM1Inhw",
+          "url": "https://www.youtube.com/watch?v=V03_ZM1Inhw"
         },
         {
-          "title": "Dhurandhar is re-releasing!",
-          "channel": "Shubh Naruka",
-          "published_at": "2026-12-08T05:45:42Z",
-          "views": 4327178,
-          "age_days": 22,
-          "views_per_day": 196690,
-          "video_id": "e-17qM7QxZU",
-          "url": "https://www.youtube.com/watch?v=e-17qM7QxZU"
+          "title": "Which PlayStation Design Is The BEST? PS1 to PS5 Pro Evolution! 🎮",
+          "channel": "Tune Nada",
+          "published_at": "2026-12-11T20:21:51Z",
+          "views": 6541509,
+          "age_days": 18,
+          "views_per_day": 363417,
+          "video_id": "vcsU1Ngs6Xk",
+          "url": "https://www.youtube.com/watch?v=vcsU1Ngs6Xk"
         },
         {
-          "title": "6 Singers Who Exploded After Dhurandhar Songs",
-          "channel": "Unique Songs Mine",
-          "published_at": "2026-12-15T15:30:02Z",
-          "views": 1990302,
-          "age_days": 14,
-          "views_per_day": 142164,
-          "video_id": "7vxFEb9khO8",
-          "url": "https://www.youtube.com/watch?v=7vxFEb9khO8"
-        },
-        {
-          "title": "Ranveer Singh Faces His PAST 🔥 Ft. Gurbaaz Singh | Dhurandhar | Netflix India",
-          "channel": "Netflix India",
-          "published_at": "2026-12-05T10:30:00Z",
-          "views": 3550330,
-          "age_days": 25,
-          "views_per_day": 142013,
-          "video_id": "tks5bth5nzo",
-          "url": "https://www.youtube.com/watch?v=tks5bth5nzo"
+          "title": "PS5 controller ko steering wheel bana diya 🤯 | GTA 6 ke liye ready",
+          "channel": "EVERY TECH ",
+          "published_at": "2026-12-11T11:30:06Z",
+          "views": 3467313,
+          "age_days": 19,
+          "views_per_day": 182490,
+          "video_id": "af-GCH3ZzRE",
+          "url": "https://www.youtube.com/watch?v=af-GCH3ZzRE"
         }
       ]
     },
     {
-      "topic": "বাঘ",
+      "topic": "আগামীকালের আবহাওয়া",
       "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_search_result_count": 685325,
+      "google_trend_traffic": "20000+",
+      "google_traffic_number": 20000,
+      "youtube_search_result_count": 85896,
       "youtube_videos": [
         {
-          "title": "বাঘের হাত থেকে বাঁচার অবিশ্বাস্য কৌশল🤯 | |An Incredible Trick to Escape a Tiger | | #আলহামদুলিল্লাহ",
-          "channel": "Movie explain with Jrm",
-          "published_at": "2026-12-25T12:00:26Z",
-          "views": 3662203,
-          "age_days": 5,
-          "views_per_day": 732441,
-          "video_id": "e8iAIypqb5k",
-          "url": "https://www.youtube.com/watch?v=e8iAIypqb5k"
+          "title": "ঢাকাসহ যেসব এলাকায় হতে পারে ভারি বৃষ্টি, এরপর বাড়তে পারে শীত | Heavy Rain | Weather update | ATNNews",
+          "channel": "ATN News",
+          "published_at": "2026-12-12T06:59:01Z",
+          "views": 1318707,
+          "age_days": 18,
+          "views_per_day": 73262,
+          "video_id": "UEd4QcKXLKw",
+          "url": "https://www.youtube.com/watch?v=UEd4QcKXLKw"
         },
         {
-          "title": "Male Tiger Treats His Partner Like a Queen...🐅❤️",
-          "channel": "Wondora",
-          "published_at": "2026-12-15T16:45:37Z",
-          "views": 10100609,
-          "age_days": 14,
-          "views_per_day": 721472,
-          "video_id": "2x-M8IymtcI",
-          "url": "https://www.youtube.com/watch?v=2x-M8IymtcI"
+          "title": "Weather Update LIVE | আবহাওয়ার খবর | 30 December 2026 | West Bengal Weather Update Today",
+          "channel": "Ek Jholoke Media",
+          "published_at": "2026-12-22T13:33:16Z",
+          "views": 565111,
+          "age_days": 8,
+          "views_per_day": 70639,
+          "video_id": "uUOTlKZkJS4",
+          "url": "https://www.youtube.com/watch?v=uUOTlKZkJS4"
         },
         {
-          "title": "How Do Tigers Take a Bath? 🐅😱",
-          "channel": "FACT S",
-          "published_at": "2026-12-06T14:17:31Z",
-          "views": 12988399,
-          "age_days": 24,
-          "views_per_day": 541183,
-          "video_id": "2VApwSFH-Bc",
-          "url": "https://www.youtube.com/watch?v=2VApwSFH-Bc"
+          "title": "দিনেই রাত নামলো ঢাকায়, কী বলছে আবহাওয়া অফিস? | Sudden darkness in dhaka | Weather | NPB News",
+          "channel": "NPB News",
+          "published_at": "2026-12-13T10:12:22Z",
+          "views": 704304,
+          "age_days": 17,
+          "views_per_day": 41430,
+          "video_id": "uE5_3dsRmzA",
+          "url": "https://www.youtube.com/watch?v=uE5_3dsRmzA"
         },
         {
-          "title": "বাঘ ছাগল একসাথে 😱#trending #viral #shorts #islamic #emotional",
-          "channel": "Baized Mahmud",
-          "published_at": "2026-12-14T09:28:54Z",
-          "views": 3743219,
-          "age_days": 16,
-          "views_per_day": 233951,
-          "video_id": "7--_F46CL98",
-          "url": "https://www.youtube.com/watch?v=7--_F46CL98"
+          "title": "৫ দিনের আবহাওয়ার পূর্বাভাস, ভারী বৃষ্টি ও শৈত্যপ্রবাহের শঙ্কা | Weather Update | NTV News",
+          "channel": "NTV News",
+          "published_at": "2026-12-13T02:54:36Z",
+          "views": 567193,
+          "age_days": 17,
+          "views_per_day": 33364,
+          "video_id": "0om9hRkBHFQ",
+          "url": "https://www.youtube.com/watch?v=0om9hRkBHFQ"
         },
         {
-          "title": "Mere Gaon mein aya Bagh🐅😱 #shorts #dailyvlog #minivlog #villagelife #pahadi #outdoorcooking",
-          "channel": "Rupali Bohra ",
-          "published_at": "2026-12-06T13:43:14Z",
-          "views": 4358148,
-          "age_days": 24,
-          "views_per_day": 181590,
-          "video_id": "sgGZJeHELjg",
-          "url": "https://www.youtube.com/watch?v=sgGZJeHELjg"
+          "title": "আবহাওয়ার খবর আজকের, আসছে শীতের প্রথম বৃষ্টি বলয়, 14 December 2026, Bangladesh Weather Report",
+          "channel": "Bd Weather News 007",
+          "published_at": "2026-12-13T07:36:28Z",
+          "views": 362661,
+          "age_days": 17,
+          "views_per_day": 21333,
+          "video_id": "aeMWPQ7RC00",
+          "url": "https://www.youtube.com/watch?v=aeMWPQ7RC00"
         }
       ]
+    },
+    {
+      "topic": "ফারাক্কা বাঁধ",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "youtube_videos": [],
+      "research_error": "HTTP Error 429: Too Many Requests"
     }
   ],
   "category_candidates": [
     {
-      "topic_direction": "Animals and Nature",
-      "category": "Animals and Nature",
-      "observed_average_views_per_day": 528535,
-      "momentum_score": 92.2,
-      "research_basis": "Recent YouTube video observations",
-      "best_example_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
-      "best_example_url": "https://www.youtube.com/watch?v=OS1BEosUGhs"
-    },
-    {
       "topic_direction": "Entertainment",
       "category": "Entertainment",
-      "observed_average_views_per_day": 484098,
-      "momentum_score": 91.6,
+      "observed_average_views_per_day": 578594,
+      "momentum_score": 92.8,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
       "best_example_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY"
     },
     {
+      "topic_direction": "Animals and Nature",
+      "category": "Animals and Nature",
+      "observed_average_views_per_day": 513849,
+      "momentum_score": 92.0,
+      "research_basis": "Recent YouTube video observations",
+      "best_example_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+      "best_example_url": "https://www.youtube.com/watch?v=OS1BEosUGhs"
+    },
+    {
       "topic_direction": "Education",
       "category": "Education",
-      "observed_average_views_per_day": 415251,
+      "observed_average_views_per_day": 415810,
       "momentum_score": 90.5,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
@@ -442,7 +390,7 @@
     {
       "topic_direction": "History and Documentary",
       "category": "History and Documentary",
-      "observed_average_views_per_day": 261203,
+      "observed_average_views_per_day": 261279,
       "momentum_score": 87.3,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
@@ -451,7 +399,7 @@
     {
       "topic_direction": "Current Affairs",
       "category": "Current Affairs",
-      "observed_average_views_per_day": 247636,
+      "observed_average_views_per_day": 247647,
       "momentum_score": 86.9,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
@@ -460,7 +408,7 @@
     {
       "topic_direction": "Anime and Movies",
       "category": "Anime and Movies",
-      "observed_average_views_per_day": 152122,
+      "observed_average_views_per_day": 152160,
       "momentum_score": 83.5,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "King Movie Review",
@@ -469,7 +417,7 @@
     {
       "topic_direction": "Psychology",
       "category": "Psychology",
-      "observed_average_views_per_day": 78414,
+      "observed_average_views_per_day": 78460,
       "momentum_score": 78.9,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Psychology Tricks That Can Help You",
@@ -478,8 +426,8 @@
     {
       "topic_direction": "Business and Money",
       "category": "Business and Money",
-      "observed_average_views_per_day": 60007,
-      "momentum_score": 77.0,
+      "observed_average_views_per_day": 59720,
+      "momentum_score": 76.9,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
       "best_example_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o"
@@ -487,7 +435,7 @@
     {
       "topic_direction": "Mystery and Horror",
       "category": "Mystery and Horror",
-      "observed_average_views_per_day": 31102,
+      "observed_average_views_per_day": 31124,
       "momentum_score": 72.4,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "Colaba Horror Story l Amaan Parkar ",
@@ -496,7 +444,7 @@
     {
       "topic_direction": "Motivation and Career",
       "category": "Motivation and Career",
-      "observed_average_views_per_day": 10047,
+      "observed_average_views_per_day": 10050,
       "momentum_score": 64.5,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
@@ -505,7 +453,7 @@
     {
       "topic_direction": "Science and Space",
       "category": "Science and Space",
-      "observed_average_views_per_day": 9216,
+      "observed_average_views_per_day": 9217,
       "momentum_score": 63.9,
       "research_basis": "Recent YouTube video observations",
       "best_example_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
@@ -521,298 +469,247 @@
       "best_example_url": "https://www.youtube.com/watch?v=hS34JY86EJg"
     },
     {
-      "topic_direction": "സബ്സിഡി",
+      "topic_direction": "friday ott releases",
       "category": "Unclassified",
       "google_trend_traffic": "500+",
       "google_traffic_number": 500,
       "youtube_videos": [
         {
-          "title": ": College Couples Ki 😂Subsidy La Free Illu?! 😂",
-          "channel": "Brainfart Studios",
-          "published_at": "2026-12-28T16:24:21Z",
-          "views": 383089,
-          "age_days": 1,
-          "views_per_day": 383089,
-          "video_id": "STqD960iPiY",
-          "url": "https://www.youtube.com/watch?v=STqD960iPiY"
+          "title": "ఈ వారం OTTలోకి వచ్చేసిన 9 క్రేజీ సినిమాలు 🔥 GOAT నుంచి HAIWAAN వరకు!",
+          "channel": "𝐌𝐨𝐯𝐢𝐞𝐌𝐢𝐧𝐭 𝐇𝐮𝐛",
+          "published_at": "2026-12-24T11:50:01Z",
+          "views": 689005,
+          "age_days": 6,
+          "views_per_day": 114834,
+          "video_id": "VFvFu8wMbTw",
+          "url": "https://www.youtube.com/watch?v=VFvFu8wMbTw"
         },
         {
-          "title": "⚠️ കാട്ടുപന്നി ശല്യം കാരണം കൃഷി നശിക്കുന്നുണ്ടോ? വേലി കെട്ടാൻ കൃഷിഭവനിൽ നിന്ന് സബ്സിഡി ലഭിക്കും! 🌱",
-          "channel": "MSvlog",
-          "published_at": "2026-12-29T11:05:27Z",
-          "views": 209860,
-          "age_days": 1,
-          "views_per_day": 209860,
-          "video_id": "5gSEUmLH0Qs",
-          "url": "https://www.youtube.com/watch?v=5gSEUmLH0Qs"
-        },
-        {
-          "title": "ഗ്യാസ് സിലിണ്ടർ ഉള്ളവർക്ക് സബ്‌സിഡി 325 രൂപ വീതം കിട്ടുന്നത് ഈ രീതിയിൽ|EKYC ചെയ്തോ|LPG eKYC update",
-          "channel": "Media Companion",
-          "published_at": "2026-12-23T15:00:02Z",
-          "views": 203961,
-          "age_days": 7,
-          "views_per_day": 29137,
-          "video_id": "JU_uG-DnZ5c",
-          "url": "https://www.youtube.com/watch?v=JU_uG-DnZ5c"
-        },
-        {
-          "title": "10 December Solar Subsidy BIG Update | PM Surya Ghar Yojana | Gujarat 2.18 kW Solar | Solarium",
-          "channel": "Solarium Green Energy Limited ",
-          "published_at": "2026-12-08T14:30:27Z",
-          "views": 294307,
-          "age_days": 22,
-          "views_per_day": 13378,
-          "video_id": "J61XDViDooM",
-          "url": "https://www.youtube.com/watch?v=J61XDViDooM"
-        },
-        {
-          "title": "#Shorts സപ്ലൈകോ ഡിസംബർ മാസത്തെ സബ്സിഡി ഉൽപ്പന്നങ്ങളുടെ വിലവിവര പട്ടിക പുറത്ത് #Supplyco",
-          "channel": "Zee Malayalam News",
-          "published_at": "2026-12-11T11:37:20Z",
-          "views": 233871,
+          "title": "Ramayana OTT Release with EXTENDED Cut 🤯 | Yogi Bolta Hai",
+          "channel": "YOGI BOLTA HAI",
+          "published_at": "2026-12-11T15:33:31Z",
+          "views": 964823,
           "age_days": 19,
-          "views_per_day": 12309,
-          "video_id": "yPAFa7XhJng",
-          "url": "https://www.youtube.com/watch?v=yPAFa7XhJng"
-        }
-      ],
-      "research_basis": "Google Trends India"
-    },
-    {
-      "topic_direction": "iscl",
-      "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_videos": [
+          "views_per_day": 50780,
+          "video_id": "U8Va07E47AI",
+          "url": "https://www.youtube.com/watch?v=U8Va07E47AI"
+        },
         {
-          "title": "ISPL Season 4 Match 6 Highlights - Mumbai vs Chennai | Mumbai’s Record-Breaking Win",
-          "channel": "Indian Street Premier League",
-          "published_at": "2026-12-10T10:02:04Z",
-          "views": 789778,
+          "title": "13 New OTT Movies This Week 🔥 Theatre to OTT | Telugu Movies | Netflix, Prime Video",
+          "channel": "Mayabazar 2.0",
+          "published_at": "2026-12-18T02:00:22Z",
+          "views": 358633,
+          "age_days": 12,
+          "views_per_day": 29886,
+          "video_id": "19ntHdKSIJk",
+          "url": "https://www.youtube.com/watch?v=19ntHdKSIJk"
+        },
+        {
+          "title": "ఈ వారం OTTలోకి వచ్చేసిన 5 కొత్త సినిమాలు 🔥 అస్సలు మిస్ అవ్వకండి!",
+          "channel": "𝐌𝐨𝐯𝐢𝐞𝐌𝐢𝐧𝐭 𝐇𝐮𝐛",
+          "published_at": "2026-12-10T11:27:47Z",
+          "views": 497199,
           "age_days": 20,
-          "views_per_day": 39489,
-          "video_id": "aG0uac3D8gw",
-          "url": "https://www.youtube.com/watch?v=aG0uac3D8gw"
+          "views_per_day": 24860,
+          "video_id": "b1kM9gZjZsc",
+          "url": "https://www.youtube.com/watch?v=b1kM9gZjZsc"
         },
         {
-          "title": "KALINGA KNIGHTS ODISHA COMEBACK 🔥 #shorts #iscl #tenniscricket",
-          "channel": "Arindam Dev Facts",
-          "published_at": "2026-12-07T16:46:34Z",
-          "views": 585868,
-          "age_days": 22,
-          "views_per_day": 26630,
-          "video_id": "9m_Y_Tkfu0g",
-          "url": "https://www.youtube.com/watch?v=9m_Y_Tkfu0g"
-        },
-        {
-          "title": "DEBASISH PATSANI 💥 POWERHOUSE IS BACK 💥 ISCL SHOT 🏏 HARD SHOT 🏏 PULL MASTER 😍",
-          "channel": "TENNIS CRICKET LOV2",
-          "published_at": "2026-12-03T14:37:29Z",
-          "views": 589212,
-          "age_days": 27,
-          "views_per_day": 21823,
-          "video_id": "CjmTyWI3u9I",
-          "url": "https://www.youtube.com/watch?v=CjmTyWI3u9I"
-        },
-        {
-          "title": "Yashobant Majhi Mayurbhanj Express In ISCL Bowling 🔥🔥",
-          "channel": "Just Anshuman ",
-          "published_at": "2026-12-04T13:20:23Z",
-          "views": 480859,
-          "age_days": 26,
-          "views_per_day": 18495,
-          "video_id": "b3zPzCBys4c",
-          "url": "https://www.youtube.com/watch?v=b3zPzCBys4c"
-        },
-        {
-          "title": "DEBASISH PATSANI AT ISCL SEASON3 WHAT A SIXES#tenniscricket #viral #like #comment #subscribe #odisha",
-          "channel": " Ayusheditz0717",
-          "published_at": "2026-12-03T23:56:20Z",
-          "views": 384739,
-          "age_days": 26,
-          "views_per_day": 14798,
-          "video_id": "bX6RW8b30RQ",
-          "url": "https://www.youtube.com/watch?v=bX6RW8b30RQ"
-        }
-      ],
-      "research_basis": "Google Trends India"
-    },
-    {
-      "topic_direction": "वेदांत सहवाग",
-      "category": "Unclassified",
-      "google_trend_traffic": "500+",
-      "google_traffic_number": 500,
-      "youtube_videos": [
-        {
-          "title": "Aryavir Sehwag & Vedant Sehwag made Virender Sehwag proud again 🥳🥳#aryavirsehwag",
-          "channel": "DAILY CRICKET SHORTS ",
-          "published_at": "2026-12-09T07:11:48Z",
-          "views": 3301312,
-          "age_days": 21,
-          "views_per_day": 157205,
-          "video_id": "7NfF-dyKcxw",
-          "url": "https://www.youtube.com/watch?v=7NfF-dyKcxw"
-        },
-        {
-          "title": "Sehwag के दोनों बेटे का कमाल...बड़ा शेर तो छोटा सवा शेर #sehwag #vedantsehwag #shorts #trending",
-          "channel": "X फैक्टर कहानियां",
-          "published_at": "2026-12-15T14:01:44Z",
-          "views": 415959,
-          "age_days": 15,
-          "views_per_day": 27731,
-          "video_id": "qHFIFq18FVM",
-          "url": "https://www.youtube.com/watch?v=qHFIFq18FVM"
-        },
-        {
-          "title": "Siddharth Joon with Aryavir Sehwag & Vedant Sehwag 🔥🔥#aryavirsehwag",
-          "channel": "DAILY CRICKET SHORTS ",
-          "published_at": "2026-12-17T12:40:57Z",
-          "views": 113776,
-          "age_days": 13,
-          "views_per_day": 8752,
-          "video_id": "505FPNv1Chk",
-          "url": "https://www.youtube.com/watch?v=505FPNv1Chk"
-        },
-        {
-          "title": "'ऑफ स्पिनर भी बॉलर होता है'बेटे वेदांत को तहलका मचाते देख अपने पुराने बयान से पलटे सहवाग!",
-          "channel": "GameOnyt",
-          "published_at": "2026-12-16T08:00:05Z",
-          "views": 82470,
-          "age_days": 14,
-          "views_per_day": 5891,
-          "video_id": "NAktfjNiHpY",
-          "url": "https://www.youtube.com/watch?v=NAktfjNiHpY"
-        },
-        {
-          "title": "మరో సెహ్వాగ్ వచ్చేశాడా? | Two Youngsters, One Sehwag Attitude! | #AshokImpacts",
-          "channel": "Ashok Impacts",
-          "published_at": "2026-12-17T11:48:52Z",
-          "views": 49379,
-          "age_days": 13,
-          "views_per_day": 3798,
-          "video_id": "6lMG0JpisKw",
-          "url": "https://www.youtube.com/watch?v=6lMG0JpisKw"
-        }
-      ],
-      "research_basis": "Google Trends India"
-    },
-    {
-      "topic_direction": "dhurandhar 2",
-      "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_videos": [
-        {
-          "title": "Dil Ka Kya Kare 2.0 | Mahira Sharma | BLUK | Sid Paul | Anmol Malik, Kavita K | Akanksha Sethi",
-          "channel": "Tips Official",
-          "published_at": "2026-12-01T05:41:01Z",
-          "views": 34739668,
-          "age_days": 29,
-          "views_per_day": 1197920,
-          "video_id": "gLlA2EovYDg",
-          "url": "https://www.youtube.com/watch?v=gLlA2EovYDg"
-        },
-        {
-          "title": "Ishq Jalakar - Karvaan Full Version | Dhurandhar | Ranveer Singh, Shashwat Sachdev, Shahzad Ali",
-          "channel": "Saregama Music",
-          "published_at": "2026-12-02T06:30:19Z",
-          "views": 6349186,
-          "age_days": 28,
-          "views_per_day": 226757,
-          "video_id": "3AYEIes83I8",
-          "url": "https://www.youtube.com/watch?v=3AYEIes83I8"
-        },
-        {
-          "title": "Dhurandhar is re-releasing!",
-          "channel": "Shubh Naruka",
-          "published_at": "2026-12-08T05:45:42Z",
-          "views": 4327178,
-          "age_days": 22,
-          "views_per_day": 196690,
-          "video_id": "e-17qM7QxZU",
-          "url": "https://www.youtube.com/watch?v=e-17qM7QxZU"
-        },
-        {
-          "title": "6 Singers Who Exploded After Dhurandhar Songs",
-          "channel": "Unique Songs Mine",
-          "published_at": "2026-12-15T15:30:02Z",
-          "views": 1990302,
-          "age_days": 14,
-          "views_per_day": 142164,
-          "video_id": "7vxFEb9khO8",
-          "url": "https://www.youtube.com/watch?v=7vxFEb9khO8"
-        },
-        {
-          "title": "Ranveer Singh Faces His PAST 🔥 Ft. Gurbaaz Singh | Dhurandhar | Netflix India",
-          "channel": "Netflix India",
-          "published_at": "2026-12-05T10:30:00Z",
-          "views": 3550330,
-          "age_days": 25,
-          "views_per_day": 142013,
-          "video_id": "tks5bth5nzo",
-          "url": "https://www.youtube.com/watch?v=tks5bth5nzo"
-        }
-      ],
-      "research_basis": "Google Trends India"
-    },
-    {
-      "topic_direction": "বাঘ",
-      "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_videos": [
-        {
-          "title": "বাঘের হাত থেকে বাঁচার অবিশ্বাস্য কৌশল🤯 | |An Incredible Trick to Escape a Tiger | | #আলহামদুলিল্লাহ",
-          "channel": "Movie explain with Jrm",
-          "published_at": "2026-12-25T12:00:26Z",
-          "views": 3662203,
-          "age_days": 5,
-          "views_per_day": 732441,
-          "video_id": "e8iAIypqb5k",
-          "url": "https://www.youtube.com/watch?v=e8iAIypqb5k"
-        },
-        {
-          "title": "Male Tiger Treats His Partner Like a Queen...🐅❤️",
-          "channel": "Wondora",
-          "published_at": "2026-12-15T16:45:37Z",
-          "views": 10100609,
-          "age_days": 14,
-          "views_per_day": 721472,
-          "video_id": "2x-M8IymtcI",
-          "url": "https://www.youtube.com/watch?v=2x-M8IymtcI"
-        },
-        {
-          "title": "How Do Tigers Take a Bath? 🐅😱",
-          "channel": "FACT S",
-          "published_at": "2026-12-06T14:17:31Z",
-          "views": 12988399,
-          "age_days": 24,
-          "views_per_day": 541183,
-          "video_id": "2VApwSFH-Bc",
-          "url": "https://www.youtube.com/watch?v=2VApwSFH-Bc"
-        },
-        {
-          "title": "বাঘ ছাগল একসাথে 😱#trending #viral #shorts #islamic #emotional",
-          "channel": "Baized Mahmud",
-          "published_at": "2026-12-14T09:28:54Z",
-          "views": 3743219,
+          "title": "Aakasamlo Oka Tara OTT Release Date CONFIRMED? | AOT Movie OTT Release Date | Dulquer Salmaan",
+          "channel": "BRTV",
+          "published_at": "2026-12-14T09:16:09Z",
+          "views": 328183,
           "age_days": 16,
-          "views_per_day": 233951,
-          "video_id": "7--_F46CL98",
-          "url": "https://www.youtube.com/watch?v=7--_F46CL98"
-        },
-        {
-          "title": "Mere Gaon mein aya Bagh🐅😱 #shorts #dailyvlog #minivlog #villagelife #pahadi #outdoorcooking",
-          "channel": "Rupali Bohra ",
-          "published_at": "2026-12-06T13:43:14Z",
-          "views": 4358148,
-          "age_days": 24,
-          "views_per_day": 181590,
-          "video_id": "sgGZJeHELjg",
-          "url": "https://www.youtube.com/watch?v=sgGZJeHELjg"
+          "views_per_day": 20511,
+          "video_id": "RSkW2tqY6fQ",
+          "url": "https://www.youtube.com/watch?v=RSkW2tqY6fQ"
         }
       ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "paolo maldini",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_videos": [
+        {
+          "title": "Ronaldo 🆚 Prime Maldini Part 2 #shorts #football",
+          "channel": "iStephan Clips",
+          "published_at": "2026-12-25T15:00:31Z",
+          "views": 5517683,
+          "age_days": 5,
+          "views_per_day": 1103537,
+          "video_id": "L44UFL-bwuE",
+          "url": "https://www.youtube.com/watch?v=L44UFL-bwuE"
+        },
+        {
+          "title": "El mejor gol de la historia según Maldini…",
+          "channel": "Futboleros Prime",
+          "published_at": "2026-12-25T18:30:16Z",
+          "views": 1984236,
+          "age_days": 4,
+          "views_per_day": 496059,
+          "video_id": "g2R-CKPACLo",
+          "url": "https://www.youtube.com/watch?v=g2R-CKPACLo"
+        },
+        {
+          "title": "MALDINI 🥶 VS CHIELLINI 💀| WHO WAS THE BETTER DEFENDER? 🤯😳#cr7 #shorts",
+          "channel": "F2V",
+          "published_at": "2026-12-05T17:42:11Z",
+          "views": 7136236,
+          "age_days": 24,
+          "views_per_day": 297343,
+          "video_id": "ItCfU1hoYG0",
+          "url": "https://www.youtube.com/watch?v=ItCfU1hoYG0"
+        },
+        {
+          "title": "Klopp's All-Time XI has NO Liverpool players?! 😳 #efootball #klopp",
+          "channel": "FC Ball knowledge",
+          "published_at": "2026-12-12T06:30:15Z",
+          "views": 2605974,
+          "age_days": 18,
+          "views_per_day": 144776,
+          "video_id": "EqmzECFCCyw",
+          "url": "https://www.youtube.com/watch?v=EqmzECFCCyw"
+        },
+        {
+          "title": "Maldini picks DIMARCO in his All-Time XI?! 😳 #efootball #maldini",
+          "channel": "FC Ball knowledge",
+          "published_at": "2026-12-13T06:30:20Z",
+          "views": 1772532,
+          "age_days": 17,
+          "views_per_day": 104267,
+          "video_id": "LNJ-X89Wbpk",
+          "url": "https://www.youtube.com/watch?v=LNJ-X89Wbpk"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "ps5 price",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_videos": [
+        {
+          "title": "I tried buying a PS5 PRO and GTA6 🥺❤️",
+          "channel": "Keenan Bank",
+          "published_at": "2026-12-23T00:43:04Z",
+          "views": 23345421,
+          "age_days": 7,
+          "views_per_day": 3335060,
+          "video_id": "qC8-7fxblm4",
+          "url": "https://www.youtube.com/watch?v=qC8-7fxblm4"
+        },
+        {
+          "title": "I tried to buy a PS5 PRO! 🥺❤️",
+          "channel": "Keenan Bank",
+          "published_at": "2026-11-30T17:24:51Z",
+          "views": 12509275,
+          "age_days": 29,
+          "views_per_day": 431354,
+          "video_id": "B8sWGtfkT7o",
+          "url": "https://www.youtube.com/watch?v=B8sWGtfkT7o"
+        },
+        {
+          "title": "Console Features Battle🔥",
+          "channel": "Memezzzz",
+          "published_at": "2026-12-11T18:30:36Z",
+          "views": 7736298,
+          "age_days": 18,
+          "views_per_day": 429794,
+          "video_id": "V03_ZM1Inhw",
+          "url": "https://www.youtube.com/watch?v=V03_ZM1Inhw"
+        },
+        {
+          "title": "Which PlayStation Design Is The BEST? PS1 to PS5 Pro Evolution! 🎮",
+          "channel": "Tune Nada",
+          "published_at": "2026-12-11T20:21:51Z",
+          "views": 6541509,
+          "age_days": 18,
+          "views_per_day": 363417,
+          "video_id": "vcsU1Ngs6Xk",
+          "url": "https://www.youtube.com/watch?v=vcsU1Ngs6Xk"
+        },
+        {
+          "title": "PS5 controller ko steering wheel bana diya 🤯 | GTA 6 ke liye ready",
+          "channel": "EVERY TECH ",
+          "published_at": "2026-12-11T11:30:06Z",
+          "views": 3467313,
+          "age_days": 19,
+          "views_per_day": 182490,
+          "video_id": "af-GCH3ZzRE",
+          "url": "https://www.youtube.com/watch?v=af-GCH3ZzRE"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "আগামীকালের আবহাওয়া",
+      "category": "Unclassified",
+      "google_trend_traffic": "20000+",
+      "google_traffic_number": 20000,
+      "youtube_videos": [
+        {
+          "title": "ঢাকাসহ যেসব এলাকায় হতে পারে ভারি বৃষ্টি, এরপর বাড়তে পারে শীত | Heavy Rain | Weather update | ATNNews",
+          "channel": "ATN News",
+          "published_at": "2026-12-12T06:59:01Z",
+          "views": 1318707,
+          "age_days": 18,
+          "views_per_day": 73262,
+          "video_id": "UEd4QcKXLKw",
+          "url": "https://www.youtube.com/watch?v=UEd4QcKXLKw"
+        },
+        {
+          "title": "Weather Update LIVE | আবহাওয়ার খবর | 30 December 2026 | West Bengal Weather Update Today",
+          "channel": "Ek Jholoke Media",
+          "published_at": "2026-12-22T13:33:16Z",
+          "views": 565111,
+          "age_days": 8,
+          "views_per_day": 70639,
+          "video_id": "uUOTlKZkJS4",
+          "url": "https://www.youtube.com/watch?v=uUOTlKZkJS4"
+        },
+        {
+          "title": "দিনেই রাত নামলো ঢাকায়, কী বলছে আবহাওয়া অফিস? | Sudden darkness in dhaka | Weather | NPB News",
+          "channel": "NPB News",
+          "published_at": "2026-12-13T10:12:22Z",
+          "views": 704304,
+          "age_days": 17,
+          "views_per_day": 41430,
+          "video_id": "uE5_3dsRmzA",
+          "url": "https://www.youtube.com/watch?v=uE5_3dsRmzA"
+        },
+        {
+          "title": "৫ দিনের আবহাওয়ার পূর্বাভাস, ভারী বৃষ্টি ও শৈত্যপ্রবাহের শঙ্কা | Weather Update | NTV News",
+          "channel": "NTV News",
+          "published_at": "2026-12-13T02:54:36Z",
+          "views": 567193,
+          "age_days": 17,
+          "views_per_day": 33364,
+          "video_id": "0om9hRkBHFQ",
+          "url": "https://www.youtube.com/watch?v=0om9hRkBHFQ"
+        },
+        {
+          "title": "আবহাওয়ার খবর আজকের, আসছে শীতের প্রথম বৃষ্টি বলয়, 14 December 2026, Bangladesh Weather Report",
+          "channel": "Bd Weather News 007",
+          "published_at": "2026-12-13T07:36:28Z",
+          "views": 362661,
+          "age_days": 17,
+          "views_per_day": 21333,
+          "video_id": "aeMWPQ7RC00",
+          "url": "https://www.youtube.com/watch?v=aeMWPQ7RC00"
+        }
+      ],
+      "research_basis": "Google Trends India"
+    },
+    {
+      "topic_direction": "ফারাক্কা বাঁধ",
+      "category": "Unclassified",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 0,
+      "youtube_videos": [],
       "research_basis": "Google Trends India"
     }
   ],
