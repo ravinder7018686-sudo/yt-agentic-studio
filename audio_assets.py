@@ -1,3 +1,4 @@
+
 import json
 import re
 import subprocess
@@ -7,10 +8,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 AUDIO_DIR = ROOT / "public" / "audio"
-CREDITS_DIR = ROOT / "output"
+OUTPUT_DIR = ROOT / "output"
 
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "YTAgenticStudio/1.0 (licensed audio search)"
+
+MAX_DOWNLOAD = 20 * 1024 * 1024
+
+SUPPORTED_EXTENSIONS = {
+    ".mp3", ".ogg", ".oga", ".wav",
+    ".flac", ".opus", ".m4a"
+}
 
 
 def clean(value):
@@ -20,20 +28,20 @@ def clean(value):
 
 def request_api(params):
     url = API + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(
+
+    request = urllib.request.Request(
         url,
         headers={"User-Agent": USER_AGENT}
     )
-    with urllib.request.urlopen(req, timeout=25) as response:
+
+    with urllib.request.urlopen(request, timeout=25) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
 def license_allowed(name):
     name = clean(name).lower()
 
-    if "noncommercial" in name or "nc " in name:
-        return False
-    if "no derivatives" in name or "nd " in name:
+    if re.search(r"\b(nc|nd)\b", name):
         return False
 
     return (
@@ -48,7 +56,8 @@ def probe_duration(path):
     try:
         result = subprocess.run(
             [
-                "ffprobe", "-v", "error",
+                "ffprobe",
+                "-v", "error",
                 "-show_entries", "format=duration",
                 "-of", "default=noprint_wrappers=1:nokey=1",
                 str(path)
@@ -57,9 +66,29 @@ def probe_duration(path):
             text=True,
             timeout=20
         )
+
+        if result.returncode != 0:
+            return 0
+
         return float(result.stdout.strip())
+
     except Exception:
         return 0
+
+
+def get_extension(audio_url, title):
+    url_path = urllib.parse.urlparse(audio_url).path
+    extension = Path(url_path).suffix.lower()
+
+    if extension in SUPPORTED_EXTENSIONS:
+        return extension
+
+    title_extension = Path(title).suffix.lower()
+
+    if title_extension in SUPPORTED_EXTENSIONS:
+        return title_extension
+
+    return None
 
 
 def search_audio(query, minimum=2.0, maximum=180.0):
@@ -75,14 +104,18 @@ def search_audio(query, minimum=2.0, maximum=180.0):
             "iiprop": "url|extmetadata"
         })
 
-        pages = data.get("query", {}).get("pages", {})
-        pages = sorted(
+        pages = data.get(
+            "query", {}
+        ).get("pages", {})
+
+        candidates = sorted(
             pages.values(),
             key=lambda item: item.get("index", 999)
         )
 
-        for page in pages:
+        for page in candidates:
             info_list = page.get("imageinfo", [])
+
             if not info_list:
                 continue
 
@@ -90,51 +123,94 @@ def search_audio(query, minimum=2.0, maximum=180.0):
             metadata = info.get("extmetadata", {})
 
             license_name = clean(
-                metadata.get("LicenseShortName", {}).get("value", "")
+                metadata.get(
+                    "LicenseShortName", {}
+                ).get("value", "")
             )
 
             if not license_allowed(license_name):
                 continue
 
             audio_url = info.get("url", "")
+
             if not audio_url:
                 continue
 
-            title = clean(page.get("title", "audio"))
+            title = clean(
+                page.get("title", "audio")
+            )
+
+            extension = get_extension(
+                audio_url,
+                title
+            )
+
+            if not extension:
+                print("Unsupported audio format:", title)
+                continue
+
             filename = re.sub(
-                r"[^a-zA-Z0-9_-]+", "_", title
-            )[:70]
+                r"[^a-zA-Z0-9_-]+",
+                "_",
+                Path(title).stem
+            )[:65]
 
-            AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-            destination = AUDIO_DIR / (filename + ".audio")
+            AUDIO_DIR.mkdir(
+                parents=True,
+                exist_ok=True
+            )
 
-            req = urllib.request.Request(
+            destination = (
+                AUDIO_DIR / (filename + extension)
+            )
+
+            request = urllib.request.Request(
                 audio_url,
                 headers={"User-Agent": USER_AGENT}
             )
 
-            with urllib.request.urlopen(req, timeout=35) as response:
-                raw = response.read(20 * 1024 * 1024 + 1)
+            try:
+                with urllib.request.urlopen(
+                    request,
+                    timeout=35
+                ) as response:
+                    raw = response.read(MAX_DOWNLOAD + 1)
 
-            if len(raw) > 20 * 1024 * 1024:
+            except Exception as error:
+                print("Audio download failed:", str(error)[:200])
                 continue
 
-            destination.write_bytes(raw)
+            if len(raw) > MAX_DOWNLOAD:
+                print("Audio skipped: file too large")
+                continue
 
-            duration = probe_duration(destination)
+            if len(raw) < 1000:
+                continue
+
+            temporary = destination.with_suffix(
+                destination.suffix + ".tmp"
+            )
+
+            temporary.write_bytes(raw)
+
+            duration = probe_duration(temporary)
 
             if duration < minimum or duration > maximum:
-                destination.unlink(missing_ok=True)
+                temporary.unlink(missing_ok=True)
                 continue
 
+            temporary.replace(destination)
+
             artist = clean(
-                metadata.get("Artist", {}).get(
-                    "value", "Unknown creator"
-                )
+                metadata.get(
+                    "Artist", {}
+                ).get("value", "Unknown creator")
             )
 
             license_url = clean(
-                metadata.get("LicenseUrl", {}).get("value", "")
+                metadata.get(
+                    "LicenseUrl", {}
+                ).get("value", "")
             )
 
             source_page = (
@@ -151,14 +227,22 @@ def search_audio(query, minimum=2.0, maximum=180.0):
                 "license_url": license_url,
                 "source": source_page,
                 "duration_seconds": round(duration, 2),
-                "downloaded_file": str(destination.relative_to(ROOT))
+                "downloaded_file": str(
+                    destination.relative_to(ROOT)
+                )
             }
 
             print("Licensed audio found:", title)
+            print("Audio format:", extension)
+            print("Audio duration:", round(duration, 2))
+
             return destination, credit
 
     except Exception as error:
-        print("Audio search failed:", str(error)[:250])
+        print(
+            "Audio search failed:",
+            str(error)[:250]
+        )
 
     return None, None
 
@@ -193,7 +277,9 @@ def get_audio(kind, style, date, number):
                 "ambient instrumental music"
             ]
         }
+
         minimum, maximum = 20, 180
+
     else:
         queries = {
             "horror": [
@@ -221,9 +307,13 @@ def get_audio(kind, style, date, number):
                 "soft whoosh sound effect"
             ]
         }
+
         minimum, maximum = 0.15, 20
 
-    selected = queries.get(style, queries["general"])
+    selected = queries.get(
+        style,
+        queries["general"]
+    )
 
     for query in selected:
         path, credit = search_audio(
@@ -231,11 +321,13 @@ def get_audio(kind, style, date, number):
             minimum,
             maximum
         )
+
         if path:
             credit["kind"] = kind
             credit["style"] = style
             credit["date"] = date
             credit["video_number"] = number
+
             return path, credit
 
     return None, None
@@ -245,12 +337,16 @@ def save_credits(date, credits):
     if not credits:
         return
 
-    folder = CREDITS_DIR / date
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = OUTPUT_DIR / date
+    folder.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     path = folder / "audio_credits.json"
 
     existing = []
+
     if path.exists():
         try:
             existing = json.loads(
@@ -259,7 +355,26 @@ def save_credits(date, credits):
         except Exception:
             existing = []
 
-    existing.extend(credits)
+    # Avoid duplicate credit records.
+    known = {
+        (
+            item.get("source"),
+            item.get("kind"),
+            item.get("video_number")
+        )
+        for item in existing
+    }
+
+    for item in credits:
+        key = (
+            item.get("source"),
+            item.get("kind"),
+            item.get("video_number")
+        )
+
+        if key not in known:
+            existing.append(item)
+            known.add(key)
 
     path.write_text(
         json.dumps(
