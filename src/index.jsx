@@ -1,5 +1,6 @@
 
 import React from "react";
+
 import {
   AbsoluteFill,
   Composition,
@@ -13,7 +14,12 @@ import {
   registerRoot,
 } from "remotion";
 
+// ==================================================
+// CONFIGURATION
+// ==================================================
+
 const FPS = 30;
+
 const CLAMP = {
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
@@ -41,31 +47,69 @@ const DEFAULT_PROPS = {
   sceneDurations: [150],
 };
 
+// ==================================================
+// VISUAL THEMES
+// ==================================================
+
 function getTheme(video = {}) {
   const value = [
     video.category,
     video.topic,
     video.visual_style,
-  ].join(" ").toLowerCase();
+  ]
+    .join(" ")
+    .toLowerCase();
 
   if (/horror|ghost|mystery|thriller/.test(value)) {
-    return ["#08060c", "#21101d"];
+    return {
+      background: "#09070d",
+      secondary: "#24101f",
+      filter: "contrast(1.12) saturate(0.88)",
+    };
   }
 
-  if (/science|space|technology/.test(value)) {
-    return ["#06101c", "#17334b"];
+  if (/science|space|technology|future/.test(value)) {
+    return {
+      background: "#06101c",
+      secondary: "#17334b",
+      filter: "contrast(1.08) saturate(1.18)",
+    };
   }
 
   if (/history|documentary|ancient/.test(value)) {
-    return ["#15100b", "#38291b"];
+    return {
+      background: "#15100b",
+      secondary: "#38291b",
+      filter: "contrast(1.08) saturate(0.90)",
+    };
   }
 
-  if (/cartoon|funny|comedy|anime/.test(value)) {
-    return ["#160f20", "#38244b"];
+  if (/anime|cartoon|2d|3d/.test(value)) {
+    return {
+      background: "#160f20",
+      secondary: "#38244b",
+      filter: "saturate(1.20) contrast(1.08)",
+    };
   }
 
-  return ["#080d16", "#1b2a40"];
+  if (/nature|travel|wildlife/.test(value)) {
+    return {
+      background: "#07140e",
+      secondary: "#1e3828",
+      filter: "saturate(1.12) contrast(1.06)",
+    };
+  }
+
+  return {
+    background: "#080d16",
+    secondary: "#1b2a40",
+    filter: "saturate(1.08) contrast(1.08)",
+  };
 }
+
+// ==================================================
+// CAMERA MOVEMENT
+// ==================================================
 
 function cameraTransform(camera, frame, duration) {
   const progress = interpolate(
@@ -90,24 +134,42 @@ function cameraTransform(camera, frame, duration) {
     y = interpolate(progress, [0, 1], [-1.2, 1.2]);
   }
 
-  const zoomOut = /zoom out|pull back/.test(type);
+  let startScale = 1.025;
+  let endScale = 1.085;
 
-  const scale = zoomOut
-    ? interpolate(progress, [0, 1], [1.07, 1.015])
-    : interpolate(progress, [0, 1], [1.015, 1.075]);
+  if (/zoom out|pull back/.test(type)) {
+    startScale = 1.085;
+    endScale = 1.025;
+  }
+
+  if (/static|locked/.test(type)) {
+    startScale = 1.035;
+    endScale = 1.035;
+  }
+
+  const scale = interpolate(
+    progress,
+    [0, 1],
+    [startScale, endScale],
+    CLAMP
+  );
 
   return `translate(${x}%, ${y}%) scale(${scale})`;
 }
 
+// ==================================================
+// MEDIA SOURCE
+// ==================================================
+
 function getMediaSource(scene) {
-  if (scene.video_clip) {
+  if (scene?.video_clip) {
     return {
       type: "video",
       src: staticFile(scene.video_clip),
     };
   }
 
-  if (scene.image) {
+  if (scene?.image) {
     return {
       type: "image",
       src: staticFile(scene.image),
@@ -117,105 +179,157 @@ function getMediaSource(scene) {
   return null;
 }
 
-function MediaLayer({ source, style, isVideo }) {
-  if (!source) {
-    return null;
-  }
+// ==================================================
+// MEDIA RENDERING
+// ==================================================
 
-  if (isVideo) {
-    return (
-      <OffthreadVideo
-        src={source}
-        muted
-        playbackRate={1}
-        style={style}
-      />
-    );
-  }
-
-  return (
-    <Img
-      src={source}
-      style={style}
-    />
-  );
-}
-
-function SceneBackground({ scene, video }) {
+function SceneMedia({
+  source,
+  video,
+  scene,
+  duration,
+}) {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
 
-  const [dark, light] = getTheme(video);
-  const source = getMediaSource(scene);
-  const isVideo = Boolean(scene.video_clip);
+  const theme = getTheme(video);
 
   const transform = cameraTransform(
-    scene.camera,
+    scene?.camera,
     frame,
-    durationInFrames
+    duration
   );
 
   const visualStyle = String(
-    video.visual_style || ""
+    video?.visual_style || ""
   ).toLowerCase();
 
-  const isAnimation = /anime|cartoon|2d|3d/.test(
+  const styleFilter = theme.filter;
+
+  const fadeIn = interpolate(
+    frame,
+    [0, 10],
+    [0, 1],
+    CLAMP
+  );
+
+  const fadeOut = interpolate(
+    frame,
+    [
+      Math.max(0, duration - 10),
+      Math.max(1, duration - 1),
+    ],
+    [1, 0],
+    CLAMP
+  );
+
+  const opacity = Math.min(fadeIn, fadeOut);
+
+  const isVideo = source?.type === "video";
+
+  const isStylized = /anime|cartoon|2d|3d/.test(
     visualStyle
   );
 
-  const foregroundFilter = isAnimation
-    ? "saturate(1.12) contrast(1.07)"
-    : "saturate(1.08) contrast(1.08)";
+  const filter = isStylized
+    ? `${styleFilter} brightness(1.04)`
+    : styleFilter;
 
-  const backgroundStyle = {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    objectPosition: "center",
-    transform: "scale(1.14)",
-    filter: "blur(30px) brightness(0.48) saturate(1.15)",
-  };
-
-  const foregroundStyle = {
+  const mediaStyle = {
     width: "100%",
     height: "100%",
     objectFit: "contain",
     objectPosition: "center center",
     transform,
-    filter: foregroundFilter,
+    filter,
+    opacity,
   };
+
+  if (!source) {
+    return (
+      <AbsoluteFill
+        style={{
+          background: `
+            radial-gradient(
+              ellipse at center,
+              ${theme.secondary},
+              ${theme.background}
+            )
+          `,
+        }}
+      />
+    );
+  }
+
+  if (isVideo) {
+    return (
+      <AbsoluteFill
+        style={{
+          background: theme.background,
+          justifyContent: "center",
+          alignItems: "center",
+          overflow: "hidden",
+        }}
+      >
+        <OffthreadVideo
+          src={source.src}
+          muted
+          playbackRate={1}
+          style={mediaStyle}
+        />
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(145deg, ${dark}, ${light})`,
+        background: theme.background,
         overflow: "hidden",
       }}
     >
-      {/* Soft blurred background fills empty areas */}
+      {/* Blurred background for image scenes */}
       <AbsoluteFill>
-        <MediaLayer
-          source={source?.src}
-          isVideo={isVideo}
-          style={backgroundStyle}
+        <Img
+          src={source.src}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: "scale(1.16)",
+            filter: "blur(32px) brightness(0.40)",
+            opacity: 0.9,
+          }}
         />
       </AbsoluteFill>
 
-      {/* Main footage stays fully visible */}
-      <AbsoluteFill>
-        <MediaLayer
-          source={source?.src}
-          isVideo={isVideo}
-          style={foregroundStyle}
+      {/* Clear foreground image */}
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <Img
+          src={source.src}
+          style={mediaStyle}
         />
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+}
 
-      {/* Cinematic lighting and depth */}
+// ==================================================
+// CINEMATIC LIGHTING
+// ==================================================
+
+function CinematicLighting() {
+  return (
+    <>
       <AbsoluteFill
         style={{
           pointerEvents: "none",
           background:
-            "linear-gradient(180deg, rgba(0,0,0,.12), transparent 22%, transparent 76%, rgba(0,0,0,.24))",
+            "linear-gradient(180deg, rgba(0,0,0,.12), transparent 25%, transparent 76%, rgba(0,0,0,.24))",
         }}
       />
 
@@ -223,7 +337,7 @@ function SceneBackground({ scene, video }) {
         style={{
           pointerEvents: "none",
           background:
-            "radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,.24) 100%)",
+            "radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.22) 100%)",
         }}
       />
 
@@ -231,26 +345,31 @@ function SceneBackground({ scene, video }) {
         style={{
           pointerEvents: "none",
           boxShadow:
-            "inset 0 0 100px rgba(0,0,0,.18)",
+            "inset 0 0 90px rgba(0,0,0,.15)",
         }}
       />
-    </AbsoluteFill>
+    </>
   );
 }
 
-function CinematicScene({ video, scene }) {
+// ==================================================
+// SCENE COMPONENT
+// ==================================================
+
+function CinematicScene({
+  video,
+  scene,
+  duration,
+}) {
   const frame = useCurrentFrame();
 
-  const entryOpacity = interpolate(
-    frame,
-    [0, 8, 18],
-    [0.88, 0.98, 1],
-    CLAMP
-  );
+  const theme = getTheme(video);
+
+  const source = getMediaSource(scene);
 
   const entryScale = interpolate(
     frame,
-    [0, 15],
+    [0, 18],
     [1.018, 1],
     CLAMP
   );
@@ -258,19 +377,26 @@ function CinematicScene({ video, scene }) {
   return (
     <AbsoluteFill
       style={{
-        opacity: entryOpacity,
-        transform: `scale(${entryScale})`,
+        backgroundColor: theme.background,
         overflow: "hidden",
-        backgroundColor: "#080b12",
+        transform: `scale(${entryScale})`,
       }}
     >
-      <SceneBackground
-        scene={scene}
+      <SceneMedia
+        source={source}
         video={video}
+        scene={scene}
+        duration={duration}
       />
+
+      <CinematicLighting />
     </AbsoluteFill>
   );
 }
+
+// ==================================================
+// MAIN VIDEO COMPONENT
+// ==================================================
 
 function DynamicVideo({
   video = {},
@@ -288,29 +414,32 @@ function DynamicVideo({
     <AbsoluteFill
       style={{
         backgroundColor: "#080b12",
+        overflow: "hidden",
       }}
     >
       {safeScenes.map((scene, index) => {
         const duration = Math.max(
           15,
-          Number(sceneDurations[index]) ||
-            Math.round(
-              (Number(scene.duration_seconds) || 3) * FPS
-            )
+          Math.round(
+            Number(sceneDurations[index]) ||
+            (Number(scene?.duration_seconds) || 3) * FPS
+          )
         );
 
         const from = start;
+
         start += duration;
 
         return (
           <Sequence
-            key={index}
+            key={`${index}-${from}`}
             from={from}
             durationInFrames={duration}
           >
             <CinematicScene
               video={video}
               scene={scene}
+              duration={duration}
             />
           </Sequence>
         );
@@ -319,10 +448,15 @@ function DynamicVideo({
   );
 }
 
+// ==================================================
+// DYNAMIC VIDEO DURATION
+// ==================================================
+
 function calculateDuration(props) {
-  const scenes = props.scenes?.length
-    ? props.scenes
-    : DEMO_SCENES;
+  const scenes =
+    Array.isArray(props.scenes) && props.scenes.length
+      ? props.scenes
+      : DEMO_SCENES;
 
   return Math.max(
     FPS,
@@ -330,7 +464,7 @@ function calculateDuration(props) {
       const frames =
         Number(props.sceneDurations?.[index]) ||
         Math.round(
-          (Number(scene.duration_seconds) || 3) * FPS
+          (Number(scene?.duration_seconds) || 3) * FPS
         );
 
       return sum + Math.max(15, frames);
@@ -338,9 +472,14 @@ function calculateDuration(props) {
   );
 }
 
+// ==================================================
+// REMOTION ROOT
+// ==================================================
+
 function RemotionRoot() {
   return (
     <>
+      {/* Default composition */}
       <Composition
         id="Main"
         component={DynamicVideo}
@@ -351,6 +490,7 @@ function RemotionRoot() {
         height={1920}
       />
 
+      {/* Vertical Shorts */}
       <Composition
         id="ShortVideo"
         component={DynamicVideo}
@@ -364,6 +504,7 @@ function RemotionRoot() {
         })}
       />
 
+      {/* Horizontal Long Video */}
       <Composition
         id="LongVideo"
         component={DynamicVideo}
@@ -380,4 +521,8 @@ function RemotionRoot() {
   );
 }
 
-registerRoot(Rem​otionRoot);
+// ==================================================
+// REGISTER ROOT
+// ==================================================
+
+registerRoot(RemotionRoot);
