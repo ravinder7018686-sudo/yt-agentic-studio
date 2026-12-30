@@ -239,6 +239,66 @@ def parse_json(raw):
 
 
 # =========================================
+# TREND RESEARCH HELPERS
+# =========================================
+
+def safe_list(value):
+
+    if isinstance(value, list):
+        return value
+
+    if isinstance(value, dict):
+        return list(value.values())
+
+    return []
+
+
+def format_video_research(video):
+
+    if not isinstance(video, dict):
+        return []
+
+    lines = []
+
+    title = video.get("title", "")
+    channel = video.get(
+        "channel",
+        video.get("channel_title", "")
+    )
+
+    views = video.get("views", 0)
+
+    views_per_day = video.get(
+        "views_per_day",
+        video.get("views_per_day_estimate", 0)
+    )
+
+    url = video.get(
+        "url",
+        video.get("video_url", "")
+    )
+
+    if title:
+        lines.append("- Title: " + str(title))
+
+    if channel:
+        lines.append("- Channel: " + str(channel))
+
+    if views:
+        lines.append("- Views: " + str(views))
+
+    if views_per_day:
+        lines.append(
+            "- Views per day: " + str(views_per_day)
+        )
+
+    if url:
+        lines.append("- URL: " + str(url))
+
+    return lines
+
+
+# =========================================
 # TREND RESEARCH CONTEXT
 # =========================================
 
@@ -255,7 +315,10 @@ def load_trend_context():
 
     if not os.path.exists(filename):
 
-        print("No trend report found. Using evergreen research.")
+        print(
+            "No trend report found. "
+            "Using evergreen research."
+        )
 
         return """
 
@@ -278,7 +341,8 @@ Do not invent search volume, views or popularity.
 
             report = json.load(file)
 
-        trends = report.get("trends", [])
+        if not isinstance(report, dict):
+            raise ValueError("Trend report must be a JSON object")
 
         lines = [
             "",
@@ -286,78 +350,256 @@ Do not invent search volume, views or popularity.
             "TODAY'S INDIA TREND RESEARCH",
             "====================================",
             "",
-            "Use this research while selecting topics.",
-            "Google trend traffic is a supplied signal, not proof of YouTube demand.",
-            "YouTube views are observations, not guaranteed future performance.",
-            "Do not copy titles, scripts, footage or thumbnails.",
-            "Learn only from broad successful storytelling patterns.",
+            "Research date: " + str(
+                report.get("date", today)
+            ),
+            "",
+            "IMPORTANT RESEARCH RULES:",
+            "- Use the supplied data as research signals.",
+            "- Google Trends traffic is not YouTube search volume.",
+            "- YouTube views are observations, not guarantees.",
+            "- Do not invent CTR or retention figures.",
+            "- Do not copy titles, scripts or thumbnails.",
+            "- Create original topics and storytelling.",
             ""
         ]
 
-        for trend in trends[:10]:
+        # CATEGORY SUMMARY
 
-            topic = trend.get("topic", "")
+        category_summary = report.get(
+            "category_summary",
+            {}
+        )
 
-            if not topic:
-                continue
+        lines.append("CATEGORY PERFORMANCE SUMMARY")
+        lines.append("-----------------------------")
 
-            lines.append("TREND TOPIC: " + topic)
+        if isinstance(category_summary, dict):
 
-            traffic = trend.get(
-                "google_trend_traffic",
-                "Not available"
-            )
+            for category, details in category_summary.items():
+
+                lines.append("")
+                lines.append("Category: " + str(category))
+
+                if isinstance(details, dict):
+
+                    for key in (
+                        "videos_analyzed",
+                        "average_views_per_day",
+                        "avg_views_per_day",
+                        "total_views",
+                        "score",
+                        "momentum",
+                        "best_video_title"
+                    ):
+
+                        value = details.get(key)
+
+                        if value not in (None, ""):
+                            lines.append(
+                                str(key) + ": " + str(value)
+                            )
+
+                    best_video = details.get(
+                        "best_video",
+                        {}
+                    )
+
+                    if isinstance(best_video, dict):
+
+                        lines.extend(
+                            format_video_research(best_video)
+                        )
+
+                else:
+
+                    lines.append(str(details))
+
+        elif isinstance(category_summary, list):
+
+            for item in category_summary:
+
+                if isinstance(item, dict):
+
+                    lines.append(
+                        "Category: "
+                        + str(item.get("category", "Unknown"))
+                    )
+
+                    for key, value in item.items():
+
+                        if key != "category":
+                            lines.append(
+                                str(key) + ": " + str(value)
+                            )
+
+        else:
 
             lines.append(
-                "Google approximate traffic: " + str(traffic)
+                "Category summary is not available."
             )
 
-            videos = trend.get("youtube_videos", [])
+        # LIVE GOOGLE TRENDS
 
-            if videos:
+        lines.extend([
+            "",
+            "LIVE GOOGLE TRENDS",
+            "------------------"
+        ])
 
-                lines.append("Recent YouTube videos:")
+        live_trends = safe_list(
+            report.get("live_google_trends", [])
+        )
+
+        if live_trends:
+
+            for trend in live_trends[:15]:
+
+                if isinstance(trend, str):
+
+                    lines.append("- " + trend)
+                    continue
+
+                if not isinstance(trend, dict):
+                    continue
+
+                topic = trend.get(
+                    "topic",
+                    trend.get(
+                        "title",
+                        trend.get("query", "")
+                    )
+                )
+
+                if topic:
+                    lines.append("")
+                    lines.append("Topic: " + str(topic))
+
+                traffic = trend.get(
+                    "google_trend_traffic",
+                    trend.get(
+                        "traffic",
+                        trend.get("approx_traffic", "Not available")
+                    )
+                )
+
+                lines.append(
+                    "Google traffic: " + str(traffic)
+                )
+
+                videos = safe_list(
+                    trend.get(
+                        "youtube_videos",
+                        trend.get("videos", [])
+                    )
+                )
 
                 for video in videos[:3]:
 
-                    lines.append(
-                        "- Title: "
-                        + str(video.get("title", ""))
+                    lines.extend(
+                        format_video_research(video)
                     )
 
-                    lines.append(
-                        "  Channel: "
-                        + str(video.get("channel", ""))
-                    )
-
-                    lines.append(
-                        "  Views: "
-                        + str(video.get("views", 0))
-                    )
-
-                    lines.append(
-                        "  Views per day: "
-                        + str(video.get("views_per_day", 0))
-                    )
-
-            else:
-
-                lines.append(
-                    "YouTube video statistics: Not available"
-                )
-
-            lines.append("")
-
-        if not trends:
+        else:
 
             lines.append(
-                "No trend topics were returned. "
-                "Use evergreen topics without claiming live trends."
+                "No live Google Trends topics available."
             )
 
-        lines.append(
-            "Choose a topic only when it fits the audience and can become an original, valuable video."
+        # CATEGORY CANDIDATES
+
+        lines.extend([
+            "",
+            "YOUTUBE CATEGORY CANDIDATES",
+            "---------------------------"
+        ])
+
+        candidates = report.get(
+            "category_candidates",
+            {}
         )
+
+        if isinstance(candidates, dict):
+
+            for category, videos in candidates.items():
+
+                lines.append("")
+                lines.append("Category: " + str(category))
+
+                for video in safe_list(videos)[:5]:
+
+                    lines.extend(
+                        format_video_research(video)
+                    )
+
+        elif isinstance(candidates, list):
+
+            for item in candidates[:50]:
+
+                if not isinstance(item, dict):
+                    continue
+
+                lines.append("")
+
+                lines.append(
+                    "Category: "
+                    + str(item.get("category", "Unknown"))
+                )
+
+                lines.extend(
+                    format_video_research(item)
+                )
+
+        # RESEARCH NOTES
+
+        scoring_notes = report.get(
+            "scoring_notes",
+            []
+        )
+
+        if scoring_notes:
+
+            lines.extend([
+                "",
+                "RESEARCH SCORING NOTES",
+                "----------------------"
+            ])
+
+            for note in safe_list(scoring_notes)[:15]:
+                lines.append("- " + str(note))
+
+        # API STATUS
+
+        lines.extend([
+            "",
+            "YOUTUBE API CONFIGURED: "
+            + str(
+                report.get(
+                    "youtube_api_configured",
+                    "Unknown"
+                )
+            ),
+            "",
+            "TOPIC SELECTION INSTRUCTIONS:",
+            "1. Compare all available categories.",
+            "2. Prefer strong evidence over assumptions.",
+            "3. Do not select all three videos from one category.",
+            "4. Avoid unrelated trends.",
+            "5. Use evergreen topics when trend evidence is weak.",
+            "6. Find unanswered audience questions.",
+            "7. Create an original angle.",
+            "8. Do not claim a topic is trending unless the report supports it.",
+            ""
+        ])
+
+        print("Trend research report loaded:", filename)
+        print("Live trends found:", len(live_trends))
+
+        if isinstance(category_summary, dict):
+            print(
+                "Categories researched:",
+                len(category_summary)
+            )
 
         return "\n".join(lines)
 
@@ -368,7 +610,7 @@ Do not invent search volume, views or popularity.
         return """
 
 TREND RESEARCH:
-The report could not be read.
+The report could not be read correctly.
 Use evergreen topics.
 Do not claim that a topic is trending without evidence.
 
