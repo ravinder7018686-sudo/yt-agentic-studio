@@ -19,7 +19,7 @@ const FPS = 30;
 const DEMO_SCENES = [
   {
     narration: "Every story begins with a mystery.",
-    visual: "A cinematic environment",
+    visual: "A mysterious cinematic environment",
     action: "The camera slowly moves forward",
     camera: "Slow zoom",
     on_screen_text: "THE MYSTERY BEGINS",
@@ -44,14 +44,15 @@ const DEFAULT_PROPS = {
     title: "CINEMATIC STORY",
     category: "documentary",
     topic: "Story",
+    visual_style: "cinematic",
     type: "short",
-    channel_label: "AI EXPLAINED",
+    channel_label: "ORIGINAL VIDEO",
   },
   scenes: DEMO_SCENES,
   sceneDurations: [90, 90],
 };
 
-const clamp = {
+const CLAMP = {
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
 };
@@ -72,28 +73,31 @@ function getTheme(video, scene) {
 
   if (/horror|ghost|scary|mystery|thriller/.test(source)) {
     return {
-      accent: "#ed526c",
-      secondary: "#6b142d",
-      overlay: "rgba(10,0,8,.35)",
+      accent: "#ff536f",
+      secondary: "#70172e",
       background: "#100710",
+      overlay: "rgba(12,0,8,.42)",
+      glow: "rgba(255,50,90,.22)",
     };
   }
 
-  if (/funny|comedy|humour|joke/.test(source)) {
+  if (/funny|comedy|humour|joke|cartoon/.test(source)) {
     return {
       accent: "#ffdc70",
       secondary: "#ff8c42",
-      overlay: "rgba(25,12,2,.15)",
-      background: "#26162b",
+      background: "#24142b",
+      overlay: "rgba(25,12,2,.12)",
+      glow: "rgba(255,190,70,.24)",
     };
   }
 
-  if (/science|space|planet|universe/.test(source)) {
+  if (/science|space|planet|universe|technology|tech/.test(source)) {
     return {
       accent: "#68d9ff",
       secondary: "#426bff",
-      overlay: "rgba(0,12,30,.28)",
       background: "#06182a",
+      overlay: "rgba(0,12,30,.30)",
+      glow: "rgba(60,180,255,.22)",
     };
   }
 
@@ -101,26 +105,43 @@ function getTheme(video, scene) {
     return {
       accent: "#e5bd80",
       secondary: "#a66d3e",
-      overlay: "rgba(22,12,3,.30)",
       background: "#20170e",
+      overlay: "rgba(22,12,3,.34)",
+      glow: "rgba(220,160,90,.20)",
     };
   }
 
-  if (/education|technology|psychology|ai/.test(source)) {
+  if (/education|psychology|ai|business/.test(source)) {
     return {
       accent: "#65e6c0",
       secondary: "#3188a5",
-      overlay: "rgba(2,18,24,.25)",
       background: "#071a25",
+      overlay: "rgba(2,18,24,.28)",
+      glow: "rgba(50,220,190,.20)",
     };
   }
 
   return {
     accent: "#9daeff",
     secondary: "#5864bd",
-    overlay: "rgba(4,8,25,.28)",
     background: "#0b1026",
+    overlay: "rgba(4,8,25,.30)",
+    glow: "rgba(100,120,255,.20)",
   };
+}
+
+function getStyleMode(video) {
+  const value = [
+    video?.visual_style,
+    video?.category,
+    video?.topic,
+  ].join(" ").toLowerCase();
+
+  if (/anime/.test(value)) return "anime";
+  if (/3d|three dimensional/.test(value)) return "3d";
+  if (/2d|cartoon|animation/.test(value)) return "cartoon";
+  if (/documentary|history|cinematic/.test(value)) return "cinematic";
+  return "cinematic";
 }
 
 function getCameraMotion(camera, frame, duration) {
@@ -128,7 +149,7 @@ function getCameraMotion(camera, frame, duration) {
     frame,
     [0, Math.max(1, duration)],
     [0, 1],
-    clamp
+    CLAMP
   );
 
   const type = clean(camera).toLowerCase();
@@ -137,7 +158,7 @@ function getCameraMotion(camera, frame, duration) {
     return {
       x: interpolate(progress, [0, 1], [35, -35]),
       y: 0,
-      zoom: interpolate(progress, [0, 1], [1.10, 1.20]),
+      zoom: interpolate(progress, [0, 1], [1.10, 1.22]),
     };
   }
 
@@ -145,7 +166,7 @@ function getCameraMotion(camera, frame, duration) {
     return {
       x: interpolate(progress, [0, 1], [-35, 35]),
       y: 0,
-      zoom: interpolate(progress, [0, 1], [1.10, 1.20]),
+      zoom: interpolate(progress, [0, 1], [1.10, 1.22]),
     };
   }
 
@@ -169,7 +190,7 @@ function getCameraMotion(camera, frame, duration) {
     return {
       x: 0,
       y: 0,
-      zoom: interpolate(progress, [0, 1], [1.24, 1.06]),
+      zoom: interpolate(progress, [0, 1], [1.24, 1.05]),
     };
   }
 
@@ -184,11 +205,73 @@ function getCameraMotion(camera, frame, duration) {
   return {
     x: 0,
     y: 0,
-    zoom: interpolate(progress, [0, 1], [1.06, 1.19]),
+    zoom: interpolate(progress, [0, 1], [1.06, 1.20]),
   };
 }
 
-function SceneBackground({ scene, theme, frame, duration }) {
+function AnimatedParticles({ theme, frame, mode }) {
+  const count = mode === "anime" ? 15 : 10;
+
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+      {Array.from({ length: count }).map((_, index) => {
+        const x = (index * 37 + 13) % 100;
+        const y = (index * 53 + 17) % 100;
+        const movement = (frame * (0.12 + (index % 4) * 0.035)) % 110;
+        const size = 3 + (index % 4) * 2;
+
+        return (
+          <div
+            key={index}
+            style={{
+              position: "absolute",
+              left: `${x}%`,
+              top: `${(y + movement) % 110}%`,
+              width: size,
+              height: size,
+              borderRadius: "50%",
+              background: theme.accent,
+              opacity: 0.12 + (index % 3) * 0.08,
+              boxShadow: `0 0 14px ${theme.accent}`,
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+}
+
+function LightSweep({ frame, duration, accent }) {
+  const position = interpolate(
+    frame,
+    [0, Math.max(1, duration)],
+    [-55, 155],
+    CLAMP
+  );
+
+  return (
+    <AbsoluteFill
+      style={{
+        overflow: "hidden",
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: `${position}%`,
+          width: "18%",
+          transform: "skewX(-18deg)",
+          background: `linear-gradient(90deg, transparent, ${accent}20, transparent)`,
+        }}
+      />
+    </AbsoluteFill>
+  );
+}
+
+function SceneBackground({ scene, theme, frame, duration, mode }) {
   const motion = getCameraMotion(
     scene.camera,
     frame,
@@ -200,7 +283,12 @@ function SceneBackground({ scene, theme, frame, duration }) {
     height: "100%",
     objectFit: "cover",
     transform: `translate(${motion.x}px, ${motion.y}px) scale(${motion.zoom})`,
-    filter: "saturate(1.12) contrast(1.08)",
+    filter:
+      mode === "anime"
+        ? "saturate(1.28) contrast(1.12)"
+        : mode === "cartoon"
+        ? "saturate(1.35) contrast(1.08)"
+        : "saturate(1.12) contrast(1.08)",
   };
 
   return (
@@ -225,7 +313,10 @@ function SceneBackground({ scene, theme, frame, duration }) {
       ) : (
         <AbsoluteFill
           style={{
-            background: `radial-gradient(circle at 50% 40%, ${theme.accent}55, transparent 55%), linear-gradient(145deg, ${theme.background}, #03050c)`,
+            background: `
+              radial-gradient(circle at 50% 40%, ${theme.accent}55, transparent 55%),
+              linear-gradient(145deg, ${theme.background}, #03050c)
+            `,
             transform: `scale(${motion.zoom})`,
           }}
         >
@@ -237,7 +328,7 @@ function SceneBackground({ scene, theme, frame, duration }) {
               left: "17%",
               top: "17%",
               border: `2px solid ${theme.accent}55`,
-              borderRadius: "50%",
+              borderRadius: mode === "cartoon" ? "24%" : "50%",
               transform: `rotate(${frame * 0.2}deg)`,
             }}
           />
@@ -246,7 +337,15 @@ function SceneBackground({ scene, theme, frame, duration }) {
 
       <AbsoluteFill
         style={{
-          background: `linear-gradient(180deg, ${theme.overlay}, transparent 30%, transparent 55%, rgba(0,0,0,.78))`,
+          background: `
+            linear-gradient(
+              180deg,
+              ${theme.overlay},
+              transparent 30%,
+              transparent 55%,
+              rgba(0,0,0,.80)
+            )
+          `,
         }}
       />
 
@@ -260,41 +359,12 @@ function SceneBackground({ scene, theme, frame, duration }) {
   );
 }
 
-function LightSweep({ frame, duration, accent }) {
-  const position = interpolate(
-    frame,
-    [0, duration],
-    [-50, 150],
-    clamp
-  );
-
-  return (
-    <AbsoluteFill
-      style={{
-        overflow: "hidden",
-        pointerEvents: "none",
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          bottom: 0,
-          left: `${position}%`,
-          width: "18%",
-          transform: "skewX(-18deg)",
-          background: `linear-gradient(90deg, transparent, ${accent}16, transparent)`,
-        }}
-      />
-    </AbsoluteFill>
-  );
-}
-
 function CinematicScene({ video, scene, index, total }) {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
   const theme = getTheme(video, scene);
+  const mode = getStyleMode(video);
   const duration = Math.max(1, durationInFrames);
 
   const entrance = spring({
@@ -303,19 +373,20 @@ function CinematicScene({ video, scene, index, total }) {
     config: {
       damping: 20,
       stiffness: 75,
+      mass: 0.8,
     },
   });
 
   const fadeFrames = Math.min(
-    12,
-    Math.max(3, Math.floor(duration / 5))
+    14,
+    Math.max(4, Math.floor(duration / 5))
   );
 
   const opacity = interpolate(
     frame,
     [0, fadeFrames, duration - fadeFrames, duration],
     [0, 1, 1, 0],
-    clamp
+    CLAMP
   );
 
   const caption = clean(scene.on_screen_text);
@@ -337,17 +408,19 @@ function CinematicScene({ video, scene, index, total }) {
   const captionY = interpolate(
     entrance,
     [0, 1],
-    [42, 0]
+    [45, 0]
   );
 
   const barProgress = interpolate(
     frame,
     [0, duration],
     [0, 100],
-    clamp
+    CLAMP
   );
 
   const isShort = video.type === "short";
+  const isCartoon = mode === "cartoon";
+  const isAnime = mode === "anime";
 
   return (
     <AbsoluteFill
@@ -362,6 +435,13 @@ function CinematicScene({ video, scene, index, total }) {
         theme={theme}
         frame={frame}
         duration={duration}
+        mode={mode}
+      />
+
+      <AnimatedParticles
+        theme={theme}
+        frame={frame}
+        mode={mode}
       />
 
       <LightSweep
@@ -385,7 +465,7 @@ function CinematicScene({ video, scene, index, total }) {
             fontSize: isShort ? 19 : 17,
             fontWeight: 800,
             letterSpacing: 2,
-            opacity: 0.92,
+            opacity: 0.95,
             textShadow: "0 2px 10px rgba(0,0,0,.9)",
           }}
         >
@@ -400,11 +480,14 @@ function CinematicScene({ video, scene, index, total }) {
             alignSelf: "center",
             width: "100%",
             textAlign: "center",
-            transform: `translateY(${captionY}px) scale(${interpolate(
-              captionScale,
-              [0, 1],
-              [0.82, 1]
-            )})`,
+            transform: `
+              translateY(${captionY}px)
+              scale(${interpolate(
+                captionScale,
+                [0, 1],
+                [0.78, 1]
+              )})
+            `,
           }}
         >
           {caption && (
@@ -413,16 +496,23 @@ function CinematicScene({ video, scene, index, total }) {
                 display: "inline-block",
                 maxWidth: "94%",
                 padding: isShort ? "20px 24px" : "16px 25px",
-                borderRadius: 14,
-                background: "rgba(0,0,0,.66)",
+                borderRadius: isCartoon ? 30 : 14,
+                background: isAnime
+                  ? "rgba(10,8,30,.78)"
+                  : "rgba(0,0,0,.68)",
                 borderLeft: `6px solid ${theme.accent}`,
+                borderBottom: isCartoon
+                  ? `5px solid ${theme.secondary}`
+                  : "none",
                 color: "white",
                 fontSize: isShort ? 49 : 48,
                 fontWeight: 900,
                 lineHeight: 1.2,
-                textShadow: "0 3px 12px rgba(0,0,0,.9)",
+                textShadow: isAnime
+                  ? `0 0 18px ${theme.accent}, 0 3px 12px #000`
+                  : "0 3px 12px rgba(0,0,0,.9)",
                 overflowWrap: "anywhere",
-                boxShadow: "0 12px 35px rgba(0,0,0,.28)",
+                boxShadow: `0 12px 35px ${theme.glow}`,
               }}
             >
               {caption}
@@ -481,11 +571,7 @@ function DynamicVideo({
   let start = 0;
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: "#050711",
-      }}
-    >
+    <AbsoluteFill style={{ backgroundColor: "#050711" }}>
       {safeScenes.map((scene, index) => {
         const duration = Math.max(
           15,
