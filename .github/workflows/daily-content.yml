@@ -8,66 +8,127 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-ai-youtube-production
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 180
 
     steps:
-      - name: Download repository
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" project
+      # =====================================
+      # CHECKOUT
+      # =====================================
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+          path: project
+
+      # =====================================
+      # PYTHON
+      # =====================================
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: project/requirements.txt
+
+      - name: Install system video tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ffmpeg \
+            fonts-noto-core \
+            fonts-noto-extra
+
+      - name: Create Python environment
+        working-directory: project
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      # =====================================
+      # TREND RESEARCH
+      # =====================================
 
       - name: Research trending topics
         working-directory: project
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
         run: |
-          python3 trend_research.py
+          .venv/bin/python trend_research.py
+
+      # =====================================
+      # AI CONTENT GENERATION
+      # =====================================
 
       - name: Generate AI content
         working-directory: project
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODELS: gemini-3.5-flash-lite,gemini-3.8-flash
+          PYTHONUNBUFFERED: "1"
         run: |
-          python3 agent.py
+          .venv/bin/python agent.py
+
+      # =====================================
+      # SAVE SCRIPTS AND RESEARCH
+      # =====================================
 
       - name: Save generated scripts and research
         working-directory: project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add output/
+
           if ! git diff --cached --quiet; then
             git commit -m "Generate daily AI content and trend research"
             git push
+          else
+            echo "No new research or content changes to commit."
           fi
 
-      - name: Install video tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg python3-venv fonts-noto-core fonts-noto-extra
+      # =====================================
+      # REMOTION
+      # =====================================
 
-      - name: Install Python dependencies
-        working-directory: project
-        run: |
-          python3 -m venv .venv
-          .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install pillow
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: project/package-lock.json
 
       - name: Install Remotion dependencies
         working-directory: project
         run: |
           npm install
           npx remotion browser ensure
+
+      # =====================================
+      # CLEAN OLD VIDEO OUTPUTS
+      # =====================================
+
+      - name: Prepare clean video output
+        working-directory: project
+        run: |
+          rm -rf videos
+          mkdir -p videos
+
+      # =====================================
+      # GEMINI VOICE AND VIDEO RENDERING
+      # =====================================
 
       - name: Create Gemini voiceovers and videos
         working-directory: project
@@ -76,24 +137,34 @@ jobs:
           GEMINI_TTS_MODEL: gemini-2.5-flash-preview-tts
           GEMINI_TTS_VOICE: Kore
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PYTHONUNBUFFERED: "1"
         run: |
           .venv/bin/python render_videos.py
 
-      - name: Generate clean YouTube thumbnails
+      # =====================================
+      # THUMBNAILS
+      # =====================================
+
+      - name: Generate YouTube thumbnails
         working-directory: project
         run: |
           .venv/bin/python create_thumbnails.py
 
-      - name: Validate final video quality
+      # =====================================
+      # QUALITY VALIDATION
+      # =====================================
+
+      - name: Validate final videos and thumbnails
         working-directory: project
         shell: bash
         run: |
           set -euo pipefail
 
-          python3 - <<'PY'
+          .venv/bin/python - <<'PY'
           import json
           import subprocess
           from pathlib import Path
+          from PIL import Image
 
           root = Path("videos")
 
@@ -103,36 +174,57 @@ jobs:
               "long_1.mp4": "long",
           }
 
-          folders = [
-              folder for folder in root.iterdir()
-              if folder.is_dir()
-              and all((folder / name).is_file() for name in required)
-          ] if root.exists() else []
-
-          if len(folders) != 1:
-              raise SystemExit(
-                  f"QUALITY CHECK FAILED: Expected one complete video folder, found {len(folders)}"
-              )
-
-          folder = folders[0]
-
           thumbnail_names = [
               "thumbnail_short_1.jpg",
               "thumbnail_short_2.jpg",
               "thumbnail_long_1.jpg",
           ]
 
-          for name in required:
+          if not root.exists():
+              raise SystemExit("QUALITY CHECK FAILED: videos folder missing.")
+
+          folders = [
+              folder for folder in root.iterdir()
+              if folder.is_dir()
+          ]
+
+          if len(folders) != 1:
+              raise SystemExit(
+                  f"QUALITY CHECK FAILED: Expected exactly one output folder, found {len(folders)}"
+              )
+
+          folder = folders[0]
+
+          # Ensure exactly three final video files.
+          video_files = list(folder.glob("*.mp4"))
+
+          if len(video_files) != 3:
+              raise SystemExit(
+                  f"QUALITY CHECK FAILED: Expected 3 MP4 files, found {len(video_files)}"
+              )
+
+          for name, video_type in required.items():
+
               path = folder / name
 
+              if not path.is_file():
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: Missing {name}"
+                  )
+
               if path.stat().st_size < 100_000:
-                  raise SystemExit(f"QUALITY CHECK FAILED: File too small: {path}")
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: Video too small: {name}"
+                  )
 
               result = subprocess.run(
                   [
-                      "ffprobe", "-v", "error",
-                      "-show_streams", "-show_format",
-                      "-of", "json", str(path)
+                      "ffprobe",
+                      "-v", "error",
+                      "-show_streams",
+                      "-show_format",
+                      "-of", "json",
+                      str(path)
                   ],
                   capture_output=True,
                   text=True,
@@ -141,52 +233,85 @@ jobs:
 
               info = json.loads(result.stdout)
               streams = info.get("streams", [])
+
               video = next(
-                  (s for s in streams if s.get("codec_type") == "video"),
+                  (
+                      stream for stream in streams
+                      if stream.get("codec_type") == "video"
+                  ),
                   None
               )
+
               audio = next(
-                  (s for s in streams if s.get("codec_type") == "audio"),
+                  (
+                      stream for stream in streams
+                      if stream.get("codec_type") == "audio"
+                  ),
                   None
               )
 
               if not video:
-                  raise SystemExit(f"QUALITY CHECK FAILED: No video stream: {path}")
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: No video stream: {name}"
+                  )
 
               if not audio:
-                  raise SystemExit(f"QUALITY CHECK FAILED: No audio stream: {path}")
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: No audio stream: {name}"
+                  )
 
               width = int(video.get("width", 0))
               height = int(video.get("height", 0))
-              duration = float(info.get("format", {}).get("duration", 0))
+
+              duration = float(
+                  info.get("format", {}).get("duration", 0)
+              )
 
               if duration <= 0:
-                  raise SystemExit(f"QUALITY CHECK FAILED: Invalid duration: {path}")
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: Invalid duration: {name}"
+                  )
 
-              if required[name] == "short":
-                  if width < 720 or height < 1280 or height <= width:
+              if video_type == "short":
+
+                  if (
+                      width < 720
+                      or height < 1280
+                      or height <= width
+                  ):
                       raise SystemExit(
-                          f"QUALITY CHECK FAILED: Short must be portrait at least 720x1280: {path} ({width}x{height})"
+                          f"QUALITY CHECK FAILED: Invalid Shorts dimensions: {name} ({width}x{height})"
                       )
+
                   if not 15 <= duration <= 180:
                       raise SystemExit(
-                          f"QUALITY CHECK FAILED: Short duration outside 15-180 seconds: {path} ({duration:.1f}s)"
-                      )
-              else:
-                  if width < 1280 or height < 720 or width <= height:
-                      raise SystemExit(
-                          f"QUALITY CHECK FAILED: Long must be landscape at least 1280x720: {path} ({width}x{height})"
-                      )
-                  if not 120 <= duration <= 3600:
-                      raise SystemExit(
-                          f"QUALITY CHECK FAILED: Long duration outside 2-60 minutes: {path} ({duration:.1f}s)"
+                          f"QUALITY CHECK FAILED: Shorts duration invalid: {name} ({duration:.1f}s)"
                       )
 
+              else:
+
+                  if (
+                      width < 1280
+                      or height < 720
+                      or width <= height
+                  ):
+                      raise SystemExit(
+                          f"QUALITY CHECK FAILED: Invalid Long dimensions: {name} ({width}x{height})"
+                      )
+
+                  if not 120 <= duration <= 3600:
+                      raise SystemExit(
+                          f"QUALITY CHECK FAILED: Long duration invalid: {name} ({duration:.1f}s)"
+                      )
+
+              # Full video decode check.
               decode = subprocess.run(
                   [
-                      "ffmpeg", "-v", "error",
+                      "ffmpeg",
+                      "-v", "error",
                       "-i", str(path),
-                      "-f", "null", "-"
+                      "-f", "null",
+                      "-"
                   ],
                   capture_output=True,
                   text=True
@@ -194,44 +319,65 @@ jobs:
 
               if decode.returncode != 0:
                   raise SystemExit(
-                      f"QUALITY CHECK FAILED: Video decode error: {path}\n{decode.stderr[-1500:]}"
+                      f"QUALITY CHECK FAILED: Decode error in {name}\n{decode.stderr[-1500:]}"
                   )
 
               print(
                   f"PASS: {name} | {width}x{height} | "
-                  f"{duration:.1f}s | audio present | decode OK"
+                  f"{duration:.1f}s | Audio OK | Decode OK"
+              )
+
+          # Thumbnail validation.
+          thumbnails = list(folder.glob("*.jpg"))
+
+          if len(thumbnails) != 3:
+              raise SystemExit(
+                  f"QUALITY CHECK FAILED: Expected 3 JPG thumbnails, found {len(thumbnails)}"
               )
 
           for name in thumbnail_names:
+
               path = folder / name
 
               if not path.is_file():
-                  raise SystemExit(f"QUALITY CHECK FAILED: Missing thumbnail: {path}")
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: Missing thumbnail: {name}"
+                  )
 
               if path.stat().st_size < 10_000:
-                  raise SystemExit(f"QUALITY CHECK FAILED: Thumbnail too small: {path}")
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: Thumbnail too small: {name}"
+                  )
 
-              result = subprocess.run(
-                  [
-                      "python3", "-c",
-                      "from PIL import Image; import sys; "
-                      "im=Image.open(sys.argv[1]); im.verify()",
-                      str(path)
-                  ],
-                  capture_output=True,
-                  text=True
+              try:
+                  with Image.open(path) as image:
+                      image.verify()
+
+                  with Image.open(path) as image:
+                      width, height = image.size
+
+                      if width <= 0 or height <= 0:
+                          raise ValueError("Invalid dimensions")
+
+              except Exception as error:
+                  raise SystemExit(
+                      f"QUALITY CHECK FAILED: Invalid thumbnail {name}: {error}"
+                  )
+
+              print(
+                  f"PASS: {name} | {width}x{height} | Valid image"
               )
 
-              if result.returncode != 0:
-                  raise SystemExit(f"QUALITY CHECK FAILED: Invalid thumbnail: {path}")
-
-              print(f"PASS: {name} | thumbnail valid")
-
+          print("")
           print("ALL QUALITY GATES PASSED")
           print("Exactly 2 Shorts + 1 Long + 3 thumbnails verified.")
           PY
 
-      - name: Upload ONLY validated final videos and thumbnails
+      # =====================================
+      # UPLOAD FINAL ARTIFACTS
+      # =====================================
+
+      - name: Upload validated final videos and thumbnails
         uses: actions/upload-artifact@v4
         with:
           name: daily-ai-videos
