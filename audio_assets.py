@@ -11,12 +11,97 @@ AUDIO_DIR = ROOT / "public" / "audio"
 OUTPUT_DIR = ROOT / "output"
 
 API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "YTAgenticStudio/1.0 (audio asset downloader)"
+USER_AGENT = "YTAgenticStudio/2.0 (licensed audio downloader)"
 
 MAX_DOWNLOAD = 20 * 1024 * 1024
+
 SUPPORTED_EXTENSIONS = {
     ".mp3", ".ogg", ".oga", ".wav",
     ".flac", ".opus", ".m4a"
+}
+
+STYLE_ALIASES = {
+    "comedy": "funny",
+    "humour": "funny",
+    "humor": "funny",
+    "educational": "education",
+    "history": "documentary",
+    "technology": "science",
+    "tech": "science",
+    "facts": "education",
+    "motivational": "general",
+    "anime": "general",
+    "cartoon": "funny",
+    "animation": "general",
+    "animals": "general",
+    "sports": "general",
+    "business": "documentary"
+}
+
+MUSIC_QUERIES = {
+    "horror": [
+        "dark ambient instrumental music",
+        "suspense cinematic background music",
+        "mysterious atmospheric instrumental"
+    ],
+    "funny": [
+        "playful comedy instrumental music",
+        "quirky upbeat background music",
+        "funny cartoon instrumental music"
+    ],
+    "science": [
+        "space ambient electronic instrumental music",
+        "futuristic technology background music",
+        "electronic atmospheric instrumental"
+    ],
+    "documentary": [
+        "cinematic documentary instrumental music",
+        "dramatic orchestral background music",
+        "emotional cinematic instrumental music"
+    ],
+    "education": [
+        "calm ambient instrumental background music",
+        "soft educational background music",
+        "relaxing piano instrumental music"
+    ],
+    "general": [
+        "cinematic instrumental background music",
+        "ambient instrumental background music",
+        "uplifting background instrumental music"
+    ]
+}
+
+EFFECT_QUERIES = {
+    "horror": [
+        "horror suspense sound effect",
+        "dark atmospheric sound effect",
+        "cinematic impact sound effect"
+    ],
+    "funny": [
+        "cartoon pop sound effect",
+        "comedy boing sound effect",
+        "funny cartoon sound effect"
+    ],
+    "science": [
+        "electronic technology sound effect",
+        "futuristic digital sound effect",
+        "electronic transition sound effect"
+    ],
+    "documentary": [
+        "cinematic whoosh sound effect",
+        "dramatic impact sound effect",
+        "cinematic transition sound effect"
+    ],
+    "education": [
+        "soft notification sound effect",
+        "subtle transition sound effect",
+        "short whoosh sound effect"
+    ],
+    "general": [
+        "cinematic transition sound effect",
+        "soft whoosh sound effect",
+        "subtle impact sound effect"
+    ]
 }
 
 
@@ -39,25 +124,35 @@ def api_request(params):
 
 def get_metadata(metadata, key):
     item = metadata.get(key, {})
+
     if isinstance(item, dict):
         return clean(item.get("value", ""))
+
     return clean(item)
 
 
 def license_allowed(name):
     name = clean(name).lower()
+    normalized = name.replace("_", " ").strip()
 
-    # Reject restrictive licences.
-    if re.search(r"\b(non[- ]commercial|no derivatives|nc|nd)\b", name):
+    # Explicitly reject non-commercial and no-derivatives licences.
+    if re.search(r"non[\s-]*commercial|\bby[\s-]*nc\b|\bnd\b|no derivatives", normalized):
         return False
 
-    return (
-        name.startswith("cc0")
-        or name.startswith("public domain")
-        or name == "pd"
-        or name.startswith("pd ")
-        or name.startswith("cc by")
-    )
+    if normalized.startswith("cc0"):
+        return True
+
+    if normalized.startswith("public domain"):
+        return True
+
+    if normalized == "pd" or normalized.startswith("pd "):
+        return True
+
+    # CC BY and CC BY-SA are generally reusable with attribution.
+    if re.match(r"^cc[\s-]*by(?:[\s-]*sa)?(?:\s|$)", normalized):
+        return True
+
+    return False
 
 
 def get_extension(url, title):
@@ -132,12 +227,12 @@ def download_file(url, destination):
                     total += len(chunk)
 
                     if total > MAX_DOWNLOAD:
-                        raise ValueError("File exceeds 20 MB")
+                        raise ValueError("Audio exceeds 20 MB")
 
                     output.write(chunk)
 
         if total < 1000:
-            raise ValueError("File is too small")
+            raise ValueError("Audio file is too small")
 
         return temporary
 
@@ -148,7 +243,6 @@ def download_file(url, destination):
 
 def unique_destination(filename, extension):
     destination = AUDIO_DIR / (filename + extension)
-
     counter = 2
 
     while destination.exists():
@@ -168,7 +262,7 @@ def search_audio(query, minimum=2, maximum=180):
             "generator": "search",
             "gsrsearch": "filetype:audio " + query,
             "gsrnamespace": 6,
-            "gsrlimit": 20,
+            "gsrlimit": 25,
             "prop": "imageinfo",
             "iiprop": "url|extmetadata"
         })
@@ -182,10 +276,7 @@ def search_audio(query, minimum=2, maximum=180):
             key=lambda item: item.get("index", 999)
         )
 
-        AUDIO_DIR.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
         for page in candidates:
             imageinfo = page.get("imageinfo", [])
@@ -209,10 +300,7 @@ def search_audio(query, minimum=2, maximum=180):
                 continue
 
             title = clean(page.get("title", "audio"))
-
-            extension = get_extension(
-                audio_url, title
-            )
+            extension = get_extension(audio_url, title)
 
             if not extension:
                 continue
@@ -244,15 +332,13 @@ def search_audio(query, minimum=2, maximum=180):
 
                 print(
                     "Audio candidate skipped:",
-                    str(error)[:180]
+                    str(error)[:160]
                 )
                 continue
 
             source = (
                 "https://commons.wikimedia.org/wiki/"
-                + urllib.parse.quote(
-                    title.replace(" ", "_")
-                )
+                + urllib.parse.quote(title.replace(" ", "_"))
             )
 
             credit = {
@@ -268,99 +354,34 @@ def search_audio(query, minimum=2, maximum=180):
                 )
             }
 
-            print("Audio downloaded:", title)
+            print(
+                "Licensed audio downloaded:",
+                title,
+                "|",
+                license_name
+            )
 
             return destination, credit
 
     except Exception as error:
-        print(
-            "Audio search error:",
-            str(error)[:200]
-        )
+        print("Audio search error:", str(error)[:200])
 
     return None, None
 
 
 def get_audio(kind, style, date, number):
     style = str(style or "general").lower().strip()
-
-    aliases = {
-        "comedy": "funny",
-        "humour": "funny",
-        "humor": "funny",
-        "educational": "education",
-        "history": "documentary",
-        "technology": "science",
-        "tech": "science",
-        "facts": "education",
-        "motivational": "general"
-    }
-
-    style = aliases.get(style, style)
-
-    music_queries = {
-        "horror": [
-            "dark ambient music",
-            "suspense instrumental music"
-        ],
-        "funny": [
-            "comedy instrumental music",
-            "playful background music"
-        ],
-        "science": [
-            "space ambient instrumental music",
-            "electronic ambient music"
-        ],
-        "documentary": [
-            "cinematic documentary instrumental music",
-            "orchestral ambient music"
-        ],
-        "education": [
-            "calm ambient instrumental music",
-            "soft background instrumental music"
-        ],
-        "general": [
-            "cinematic instrumental background music",
-            "ambient instrumental music"
-        ]
-    }
-
-    effect_queries = {
-        "horror": [
-            "horror suspense sound effect",
-            "dark whoosh sound effect"
-        ],
-        "funny": [
-            "cartoon pop sound effect",
-            "comedy boing sound effect"
-        ],
-        "science": [
-            "electronic transition sound effect",
-            "technology sound effect"
-        ],
-        "documentary": [
-            "cinematic whoosh sound effect",
-            "dramatic impact sound effect"
-        ],
-        "education": [
-            "soft notification sound effect",
-            "transition whoosh sound effect"
-        ],
-        "general": [
-            "cinematic transition sound effect",
-            "soft whoosh sound effect"
-        ]
-    }
+    style = STYLE_ALIASES.get(style, style)
 
     if kind == "music":
-        queries = music_queries.get(
-            style, music_queries["general"]
+        queries = MUSIC_QUERIES.get(
+            style, MUSIC_QUERIES["general"]
         )
         minimum, maximum = 20, 180
 
     elif kind in ("effect", "sfx"):
-        queries = effect_queries.get(
-            style, effect_queries["general"]
+        queries = EFFECT_QUERIES.get(
+            style, EFFECT_QUERIES["general"]
         )
         minimum, maximum = 0.15, 20
 
@@ -369,6 +390,15 @@ def get_audio(kind, style, date, number):
         return None, None
 
     for query in queries:
+        print(
+            "\nSearching",
+            kind,
+            "| style:",
+            style,
+            "| query:",
+            query
+        )
+
         path, credit = search_audio(
             query,
             minimum,
@@ -380,10 +410,18 @@ def get_audio(kind, style, date, number):
                 "kind": kind,
                 "style": style,
                 "date": date,
-                "video_number": number
+                "video_number": number,
+                "search_query": query
             })
 
             return path, credit
+
+    print(
+        "No suitable licensed",
+        kind,
+        "found for style:",
+        style
+    )
 
     return None, None
 
@@ -393,13 +431,9 @@ def save_credits(date, credits):
         return
 
     folder = OUTPUT_DIR / str(date)
-    folder.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    folder.mkdir(parents=True, exist_ok=True)
 
     path = folder / "audio_credits.json"
-
     existing = []
 
     if path.exists():
@@ -446,3 +480,5 @@ def save_credits(date, credits):
         ),
         encoding="utf-8"
     )
+
+    print("Audio credits saved:", path)
