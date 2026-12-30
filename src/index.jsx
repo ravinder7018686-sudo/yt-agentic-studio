@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   AbsoluteFill,
@@ -116,9 +115,11 @@ function getTheme(video, scene) {
 }
 
 function SceneBackground({ scene, theme, frame, duration }) {
+  const safeDuration = Math.max(1, duration);
+
   const zoom = interpolate(
     frame,
-    [0, Math.max(1, duration)],
+    [0, safeDuration],
     [1.02, 1.15],
     clamp
   );
@@ -129,13 +130,33 @@ function SceneBackground({ scene, theme, frame, duration }) {
   let translateY = 0;
 
   if (/pan right|move right/.test(camera)) {
-    translateX = interpolate(frame, [0, duration], [0, -45], clamp);
+    translateX = interpolate(
+      frame,
+      [0, safeDuration],
+      [0, -45],
+      clamp
+    );
   } else if (/pan left|move left/.test(camera)) {
-    translateX = interpolate(frame, [0, duration], [0, 45], clamp);
+    translateX = interpolate(
+      frame,
+      [0, safeDuration],
+      [0, 45],
+      clamp
+    );
   } else if (/pan up|tilt up/.test(camera)) {
-    translateY = interpolate(frame, [0, duration], [0, 35], clamp);
+    translateY = interpolate(
+      frame,
+      [0, safeDuration],
+      [0, 35],
+      clamp
+    );
   } else if (/pan down|tilt down/.test(camera)) {
-    translateY = interpolate(frame, [0, duration], [0, -35], clamp);
+    translateY = interpolate(
+      frame,
+      [0, safeDuration],
+      [0, -35],
+      clamp
+    );
   }
 
   const mediaStyle = {
@@ -157,6 +178,7 @@ function SceneBackground({ scene, theme, frame, duration }) {
           src={staticFile(scene.video_clip)}
           muted
           loop
+          durationInFrames={safeDuration}
           playbackRate={1}
           style={mediaStyle}
         />
@@ -211,15 +233,29 @@ function CinematicScene({ video, scene, index, total }) {
     },
   });
 
+  const safeDuration = Math.max(1, durationInFrames);
+
+  const fadeFrames = Math.min(8, Math.floor(safeDuration / 3));
+
   const opacity = interpolate(
     frame,
-    [0, 8, durationInFrames - 8, durationInFrames],
+    [0, fadeFrames, safeDuration - fadeFrames, safeDuration],
     [0, 1, 1, 0],
     clamp
   );
 
   const caption = clean(scene.on_screen_text);
   const channel = clean(video.channel_label, "ORIGINAL VIDEO");
+
+  const captionScale = spring({
+    frame: frame - 3,
+    fps,
+    config: {
+      damping: 14,
+      stiffness: 100,
+      mass: 0.7,
+    },
+  });
 
   return (
     <AbsoluteFill
@@ -232,7 +268,7 @@ function CinematicScene({ video, scene, index, total }) {
         scene={scene}
         theme={theme}
         frame={frame}
-        duration={durationInFrames}
+        duration={safeDuration}
       />
 
       <AbsoluteFill
@@ -269,7 +305,11 @@ function CinematicScene({ video, scene, index, total }) {
               entrance,
               [0, 1],
               [35, 0]
-            )}px)`,
+            )}px) scale(${interpolate(
+              captionScale,
+              [0, 1],
+              [0.88, 1]
+            )})`,
           }}
         >
           {caption && (
@@ -279,7 +319,7 @@ function CinematicScene({ video, scene, index, total }) {
                 maxWidth: "95%",
                 padding: "18px 28px",
                 borderRadius: 12,
-                background: "rgba(0,0,0,.65)",
+                background: "rgba(0,0,0,.72)",
                 borderLeft: `6px solid ${theme.accent}`,
                 color: "white",
                 fontSize: "clamp(34px, 6vw, 66px)",
@@ -315,7 +355,7 @@ function CinematicScene({ video, scene, index, total }) {
                 height: "100%",
                 width: `${interpolate(
                   frame,
-                  [0, durationInFrames],
+                  [0, safeDuration],
                   [0, 100],
                   clamp
                 )}%`,
@@ -440,3 +480,4 @@ function RemotionRoot() {
 }
 
 registerRoot(RemotionRoot);
+
