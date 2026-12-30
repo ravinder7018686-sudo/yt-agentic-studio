@@ -5,6 +5,7 @@ import {
   Composition,
   Sequence,
   Img,
+  OffthreadVideo,
   interpolate,
   spring,
   useCurrentFrame,
@@ -24,6 +25,7 @@ const DEMO_SCENES = [
     on_screen_text: "THE MYSTERY BEGINS",
     mood: "dramatic",
     image: "",
+    video_clip: "",
   },
   {
     narration: "Look carefully at what happens next.",
@@ -33,6 +35,7 @@ const DEMO_SCENES = [
     on_screen_text: "LOOK CLOSER",
     mood: "suspense",
     image: "",
+    video_clip: "",
   },
 ];
 
@@ -65,7 +68,7 @@ function getTheme(video, scene) {
     scene?.mood,
   ].join(" ").toLowerCase();
 
-  if (/horror|ghost|scary|mystery/.test(source)) {
+  if (/horror|ghost|scary|mystery|thriller/.test(source)) {
     return {
       accent: "#e85b70",
       overlay: "rgba(18,2,12,.45)",
@@ -135,17 +138,32 @@ function SceneBackground({ scene, theme, frame, duration }) {
     translateY = interpolate(frame, [0, duration], [0, -35], clamp);
   }
 
+  const mediaStyle = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    transform: `scale(${zoom}) translate(${translateX}px, ${translateY}px)`,
+  };
+
   return (
-    <AbsoluteFill style={{ backgroundColor: theme.background, overflow: "hidden" }}>
-      {scene.image ? (
+    <AbsoluteFill
+      style={{
+        backgroundColor: theme.background,
+        overflow: "hidden",
+      }}
+    >
+      {scene.video_clip ? (
+        <OffthreadVideo
+          src={staticFile(scene.video_clip)}
+          muted
+          loop
+          playbackRate={1}
+          style={mediaStyle}
+        />
+      ) : scene.image ? (
         <Img
           src={staticFile(scene.image)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `scale(${zoom}) translate(${translateX}px, ${translateY}px)`,
-          }}
+          style={mediaStyle}
         />
       ) : (
         <AbsoluteFill
@@ -187,7 +205,10 @@ function CinematicScene({ video, scene, index, total }) {
   const entrance = spring({
     frame,
     fps,
-    config: { damping: 20, stiffness: 75 },
+    config: {
+      damping: 20,
+      stiffness: 75,
+    },
   });
 
   const opacity = interpolate(
@@ -201,7 +222,12 @@ function CinematicScene({ video, scene, index, total }) {
   const channel = clean(video.channel_label, "ORIGINAL VIDEO");
 
   return (
-    <AbsoluteFill style={{ opacity, overflow: "hidden" }}>
+    <AbsoluteFill
+      style={{
+        opacity,
+        overflow: "hidden",
+      }}
+    >
       <SceneBackground
         scene={scene}
         theme={theme}
@@ -225,6 +251,7 @@ function CinematicScene({ video, scene, index, total }) {
             fontWeight: 800,
             letterSpacing: 2,
             opacity: 0.9,
+            textShadow: "0 2px 8px rgba(0,0,0,.8)",
           }}
         >
           <span>{channel}</span>
@@ -238,7 +265,11 @@ function CinematicScene({ video, scene, index, total }) {
             alignSelf: "center",
             width: "100%",
             textAlign: "center",
-            transform: `translateY(${interpolate(entrance, [0, 1], [35, 0])}px)`,
+            transform: `translateY(${interpolate(
+              entrance,
+              [0, 1],
+              [35, 0]
+            )}px)`,
           }}
         >
           {caption && (
@@ -282,7 +313,12 @@ function CinematicScene({ video, scene, index, total }) {
             <div
               style={{
                 height: "100%",
-                width: `${interpolate(frame, [0, durationInFrames], [0, 100], clamp)}%`,
+                width: `${interpolate(
+                  frame,
+                  [0, durationInFrames],
+                  [0, 100],
+                  clamp
+                )}%`,
                 background: theme.accent,
               }}
             />
@@ -306,12 +342,18 @@ function DynamicVideo({
   let start = 0;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#050711" }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#050711",
+      }}
+    >
       {safeScenes.map((scene, index) => {
         const duration = Math.max(
           15,
           Number(sceneDurations[index]) ||
-            Math.round((Number(scene.duration_seconds) || 3) * FPS)
+            Math.round(
+              (Number(scene.duration_seconds) || 3) * FPS
+            )
         );
 
         const from = start;
@@ -346,7 +388,9 @@ function calculateDuration(props) {
     scenes.reduce((sum, scene, index) => {
       const frames =
         Number(props.sceneDurations?.[index]) ||
-        Math.round((Number(scene.duration_seconds) || 3) * FPS);
+        Math.round(
+          (Number(scene.duration_seconds) || 3) * FPS
+        );
 
       return sum + Math.max(15, frames);
     }, 0)
