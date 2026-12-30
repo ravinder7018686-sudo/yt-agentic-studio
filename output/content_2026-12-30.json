@@ -1,277 +1,272 @@
 {
   "date": "2026-12-30",
-  "recommended_niche": "Knowledge and Mystery Hub",
-  "reason": "Diversified mix of engaging science, human psychology, and dark history tailored for Indian audiences.",
+  "recommended_niche": "Knowledge, Science and Mind-Bending Facts",
+  "reason": "High engagement across Hindi and Hinglish audiences through visually rich educational and psychological storytelling.",
   "videos": [
     {
       "type": "short",
-      "topic": "Why Time Slows Down When You Are Bored",
+      "topic": "Why Time Moves Faster As You Get Older",
       "category": "Psychology and human behaviour",
-      "title": "Time Kyun Slow Ho Jata Hai Jab Aap Bore Hote Hain?",
-      "hook": "Kya aapne notice kiya hai ki jab aap bore hote hain, toh ghadi ki sui rukh si jati hai?",
-      "script": "Kya aapne notice kiya hai ki jab aap bore hote hain, toh ghadi ki sui rukh si jati hai? Iska reason hamara brain hai! Jab hum exciting kaam karte hain, toh brain bohot saari memories record karta hai. Lekin boredom mein brain ke paas process karne ke liye kuch nahi hota. Jab aap baad mein us boring time ko yaad karte hain, toh lagta hai ki waqt bohot dheere chala. Isse subjective time dilation kehte hain!",
+      "title": "Kyun Umar Badhne Ke Saath Waqt Tezi Se Bhaagta Hai?",
+      "hook": "Kya aapko lagta hai ki bachpan ke mukable aaj waqt bahut tezi se guzar raha hai?",
+      "script": "Kya aapko lagta hai ki bachpan ke mukable aaj waqt bahut tezi se guzar raha hai? Yeh sirf aapka aisihaas nahi hai, balki iske peeche ek scientific wajah hai jise Proportional Theory kehte hain. Jab aap 5 saal ke hote hain, toh ek saal aapki poori zindagi ka 20 percent hota hai. Lekin jab aap 50 saal ke hote hain, toh wahi ek saal sirf 2 percent reh jaata hai. Isliye hamara dimaag naye anubhavon ko jaldi process karta hai aur waqt kam lagne lagta hai. Is reel ko apne doston ke saath share karo!",
       "visual_style": "2D motion graphics",
-      "character_design": "Minimalist human brain character with a glowing blue outline and expressive eyes.",
-      "environment_design": "A dark abstract space with floating clocks and ticking gears in the background.",
+      "character_design": "Minimalist vector clock character with expressive digital eyes and a ticking hand.",
+      "environment_design": "Clean gradient background transitioning from warm yellow to deep blue with floating number particles.",
       "scene_plan": [
         {
-          "narration": "Kya aapne notice kiya hai ki jab aap bore hote hain, toh ghadi ki sui rukh si jati hai?",
-          "visual": "A wall clock ticking slowly with a bored stick figure sitting underneath it.",
-          "action": "The clock hands drag heavily and the stick figure sighs with a small thought bubble.",
-          "camera": "Close-up on the clock face, slowly zooming in.",
-          "on_screen_text": "Waqt Rukk Kyun Jata Hai?",
-          "sound_effect": "Clock ticking slowly",
+          "narration": "Kya aapko lagta hai ki bachpan ke mukable aaj waqt bahut tezi se guzar raha hai?",
+          "visual": "A large animated clock face spinning rapidly against a blue gradient background.",
+          "action": "Clock hands spin wildly with motion blur effects.",
+          "camera": "Dynamic zoom-in on the clock face.",
+          "on_screen_text": "Waqt itni tezi se kyun?",
+          "sound_effect": "Whoosh and fast ticking",
           "mood": "Curious"
         },
         {
-          "narration": "Iska reason hamara brain hai! Jab hum exciting kaam karte hain, toh brain bohot saari memories record karta hai.",
-          "visual": "The stick figure changes to a vibrant 2D brain icon with glowing synapses firing up.",
-          "action": "Bright yellow sparks and memory fragments fly around the brain graphic.",
-          "camera": "Quick pan right to the brain graphic.",
-          "on_screen_text": "Brain Memory Storage",
-          "sound_effect": "Whoosh",
-          "mood": "Energetic"
+          "narration": "Yeh sirf aapka aisihaas nahi hai, balki iske peeche ek scientific wajah hai jise Proportional Theory kehte hain.",
+          "visual": "Mathematical formulas and brain icons floating around a central gear system.",
+          "action": "Gears rotate smoothly while formula texts pop up.",
+          "camera": "Pan right to left revealing equation blocks.",
+          "on_screen_text": "Proportional Theory",
+          "sound_effect": "Transition ping",
+          "mood": "Educational"
         },
         {
-          "narration": "Lekin boredom mein brain ke paas process karne ke liye kuch nahi hota.",
-          "visual": "The brain icon turns dull grey with lazy floating dust particles.",
-          "action": "The brain icon slowly nods off to sleep.",
-          "camera": "Static medium shot.",
-          "on_screen_text": "Zero Activity",
-          "sound_effect": "Low hum",
-          "mood": "Dull"
+          "narration": "Jab aap 5 saal ke hote hain, toh ek saal aapki poori zindagi ka 20 percent hota hai. Lekin jab aap 50 saal ke hote hain, toh wahi ek saal sirf 2 percent reh jaata hai.",
+          "visual": "Split screen comparing a bar chart of a 5-year-old versus a 50-year-old.",
+          "action": "Bars grow and shrink dynamically to show percentage differences.",
+          "camera": "Straight-on medium shot of the animated comparison bars.",
+          "on_screen_text": "5 Years vs 50 Years",
+          "sound_effect": "Impact thud",
+          "mood": "Mind-blowing"
         },
         {
-          "narration": "Jab aap baad mein us boring time ko yaad karte hain, toh lagta hai ki waqt bohot dheere chala.",
-          "visual": "A timeline stretches across the screen showing empty gaps.",
-          "action": "A magnifying glass moves across the empty timeline, revealing stretched-out hours.",
-          "camera": "Tracking shot moving horizontally.",
-          "on_screen_text": "Subjective Time Dilation",
-          "sound_effect": "Suspense riser",
-          "mood": "Thoughtful"
-        },
-        {
-          "narration": "Isse subjective time dilation kehte hain!",
-          "visual": "Bold text pops up in the center with a glowing circle around it.",
-          "action": "Text pulses twice to emphasize the scientific term.",
-          "camera": "Zoom out to reveal the full title screen.",
-          "on_screen_text": "Mind = Blown",
-          "sound_effect": "Comic pop",
-          "mood": "Surprised"
+          "narration": "Isliye hamara dimaag naye anubhavon ko jaldi process karta hai aur waqt kam lagne lagta hai. Is reel ko apne doston ke saath share karo!",
+          "visual": "A smiling vector brain icon surrounded by glowing share icons.",
+          "action": "Brain pulses with light while share arrows bounce upward.",
+          "camera": "Zoom-out to final wrap-up framing.",
+          "on_screen_text": "Share karo!",
+          "sound_effect": "Pop and chime",
+          "mood": "Engaging"
         }
       ],
-      "description": "Janiye ki kyun boredom ke waqt ghadi ki sui chalna band ho jati hai. Science behind human perception of time in Hindi.",
+      "description": "Jaaniye ki kyun umar badhne ke saath waqt tezi se nikalta hua lagta hai. Science ke anusaar yeh mathematical aur psychological sachai hai.",
       "hashtags": [
-        "#Psychology",
-        "#ScienceFacts",
-        "#TimeDilation",
-        "#HindiShorts"
+        "#shorts",
+        "#psychology",
+        "#timetravel",
+        "#sciencefacts",
+        "#hindi"
       ],
-      "thumbnail_concept": "A melted clock over a bored human head with glowing question marks.",
+      "thumbnail_concept": "A massive ticking clock next to a confused human silhouette with question marks.",
       "claims_to_verify": [
-        "Subjective time dilation during boredom is a widely studied psychological phenomenon linked to memory encoding density."
+        "Verify if Proportional Theory by Paul Janet is the standard accepted psychological explanation for subjective time perception."
       ]
     },
     {
       "type": "short",
-      "topic": "The Mystery of the Voynich Manuscript",
-      "category": "Horror and mystery",
-      "title": "Duniya Ki Sabse Mysterious Kitab Jo Koi Pad Nahi Paya",
-      "hook": "Yeh duniya ki sabse rahasyamayi kitab hai, jise aaj tak koi pad nahi saka!",
-      "script": "Yeh duniya ki sabse rahasyamayi kitab hai, jise aaj tak koi pad nahi saka! Voynich Manuscript naam ki is 600 saal purani kitab mein aise paudhe aur aisi script hai jo duniya mein kahin nahi milti. Bade-bade cryptographers aur code-breakers ne apna poora jeevan laga diya, lekin iska ek sabad bhi decode nahi ho paya. Kya yeh kisi unknown alien civilisation ka message hai, ya fir ek bada dhokha? Aaj bhi yeh ek an suljhi paheli hai.",
-      "visual_style": "Documentary visual style",
-      "character_design": "No recurring character; focused on historical artifacts and manuscripts.",
-      "environment_design": "A dimly lit antique library with dust motes floating in old shafts of light.",
+      "topic": "The Deepest Hole Ever Dug on Earth",
+      "category": "Science and space",
+      "title": "Zameen Mein Sabse Gehra Gaddha Kahan Hai?",
+      "hook": "Kya aap jaante hain ki insaan ne zameen ke andar kitna gehra gaddha khoda hai?",
+      "script": "Kya aap jaante hain ki insaan ne zameen ke andar kitna gehra gaddha khoda hai? Yeh hai Kola Superdeep Borehole, jo Russia mein sthit hai. Iski gehrai lagbhag 12,262 meters yaani 12 kilometer se bhi zyada hai! Insaan chahe chand tak pahunch gaya ho, lekin is superdeep hole ka hum zameen ki crust ka sirf 0.2 percent hi cross kar paaye hain. Itni garmi aur pressure tha ki project band karna pada. Agar video pasand aayi toh subscribe karein!",
+      "visual_style": "Infographic animation",
+      "character_design": "No main character; focuses on Earth cross-section design.",
+      "environment_design": "Detailed geological cross-section of Earth's crust showing layers of soil, rock, and glowing magma chambers.",
       "scene_plan": [
         {
-          "narration": "Yeh duniya ki sabse rahasyamayi kitab hai, jise aaj tak koi pad nahi saka!",
-          "visual": "An ancient, leather-bound book resting on a dark wooden table with faint eerie lighting.",
-          "action": "The book slowly opens by itself, revealing strange hand-drawn illustrations.",
-          "camera": "Slow push-in shot towards the glowing pages.",
-          "on_screen_text": "The Unreadable Book",
-          "sound_effect": "Creaking door and suspense riser",
+          "narration": "Kya aap jaante hain ki insaan ne zameen ke andar kitna gehra gaddha khoda hai?",
+          "visual": "A 3D cross-section of Planet Earth with a tiny drill point on the surface.",
+          "action": "Camera plunges straight down into the drill point.",
+          "camera": "Fast dive-in from outer space to Earth surface.",
+          "on_screen_text": "Zameen ke andar sabse gehra?",
+          "sound_effect": "Rumble and wind rush",
           "mood": "Mysterious"
         },
         {
-          "narration": "Voynich Manuscript naam ki is 600 saal purani kitab mein aise paudhe aur aisi script hai jo duniya mein kahin nahi milti.",
-          "visual": "Close up of bizarre botanical drawings of plants that do not exist in modern botany.",
-          "action": "Pages flip rapidly showing intricate, unidentifiable symbols next to the drawings.",
-          "camera": "Panning across the mysterious pages.",
-          "on_screen_text": "Unknown Plants & Language",
-          "sound_effect": "Page turn rustle",
-          "mood": "Eerie"
+          "narration": "Yeh hai Kola Superdeep Borehole, jo Russia mein sthit hai.",
+          "visual": "A stylized Russian research rig set against a snowy landscape graphic.",
+          "action": "Drill rig operates with heavy mechanical movements.",
+          "camera": "Panning medium shot across the rig structure.",
+          "on_screen_text": "Kola Superdeep Borehole, Russia",
+          "sound_effect": "Heavy machinery clank",
+          "mood": "Informative"
         },
         {
-          "narration": "Bade-bade cryptographers aur code-breakers ne apna poora jeevan laga diya, lekin iska ek sabad bhi decode nahi ho paya.",
-          "visual": "An old desk covered in magnifying glasses, scattered notes, and complex equations.",
-          "action": "A hand crosses the frame, scratching its head in frustration over a deciphered paper.",
-          "camera": "Overhead shot of the messy desk.",
-          "on_screen_text": "Unsolved Cryptogram",
-          "sound_effect": "Low wind ambience",
-          "mood": "Tense"
+          "narration": "Iski gehrai lagbhag 12,262 meters yaani 12 kilometer se bhi zyada hai!",
+          "visual": "A vertical ruler measuring down through rock layers showing 12.2 km depth marker.",
+          "action": "Ruler animates downward rapidly with glowing depth numbers.",
+          "camera": "Vertical tracking shot following the descending depth marker.",
+          "on_screen_text": "12,262 Meters Deep",
+          "sound_effect": "Suspense riser",
+          "mood": "Awe-inspiring"
         },
         {
-          "narration": "Kya yeh kisi unknown alien civilisation ka message hai, ya fir ek bada dhokha?",
-          "visual": "The manuscript pages start glowing faintly with green light in the dark room.",
-          "action": "Symbols float off the page into the air, dissolving into mist.",
-          "camera": "Low angle looking up at the floating symbols.",
-          "on_screen_text": "Alien or Hoax?",
-          "sound_effect": "Mysterious synth pad",
-          "mood": "Suspenseful"
+          "narration": "Insaan chahe chand tak pahunch gaya ho, lekin is superdeep hole ka hum zameen ki crust ka sirf 0.2 percent hi cross kar paaye hain.",
+          "visual": "Comparison graphic showing Moon orbit vs tiny crust depth slice.",
+          "action": "Crust slice flashes red to highlight extreme limitation.",
+          "camera": "Zoom-out to show full Earth context.",
+          "on_screen_text": "Sirf 0.2% Crust Crossed",
+          "sound_effect": "Sub bass impact",
+          "mood": "Surprising"
         },
         {
-          "narration": "Aaj bhi yeh ek an suljhi paheli hai.",
-          "visual": "The book snaps shut loudly as shadows close in around it.",
-          "action": "Complete darkness falls over the desk except for a single beam of light.",
-          "camera": "Fast pull back to wide shot, then cut to black.",
-          "on_screen_text": "The Mystery Remains",
-          "sound_effect": "Impact thud",
-          "mood": "Dark and chilling"
+          "narration": "Itni garmi aur pressure tha ki project band karna pada. Agar video pasand aayi toh subscribe karein!",
+          "visual": "Deep underground glowing red chambers with warning symbols.",
+          "action": "Magma bubbles up and text prompt appears.",
+          "camera": "Static center framing with subscribe button popup.",
+          "on_screen_text": "Subscribe for More!",
+          "sound_effect": "Notification chime",
+          "mood": "Exciting"
         }
       ],
-      "description": "Voynich Manuscript ke rahasya ke baare mein janiye jo aaj tak ek paheli bani hui hai.",
+      "description": "Kola Superdeep Borehole ke baare mein jaaniye jo zameen par insaan dwara banaya gaya sabse gehra gaddha hai.",
       "hashtags": [
-        "#Mystery",
-        "#VoynichManuscript",
-        "#HistoryUnsolved",
-        "#Shorts"
+        "#science",
+        "#earth",
+        "#kola",
+        "#geology",
+        "#shorts"
       ],
-      "thumbnail_concept": "An ancient glowing book with unreadable symbols and a question mark shadow.",
+      "thumbnail_concept": "Earth cut in half with a glowing red deep hole going straight to the center.",
       "claims_to_verify": [
-        "The Voynich Manuscript is carbon-dated to the early 15th century and remains undecoded."
+        "Verify exact depth of Kola Superdeep Borehole SG-3 (12,262 meters) and percentage of crust reached."
       ]
     },
     {
       "type": "long",
-      "topic": "The Hidden Physics and Psychology of Habits",
-      "category": "Educational explainers",
-      "title": "Aapki Aadatain Aapko Kaise Control Karti Hain? (The Science of Habits)",
-      "hook": "Kya aapne kabhi socha hai ki subah uthte hi bina soche aap apna phone kyun utha lete hain?",
-      "script": "Kya aapne kabhi socha hai ki subah uthte hi bina soche aap apna phone kyun utha lete hain? Hum apni zindagi ka lagbhag chaalis pratishat hissa aisi aadato ke roop mein beete hain jo autopilot par chalti hain. Aaj is video mein hum samjhenge ki hamara dimag kaise aadatain banata hai, aur kaise aap apni buri aadato ko tod kar nayi aur acchi aadatain bana sakte hain. Science kehti hai ki har aadat ek loop par kaam karti hai—Cue, Routine, aur Reward. Sabse pehle aata hai Cue, yaani wo trigger jo aapke dimag ko signal deta hai. Jaise hi aap phone ki notification sound sunte hain, wo ek cue hai. Dusra step hota hai Routine, yani wo action jo aap lete hain—jaise phone ko uthana aur scroll karna. Aur teesra aur sabse important step hai Reward, jo aapke brain ko dopamine release karke khushi deta hai. Jab yeh loop baar-baar repeat hota hai, toh hamare brain ki neural pathways strong ho jati hain aur action automatic ho jata hai. Isko neuroplasticity kehte hain. Agar aapko apni koi buri aadat badalni hai, toh aapko puraani cue ko hatane ki zaroorat nahi hai, balki routine ko replace karna hoga. Jab agli baar aapko wahi trigger mile, toh koi doosra positive action lijiye. Dheere-dheere aapka dimag naye neural connections bana lega. Toh agli baar jab aap koi nayi aadat shuru karein, yaad rakhein ki chote steps hi lambe safar ki shuruat karte hain. Apne dimag ko samajhiye aur apni zindagi ko behtar banaiye! Human history mein jab bhi humne bade badlaav dekhe hain, wo kisi ek din mein nahi aaye, balki rojana ki choti choti aadatoki wajah se aaye hain. Chahe aapko ek nayi bhasha seekhni ho, fitness goal achieve karna ho, ya apne career mein aage badhna ho, sab kuch aapke daily routines par nirbhar karta hai. Hamara brain ek energy saving machine ki tarah kaam karta hai. Jab hum koi naya kaam karte hain, toh dimag ko bohot saari energy lagani padti hai. Lekin jab wahi kaam baar-baar repeat hota hai, toh brain usko ek automatic program mein badal deta hai jisse energy bache. Isiliye buri aadatain bhi itni jaldi pakad leti hain kyunki unka reward instant hota hai, jaise junk food khana ya social media scroll karna. Par achhi aadato ka reward lamba hota hai, isliye unke liye hamein conscious effort lagana padta hai. Is challenge ko overcome karne ke liye hum 'habit stacking' ka use kar sakte hain, jahan aap apni ek purani aadat ke sath nayi aadat jod dete hain. Jaise ki chai peete waqt 10 panne kitaab padhna. Is tarah se aap apne dimag ko trick karte hain aur naye neural pathways banana aasan ho jata hai. Isliye aaj hi apni un aadatoki list banaiye jo aapke liye faydemand nahi hain, aur unhe ek-ek karke badalna shuru kariye. Aapki yeh choti si koshish aane wale samay mein ek bada parivartan la sakti hai. Hamesha yaad rakhiye ki discipline aur consistency hi safalta ki asli kunji hain. Toh abhi se shuru ho jaiye, apne goals par focus rakhiye, aur apni zindagi ke captain khud baniye!",
-      "visual_style": "2D motion graphics",
-      "character_design": "A friendly avatar named 'Kabir', wearing a blue hoodie and casual glasses, representing an everyday learner.",
-      "environment_design": "A clean, modern co-working studio with floating infographics, brain schematics, and glowing particle effects.",
+      "topic": "The Mystery of the Indus Valley Civilization's Sudden Collapse",
+      "category": "History and mythology",
+      "title": "Indus Valley Civilization Kaise Barbaad Hui? Ek Ansuljha Rahasya",
+      "hook": "Aaj se chaar hazaar saal pehle duniya ki sabse behtareen aur advance urban nagar kahan gayab ho gaya?",
+      "script": "Aaj se chaar hazaar saal pehle duniya ki sabse behtareen aur advance urban nagar kahan gayab ho gaya? Hum baat kar rahe hain Indus Valley Civilization yani Sindhu Ghati Sabhyata ki. Harappa aur Mohenjo-Daro jaise shaher, jahan pakki eeton ke ghar, behtareen drainage system, aur multi-story building thi, achanak ek din khandar ban gaye. Kya yeh kisi aakraman ki wajah se hua, ya phir kudarat ka koi bahut bada prakop tha? Aaiye is itihaas ke sabse bade rahasya ko gehraai se samjhte hain. Shuruat karte hain is sabhyata ki shaan se. Indus Valley Civilization ko Bharat aur Pakistan ke kshetro mein lagbhag 2500 BC se 1900 BC ke dauran sabse bada vikas dekha gaya. Yahan ke log bina kisi raja ke shasan ke bhi aapas mein shanti aur discipline ke saath rehte the. Har nagar ki sankein ekdum seedhi aur 90 degree ke angle par kaatati thin. Gharon mein bathrooms aur underground naliyan thin jo aaj ke modern towns ko bhi sharma de. Lekin fir achanak 1900 BC ke aaspas in mahaan shaheron ka patan shuru ho gaya. Sabse pehla theory jo historians dete hain woh hai climatic change yani jalvayu parivartan. Scientific research se pata chalta hai ki us samay monsoon kamzor ho gaya tha, nadiyaan sookhne lagin, aur Saraswati nadi ka astitva bhi dhire-dhire samapt hone laga. Pani ki kami ke chalte kheti barbaad ho gayi aur logon ko apna ghar chodkar purv aur dakshin ki taraf migrate karna pada. Dusra bada karan tha bhookamp ya tectonic activity. Kuch geologists ka manna hai ki dharatī ke nichle hisse mein hue bhatkao ki wajah se kai nadiyon ka rasta badal gaya. Jisse Mohenjo-Daro jaise bade shaher ya toh baadh mein doob gaye ya fir sukhe ki bhent chadh gaye. Kuch jagahon par mritak sharir bina kisi antim sanskar ke sadkon par mile hain, jo kisi achanak aane wali aamda ya sankat ki taraf ishara karte hain. Teesra aur ek samay par sabse lokpriya vichar tha Aryan invasion ka, jise British historian Mortimer Wheeler ne prastut kiya tha. Unka kehna tha ki bahar se aaye aakramankariyon ne Harappan logon ko kaat daala. Lekin modern DNA aur archaeological studies ne is theory ko lagbhag kharij kar diya hai. Aaj ke historians mante hain ki koi ek achanak hamla nahi, balki dheere-dheere aane wali mahamari, trade collapse, aur environmental crisis is sabhyata ke ant ka mukhya karan the. Aaj bhi Indus Valley ki script 'Indus Script' ko padha nahi ja saka hai. Yeh lipi ek rahasya bani hui hai. Jab tak hum is lipi ko puri tarah decode nahi kar lete, tab tak is prachin sabhyata ke aakhiri dinon ki sachai puri tarah saamne nahi aa payegi. Lekin ek baat pakki hai, hamare purvajo ki yeh engineering aur nagar niyoojan aaj ke modern architects ke liye bhi ek misaal hai. Yeh kahani sirf ek purane shaher ke patan ki nahi hai, balki yeh us manav samaj ki kahani hai jo prakriti ke aage majboor ho gaya tha. Jab hum aaj ke yug mein climate change aur global warming ki baatein karte hain, toh Sindhu Ghati Sabhyata ka ant humein ek bahut badi chetaavni deta hai. Kya hum bhi apne vikas ki andhi daud mein wahi galti toh nahi kar rahe hain jo hamare purvajo se anjaane mein ho gayi thi? Yeh sawaal aaj bhi har ek nagrik ke zehen mein uthna chahiye. Harappa ke khandar aaj bhi un galiyon mein khade hokar humein pukar rahe hain, aur unki khamoshi mein ek bahut bada sandesh chhipa hai. Yeh sandesh hai prakriti ke saath samanjasya banakar chalne ka, na ki usse mukabla karne ka. Isiliye is itihaas ko yaad rakhna aur isse sikhna hamari sabse badi zimmedari hai. Agar aapko yeh itihasik rahasya pasand aaya aur aapne is video se kuch naya seekha, toh channel ko subscribe karein, video ko like karein aur apne doston ke saath zaroor share karein. Yeh hamare desh ke shandar aur rahasyamayi atit ka ek behad mahatvapurna adhyay hai.",
+      "visual_style": "Cinematic storytelling",
+      "character_design": "Detailed 3D historical character models wearing traditional Harappan cotton garments, beaded necklaces, and bronze ornaments with consistent facial features.",
+      "environment_design": "Reconstructed 3D ancient cities of Mohenjo-Daro and Harappa featuring burnt-brick houses, multi-story structures, wide paved streets, and advanced covered drainage networks.",
       "scene_plan": [
         {
-          "narration": "Kya aapne kabhi socha hai ki subah uthte hi bina soche aap apna phone kyun utha lete hain?",
-          "visual": "Kabir waking up in bed with an alarm ringing, immediately reaching out for his glowing smartphone on the nightstand.",
-          "action": "Kabir's hand grabs the phone while his eyes are still half-closed in sleep.",
-          "camera": "Medium side shot tracking the hand movement.",
-          "on_screen_text": "Automatic Habits",
-          "sound_effect": "Alarm beep transitioning to a soft whoosh",
-          "mood": "Relatable and engaging"
+          "narration": "Aaj se chaar hazaar saal pehle duniya ki sabse behtareen aur advance urban nagar kahan gayab ho gaya?",
+          "visual": "A sweeping aerial cinematic view of a majestic ancient city with uniform brick buildings at sunrise.",
+          "action": "Camera flies smoothly over bustling streets while dust motes catch morning sunlight.",
+          "camera": "Slow cinematic drone shot moving forward.",
+          "on_screen_text": "Indus Valley Civilization Rahasya",
+          "sound_effect": "Wind ambience with low dramatic drone",
+          "mood": "Mysterious"
         },
         {
-          "narration": "Hum apni zindagi ka lagbhag chaalis pratishat hissa aisi aadato ke roop mein beete hain jo autopilot par chalti hain.",
-          "visual": "A pie chart pops up on screen filling up 40 percent with bright blue color, labeled 'Automatic Actions'.",
-          "action": "The chart pulses and Kabir looks at it with a surprised expression.",
-          "camera": "Zoom in on the infographic chart.",
-          "on_screen_text": "40% of Daily Life is Habits",
-          "sound_effect": "Digital notification chime",
-          "mood": "Informative"
+          "narration": "Hum baat kar rahe hain Indus Valley Civilization yani Sindhu Ghati Sabhyata ki.",
+          "visual": "Side-by-side transition from a vibrant colorful ancient street scene to modern dusty excavated ruins.",
+          "action": "Harappan citizens walking by neatly aligned houses, then fading into archeological ruins.",
+          "camera": "Pan right with a slow push-in.",
+          "on_screen_text": "Harappa & Mohenjo-Daro",
+          "sound_effect": "Transition whoosh",
+          "mood": "Melancholic"
         },
         {
-          "narration": "Aaj is video mein hum samjhenge ki hamara dimag kaise aadatain banata hai, aur kaise aap apni buri aadato ko tod kar nayi aur acchi aadatain bana sakte hain.",
-          "visual": "Kabir stands in front of a giant floating glowing brain diagram in the studio.",
-          "action": "Kabir points at different sections of the brain model as they light up in sequence.",
-          "camera": "Wide shot showing Kabir and the brain hologram.",
-          "on_screen_text": "The Habit Loop",
-          "sound_effect": "Tech sci-fi riser",
-          "mood": "Curious"
+          "narration": "Harappa aur Mohenjo-Daro jaise shaher, jahan pakki eeton ke ghar, behtareen drainage system, aur multi-story building thi, achanak ek din khandar ban gaye.",
+          "visual": "Close up of an ancient terracotta seal with a unicorn-like Pashupati motif rotating slowly in golden light.",
+          "action": "Seal rotates gently while mysterious particles float in the air.",
+          "camera": "Macro orbiting shot around the artifact.",
+          "on_screen_text": "Kahan gaye woh log?",
+          "sound_effect": "Suspense riser",
+          "mood": "Intriguing"
         },
         {
-          "narration": "Science kehti hai ki har aadat ek loop par kaam karti hai—Cue, Routine, aur Reward.",
-          "visual": "A circular infinity loop animation appears with three distinct glowing nodes: Cue, Routine, Reward.",
-          "action": "Arrows move continuously around the circle connecting the three nodes.",
-          "camera": "Top-down view of the rotating loop graphic.",
-          "on_screen_text": "Cue -> Routine -> Reward",
-          "sound_effect": "Whoosh transition",
+          "narration": "Kya yeh kisi aakraman ki wajah se hua, ya phir kudarat ka koi bahut bada prakop tha? Aaiye is itihaas ke sabse bade rahasya ko gehraai se samjhte hain.",
+          "visual": "Animated ancient map of the Indian subcontinent highlighting the Indus river basin with glowing borders.",
+          "action": "Map highlights pulse in gold, marking major sites like Harappa, Mohenjo-Daro, and Lothal.",
+          "camera": "Top-down map view zooming slightly into the river basin.",
+          "on_screen_text": "2500 BC - 1900 BC",
+          "sound_effect": "Soft string swell",
+          "mood": "Grand"
+        },
+        {
+          "narration": "Shuruat karte hain is sabhyata ki shaan se. Indus Valley Civilization ko Bharat aur Pakistan ke kshetro mein lagbhag 2500 BC se 1900 BC ke dauran sabse bada vikas dekha gaya.",
+          "visual": "Grid street layout animation showing perfectly perpendicular roads and multi-room brick houses.",
+          "action": "Green glowing grid lines overlay the ancient city streets to prove urban planning.",
+          "camera": "High angle tracking shot moving down a main street.",
+          "on_screen_text": "Advanced Urban Planning",
+          "sound_effect": "Instrumental flute notes",
+          "mood": "Impressive"
+        },
+        {
+          "narration": "Yahan ke log bina kisi raja ke shasan ke bhi aapas mein shanti aur discipline ke saath rehte the. Har nagar ki sankein ekdum seedhi aur 90 degree ke angle par kaatati thin.",
+          "visual": "Cutaway view of a Harappan house showing covered brick drainage channels underneath the floor.",
+          "action": "Water simulation flows cleanly through the covered underground brick drains.",
+          "camera": "Medium cross-section view zooming into the drainage system.",
+          "on_screen_text": "Underground Drainage System",
+          "sound_effect": "Water trickle",
           "mood": "Educational"
         },
         {
-          "narration": "Sabse pehle aata hai Cue, yaani wo trigger jo aapke dimag ko signal deta hai. Jaise hi aap phone ki notification sound sunte hain, wo ek cue hai.",
-          "visual": "A smartphone graphic flashes with a notification bell icon ringing loudly.",
-          "action": "Sound waves ripple out from the phone toward a stylized brain icon.",
-          "camera": "Close-up on the phone screen.",
-          "on_screen_text": "Step 1: The Cue (Trigger)",
-          "sound_effect": "Phone notification ding",
-          "mood": "Focused"
+          "narration": "Gharon mein bathrooms aur underground naliyan thin jo aaj ke modern towns ko bhi sharma de. Lekin fir achanak 1900 BC ke aaspas in mahaan shaheron ka patan shuru ho gaya.",
+          "visual": "A dry, cracked earth landscape replacing the green river valleys under a scorching sun.",
+          "action": "Crops wither and dry dust blows across abandoned terracotta pottery.",
+          "camera": "Low angle static shot looking up at a harsh desert sun.",
+          "on_screen_text": "Climatic Change & Drought",
+          "sound_effect": "Dry wind gust",
+          "mood": "Somber"
         },
         {
-          "narration": "Dusra step hota hai Routine, yani wo action jo aap lete hain—jaise phone ko uthana aur scroll karna.",
-          "visual": "Kabir is shown tapping rapidly on a phone screen with bored yet engaged facial expressions.",
-          "action": "Thumbs swipe up repeatedly across social media post placeholders.",
-          "camera": "Over-the-shoulder framing showing phone UI.",
-          "on_screen_text": "Step 2: The Routine (Action)",
-          "sound_effect": "Swipe whoosh",
-          "mood": "Hypnotic"
+          "narration": "Sabse pehla theory jo historians dete hain woh hai climatic change yani jalvayu parivartan. Scientific research se pata chalta hai ki us samay monsoon kamzor ho gaya tha, nadiyaan sookhne lagin, aur Saraswati nadi ka astitva bhi dhire-dhire samapt hone laga.",
+          "visual": "Animated satellite imagery showing rivers turning from blue to dotted dry riverbeds over centuries.",
+          "action": "Water channels shrink and fade into dry sand textures.",
+          "camera": "Slow zoom-out from regional river basin map.",
+          "on_screen_text": "Rivers Drying Up",
+          "sound_effect": "Low ominous drone",
+          "mood": "Tense"
         },
         {
-          "narration": "Aur teesra aur sabse important step hai Reward, jo aapke brain ko dopamine release karke khushi deta hai.",
-          "visual": "A burst of golden light explodes from the center of the brain graphic, with floating molecule symbols.",
-          "action": "Dopamine text label floats upward with glowing chemical structure bonds.",
-          "camera": "Dynamic push-in on the dopamine explosion.",
-          "on_screen_text": "Step 3: The Reward (Dopamine)",
-          "sound_effect": "Magical chime",
-          "mood": "Excited"
+          "narration": "Pani ki kami ke chalte kheti barbaad ho gayi aur logon ko apna ghar chodkar purv aur dakshin ki taraf migrate karna pada. Dusra bada karan tha bhookamp ya tectonic activity.",
+          "visual": "Dramatic tectonic fault line animation splitting the ground with glowing red magma beneath.",
+          "action": "Earthquake tremors shake buildings while river water spills over diverted channels.",
+          "camera": "Shaking handheld cinematic framing of the terrain shift.",
+          "on_screen_text": "Tectonic Shifts",
+          "sound_effect": "Rumble and stone cracking",
+          "mood": "Chaotic"
         },
         {
-          "narration": "Jab yeh loop baar-baar repeat hota hai, toh hamare brain ki neural pathways strong ho jati hain aur action automatic ho jata hai. Isko neuroplasticity kehte hain.",
-          "visual": "Neurons firing electric blue sparks across a web-like neural network in the brain.",
-          "action": "Thin paths thicken into glowing highways as energy pulses through them.",
-          "camera": "Macro shot flying through neural pathways.",
-          "on_screen_text": "Neuroplasticity",
-          "sound_effect": "Electric crackle",
-          "mood": "Scientific"
+          "narration": "Kuch geologists ka manna hai ki dharatī ke nichle hisse mein hue bhatkao ki wajah se kai nadiyon ka rasta badal gaya. Jisse Mohenjo-Daro jaise bade shaher ya toh baadh mein doob gaye ya fir sukhe ki bhent chadh gaye. Kuch jagahon par mritak sharir bina kisi antim sanskar ke sadkon par mile hain, jo kisi achanak aane wali aamda ya sankat ki taraf ishara karte hain.",
+          "visual": "Historical painting style animation depicting armed warriors clashing in ancient dust.",
+          "action": "Warriors charge forward with bronze spears in a stylized battle depiction.",
+          "camera": "Wide cinematic panning shot across the clash.",
+          "on_screen_text": "Invasion Theory",
+          "sound_effect": "Sword clanging and battle shouts",
+          "mood": "Intense"
         },
         {
-          "narration": "Agar aapko apni koi buri aadat badalni hai, toh aapko puraani cue ko hatane ki zaroorat nahi hai, balki routine ko replace karna hoga.",
-          "visual": "The circular loop graphic splits open, and a new green pathway intercepts the old red one.",
-          "action": "The old routine node fades out while a positive habit node snaps into place.",
-          "camera": "Wide shot of the habit reconfiguration process.",
-          "on_screen_text": "Replace the Routine",
-          "sound_effect": "Transition chime",
-          "mood": "Empowering"
+          "narration": "Teesra aur ek samay par sabse lokpriya vichar tha Aryan invasion ka, jise British historian Mortimer Wheeler ne prastut kiya tha. Unka kehna tha ki bahar se aaye aakramankariyon ne Harappan logon ko kaat daala. Lekin modern DNA aur archaeological studies ne is theory ko lagbhag kharij kar diya hai. Aaj ke historians mante hain ki koi ek achanak hamla nahi, balki dheere-dheere aane wali mahamari, trade collapse, aur environmental crisis is sabhyata ke ant ka mukhya karan the.",
+          "visual": "Modern scientists in an archaeological lab examining ancient bones and pottery shards with holographic data overlays.",
+          "action": "Scientist rotates a 3D hologram of a Harappan skull while DNA strands glow green.",
+          "camera": "Medium over-the-shoulder shot transitioning to laboratory bench.",
+          "on_screen_text": "Modern Science Debunks Invasion",
+          "sound_effect": "Sci-fi interface chime",
+          "mood": "Analytical"
         },
         {
-          "narration": "Jab agli baar aapko wahi trigger mile, toh koi doosra positive action lijiye. Dheere-dheere aapka dimag naye neural connections bana lega.",
-          "visual": "Kabir smiles confidently, replacing his phone with a water bottle and taking a sip.",
-          "action": "Kabir takes a refreshing sip of water as green checkmark icons float around him.",
-          "camera": "Medium shot centered on Kabir.",
-          "on_screen_text": "Build Better Systems",
-          "sound_effect": "Soft positive ding",
-          "mood": "Motivating"
-        },
-        {
-          "narration": "Human history mein jab bhi humne bade badlaav dekhe hain, wo kisi ek din mein nahi aaye, balki rojana ki choti choti aadatoki wajah se aaye hain. Chahe aapko ek nayi bhasha seekhni ho, fitness goal achieve karna ho, ya apne career mein aage badhna ho, sab kuch aapke daily routines par nirbhar karta hai. Hamara brain ek energy saving machine ki tarah kaam karta hai. Jab hum koi naya kaam karte hain, toh dimag ko bohot saari energy lagani padti hai. Lekin jab wahi kaam baar-baar repeat hota hai, toh brain usko ek automatic program mein badal deta hai jisse energy bache.",
-          "visual": "An animated timeline of history transforming into gears turning smoothly.",
-          "action": "Gears mesh together smoothly, symbolizing consistency and daily progress.",
-          "camera": "Pan across the mechanical gear system.",
-          "on_screen_text": "Power of Consistency",
-          "sound_effect": "Mechanical click",
-          "mood": "Inspired"
-        },
-        {
-          "narration": "Isiliye buri aadatain bhi itni jaldi pakad leti hain kyunki unka reward instant hota hai, jaise junk food khana ya social media scroll karna. Par achhi aadato ka reward lamba hota hai, isliye unke liye hamein conscious effort lagana padta hai. Is challenge ko overcome karne ke liye hum 'habit stacking' ka use kar sakte hain, jahan aap apni ek purani aadat ke sath nayi aadat jod dete hain. Jaise ki chai peete waqt 10 panne kitaab padhna. Is tarah se aap apne dimag ko trick karte hain aur naye neural pathways banana aasan ho jata hai. Isliye aaj hi apni un aadatoki list banaiye jo aapke liye faydemand nahi hain, aur unhe ek-ek karke badalna shuru kariye. Aapki yeh choti si koshish aane wale samay mein ek bada parivartan la sakti hai. Hamesha yaad rakhiye ki discipline aur consistency hi safalta ki asli kunji hain. Toh abhi se shuru ho jaiye, apne goals par focus rakhiye, aur apni zindagi ke captain khud baniye!",
-          "visual": "A glowing progress bar fills up completely on screen with a star badge appearing at the end as Kabir waves goodbye.",
-          "action": "Kabir waves to the camera as the studio lights dim warmly and credits roll.",
-          "camera": "Pull back to wide shot, fading out to channel logo.",
-          "on_screen_text": "Consistency Wins",
-          "sound_effect": "Inspiring uplifting outro music",
+          "narration": "Aaj bhi Indus Valley ki script 'Indus Script' ko padha nahi ja saka hai. Yeh lipi ek rahasya bani hui hai. Jab tak hum is lipi ko puri tarah decode nahi kar lete, tab tak is prachin sabhyata ke aakhiri dinon ki sachai puri tarah saamne nahi aa payegi. Lekin ek baat pakki hai, hamare purvajo ki yeh engineering aur nagar niyoojan aaj ke modern architects ke liye bhi ek misaal hai. Yeh kahani sirf ek purane shaher ke patan ki nahi hai, balki yeh us manav samaj ki kahani hai jo prakriti ke aage majboor ho gaya tha. Jab hum aaj ke yug mein climate change aur global warming ki baatein karte hain, toh Sindhu Ghati Sabhyata ka ant humein ek bahut badi chetaavni deta hai. Kya hum bhi apne vikas ki andhi daud mein wahi galti toh nahi kar rahe hain jo hamare purvajo se anjaane mein ho gayi thi? Yeh sawaal aaj bhi har ek nagrik ke zehen mein uthna chahiye. Harappa ke khandar aaj bhi un galiyon mein khade hokar humein pukar rahe hain, aur unki khamoshi mein ek bahut bada sandesh chhipa hai. Yeh sandesh hai prakriti ke saath samanjasya banakar chalne ka, na ki usse mukabla karne ka. Isiliye is itihaas ko yaad rakhna aur isse sikhna hamari sabse badi zimmedari hai. Agar aapko yeh itihasik rahasya pasand aaya aur aapne is video se kuch naya seekha, toh channel ko subscribe karein, video ko like karein aur apne doston ke saath zaroor share karein. Yeh hamare desh ke shandar aur rahasyamayi atit ka ek behad mahatvapurna adhyay hai.",
+          "visual": "Side-by-side comparison of ancient Harappan grid architecture and a modern sustainable smart city layout.",
+          "action": "Both cities glow and rotate slowly, connected by a golden bridge of light.",
+          "camera": "Pull back to a wide cinematic wrap-up shot with channel branding.",
+          "on_screen_text": "Subscribe for More History",
+          "sound_effect": "Uplifting orchestral chime",
           "mood": "Inspiring"
         }
       ],
-      "description": "Janiye habit loop ki science aur kaise aap apne brain ki neuroplasticity ka use karke apni buri aadatain badal sakte hain. Complete Hindi educational guide.",
+      "description": "Indus Valley Civilization ka patan kaise hua? Jaaniye Harappa aur Mohenjo-Daro ke ant ke peeche ke scientific, climatic aur historical rahasya.",
       "hashtags": [
-        "#Habits",
-        "#Psychology",
-        "#SelfImprovement",
-        "#Neuroscience",
-        "#HindiEducation"
+        "#history",
+        "#indusvalley",
+        "#harappa",
+        "#mohenjodaro",
+        "#documentary",
+        "#hindi"
       ],
-      "thumbnail_concept": "A split thumbnail showing a glowing brain on one side and a person breaking free from chains on the other with bold text 'Aadat Kaise Badlein?'",
+      "thumbnail_concept": "A dramatic half-sunken ancient Harappan brick citadel with mysterious glowing script symbols floating in the air.",
       "claims_to_verify": [
-        "The 40% habit statistic refers to general psychological research estimates on automatic daily behaviors."
+        "Verify standard archaeological consensus on the decline of Indus Valley Civilization (climate change, trade collapse, de-urbanization rather than violent Aryan invasion).",
+        "Verify existence and details of the Kola Superdeep Borehole from the previous short video."
       ]
     }
   ]
