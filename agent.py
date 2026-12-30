@@ -11,9 +11,9 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 
-# =========================================
+# ==================================================
 # CONFIGURATION
-# =========================================
+# ==================================================
 
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
@@ -31,10 +31,10 @@ MODELS = list(dict.fromkeys(
     if model.strip()
 ))
 
-MAX_REPAIR_ATTEMPTS = 3
 MAX_MODEL_RETRIES = 3
+MAX_REPAIR_ATTEMPTS = 3
 MAX_OUTPUT_TOKENS = 16000
-REQUEST_TIMEOUT = 180
+REQUEST_TIMEOUT = 240
 
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
@@ -43,12 +43,17 @@ if not MODELS:
     raise RuntimeError("No Gemini models configured")
 
 
-# =========================================
-# GENERAL HELPERS
-# =========================================
+# ==================================================
+# HELPERS
+# ==================================================
 
-def clean_text(value, limit=1200):
+def get_today():
+    return datetime.now(
+        ZoneInfo("Asia/Kolkata")
+    ).strftime("%Y-%m-%d")
 
+
+def clean_text(value, limit=30000):
     if not isinstance(value, str):
         return ""
 
@@ -60,7 +65,6 @@ def clean_text(value, limit=1200):
 
 
 def safe_list(value):
-
     if isinstance(value, list):
         return value
 
@@ -70,25 +74,28 @@ def safe_list(value):
     return []
 
 
-def get_today():
-
-    return datetime.now(
-        ZoneInfo("Asia/Kolkata")
-    ).strftime("%Y-%m-%d")
-
-
 def retry_delay(attempt):
-
     delays = [10, 25, 45]
-
-    delay = delays[min(attempt, len(delays) - 1)]
-
-    return delay + random.uniform(0, 3)
+    return delays[min(attempt, 2)] + random.uniform(0, 3)
 
 
-# =========================================
+def normalized_text(value):
+    return re.sub(
+        r"\s+",
+        " ",
+        str(value or "")
+    ).strip()
+
+
+def word_count(value):
+    return len(
+        re.findall(r"\S+", str(value or ""))
+    )
+
+
+# ==================================================
 # GEMINI API
-# =========================================
+# ==================================================
 
 def call_gemini(prompt, temperature=0.5):
 
@@ -118,12 +125,11 @@ def call_gemini(prompt, temperature=0.5):
             "https://generativelanguage.googleapis.com/"
             "v1beta/models/"
             + model
-            + ":generateContent?key="
-            + API_KEY
+            + ":generateContent"
         )
 
         print("\n================================")
-        print("Trying Gemini model:", model)
+        print("Trying Gemini:", model)
         print("================================")
 
         for attempt in range(MAX_MODEL_RETRIES):
@@ -132,7 +138,8 @@ def call_gemini(prompt, temperature=0.5):
                 url,
                 data=request_data,
                 headers={
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": API_KEY
                 },
                 method="POST"
             )
@@ -152,16 +159,24 @@ def call_gemini(prompt, temperature=0.5):
 
                 if not candidates:
                     raise RuntimeError(
-                        "Gemini returned no candidates"
+                        "Gemini returned no candidates."
                     )
 
                 candidate = candidates[0]
 
-                finish_reason = candidate.get("finishReason", "")
+                finish_reason = candidate.get(
+                    "finishReason", ""
+                )
 
                 if finish_reason == "MAX_TOKENS":
                     raise RuntimeError(
-                        "Gemini output was truncated"
+                        "Gemini output was truncated."
+                    )
+
+                if finish_reason not in ("", "STOP"):
+                    raise RuntimeError(
+                        "Gemini finish reason: "
+                        + str(finish_reason)
                     )
 
                 parts = candidate.get(
@@ -176,53 +191,33 @@ def call_gemini(prompt, temperature=0.5):
 
                 if not answer:
                     raise RuntimeError(
-                        "Gemini returned empty text"
+                        "Gemini returned empty text."
                     )
 
                 print("Gemini success:", model)
-
                 return answer
 
             except urllib.error.HTTPError as error:
-
-                last_error = error
 
                 details = error.read().decode(
                     "utf-8",
                     errors="replace"
                 )
 
-                print(
-                    "Gemini HTTP error:",
-                    error.code,
-                    details[:700]
+                last_error = RuntimeError(
+                    f"HTTP {error.code}: {details[:700]}"
                 )
+
+                print(str(last_error))
 
                 if error.code in (400, 401, 403):
                     break
 
                 if error.code not in (
-                    404,
-                    408,
-                    429,
-                    500,
-                    502,
-                    503,
-                    504
+                    404, 408, 429,
+                    500, 502, 503, 504
                 ):
                     break
-
-                if attempt < MAX_MODEL_RETRIES - 1:
-
-                    wait = retry_delay(attempt)
-
-                    print(
-                        "Retrying after",
-                        round(wait, 1),
-                        "seconds"
-                    )
-
-                    time.sleep(wait)
 
             except (
                 urllib.error.URLError,
@@ -238,32 +233,24 @@ def call_gemini(prompt, temperature=0.5):
                     str(error)[:500]
                 )
 
-                if attempt < MAX_MODEL_RETRIES - 1:
-
-                    wait = retry_delay(attempt)
-
-                    print(
-                        "Retrying after",
-                        round(wait, 1),
-                        "seconds"
-                    )
-
-                    time.sleep(wait)
+            if attempt < MAX_MODEL_RETRIES - 1:
+                time.sleep(retry_delay(attempt))
 
     raise RuntimeError(
-        "All Gemini models failed: " + str(last_error)
+        "All Gemini models failed: "
+        + str(last_error)
     )
 
 
-# =========================================
+# ==================================================
 # JSON PARSER
-# =========================================
+# ==================================================
 
 def parse_json(raw):
 
     if not isinstance(raw, str):
         raise ValueError(
-            "Gemini response is not text"
+            "Gemini response is not text."
         )
 
     raw = raw.strip()
@@ -282,7 +269,6 @@ def parse_json(raw):
     )
 
     try:
-
         data = json.loads(raw)
 
         if isinstance(data, dict):
@@ -299,7 +285,6 @@ def parse_json(raw):
             continue
 
         try:
-
             data, _ = decoder.raw_decode(
                 raw[index:]
             )
@@ -311,13 +296,13 @@ def parse_json(raw):
             continue
 
     raise ValueError(
-        "Gemini did not return valid JSON"
+        "No valid JSON object found."
     )
 
 
-# =========================================
+# ==================================================
 # TREND RESEARCH
-# =========================================
+# ==================================================
 
 def load_trend_context():
 
@@ -328,20 +313,15 @@ def load_trend_context():
         f"trend_research_{today}.json"
     )
 
-    if not os.path.exists(filename):
-
-        print(
-            "No trend report. Using evergreen research."
-        )
+    if not os.path.isfile(filename):
 
         return """
-TREND DATA STATUS:
+TREND STATUS:
+No verified trend report is available.
 
-No verified trend report is available today.
-
-Do not claim that any topic is currently trending.
-Use evergreen topics when appropriate.
-Never invent views, search volume or popularity.
+Use evergreen topics where appropriate.
+Do not claim that a topic is currently trending.
+Never invent search volume, views or popularity.
 """
 
     try:
@@ -355,32 +335,25 @@ Never invent views, search volume or popularity.
             report = json.load(file)
 
         if not isinstance(report, dict):
-            raise ValueError(
-                "Invalid trend report"
-            )
+            raise ValueError("Invalid trend report.")
 
         lines = [
             "TODAY'S RESEARCH DATA",
-            "Research date: " + str(
-                report.get("date", today)
-            ),
+            "Date: " + str(report.get("date", today)),
             "",
             "RESEARCH RULES:",
-            "- Treat this data as research signals.",
-            "- Google Trends traffic is not YouTube search volume.",
+            "- Treat trends as research signals.",
+            "- Google traffic is not YouTube search volume.",
             "- Views are observations, not guarantees.",
-            "- Do not invent CTR or retention.",
+            "- Never invent CTR or retention.",
             "- Never copy titles or scripts.",
-            ""
+            "",
+            "CATEGORY PERFORMANCE:"
         ]
 
         summary = report.get(
             "category_summary",
             {}
-        )
-
-        lines.append(
-            "CATEGORY PERFORMANCE"
         )
 
         if isinstance(summary, dict):
@@ -406,37 +379,20 @@ Never invent views, search volume or popularity.
                         value = details.get(key)
 
                         if value not in (None, ""):
-
                             lines.append(
                                 f"{key}: {value}"
                             )
 
-                else:
-
-                    lines.append(
-                        str(details)
-                    )
-
-        lines.extend([
-            "",
-            "LIVE GOOGLE TRENDS"
-        ])
+        lines.append("\nLIVE GOOGLE TRENDS:")
 
         trends = safe_list(
-            report.get(
-                "live_google_trends",
-                []
-            )
+            report.get("live_google_trends", [])
         )
 
         for trend in trends[:15]:
 
             if isinstance(trend, str):
-
-                lines.append(
-                    "- " + trend
-                )
-
+                lines.append("- " + trend)
                 continue
 
             if not isinstance(trend, dict):
@@ -451,61 +407,40 @@ Never invent views, search volume or popularity.
             )
 
             if topic:
-
-                lines.append(
-                    "Topic: " + str(topic)
-                )
-
-            traffic = trend.get(
-                "google_trend_traffic",
-                trend.get(
-                    "traffic",
-                    "Not available"
-                )
-            )
+                lines.append("Topic: " + str(topic))
 
             lines.append(
-                "Google traffic: " + str(traffic)
+                "Google traffic: "
+                + str(
+                    trend.get(
+                        "google_trend_traffic",
+                        trend.get("traffic", "Not available")
+                    )
+                )
             )
 
-            videos = safe_list(
+            for video in safe_list(
                 trend.get(
                     "youtube_videos",
                     trend.get("videos", [])
                 )
-            )
-
-            for video in videos[:3]:
+            )[:3]:
 
                 if not isinstance(video, dict):
                     continue
 
-                title = video.get("title", "")
-                views = video.get("views", "")
-                velocity = video.get(
-                    "views_per_day",
-                    ""
-                )
+                for key in (
+                    "title",
+                    "views",
+                    "views_per_day"
+                ):
 
-                if title:
-                    lines.append(
-                        "Video: " + str(title)
-                    )
+                    if video.get(key) not in (None, ""):
+                        lines.append(
+                            f"{key}: {video[key]}"
+                        )
 
-                if views:
-                    lines.append(
-                        "Views: " + str(views)
-                    )
-
-                if velocity:
-                    lines.append(
-                        "Views per day: " + str(velocity)
-                    )
-
-        lines.extend([
-            "",
-            "CATEGORY CANDIDATES"
-        ])
+        lines.append("\nCATEGORY CANDIDATES:")
 
         candidates = report.get(
             "category_candidates",
@@ -523,304 +458,110 @@ Never invent views, search volume or popularity.
                 for item in safe_list(items)[:5]:
 
                     if isinstance(item, dict):
-
                         lines.append(
-                            "Title: " + str(
-                                item.get("title", "")
-                            )
+                            "Title: "
+                            + str(item.get("title", ""))
                         )
 
                         lines.append(
-                            "Views: " + str(
-                                item.get("views", "")
-                            )
+                            "Views: "
+                            + str(item.get("views", ""))
                         )
 
         lines.extend([
             "",
             "TOPIC SELECTION:",
             "- Compare available categories.",
-            "- Prefer strong evidence over assumptions.",
-            "- Do not select all videos from one category.",
+            "- Prefer evidence over assumptions.",
+            "- Avoid selecting all videos from one category.",
             "- Avoid unrelated trends.",
-            "- Use evergreen topics if trend evidence is weak.",
             "- Find unanswered audience questions.",
             "- Create an original angle."
         ])
 
-        print(
-            "Trend research loaded:",
-            filename
-        )
-
-        print(
-            "Live trends:",
-            len(trends)
-        )
+        print("Trend research loaded:", filename)
 
         return "\n".join(lines)
 
     except Exception as error:
 
         print(
-            "Trend report error:",
-            str(error)
+            "Trend report could not be read:",
+            str(error)[:300]
         )
 
         return """
-Trend report could not be read.
+Trend report unavailable.
 Use evergreen topics.
 Do not claim unverified trends.
 """
 
 
-# =========================================
-# SCRIPT AND SCENE HELPERS
-# =========================================
+# ==================================================
+# STRICT SCRIPT / SCENE MATCHING
+# ==================================================
 
-def split_script_into_scenes(script, count):
+def validate_exact_scene_narration(script, scenes):
 
-    words = str(script).split()
+    narration_parts = []
 
-    if not words:
-        return [""] * count
+    for scene in scenes:
 
-    segments = []
-
-    for index in range(count):
-
-        start = round(
-            index * len(words) / count
+        narration_parts.append(
+            str(scene.get("narration", "")).strip()
         )
 
-        end = round(
-            (index + 1) * len(words) / count
+    combined = " ".join(narration_parts)
+
+    if normalized_text(combined) != normalized_text(script):
+
+        raise ValueError(
+            "Scene narration does not exactly match "
+            "the complete original script. "
+            "Do not paraphrase, omit or add words."
         )
 
-        segments.append(
-            " ".join(words[start:end])
-        )
-
-    return segments
+    return True
 
 
-def normalize_scene_plans(data):
-
-    if not isinstance(data, dict):
-        return data
-
-    videos = data.get("videos", [])
-
-    if not isinstance(videos, list):
-        return data
-
-    for video in videos:
-
-        if not isinstance(video, dict):
-            continue
-
-        video_type = video.get("type")
-
-        if video_type == "short":
-
-            min_scenes = 4
-            max_scenes = 6
-            default_scenes = 5
-
-        elif video_type == "long":
-
-            min_scenes = 8
-            max_scenes = 12
-            default_scenes = 10
-
-        else:
-            continue
-
-        script = clean_text(
-            video.get("script"),
-            limit=30000
-        )
-
-        words = script.split()
-
-        if not words:
-            continue
-
-        original_scenes = video.get(
-            "scene_plan",
-            []
-        )
-
-        if not isinstance(original_scenes, list):
-            original_scenes = []
-
-        old_scenes = [
-            dict(scene)
-            for scene in original_scenes
-            if isinstance(scene, dict)
-        ]
-
-        if min_scenes <= len(old_scenes) <= max_scenes:
-
-            target_count = len(old_scenes)
-
-        else:
-
-            target_count = default_scenes
-
-        # Use original narration lengths as scene weights.
-        weights = []
-
-        for scene in old_scenes[:target_count]:
-
-            old_narration = clean_text(
-                scene.get("narration"),
-                limit=10000
-            )
-
-            weights.append(
-                max(
-                    1,
-                    len(old_narration.split())
-                )
-            )
-
-        while len(weights) < target_count:
-            weights.append(1)
-
-        weights = weights[:target_count]
-
-        total_weight = sum(weights)
-
-        segments = []
-        cursor = 0
-
-        for index in range(target_count):
-
-            if index == target_count - 1:
-
-                end = len(words)
-
-            else:
-
-                end = cursor + round(
-                    len(words)
-                    * weights[index]
-                    / total_weight
-                )
-
-                end = max(
-                    cursor + 1,
-                    end
-                )
-
-                end = min(
-                    end,
-                    len(words)
-                )
-
-            segments.append(
-                " ".join(words[cursor:end])
-            )
-
-            cursor = end
-
-        if cursor < len(words):
-
-            segments[-1] += (
-                " " + " ".join(words[cursor:])
-            )
-
-        rebuilt = []
-
-        for index, narration in enumerate(segments):
-
-            if index < len(old_scenes):
-
-                scene = dict(
-                    old_scenes[index]
-                )
-
-            else:
-
-                scene = {}
-
-            rebuilt.append({
-
-                "narration": narration,
-
-                "visual": clean_text(
-                    scene.get("visual")
-                ),
-
-                "action": clean_text(
-                    scene.get("action")
-                ),
-
-                "camera": clean_text(
-                    scene.get("camera")
-                ),
-
-                "on_screen_text": "",
-
-                "sound_effect": clean_text(
-                    scene.get("sound_effect")
-                ) or "silence",
-
-                "mood": clean_text(
-                    scene.get("mood")
-                )
-
-            })
-
-        video["script"] = script
-        video["scene_plan"] = rebuilt
-
-    return data
-
-
-# =========================================
+# ==================================================
 # CONTENT VALIDATION
-# =========================================
+# ==================================================
 
 def validate_content(data):
 
     if not isinstance(data, dict):
-
         raise ValueError(
-            "Output must be a JSON object"
+            "Output must be a JSON object."
         )
 
     videos = data.get("videos")
 
     if not isinstance(videos, list):
-
         raise ValueError(
-            "videos must be a list"
+            "videos must be a list."
         )
 
     if len(videos) != 3:
-
         raise ValueError(
-            "Expected exactly 3 videos"
+            "Exactly three videos are required."
         )
 
     shorts = [
-        video for video in videos
-        if isinstance(video, dict)
-        and video.get("type") == "short"
+        item for item in videos
+        if isinstance(item, dict)
+        and item.get("type") == "short"
     ]
 
     longs = [
-        video for video in videos
-        if isinstance(video, dict)
-        and video.get("type") == "long"
+        item for item in videos
+        if isinstance(item, dict)
+        and item.get("type") == "long"
     ]
 
     if len(shorts) != 2 or len(longs) != 1:
-
         raise ValueError(
-            "Expected exactly 2 Shorts and 1 Long video"
+            "Expected exactly two Shorts and one Long."
         )
 
     required_video_fields = [
@@ -846,196 +587,136 @@ def validate_content(data):
         "mood"
     ]
 
-    for video in videos:
+    for video_number, video in enumerate(
+        videos,
+        start=1
+    ):
 
         if not isinstance(video, dict):
-
             raise ValueError(
-                "Each video must be an object"
+                f"Video {video_number} is not an object."
             )
 
         for field in required_video_fields:
 
-            if not clean_text(
-                video.get(field),
-                limit=30000
-            ):
-
+            if not clean_text(video.get(field)):
                 raise ValueError(
-                    "Missing video field: " + field
+                    f"Video {video_number}: missing {field}."
                 )
 
-        if video.get("type") not in (
-            "short",
-            "long"
-        ):
-
+        if video.get("type") not in ("short", "long"):
             raise ValueError(
-                "Invalid video type"
+                "Invalid video type."
             )
 
-        if not isinstance(
-            video.get("hashtags"),
-            list
-        ):
-
+        if not isinstance(video.get("hashtags"), list):
             raise ValueError(
-                "hashtags must be a list"
+                "hashtags must be a list."
             )
 
         if not isinstance(
             video.get("claims_to_verify"),
             list
         ):
-
             raise ValueError(
-                "claims_to_verify must be a list"
+                "claims_to_verify must be a list."
             )
 
-        script = video["script"]
-        words = len(script.split())
+        script = video["script"].strip()
+        words = word_count(script)
 
         scenes = video.get("scene_plan")
 
         if not isinstance(scenes, list):
-
             raise ValueError(
-                "scene_plan must be a list"
+                "scene_plan must be a list."
             )
 
         if video["type"] == "short":
 
             if not 4 <= len(scenes) <= 6:
-
                 raise ValueError(
-                    "Short needs 4-6 scenes"
+                    "Short requires 4-6 scenes."
                 )
 
-            if words < 50:
-
+            if not 70 <= words <= 110:
                 raise ValueError(
-                    "Short script needs at least 50 words"
+                    "Short script must contain 70-110 words."
                 )
 
-            if words > 150:
-
-                raise ValueError(
-                    "Short script is too long"
-                )
-
-        elif video["type"] == "long":
+        else:
 
             if not 8 <= len(scenes) <= 12:
-
                 raise ValueError(
-                    "Long needs 8-12 scenes"
+                    "Long requires 8-12 scenes."
                 )
 
-            if words < 500:
-
+            if not 500 <= words <= 1000:
                 raise ValueError(
-                    "Long script needs at least 500 words"
+                    "Long script must contain 500-1000 words."
                 )
 
-        combined_narration = []
-
-        for index, scene in enumerate(
+        for scene_number, scene in enumerate(
             scenes,
             start=1
         ):
 
             if not isinstance(scene, dict):
-
                 raise ValueError(
-                    "Scene must be an object"
+                    f"Video {video_number}, scene "
+                    f"{scene_number} is invalid."
                 )
 
             for field in required_scene_fields:
 
-                if not clean_text(
-                    scene.get(field),
-                    limit=10000
-                ):
-
+                if not clean_text(scene.get(field)):
                     raise ValueError(
-                        f"Scene {index} is missing: {field}"
+                        f"Video {video_number}, scene "
+                        f"{scene_number}: missing {field}."
                     )
 
-            narration = clean_text(
-                scene["narration"],
-                limit=10000
-            )
-
-            visual = clean_text(
-                scene["visual"],
-                limit=2000
-            )
-
-            if len(visual.split()) < 7:
-
+            if word_count(scene["narration"]) < 3:
                 raise ValueError(
-                    f"Scene {index} visual is too vague"
+                    f"Scene {scene_number} narration is too short."
                 )
 
-            if len(narration.split()) < 3:
-
+            if word_count(scene["visual"]) < 7:
                 raise ValueError(
-                    f"Scene {index} narration is too short"
+                    f"Scene {scene_number} visual is too vague."
                 )
 
-            # Never permit visible text in the storyboard.
+            if word_count(scene["action"]) < 3:
+                raise ValueError(
+                    f"Scene {scene_number} action is too vague."
+                )
+
+            if word_count(scene["camera"]) < 2:
+                raise ValueError(
+                    f"Scene {scene_number} camera direction is missing."
+                )
+
+            # No visible text in the video.
             scene["on_screen_text"] = ""
 
-            combined_narration.append(
-                narration
-            )
-
-        # Check that the scene narration covers the script.
-        original_words = re.findall(
-            r"\w+",
-            script.lower()
+        # Strict: no automatic narration redistribution.
+        validate_exact_scene_narration(
+            script,
+            scenes
         )
-
-        scene_words = re.findall(
-            r"\w+",
-            " ".join(combined_narration).lower()
-        )
-
-        if not original_words or not scene_words:
-
-            raise ValueError(
-                "Script or scene narration is empty"
-            )
-
-        if len(scene_words) < int(
-            len(original_words) * 0.90
-        ):
-
-            raise ValueError(
-                "Scene narration does not cover enough of the script"
-            )
-
-        if len(scene_words) > int(
-            len(original_words) * 1.10
-        ):
-
-            raise ValueError(
-                "Scene narration contains too much extra text"
-            )
 
     return True
 
 
-# =========================================
+# ==================================================
 # AI DIRECTOR PROMPT
-# =========================================
+# ==================================================
 
 def build_prompt(today):
 
     return f"""
 You are a professional YouTube creative director,
-Hindi storyteller, animation director, documentary
-writer, visual researcher and audience-retention strategist.
+Hindi storyteller, visual researcher, documentary writer
+and animation director.
 
 DATE: {today}
 
@@ -1043,29 +724,27 @@ TARGET AUDIENCE:
 Hindi and Hinglish viewers in India.
 
 MISSION:
-Create three original, high-quality videos that have
-a clear reason to be watched and a meaningful payoff.
+Create exactly three original, engaging videos:
+two Shorts and one Long.
 
-Do not create generic AI filler.
-Do not sacrifice quality just to fill a quota.
+Avoid generic AI filler and copied content.
 
 ========================================
-CONTENT CATEGORIES
+TOPIC SELECTION
 ========================================
 
-Choose promising topics from:
+Research categories:
 
-- Horror and mystery
+- History and forgotten stories
 - Science and space
 - Technology and AI
 - Psychology and human behaviour
-- History and forgotten stories
 - Education and practical learning
-- Business, money and careers
+- Business and careers
 - Animals and nature
-- Real-world documentaries
 - Travel and culture
 - Mythology and folklore
+- Mystery and horror
 - Crime and investigation explainers
 - Animation and original cartoon stories
 - Entertainment and comedy
@@ -1073,13 +752,14 @@ Choose promising topics from:
 - Current affairs explainers
 - Interesting facts
 - Motivation with practical value
-- Other promising categories
 
-Use the research data supplied at the end.
+Use the research data at the end.
 
+Never invent views, search volume, CTR or retention.
 Do not claim a topic is trending without evidence.
-Do not invent search volume, views or popularity.
-A popular Google search is not automatically a good video idea.
+Choose original angles and unanswered questions.
+
+Avoid choosing all three videos from the same category.
 
 ========================================
 EXACT VIDEO REQUIREMENTS
@@ -1087,11 +767,11 @@ EXACT VIDEO REQUIREMENTS
 
 Create exactly:
 
-1. Two Shorts.
-2. One Long video.
+- Two Shorts.
+- One Long.
 
 SHORTS:
-- Approximately 70-110 spoken words each.
+- 70-110 words each.
 - 4-6 scenes each.
 - Strong opening.
 - One clear idea.
@@ -1099,50 +779,67 @@ SHORTS:
 - Satisfying ending.
 
 LONG:
-- Approximately 650-900 spoken words.
-- Never fewer than 500 words.
+- 500-1000 words.
+- Prefer 650-900 words.
 - 8-12 scenes.
 - Complete beginning, middle and ending.
-- No unnecessary filler.
-- A meaningful final payoff.
+- Meaningful final payoff.
+- No filler.
 
-All narration must sound natural when spoken aloud.
-Write in conversational Hindi or Hinglish.
-Avoid textbook language and robotic sentences.
-
-========================================
-TREND AND ORIGINALITY
-========================================
-
-When research is available:
-
-- Compare categories and topic momentum.
-- Look for unanswered audience questions.
-- Find a fresh angle.
-- Study broad storytelling patterns.
-- Prefer recent evidence over assumptions.
-- Avoid repeating the same topic across all videos.
-
-Never copy another creator's title, script, thumbnail,
-unique character, or exact presentation.
-
-High views do not prove CTR or retention.
-Do not invent channel analytics.
+Use conversational Hindi or Hinglish.
+Narration must sound natural when spoken aloud.
 
 ========================================
-ADVANCED VISUAL DIRECTOR
+CRITICAL SCRIPT / SCENE RULE
 ========================================
 
-Every scene must visually explain its own narration.
+THIS IS THE MOST IMPORTANT REQUIREMENT.
 
-The visual description must start with the exact
-primary subject, not generic cinematic language.
+First write the complete narration script.
+
+Then divide that exact script into consecutive scene segments.
+
+The scene narration must be copied word-for-word
+from the complete script.
+
+Do not paraphrase.
+Do not summarize.
+Do not add new words.
+Do not remove words.
+Do not repeat words.
+Do not rearrange sentences.
+
+When all scene narration values are joined in order
+with one space between them, the result must equal
+the complete script, with only whitespace differences.
+
+Every scene narration must be a continuous section
+of the original script.
+
+Do not write the complete script separately in a way
+that differs from the scene narration.
+
+========================================
+VISUAL DIRECTOR
+========================================
+
+Each scene visual must directly match its narration.
+
+Visual, action and camera descriptions must be English.
+Narration must be Hindi or Hinglish.
+
+Every visual must identify:
+
+1. Exact primary subject.
+2. Specific location or environment.
+3. Visible action.
+4. Important objects.
+5. Useful framing.
+
+Start with the actual subject, not generic cinematic words.
 
 BAD:
 "Cinematic atmosphere with beautiful lighting."
-
-BAD:
-"Animated sports field."
 
 GOOD:
 "Cricket batsman standing on a cricket pitch,
@@ -1159,107 +856,18 @@ GOOD:
 wild rabbit beside the entrance, forest floor
 covered with leaves and dry grass."
 
-Each scene visual must include:
-
-1. Exact primary subject.
-2. Specific location or environment.
-3. Visible action.
-4. Important objects and details.
-5. Useful framing or viewpoint.
-
-Use specific searchable English descriptions.
-The narration can be Hindi/Hinglish, but visual,
-action and camera descriptions must be English.
-
-Do not use vague descriptions.
-Do not add unrelated keywords.
-Do not use the topic name as a substitute for a real visual.
-
-========================================
-STRICT SUBJECT MATCHING
-========================================
-
-CRICKET:
-Use cricket bat, cricket ball, wickets, cricket pitch,
-batsman, bowler, fielder and cricket stadium.
-Never replace cricket with football or soccer.
-
-ANIMALS:
-Name the exact animal species and behaviour.
-A rabbit must not become a dog.
-A fox must not become a wolf.
-
-TECHNOLOGY:
-Identify the actual device, software, screen or process.
-
-HISTORY:
-Identify the actual period, place, objects and people.
-Do not invent archival footage.
-
-SCIENCE:
-Identify the actual planet, molecule, experiment,
-scientific process or physical object.
-Do not invent scientific facts.
-
-CRIME EXPLAINERS:
-Use relevant phones, documents, police stations,
-cybercrime interfaces and other relevant objects.
+Do not use unrelated stock footage descriptions.
+Name the exact animal, device, location or object.
+Do not replace cricket with football.
 Do not portray fictional footage as a real event.
 
-BUSINESS:
-Use relevant workplaces, products, charts and documents.
-Do not invent company events or financial data.
-
-TUTORIALS:
-Show the actual software, device, interface or process.
-Never invent software features.
-
-HORROR:
-Use original characters, specific locations, objects,
-shadows, silhouettes and suspenseful movement.
-
-ANIMATION:
-Describe original characters, poses, expressions,
-clothing, colours, shapes and physical movement.
-Do not imitate copyrighted characters.
-
-DOCUMENTARY:
-Use relevant locations, maps, timelines and objects.
-Do not pretend unrelated footage depicts real events.
-
 ========================================
-SCENE STORYBOARD
+VISUAL STYLES
 ========================================
 
-Every scene must contain:
+Select an appropriate style:
 
-- narration: exact section of the complete script.
-- visual: detailed, specific English visual description.
-- action: exact visible movement.
-- camera: framing or camera movement.
-- on_screen_text: always an empty string.
-- sound_effect: suitable sound cue or "silence".
-- mood: appropriate emotional atmosphere.
-
-The narration segments together must cover the complete script.
-
-Each scene must have a different visual purpose.
-Do not repeat the same visual in every scene.
-Do not use generic filler visuals.
-
-The visual must match the actual narration segment.
-Do not select visuals just because one word overlaps.
-
-If exact footage is unavailable, use an appropriate
-original illustration, diagram, map or timeline concept.
-Do not describe unrelated stock footage as an exact event.
-
-========================================
-VISUAL STYLE SELECTION
-========================================
-
-Choose the most suitable style for each topic:
-
+- Cinematic documentary
 - 2D cartoon animation
 - 3D cartoon animation
 - Original anime-inspired artwork
@@ -1268,65 +876,74 @@ Choose the most suitable style for each topic:
 - Infographic animation
 - Whiteboard explainer
 - Comic-book animation
-- Documentary visual style
-- Cinematic storytelling
 - Horror atmosphere
-- Funny character animation
 - Screen-recording tutorial
 - Mixed animation and real footage
 
-Choose the style based on the topic, not randomly.
+Do not imitate copyrighted characters.
 
-Maintain recurring character appearance, clothing,
-colours and environment throughout the video.
+Keep character appearance, clothing, colours
+and environment consistent across scenes.
 
 ========================================
-RETENTION AND STORYTELLING
+SCENE FIELDS
 ========================================
 
-- Start with a strong question, mystery, benefit or conflict.
+Every scene must contain:
+
+- narration
+- visual
+- action
+- camera
+- on_screen_text
+- sound_effect
+- mood
+
+on_screen_text must always be an empty string.
+
+Sound effects should suit the actual action.
+Use "silence" when no effect is needed.
+
+Every scene must have a distinct visual purpose.
+
+========================================
+STORYTELLING
+========================================
+
+- Begin with a strong hook.
 - Avoid long introductions.
-- Give viewers a reason to continue.
-- Use meaningful scene changes.
-- Keep narration clear and concise.
 - Build curiosity honestly.
-- Resolve every promise made in the opening.
+- Use meaningful scene changes.
+- Resolve promises made in the opening.
 - Avoid fake cliffhangers.
-- Avoid repeating the same point.
 - End with a satisfying conclusion.
 
 ========================================
-THUMBNAIL AND SEO
+THUMBNAILS AND SEO
 ========================================
 
-For each video:
+For each video create:
 
-- Write a clear, searchable title.
-- Write a useful description.
-- Add relevant hashtags only.
-- Create a thumbnail concept with one strong focal subject.
-- Keep thumbnail concepts uncluttered.
-- Avoid tiny text and unnecessary boxes.
-- Make the thumbnail match the actual video promise.
-- Never use misleading or fake shocking claims.
+- Searchable title.
+- Useful description.
+- Relevant hashtags.
+- One strong thumbnail concept.
+- Clear focal subject.
+- No misleading claims.
 
 ========================================
-FACTUAL AND PLATFORM SAFETY
+FACTUAL SAFETY
 ========================================
 
-- Use original scripts and commentary.
-- No copied scripts.
 - No fake statistics.
 - No invented studies.
 - No unsupported claims.
-- No misleading titles.
+- No copied scripts.
+- No unauthorized music.
 - No impersonation.
-- No unauthorized copyrighted music.
-- Do not imitate copyrighted characters.
-- Add uncertain current facts to claims_to_verify.
-- Respect privacy and YouTube policies.
+- Add uncertain factual claims to claims_to_verify.
+- Respect YouTube policies.
 - Identify synthetic or altered content that may require disclosure.
-- Never hide a required platform disclosure.
 
 ========================================
 OUTPUT FORMAT
@@ -1349,13 +966,13 @@ Required structure:
       "category": "education",
       "title": "text",
       "hook": "text",
-      "script": "text",
-      "visual_style": "2D motion graphics",
+      "script": "complete narration script",
+      "visual_style": "cinematic documentary",
       "character_design": "text",
       "environment_design": "text",
       "scene_plan": [
         {{
-          "narration": "exact spoken script segment",
+          "narration": "exact consecutive script segment",
           "visual": "Specific English subject and environment",
           "action": "Specific visible movement",
           "camera": "Framing and camera movement",
@@ -1372,73 +989,70 @@ Required structure:
   ]
 }}
 
-Return exactly 2 Shorts and 1 Long.
-Long script must contain at least 500 words.
-Each Short must contain at least 50 words.
-Every video must have all required fields.
-Every scene must have all seven scene fields.
-Do not leave any required field empty except on_screen_text.
-Every visual must begin with a specific primary subject.
-Every visual must directly match its narration.
+Return exactly two Shorts and one Long.
+Follow all word and scene limits.
+Scene narration must exactly cover the complete script.
 """
 
 
-# =========================================
+# ==================================================
 # REPAIR PROMPT
-# =========================================
+# ==================================================
 
 def build_repair_prompt(response, error):
 
     return f"""
-The previous response failed validation.
+The previous JSON response failed validation.
 
-VALIDATION ERROR:
+ERROR:
 {error}
 
-Repair the complete JSON response.
+Repair the complete response.
 
-STRICT REQUIREMENTS:
-
-- Exactly 2 Shorts and 1 Long.
-- Each Short must contain 50-150 words.
-- Long must contain at least 500 words.
-- Prefer 650-900 words for Long.
-- Shorts need 4-6 scenes each.
-- Long needs 8-12 scenes.
-- Every required video field must be present.
-- Every scene must contain all seven fields.
-- on_screen_text must be an empty string.
-- Narration segments must cover the complete script.
-- Every visual must directly match its narration.
-- Start each visual with its exact primary subject.
-- Write visual, action and camera in English.
-- Use specific objects, species, locations and actions.
-- Do not replace cricket with football or soccer.
-- Do not use unrelated stock-footage descriptions.
-- Do not invent facts or statistics.
-- Do not shorten the Long script.
-- Preserve useful original ideas and scripts.
+CRITICAL:
+- Do not change the original script unnecessarily.
+- Rebuild scene narration from consecutive exact
+  sections of the complete script.
+- Do not paraphrase any scene narration.
+- Do not add or remove spoken words.
+- Do not reorder script sentences.
+- Keep scene visuals matched to their narration.
+- If a visual does not match its narration, rewrite
+  the visual, action and camera fields.
+- Never automatically redistribute narration while
+  keeping unrelated old visuals.
 - Return valid JSON only.
+
+LIMITS:
+- Exactly 2 Shorts and 1 Long.
+- Each Short: 70-110 words, 4-6 scenes.
+- Long: 500-1000 words, 8-12 scenes.
+- Every required video field must be present.
+- Every required scene field must be present.
+- on_screen_text must be an empty string.
+- Visual, action and camera must be in English.
+- Narration must be Hindi or Hinglish.
+- No invented facts or statistics.
+- No unrelated visuals.
 - No Markdown fences.
-- No explanation.
+- No explanation outside JSON.
 
 PREVIOUS RESPONSE:
 {response}
 """
 
 
-# =========================================
-# CONTENT GENERATION
-# =========================================
+# ==================================================
+# GENERATION
+# ==================================================
 
 def generate_content():
 
     today = get_today()
 
     print("================================")
-    print("STARTING AI CREATIVE DIRECTOR")
+    print("AI CREATIVE DIRECTOR")
     print("================================")
-
     print("Date:", today)
     print("Models:", MODELS)
 
@@ -1450,11 +1064,10 @@ def generate_content():
 
     response = call_gemini(
         prompt,
-        temperature=0.65
+        temperature=0.55
     )
 
     data = None
-    validated = False
     last_error = None
 
     for attempt in range(
@@ -1470,11 +1083,7 @@ def generate_content():
 
             data = parse_json(response)
 
-            data = normalize_scene_plans(data)
-
             validate_content(data)
-
-            validated = True
 
             print(
                 "CONTENT VALIDATION SUCCESSFUL"
@@ -1495,7 +1104,7 @@ def generate_content():
                 break
 
             print(
-                "Requesting AI content repair..."
+                "Requesting complete AI repair..."
             )
 
             response = call_gemini(
@@ -1506,11 +1115,17 @@ def generate_content():
                 temperature=0.2
             )
 
-    if not validated:
-
+    else:
         raise RuntimeError(
-            "Content failed validation after repairs: "
-            + str(last_error)
+            "Content generation failed."
+        )
+
+    try:
+        validate_content(data)
+    except Exception as error:
+        raise RuntimeError(
+            "Final content validation failed: "
+            + str(error)
         )
 
     data["date"] = today
@@ -1524,10 +1139,10 @@ def generate_content():
         f"output/content_{today}.json"
     )
 
-    temporary_filename = filename + ".tmp"
+    temporary = filename + ".tmp"
 
     with open(
-        temporary_filename,
+        temporary,
         "w",
         encoding="utf-8"
     ) as file:
@@ -1540,7 +1155,7 @@ def generate_content():
         )
 
     os.replace(
-        temporary_filename,
+        temporary,
         filename
     )
 
@@ -1564,36 +1179,12 @@ def generate_content():
     ):
 
         print("\nVIDEO:", index)
-
-        print(
-            "Type:",
-            video["type"]
-        )
-
-        print(
-            "Category:",
-            video["category"]
-        )
-
-        print(
-            "Title:",
-            video["title"]
-        )
-
-        print(
-            "Style:",
-            video["visual_style"]
-        )
-
-        print(
-            "Script words:",
-            len(video["script"].split())
-        )
-
-        print(
-            "Scenes:",
-            len(video["scene_plan"])
-        )
+        print("Type:", video["type"])
+        print("Title:", video["title"])
+        print("Category:", video["category"])
+        print("Style:", video["visual_style"])
+        print("Words:", word_count(video["script"]))
+        print("Scenes:", len(video["scene_plan"]))
 
         for scene_number, scene in enumerate(
             video["scene_plan"],
@@ -1603,8 +1194,8 @@ def generate_content():
             print(
                 "SCENE",
                 scene_number,
-                "| VISUAL:",
-                scene["visual"][:180]
+                "|",
+                scene["visual"][:150]
             )
 
     print("\nSaved:", filename)
@@ -1612,9 +1203,9 @@ def generate_content():
     return data
 
 
-# =========================================
+# ==================================================
 # MAIN
-# =========================================
+# ==================================================
 
 if __name__ == "__main__":
 
