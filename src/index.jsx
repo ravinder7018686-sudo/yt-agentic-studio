@@ -58,7 +58,10 @@ function getTheme(video = {}) {
     video.category,
     video.topic,
     video.visual_style,
-  ].filter(Boolean).join(" ").toLowerCase();
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 
   if (/horror|ghost|mystery|thriller/.test(value)) {
     return {
@@ -118,7 +121,6 @@ function getVisualFilter(style, theme) {
     style || "cinematic"
   ).toLowerCase();
 
-  // 3D style must be checked before cartoon.
   if (/3d/.test(value)) {
     return "saturate(1.20) contrast(1.16) brightness(1.02)";
   }
@@ -146,13 +148,31 @@ function getVisualFilter(style, theme) {
 // SAFE MEDIA PATH
 // ==================================================
 
+function getSafeMediaPath(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    return null;
+  }
+
+  const path = value.trim().replace(/\\/g, "/");
+
+  if (
+    path.startsWith("/") ||
+    /^[a-zA-Z]:/.test(path) ||
+    path.split("/").some((part) => part === "..") ||
+    path.includes("\0")
+  ) {
+    return null;
+  }
+
+  return path;
+}
+
 function getMediaSource(scene) {
   if (!scene || typeof scene !== "object") {
     return null;
   }
 
   const videoPath = getSafeMediaPath(scene.video_clip);
-
   const imagePath = getSafeMediaPath(scene.image);
 
   if (videoPath) {
@@ -331,7 +351,10 @@ function MotionAtmosphere({ video, scene, duration }) {
     scene?.visual,
     scene?.action,
     scene?.camera,
-  ].filter(Boolean).join(" ").toLowerCase();
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 
   const isSpace = theme.atmosphere === "space";
   const isNature = theme.atmosphere === "nature";
@@ -345,6 +368,7 @@ function MotionAtmosphere({ video, scene, duration }) {
     (_, index) => {
       const x = ((index * 47 + 13) % 97) + 1;
       const y = ((index * 31 + 19) % 95) + 2;
+
       const size = isSpace
         ? 2 + (index % 3)
         : 3 + (index % 4);
@@ -357,9 +381,9 @@ function MotionAtmosphere({ video, scene, duration }) {
       const left = (x + drift * 0.12 + 100) % 100;
       const top = (y - drift * 0.10 + 100) % 100;
 
-      const opacity = 0.15 + (
-        (Math.sin(frame * 0.035 + index) + 1) * 0.16
-      );
+      const opacity =
+        0.15 +
+        ((Math.sin(frame * 0.035 + index) + 1) * 0.16);
 
       return {
         left: `${left}%`,
@@ -373,7 +397,6 @@ function MotionAtmosphere({ video, scene, duration }) {
 
   const glowX = 50 + Math.sin(frame * 0.009) * 15;
   const glowY = 45 + Math.cos(frame * 0.012) * 12;
-
   const glowScale = 1 + Math.sin(frame * 0.018) * 0.08;
 
   const lightColor = isHorror
@@ -393,7 +416,6 @@ function MotionAtmosphere({ video, scene, duration }) {
         pointerEvents: "none",
       }}
     >
-      {/* Moving ambient glow */}
       <AbsoluteFill
         style={{
           background: `radial-gradient(ellipse at ${glowX}% ${glowY}%, ${lightColor}, transparent 58%)`,
@@ -402,7 +424,6 @@ function MotionAtmosphere({ video, scene, duration }) {
         }}
       />
 
-      {/* Animated atmosphere particles */}
       {particles.map((particle, index) => (
         <div
           key={`particle-${index}`}
@@ -428,7 +449,6 @@ function MotionAtmosphere({ video, scene, duration }) {
         />
       ))}
 
-      {/* Slow cinematic light beam */}
       <div
         style={{
           position: "absolute",
@@ -443,7 +463,6 @@ function MotionAtmosphere({ video, scene, duration }) {
         }}
       />
 
-      {/* Atmospheric vignette */}
       <AbsoluteFill
         style={{
           background:
@@ -451,7 +470,6 @@ function MotionAtmosphere({ video, scene, duration }) {
         }}
       />
 
-      {/* Scene-specific visual accent */}
       {isSpace && (
         <AbsoluteFill
           style={{
@@ -482,7 +500,6 @@ function MotionAtmosphere({ video, scene, duration }) {
         />
       )}
 
-      {/* Subtle motion accents for action scenes */}
       {/action|battle|running|chase|explosion|fast/.test(sceneText) && (
         <AbsoluteFill
           style={{
@@ -543,6 +560,34 @@ function CinematicLighting({ video }) {
 // ==================================================
 
 function getSceneOpacity(frame, duration, isFirst, isLast) {
+  const fadeIn = isFirst
+    ? 1
+    : interpolate(
+        frame,
+        [0, TRANSITION_FRAMES],
+        [0, 1],
+        CLAMP
+      );
+
+  const fadeOut = isLast
+    ? 1
+    : interpolate(
+        frame,
+        [
+          Math.max(0, duration - TRANSITION_FRAMES),
+          duration,
+        ],
+        [1, 0],
+        CLAMP
+      );
+
+  return Math.min(fadeIn, fadeOut);
+}
+
+// ==================================================
+// SCENE HELPERS
+// ==================================================
+
 function getScenes(props) {
   const scenes = Array.isArray(props.scenes)
     ? props.scenes
@@ -552,65 +597,12 @@ function getScenes(props) {
     return DEMO_SCENES;
   }
 
-  // Keep original indexes aligned with sceneDurations.
-  return scenes.map((scene) => {
-    return scene && typeof scene === "object"
+  return scenes.map((scene) =>
+    scene && typeof scene === "object"
       ? scene
-      : {};
-  });
-}
-
-// ==================================================
-// CINEMATIC SCENE
-// ==================================================
-
-function CinematicScene({
-  video,
-  scene,
-  duration,
-  isFirst,
-  isLast,
-}) {
-  const frame = useCurrentFrame();
-
-  const source = getMediaSource(scene);
-
-  const opacity = getSceneOpacity(
-    frame,
-    duration,
-    isFirst,
-    isLast
-  );
-
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: "transparent",
-        overflow: "hidden",
-        opacity,
-      }}
-    >
-      <SceneMedia
-        source={source}
-        video={video}
-        scene={scene}
-        duration={duration}
-      />
-
-      <MotionAtmosphere
-        video={video}
-        scene={scene}
-        duration={duration}
-      />
-
-      <CinematicLighting video={video} />
-    </AbsoluteFill>
+      : {}
   );
 }
-
-// ==================================================
-// SCENE HELPERS
-// ==================================================
 
 function getSceneDuration(props, scene, index) {
   const durations = Array.isArray(props.sceneDurations)
@@ -660,6 +652,53 @@ function calculateDuration(props) {
   return Math.max(
     FPS,
     total - overlap
+  );
+}
+
+// ==================================================
+// CINEMATIC SCENE
+// ==================================================
+
+function CinematicScene({
+  video,
+  scene,
+  duration,
+  isFirst,
+  isLast,
+}) {
+  const frame = useCurrentFrame();
+  const source = getMediaSource(scene);
+
+  const opacity = getSceneOpacity(
+    frame,
+    duration,
+    isFirst,
+    isLast
+  );
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "transparent",
+        overflow: "hidden",
+        opacity,
+      }}
+    >
+      <SceneMedia
+        source={source}
+        video={video}
+        scene={scene}
+        duration={duration}
+      />
+
+      <MotionAtmosphere
+        video={video}
+        scene={scene}
+        duration={duration}
+      />
+
+      <CinematicLighting video={video} />
+    </AbsoluteFill>
   );
 }
 
