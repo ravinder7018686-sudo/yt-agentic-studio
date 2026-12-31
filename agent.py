@@ -7,8 +7,9 @@ import random
 import urllib.request
 import urllib.error
 
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from pathlib import Path
+
+from common import run_date, similarity
 
 
 # ==================================================
@@ -33,11 +34,8 @@ MODELS = list(dict.fromkeys(
 
 MAX_MODEL_RETRIES = 3
 MAX_REPAIR_ATTEMPTS = 3
-MAX_OUTPUT_TOKENS = 16000
+MAX_OUTPUT_TOKENS = 32000
 REQUEST_TIMEOUT = 240
-
-if not API_KEY:
-    raise RuntimeError("GEMINI_API_KEY is missing")
 
 if not MODELS:
     raise RuntimeError("No Gemini models configured")
@@ -48,9 +46,7 @@ if not MODELS:
 # ==================================================
 
 def get_today():
-    return datetime.now(
-        ZoneInfo("Asia/Kolkata")
-    ).strftime("%Y-%m-%d")
+    return run_date()
 
 
 def clean_text(value, limit=30000):
@@ -98,6 +94,9 @@ def word_count(value):
 # ==================================================
 
 def call_gemini(prompt, temperature=0.5):
+
+    if not API_KEY:
+        raise RuntimeError("GEMINI_API_KEY is missing")
 
     payload = {
         "contents": [{
@@ -708,6 +707,85 @@ def validate_content(data):
 
 
 # ==================================================
+# ORIGINALITY: no repeats, no copied competitor titles
+# ==================================================
+
+def previous_videos(today, folder="output", limit=30):
+    found = []
+    for path in sorted(Path(folder).glob("content_*.json"), reverse=True):
+        if path.stem.split("_", 1)[1] >= today:
+            continue
+        try:
+            videos = json.loads(path.read_text(encoding="utf-8"))["videos"]
+            found.extend(v for v in videos if isinstance(v, dict))
+        except Exception:
+            continue
+        if len(found) >= limit:
+            break
+    return found[:limit]
+
+
+def observed_titles(today, folder="output"):
+    path = Path(folder) / f"trend_research_{today}.json"
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+    titles = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in ("title", "best_video_title") and isinstance(value, str):
+                    titles.append(value)
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(report)
+    return titles
+
+
+def validate_originality(data, history, competitor_titles):
+    videos = data["videos"]
+
+    for index, video in enumerate(videos):
+        for title in competitor_titles:
+            if similarity(video["title"], title) >= 0.6:
+                raise ValueError(
+                    f"Title copies an existing YouTube video: {video['title']!r}. "
+                    "Write an original title and angle."
+                )
+
+        for old in list(history) + videos[:index]:
+            if (similarity(video["topic"], old.get("topic")) >= 0.6
+                    or similarity(video["script"], old.get("script")) >= 0.5):
+                raise ValueError(
+                    f"Topic was already used: {video['topic']!r}. Pick a new topic."
+                )
+
+    return True
+
+
+def validate_seo(data):
+    for number, video in enumerate(data["videos"], start=1):
+        text = clean_text(video.get("thumbnail_text"))
+        if not text or word_count(text) > 6 or "#" in text:
+            raise ValueError(
+                f"Video {number}: thumbnail_text must be 1-6 words, no hashtags."
+            )
+        if len(video["title"]) > 100:
+            raise ValueError(f"Video {number}: title exceeds 100 characters.")
+        options = video.get("title_options")
+        if not isinstance(options, list) or len(options) < 2:
+            raise ValueError(f"Video {number}: give at least 2 title_options.")
+    return True
+
+
+# ==================================================
 # AI DIRECTOR PROMPT
 # ==================================================
 
@@ -924,7 +1002,12 @@ THUMBNAILS AND SEO
 
 For each video create:
 
-- Searchable title.
+- Searchable title (under 100 characters), plus 3 title_options.
+- thumbnail_text: 1-6 words, no emoji, no hashtags.
+- keywords, tags, search_intent, target_audience, youtube_category,
+  language, pinned_comment.
+- chapter_titles: one short label per scene (Long video only).
+- disclosure: say whether realistic synthetic media may need disclosure.
 - Useful description.
 - Relevant hashtags.
 - One strong thumbnail concept.
@@ -935,6 +1018,8 @@ For each video create:
 FACTUAL SAFETY
 ========================================
 
+- Never present an invented story as a real event or real animal behaviour.
+- List every factual statement in claims_to_verify; it is checked by a human.
 - No fake statistics.
 - No invented studies.
 - No unsupported claims.
@@ -984,6 +1069,17 @@ Required structure:
       "description": "text",
       "hashtags": ["tag1", "tag2"],
       "thumbnail_concept": "text",
+      "thumbnail_text": "short text",
+      "title_options": ["title", "title", "title"],
+      "keywords": ["keyword"],
+      "tags": ["tag"],
+      "search_intent": "text",
+      "target_audience": "text",
+      "youtube_category": "Education",
+      "language": "hi",
+      "pinned_comment": "text",
+      "chapter_titles": [],
+      "disclosure": "text",
       "claims_to_verify": []
     }}
   ]
@@ -1056,10 +1152,21 @@ def generate_content():
     print("Date:", today)
     print("Models:", MODELS)
 
+    existing = Path("output") / f"content_{today}.json"
+
+    if existing.is_file() and os.getenv("FORCE_REGENERATE") != "1":
+        print("Content for today already exists; not producing duplicates.")
+        return json.loads(existing.read_text(encoding="utf-8"))
+
+    history = previous_videos(today)
+    competitor_titles = observed_titles(today)
+
     prompt = (
         build_prompt(today)
         + "\n\n"
         + load_trend_context()
+        + "\n\nALREADY PRODUCED (do not repeat these topics):\n"
+        + "\n".join("- " + str(v.get("topic", "")) for v in history)
     )
 
     response = call_gemini(
@@ -1084,6 +1191,8 @@ def generate_content():
             data = parse_json(response)
 
             validate_content(data)
+            validate_originality(data, history, competitor_titles)
+            validate_seo(data)
 
             print(
                 "CONTENT VALIDATION SUCCESSFUL"
@@ -1122,6 +1231,8 @@ def generate_content():
 
     try:
         validate_content(data)
+        validate_originality(data, history, competitor_titles)
+        validate_seo(data)
     except Exception as error:
         raise RuntimeError(
             "Final content validation failed: "
