@@ -125,3 +125,5 @@ Thumbs.db
 *.pid
 *.rdb
 *.aof
+videos/
+public/
