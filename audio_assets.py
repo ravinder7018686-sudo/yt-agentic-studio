@@ -761,88 +761,83 @@ def search_audio(
     return None, None
 
 
-def get_audio(kind, style, date, number):
-    style = str(
-        style or "general"
-    ).lower().strip()
-
+def get_audio(kind, style, date, number, query_hint=None):
+    style = str(style or "general").lower().strip()
     style = STYLE_ALIASES.get(style, style)
 
     if kind == "music":
-        queries = MUSIC_QUERIES.get(
-            style,
-            MUSIC_QUERIES["general"]
-        )
+        queries = list(MUSIC_QUERIES.get(
+            style, MUSIC_QUERIES["general"]
+        ))
         minimum, maximum = 10, 240
 
     elif kind in ("effect", "sfx"):
-        queries = EFFECT_QUERIES.get(
-            style,
-            EFFECT_QUERIES["general"]
-        )
+        queries = list(EFFECT_QUERIES.get(
+            style, EFFECT_QUERIES["general"]
+        ))
         minimum, maximum = 0.1, 30
+
+        # Search for the actual scene sound first.
+        hint = clean(query_hint)
+
+        if hint:
+            queries.insert(
+                0,
+                hint[:120] + " sound effect"
+            )
 
     else:
         print("Unknown audio kind:", kind)
         return None, None
 
+    # Remove duplicate search queries.
+    queries = list(dict.fromkeys(queries))
     used_sources = get_used_sources(date)
 
-    # Relax source restrictions if no fresh source is found.
-    for query in queries:
-        print(
-            "\nSearching", kind,
-            "| style:", style,
-            "| query:", query
-        )
+    def search_queries(source_filter):
+        for query in queries:
+            print(
+                "\nSearching", kind,
+                "| style:", style,
+                "| query:", query
+            )
 
-        path, credit = search_audio(
-            query,
-            minimum,
-            maximum,
-            used_sources
-        )
+            path, credit = search_audio(
+                query,
+                minimum,
+                maximum,
+                source_filter
+            )
 
-        if path and credit:
-            credit.update({
-                "kind": kind,
-                "style": style,
-                "date": str(date),
-                "video_number": number,
-                "search_query": query
-            })
+            if path and credit:
+                credit.update({
+                    "kind": kind,
+                    "style": style,
+                    "date": str(date),
+                    "video_number": number,
+                    "search_query": query,
+                    "scene_cue": clean(query_hint)
+                })
 
-            RESERVED_SOURCES.setdefault(
-                str(date), set()
-            ).add(credit["source"])
+                RESERVED_SOURCES.setdefault(
+                    str(date), set()
+                ).add(credit["source"])
 
-            return path, credit
+                return path, credit
 
-    # Second attempt: allow previously used sources.
-    print("Retrying audio search with relaxed duplicate filter.")
+        return None, None
 
-    for query in queries:
-        path, credit = search_audio(
-            query,
-            minimum,
-            maximum,
-            set()
-        )
+    path, credit = search_queries(used_sources)
 
-        if path and credit:
-            credit.update({
-                "kind": kind,
-                "style": style,
-                "date": str(date),
-                "video_number": number,
-                "search_query": query
-            })
+    if path:
+        return path, credit
 
-            RESERVED_SOURCES.setdefault(
-                str(date), set()
-            ).add(credit["source"])
+    print("Retrying with relaxed duplicate filter.")
 
-            return path, credit
+    path, credit = search_queries(set())
+
+    if path:
+        return path, credit
 
     print("No suitable licensed", kind, "found.")
     return None, None
