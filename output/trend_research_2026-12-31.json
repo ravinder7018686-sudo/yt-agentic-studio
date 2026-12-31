@@ -8,689 +8,893 @@
     "Education": {
       "category": "Education",
       "videos_analyzed": 5,
-      "total_views": 32960557,
-      "average_views_per_day": 368789,
-      "avg_views_per_day": 368789,
-      "median_views_per_day": 330568,
+      "total_views": 33081759,
+      "average_views_per_day": 370485,
+      "avg_views_per_day": 370485,
+      "median_views_per_day": 331784,
       "distinct_channels": 4,
-      "best_observed_views_per_day": 871150,
+      "best_observed_views_per_day": 873707,
       "best_video_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
       "best_video_url": "https://www.youtube.com/watch?v=lKkkz6FYcko",
-      "score": 88.4,
-      "momentum_score": 92.9,
+      "score": 87.1,
+      "momentum_score": 89.6,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 92.9,
+        "demand_measured": 89.6,
         "channel_spread_measured": 80,
         "evergreen_editorial": 85,
         "feasibility_editorial": 85,
         "advertiser_editorial": 90
       },
-      "explanation": "Median 330568 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 331784 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Science and Space": {
       "category": "Science and Space",
       "videos_analyzed": 5,
-      "total_views": 941911,
-      "average_views_per_day": 8690,
-      "avg_views_per_day": 8690,
-      "median_views_per_day": 9225,
+      "total_views": 942173,
+      "average_views_per_day": 8515,
+      "avg_views_per_day": 8515,
+      "median_views_per_day": 8744,
       "distinct_channels": 2,
-      "best_observed_views_per_day": 12023,
+      "best_observed_views_per_day": 12024,
       "best_video_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
       "best_video_url": "https://www.youtube.com/watch?v=BVUoTYVZxhg",
-      "score": 70.0,
-      "momentum_score": 66.8,
+      "score": 68.8,
+      "momentum_score": 63.9,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 66.8,
+        "demand_measured": 63.9,
         "channel_spread_measured": 40,
         "evergreen_editorial": 80,
         "feasibility_editorial": 70,
         "advertiser_editorial": 85
       },
-      "explanation": "Median 9225 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 8744 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Technology": {
       "category": "Technology",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
+      "videos_analyzed": 5,
+      "total_views": 10527,
+      "average_views_per_day": 118,
+      "avg_views_per_day": 118,
+      "median_views_per_day": 14,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 539,
+      "best_video_title": "Meta Smart Glasses Mein Bina Screen Display Kaise? #Ravate",
+      "best_video_url": "https://www.youtube.com/watch?v=7O3l4oXgmFw",
+      "score": 50.9,
+      "momentum_score": 19.1,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
+        "demand_measured": 19.1,
+        "channel_spread_measured": 100,
         "evergreen_editorial": 50,
         "feasibility_editorial": 70,
         "advertiser_editorial": 85
       },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 14 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Business and Money": {
       "category": "Business and Money",
       "videos_analyzed": 5,
-      "total_views": 4235771,
-      "average_views_per_day": 56008,
-      "avg_views_per_day": 56008,
-      "median_views_per_day": 68426,
+      "total_views": 4627127,
+      "average_views_per_day": 66082,
+      "avg_views_per_day": 66082,
+      "median_views_per_day": 68600,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 101009,
+      "best_observed_views_per_day": 101117,
       "best_video_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
       "best_video_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o",
-      "score": 80.3,
-      "momentum_score": 81.4,
+      "score": 79.1,
+      "momentum_score": 78.4,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 81.4,
+        "demand_measured": 78.4,
         "channel_spread_measured": 100,
         "evergreen_editorial": 65,
         "feasibility_editorial": 75,
         "advertiser_editorial": 90
       },
-      "explanation": "Median 68426 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 68600 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "History and Documentary": {
       "category": "History and Documentary",
       "videos_analyzed": 5,
-      "total_views": 26346926,
-      "average_views_per_day": 256260,
-      "avg_views_per_day": 256260,
-      "median_views_per_day": 157386,
+      "total_views": 26399941,
+      "average_views_per_day": 248097,
+      "avg_views_per_day": 248097,
+      "median_views_per_day": 157601,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 641536,
+      "best_observed_views_per_day": 614111,
       "best_video_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
       "best_video_url": "https://www.youtube.com/watch?v=HWMCbNsEhBk",
-      "score": 84.0,
-      "momentum_score": 87.5,
+      "score": 82.7,
+      "momentum_score": 84.3,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 87.5,
+        "demand_measured": 84.3,
         "channel_spread_measured": 100,
         "evergreen_editorial": 90,
         "feasibility_editorial": 70,
         "advertiser_editorial": 70
       },
-      "explanation": "Median 157386 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 157601 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Psychology": {
       "category": "Psychology",
       "videos_analyzed": 5,
-      "total_views": 6511357,
-      "average_views_per_day": 73645,
-      "avg_views_per_day": 73645,
-      "median_views_per_day": 70263,
+      "total_views": 6523162,
+      "average_views_per_day": 72233,
+      "avg_views_per_day": 72233,
+      "median_views_per_day": 70286,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 118533,
+      "best_observed_views_per_day": 118648,
       "best_video_title": "Psychology Tricks That Can Help You",
       "best_video_url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs",
-      "score": 82.9,
-      "momentum_score": 81.6,
+      "score": 81.7,
+      "momentum_score": 78.6,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 81.6,
+        "demand_measured": 78.6,
         "channel_spread_measured": 100,
         "evergreen_editorial": 85,
         "feasibility_editorial": 80,
         "advertiser_editorial": 75
       },
-      "explanation": "Median 70263 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 70286 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Mystery and Horror": {
       "category": "Mystery and Horror",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
+      "videos_analyzed": 5,
+      "total_views": 2163721,
+      "average_views_per_day": 28584,
+      "avg_views_per_day": 28584,
+      "median_views_per_day": 16476,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 74494,
+      "best_video_title": "Colaba Horror Story l Amaan Parkar ",
+      "best_video_url": "https://www.youtube.com/watch?v=i9LdzwOWJNY",
+      "score": 67.9,
+      "momentum_score": 68.4,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
+        "demand_measured": 68.4,
+        "channel_spread_measured": 100,
         "evergreen_editorial": 70,
         "feasibility_editorial": 65,
         "advertiser_editorial": 45
       },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 16476 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Entertainment": {
       "category": "Entertainment",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
+      "videos_analyzed": 5,
+      "total_views": 28356963,
+      "average_views_per_day": 769893,
+      "avg_views_per_day": 769893,
+      "median_views_per_day": 510561,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 1462427,
+      "best_video_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+      "best_video_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY",
+      "score": 66.5,
+      "momentum_score": 92.6,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
+        "demand_measured": 92.6,
+        "channel_spread_measured": 100,
         "evergreen_editorial": 30,
         "feasibility_editorial": 35,
         "advertiser_editorial": 55
       },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 510561 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Animals and Nature": {
       "category": "Animals and Nature",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
+      "videos_analyzed": 5,
+      "total_views": 32972986,
+      "average_views_per_day": 612035,
+      "avg_views_per_day": 612035,
+      "median_views_per_day": 693645,
+      "distinct_channels": 4,
+      "best_observed_views_per_day": 988086,
+      "best_video_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+      "best_video_url": "https://www.youtube.com/watch?v=OS1BEosUGhs",
+      "score": 85.1,
+      "momentum_score": 94.7,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
+        "demand_measured": 94.7,
+        "channel_spread_measured": 80,
         "evergreen_editorial": 80,
         "feasibility_editorial": 75,
         "advertiser_editorial": 80
       },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 693645 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Motivation and Career": {
       "category": "Motivation and Career",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
+      "videos_analyzed": 5,
+      "total_views": 906844,
+      "average_views_per_day": 9339,
+      "avg_views_per_day": 9339,
+      "median_views_per_day": 8920,
+      "distinct_channels": 3,
+      "best_observed_views_per_day": 15227,
+      "best_video_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
+      "best_video_url": "https://www.youtube.com/watch?v=FVF4PQoyGX4",
+      "score": 68.9,
+      "momentum_score": 64.1,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
+        "demand_measured": 64.1,
+        "channel_spread_measured": 60,
         "evergreen_editorial": 70,
         "feasibility_editorial": 80,
         "advertiser_editorial": 75
       },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 8920 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Anime and Movies": {
       "category": "Anime and Movies",
       "videos_analyzed": 5,
-      "total_views": 8166738,
-      "average_views_per_day": 127980,
-      "avg_views_per_day": 127980,
-      "median_views_per_day": 106665,
+      "total_views": 8029518,
+      "average_views_per_day": 113787,
+      "avg_views_per_day": 113787,
+      "median_views_per_day": 98286,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 241055,
+      "best_observed_views_per_day": 241309,
       "best_video_title": "King Movie Review",
       "best_video_url": "https://www.youtube.com/watch?v=8WGCvcraJg4",
-      "score": 60.6,
-      "momentum_score": 84.6,
+      "score": 59.1,
+      "momentum_score": 81.0,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 84.6,
+        "demand_measured": 81.0,
         "channel_spread_measured": 100,
         "evergreen_editorial": 35,
         "feasibility_editorial": 20,
         "advertiser_editorial": 45
       },
-      "explanation": "Median 106665 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 98286 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     "Current Affairs": {
       "category": "Current Affairs",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
+      "videos_analyzed": 5,
+      "total_views": 31574937,
+      "average_views_per_day": 225382,
+      "avg_views_per_day": 225382,
+      "median_views_per_day": 105034,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 696062,
+      "best_video_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+      "best_video_url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk",
+      "score": 58.6,
+      "momentum_score": 81.4,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
+        "demand_measured": 81.4,
+        "channel_spread_measured": 100,
         "evergreen_editorial": 20,
         "feasibility_editorial": 45,
         "advertiser_editorial": 35
       },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 105034 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     }
   },
   "category_summary_ranked": [
     {
       "category": "Education",
       "videos_analyzed": 5,
-      "total_views": 32960557,
-      "average_views_per_day": 368789,
-      "avg_views_per_day": 368789,
-      "median_views_per_day": 330568,
+      "total_views": 33081759,
+      "average_views_per_day": 370485,
+      "avg_views_per_day": 370485,
+      "median_views_per_day": 331784,
       "distinct_channels": 4,
-      "best_observed_views_per_day": 871150,
+      "best_observed_views_per_day": 873707,
       "best_video_title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
       "best_video_url": "https://www.youtube.com/watch?v=lKkkz6FYcko",
-      "score": 88.4,
-      "momentum_score": 92.9,
+      "score": 87.1,
+      "momentum_score": 89.6,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 92.9,
+        "demand_measured": 89.6,
         "channel_spread_measured": 80,
         "evergreen_editorial": 85,
         "feasibility_editorial": 85,
         "advertiser_editorial": 90
       },
-      "explanation": "Median 330568 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 331784 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+    },
+    {
+      "category": "Animals and Nature",
+      "videos_analyzed": 5,
+      "total_views": 32972986,
+      "average_views_per_day": 612035,
+      "avg_views_per_day": 612035,
+      "median_views_per_day": 693645,
+      "distinct_channels": 4,
+      "best_observed_views_per_day": 988086,
+      "best_video_title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+      "best_video_url": "https://www.youtube.com/watch?v=OS1BEosUGhs",
+      "score": 85.1,
+      "momentum_score": 94.7,
+      "growth_vs_previous_run_percent": null,
+      "score_parts": {
+        "demand_measured": 94.7,
+        "channel_spread_measured": 80,
+        "evergreen_editorial": 80,
+        "feasibility_editorial": 75,
+        "advertiser_editorial": 80
+      },
+      "explanation": "Median 693645 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     {
       "category": "History and Documentary",
       "videos_analyzed": 5,
-      "total_views": 26346926,
-      "average_views_per_day": 256260,
-      "avg_views_per_day": 256260,
-      "median_views_per_day": 157386,
+      "total_views": 26399941,
+      "average_views_per_day": 248097,
+      "avg_views_per_day": 248097,
+      "median_views_per_day": 157601,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 641536,
+      "best_observed_views_per_day": 614111,
       "best_video_title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
       "best_video_url": "https://www.youtube.com/watch?v=HWMCbNsEhBk",
-      "score": 84.0,
-      "momentum_score": 87.5,
+      "score": 82.7,
+      "momentum_score": 84.3,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 87.5,
+        "demand_measured": 84.3,
         "channel_spread_measured": 100,
         "evergreen_editorial": 90,
         "feasibility_editorial": 70,
         "advertiser_editorial": 70
       },
-      "explanation": "Median 157386 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 157601 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     {
       "category": "Psychology",
       "videos_analyzed": 5,
-      "total_views": 6511357,
-      "average_views_per_day": 73645,
-      "avg_views_per_day": 73645,
-      "median_views_per_day": 70263,
+      "total_views": 6523162,
+      "average_views_per_day": 72233,
+      "avg_views_per_day": 72233,
+      "median_views_per_day": 70286,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 118533,
+      "best_observed_views_per_day": 118648,
       "best_video_title": "Psychology Tricks That Can Help You",
       "best_video_url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs",
-      "score": 82.9,
-      "momentum_score": 81.6,
+      "score": 81.7,
+      "momentum_score": 78.6,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 81.6,
+        "demand_measured": 78.6,
         "channel_spread_measured": 100,
         "evergreen_editorial": 85,
         "feasibility_editorial": 80,
         "advertiser_editorial": 75
       },
-      "explanation": "Median 70263 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 70286 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     {
       "category": "Business and Money",
       "videos_analyzed": 5,
-      "total_views": 4235771,
-      "average_views_per_day": 56008,
-      "avg_views_per_day": 56008,
-      "median_views_per_day": 68426,
+      "total_views": 4627127,
+      "average_views_per_day": 66082,
+      "avg_views_per_day": 66082,
+      "median_views_per_day": 68600,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 101009,
+      "best_observed_views_per_day": 101117,
       "best_video_title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
       "best_video_url": "https://www.youtube.com/watch?v=E1r8M_q1p3o",
-      "score": 80.3,
-      "momentum_score": 81.4,
+      "score": 79.1,
+      "momentum_score": 78.4,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 81.4,
+        "demand_measured": 78.4,
         "channel_spread_measured": 100,
         "evergreen_editorial": 65,
         "feasibility_editorial": 75,
         "advertiser_editorial": 90
       },
-      "explanation": "Median 68426 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 68600 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+    },
+    {
+      "category": "Motivation and Career",
+      "videos_analyzed": 5,
+      "total_views": 906844,
+      "average_views_per_day": 9339,
+      "avg_views_per_day": 9339,
+      "median_views_per_day": 8920,
+      "distinct_channels": 3,
+      "best_observed_views_per_day": 15227,
+      "best_video_title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
+      "best_video_url": "https://www.youtube.com/watch?v=FVF4PQoyGX4",
+      "score": 68.9,
+      "momentum_score": 64.1,
+      "growth_vs_previous_run_percent": null,
+      "score_parts": {
+        "demand_measured": 64.1,
+        "channel_spread_measured": 60,
+        "evergreen_editorial": 70,
+        "feasibility_editorial": 80,
+        "advertiser_editorial": 75
+      },
+      "explanation": "Median 8920 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     {
       "category": "Science and Space",
       "videos_analyzed": 5,
-      "total_views": 941911,
-      "average_views_per_day": 8690,
-      "avg_views_per_day": 8690,
-      "median_views_per_day": 9225,
+      "total_views": 942173,
+      "average_views_per_day": 8515,
+      "avg_views_per_day": 8515,
+      "median_views_per_day": 8744,
       "distinct_channels": 2,
-      "best_observed_views_per_day": 12023,
+      "best_observed_views_per_day": 12024,
       "best_video_title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
       "best_video_url": "https://www.youtube.com/watch?v=BVUoTYVZxhg",
-      "score": 70.0,
-      "momentum_score": 66.8,
+      "score": 68.8,
+      "momentum_score": 63.9,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 66.8,
+        "demand_measured": 63.9,
         "channel_spread_measured": 40,
         "evergreen_editorial": 80,
         "feasibility_editorial": 70,
         "advertiser_editorial": 85
       },
-      "explanation": "Median 9225 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 8744 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+    },
+    {
+      "category": "Mystery and Horror",
+      "videos_analyzed": 5,
+      "total_views": 2163721,
+      "average_views_per_day": 28584,
+      "avg_views_per_day": 28584,
+      "median_views_per_day": 16476,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 74494,
+      "best_video_title": "Colaba Horror Story l Amaan Parkar ",
+      "best_video_url": "https://www.youtube.com/watch?v=i9LdzwOWJNY",
+      "score": 67.9,
+      "momentum_score": 68.4,
+      "growth_vs_previous_run_percent": null,
+      "score_parts": {
+        "demand_measured": 68.4,
+        "channel_spread_measured": 100,
+        "evergreen_editorial": 70,
+        "feasibility_editorial": 65,
+        "advertiser_editorial": 45
+      },
+      "explanation": "Median 16476 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+    },
+    {
+      "category": "Entertainment",
+      "videos_analyzed": 5,
+      "total_views": 28356963,
+      "average_views_per_day": 769893,
+      "avg_views_per_day": 769893,
+      "median_views_per_day": 510561,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 1462427,
+      "best_video_title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+      "best_video_url": "https://www.youtube.com/watch?v=vf4cqBHHmzY",
+      "score": 66.5,
+      "momentum_score": 92.6,
+      "growth_vs_previous_run_percent": null,
+      "score_parts": {
+        "demand_measured": 92.6,
+        "channel_spread_measured": 100,
+        "evergreen_editorial": 30,
+        "feasibility_editorial": 35,
+        "advertiser_editorial": 55
+      },
+      "explanation": "Median 510561 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     {
       "category": "Anime and Movies",
       "videos_analyzed": 5,
-      "total_views": 8166738,
-      "average_views_per_day": 127980,
-      "avg_views_per_day": 127980,
-      "median_views_per_day": 106665,
+      "total_views": 8029518,
+      "average_views_per_day": 113787,
+      "avg_views_per_day": 113787,
+      "median_views_per_day": 98286,
       "distinct_channels": 5,
-      "best_observed_views_per_day": 241055,
+      "best_observed_views_per_day": 241309,
       "best_video_title": "King Movie Review",
       "best_video_url": "https://www.youtube.com/watch?v=8WGCvcraJg4",
-      "score": 60.6,
-      "momentum_score": 84.6,
+      "score": 59.1,
+      "momentum_score": 81.0,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 84.6,
+        "demand_measured": 81.0,
         "channel_spread_measured": 100,
         "evergreen_editorial": 35,
         "feasibility_editorial": 20,
         "advertiser_editorial": 45
       },
-      "explanation": "Median 106665 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
-    },
-    {
-      "category": "Technology",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
-      "growth_vs_previous_run_percent": null,
-      "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
-        "evergreen_editorial": 50,
-        "feasibility_editorial": 70,
-        "advertiser_editorial": 85
-      },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
-    },
-    {
-      "category": "Mystery and Horror",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
-      "growth_vs_previous_run_percent": null,
-      "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
-        "evergreen_editorial": 70,
-        "feasibility_editorial": 65,
-        "advertiser_editorial": 45
-      },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
-    },
-    {
-      "category": "Entertainment",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
-      "growth_vs_previous_run_percent": null,
-      "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
-        "evergreen_editorial": 30,
-        "feasibility_editorial": 35,
-        "advertiser_editorial": 55
-      },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
-    },
-    {
-      "category": "Animals and Nature",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
-      "growth_vs_previous_run_percent": null,
-      "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
-        "evergreen_editorial": 80,
-        "feasibility_editorial": 75,
-        "advertiser_editorial": 80
-      },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
-    },
-    {
-      "category": "Motivation and Career",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
-      "growth_vs_previous_run_percent": null,
-      "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
-        "evergreen_editorial": 70,
-        "feasibility_editorial": 80,
-        "advertiser_editorial": 75
-      },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 98286 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     },
     {
       "category": "Current Affairs",
-      "videos_analyzed": 0,
-      "total_views": 0,
-      "average_views_per_day": 0,
-      "avg_views_per_day": 0,
-      "median_views_per_day": 0,
-      "distinct_channels": 0,
-      "best_observed_views_per_day": 0,
-      "best_video_title": "",
-      "best_video_url": "",
-      "score": 0,
-      "momentum_score": 0.0,
+      "videos_analyzed": 5,
+      "total_views": 31574937,
+      "average_views_per_day": 225382,
+      "avg_views_per_day": 225382,
+      "median_views_per_day": 105034,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 696062,
+      "best_video_title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+      "best_video_url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk",
+      "score": 58.6,
+      "momentum_score": 81.4,
       "growth_vs_previous_run_percent": null,
       "score_parts": {
-        "demand_measured": 0.0,
-        "channel_spread_measured": 0,
+        "demand_measured": 81.4,
+        "channel_spread_measured": 100,
         "evergreen_editorial": 20,
         "feasibility_editorial": 45,
         "advertiser_editorial": 35
       },
-      "explanation": "Median 0 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+      "explanation": "Median 105034 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
+    },
+    {
+      "category": "Technology",
+      "videos_analyzed": 5,
+      "total_views": 10527,
+      "average_views_per_day": 118,
+      "avg_views_per_day": 118,
+      "median_views_per_day": 14,
+      "distinct_channels": 5,
+      "best_observed_views_per_day": 539,
+      "best_video_title": "Meta Smart Glasses Mein Bina Screen Display Kaise? #Ravate",
+      "best_video_url": "https://www.youtube.com/watch?v=7O3l4oXgmFw",
+      "score": 50.9,
+      "momentum_score": 19.1,
+      "growth_vs_previous_run_percent": null,
+      "score_parts": {
+        "demand_measured": 19.1,
+        "channel_spread_measured": 100,
+        "evergreen_editorial": 50,
+        "feasibility_editorial": 70,
+        "advertiser_editorial": 85
+      },
+      "explanation": "Median 14 views/day in this sample; growth unknown (no earlier run); evergreen, feasibility and advertiser values are editorial estimates."
     }
   ],
   "live_google_trends": [
     {
-      "topic": "तुकाराम मुंढे",
+      "topic": "झोपण्याची वेळ",
       "category": "Unclassified",
-      "google_trend_traffic": "1000+",
-      "google_traffic_number": 1000,
-      "youtube_videos": [],
-      "research_error": "Request failed: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "topic": "ఓటీటీ",
-      "category": "Unclassified",
-      "google_trend_traffic": "1000+",
-      "google_traffic_number": 1000,
-      "youtube_search_result_count": 108889,
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 416771,
       "youtube_videos": [
         {
-          "title": "🔥 దాదా vs కాకా.. ఓటీటీ బిజినెస్‌లో దాదాదే పైచేయి! 😱💥",
-          "channel": "CINEFLASH TELUGU",
-          "published_at": "2026-12-09T12:31:33Z",
-          "views": 101968,
-          "age_days": 22,
-          "views_per_day": 4635,
-          "video_id": "2zTXogxHkvE",
-          "url": "https://www.youtube.com/watch?v=2zTXogxHkvE"
+          "title": "जवळ जवळ झोपायची वेळ झाली आहे",
+          "channel": "राधिका जाधव",
+          "published_at": "2026-12-24T17:15:12Z",
+          "views": 145303,
+          "age_days": 7,
+          "views_per_day": 20758,
+          "video_id": "hKaynzjfLJQ",
+          "url": "https://www.youtube.com/watch?v=hKaynzjfLJQ"
         },
         {
-          "title": "ఓటీటీ ని షేక్ చేస్తున్న వృషకర్మ!! 😍#Vrushakarma #NagaChaitanya #MeenakshiChaudhary #YTShorts #reels",
-          "channel": "Trendy News Telugu",
-          "published_at": "2026-12-28T07:28:26Z",
-          "views": 3644,
+          "title": "गाढ झोप हवीय? हे ५ उपाय करा! | 5 Top Tips for Sound & Deep Sleep #viralshorts",
+          "channel": "Dr. Suresh Patil (डॉ.सुरेश पाटील)",
+          "published_at": "2026-12-03T15:00:31Z",
+          "views": 277541,
+          "age_days": 28,
+          "views_per_day": 9912,
+          "video_id": "X2sp0rWf3DI",
+          "url": "https://www.youtube.com/watch?v=X2sp0rWf3DI"
+        },
+        {
+          "title": "WhiteLab Night Time 30 Gummies กัมมี่นอนหลับ #กัมมี่ #หลับสบาย  #gummy #นอนหลับสบาย #นอนหลับ",
+          "channel": "Aitoon World",
+          "published_at": "2026-12-30T11:00:14Z",
+          "views": 1139,
+          "age_days": 2,
+          "views_per_day": 570,
+          "video_id": "EKuXlGpSEns",
+          "url": "https://www.youtube.com/watch?v=EKuXlGpSEns"
+        },
+        {
+          "title": "आदिवासी वसतिगृहातील विद्यार्थ्यांचे हाल; घरून मीठ आणण्याची वेळ, तुटलेल्या बेडवर झोपण्याची वेळ!",
+          "channel": "ucnnewslive",
+          "published_at": "2026-12-27T13:33:33Z",
+          "views": 760,
           "age_days": 4,
-          "views_per_day": 911,
-          "video_id": "D6_IEmPs-GM",
-          "url": "https://www.youtube.com/watch?v=D6_IEmPs-GM"
+          "views_per_day": 190,
+          "video_id": "NiPoYYH9lIU",
+          "url": "https://www.youtube.com/watch?v=NiPoYYH9lIU"
         },
         {
-          "title": "సినీ ప్రియులకు ఈ వారం వినోదాల విందు.. థియేటర్, ఓటీటీ రిలీజ్‌లు ఇవే! | #ottreleases #MovieReleases",
-          "channel": "NYNA Media",
-          "published_at": "2026-12-17T03:25:30Z",
-          "views": 4137,
-          "age_days": 15,
-          "views_per_day": 276,
-          "video_id": "CaimUhTvPss",
-          "url": "https://www.youtube.com/watch?v=CaimUhTvPss"
-        },
-        {
-          "title": "Tollywood Directors Turn to OTT | ఓటీటీ వైపు క్యూ కడుతున్న టాలీవుడ్ స్టార్ డైరెక్టర్లు - TV9",
-          "channel": "TV9 Entertainment",
-          "published_at": "2026-12-17T11:03:12Z",
-          "views": 2679,
-          "age_days": 14,
-          "views_per_day": 191,
-          "video_id": "NkjgAWfJ64w",
-          "url": "https://www.youtube.com/watch?v=NkjgAWfJ64w"
-        },
-        {
-          "title": "🔥 టాక్సిక్ ఓటీటీ రిలీజ్‌పై క్రేజీ అప్‌డేట్!:#Yash #Toxic #ToxicOTT #KGF #YashFans #OTT",
-          "channel": "All cinema ",
-          "published_at": "2026-12-08T15:26:09Z",
-          "views": 4158,
-          "age_days": 23,
-          "views_per_day": 181,
-          "video_id": "SwdP2ei5zeg",
-          "url": "https://www.youtube.com/watch?v=SwdP2ei5zeg"
+          "title": "जगासाठी ही झोपण्याची वेळ असेल, पण.. #momlife #momcare #omg #breastfeeding #agartumsathho  #momcares",
+          "channel": "Amruta Korde",
+          "published_at": "2026-12-04T08:36:38Z",
+          "views": 1080,
+          "age_days": 28,
+          "views_per_day": 39,
+          "video_id": "PnARMD1MZ34",
+          "url": "https://www.youtube.com/watch?v=PnARMD1MZ34"
         }
       ]
     },
     {
-      "topic": "str vs sta",
+      "topic": "हेलिकॉप्टर",
       "category": "Unclassified",
       "google_trend_traffic": "200+",
       "google_traffic_number": 200,
-      "youtube_videos": [],
-      "research_error": "Request failed: HTTP Error 429: Too Many Requests"
+      "youtube_search_result_count": 1000000,
+      "youtube_videos": [
+        {
+          "title": "How Does a Helicopter Fly | 3D Eye",
+          "channel": "3D Eye",
+          "published_at": "2026-12-25T12:03:20Z",
+          "views": 19313161,
+          "age_days": 6,
+          "views_per_day": 3218860,
+          "video_id": "gPow_xzG8ZA",
+          "url": "https://www.youtube.com/watch?v=gPow_xzG8ZA"
+        },
+        {
+          "title": "Ceiling Fan Se Helicopter Kaise Bana",
+          "channel": "Just Khushal",
+          "published_at": "2026-12-25T12:30:38Z",
+          "views": 10687047,
+          "age_days": 6,
+          "views_per_day": 1781174,
+          "video_id": "VVG_kswHm6M",
+          "url": "https://www.youtube.com/watch?v=VVG_kswHm6M"
+        },
+        {
+          "title": "Helicopter Ulta Kyun Nahi Ghoomta? 🚁 How Helicopter Works",
+          "channel": "Learn with Dev",
+          "published_at": "2026-12-24T07:09:03Z",
+          "views": 10313390,
+          "age_days": 8,
+          "views_per_day": 1289174,
+          "video_id": "X4l0HHrP4B4",
+          "url": "https://www.youtube.com/watch?v=X4l0HHrP4B4"
+        },
+        {
+          "title": "Helicopter ride 🚁 #funny #explore #comedy #fyp #fun",
+          "channel": "BHANDE SIRI ",
+          "published_at": "2026-12-10T12:44:17Z",
+          "views": 7648229,
+          "age_days": 21,
+          "views_per_day": 364201,
+          "video_id": "Z0dRUdymlDo",
+          "url": "https://www.youtube.com/watch?v=Z0dRUdymlDo"
+        },
+        {
+          "title": "Why Helicopter Gunners Sat on Their Helmets",
+          "channel": "Ranked In Arms",
+          "published_at": "2026-12-02T20:00:31Z",
+          "views": 8814258,
+          "age_days": 29,
+          "views_per_day": 303940,
+          "video_id": "0iSRVdhIdFU",
+          "url": "https://www.youtube.com/watch?v=0iSRVdhIdFU"
+        }
+      ]
     },
     {
-      "topic": "ലളിത് മോദി",
+      "topic": "adelaide strikers vs melbourne stars standings",
       "category": "Unclassified",
-      "google_trend_traffic": "200+",
-      "google_traffic_number": 200,
-      "youtube_videos": [],
-      "research_error": "Request failed: HTTP Error 429: Too Many Requests"
+      "google_trend_traffic": "10000+",
+      "google_traffic_number": 10000,
+      "youtube_search_result_count": 112011,
+      "youtube_videos": [
+        {
+          "title": "Brisbane Heat v Adelaide Strikers | Match 15 Highlights | #BBL16",
+          "channel": "The Big Bash",
+          "published_at": "2026-12-28T13:13:16Z",
+          "views": 1099858,
+          "age_days": 3,
+          "views_per_day": 366619,
+          "video_id": "JpXFC6nk2kc",
+          "url": "https://www.youtube.com/watch?v=JpXFC6nk2kc"
+        },
+        {
+          "title": "Perth Scorchers v Melbourne Stars | Match 13 Highlights | #BBL16",
+          "channel": "The Big Bash",
+          "published_at": "2026-12-26T14:19:28Z",
+          "views": 1695986,
+          "age_days": 5,
+          "views_per_day": 339197,
+          "video_id": "yWAArbWqDhU",
+          "url": "https://www.youtube.com/watch?v=yWAArbWqDhU"
+        },
+        {
+          "title": "Sydney Thunder v Adelaide Strikers | Match 3 Highlights | #BBL16",
+          "channel": "The Big Bash",
+          "published_at": "2026-12-16T12:12:16Z",
+          "views": 4668786,
+          "age_days": 15,
+          "views_per_day": 311252,
+          "video_id": "F8Vvi5tmmiY",
+          "url": "https://www.youtube.com/watch?v=F8Vvi5tmmiY"
+        },
+        {
+          "title": "Melbourne Stars v Adelaide Strikers  | Match 5 Highlights | #BBL16",
+          "channel": "The Big Bash",
+          "published_at": "2026-12-18T12:12:32Z",
+          "views": 2633579,
+          "age_days": 13,
+          "views_per_day": 202583,
+          "video_id": "CQn_0oMC4EM",
+          "url": "https://www.youtube.com/watch?v=CQn_0oMC4EM"
+        },
+        {
+          "title": "Adelaide Strikers v Sydney Thunder | Match 10 Highlights | #BBL16",
+          "channel": "The Big Bash",
+          "published_at": "2026-12-23T12:18:00Z",
+          "views": 1477890,
+          "age_days": 8,
+          "views_per_day": 184736,
+          "video_id": "Yu4ISEQNQM8",
+          "url": "https://www.youtube.com/watch?v=Yu4ISEQNQM8"
+        }
+      ]
     },
     {
-      "topic": "central coast mariners vs melbourne city fc",
+      "topic": "மாலத்தீவு",
       "category": "Unclassified",
       "google_trend_traffic": "200+",
       "google_traffic_number": 200,
-      "youtube_videos": [],
-      "research_error": "Request failed: HTTP Error 429: Too Many Requests"
+      "youtube_search_result_count": 184704,
+      "youtube_videos": [
+        {
+          "title": "1 day ku ₹1.5 lakhs uh???😰🤯❤️💸 | Maldives Episode No: 03 | Nive’s Vlog #shorts",
+          "channel": "Nive's Vlog",
+          "published_at": "2026-12-11T12:16:09Z",
+          "views": 3765577,
+          "age_days": 20,
+          "views_per_day": 188279,
+          "video_id": "LrlXBBhYftg",
+          "url": "https://www.youtube.com/watch?v=LrlXBBhYftg"
+        },
+        {
+          "title": "Will the Maldives Disappear Under the Sea?",
+          "channel": "Zem TV",
+          "published_at": "2026-12-13T08:00:06Z",
+          "views": 1599740,
+          "age_days": 19,
+          "views_per_day": 84197,
+          "video_id": "eC1orslCAnE",
+          "url": "https://www.youtube.com/watch?v=eC1orslCAnE"
+        },
+        {
+          "title": "🤣🏝️மாலத்தீவு ஹனிமூனில் தீபாவின் லாஜிக் அட்டகாசம்! 🐬 டால்பினுக்கு பிஸ்கட், 20 தேங்காய் சுமந்த மணி!😂",
+          "channel": "Manikantan M",
+          "published_at": "2026-12-03T15:11:27Z",
+          "views": 1897800,
+          "age_days": 28,
+          "views_per_day": 67779,
+          "video_id": "FXfbswDAtaQ",
+          "url": "https://www.youtube.com/watch?v=FXfbswDAtaQ"
+        },
+        {
+          "title": "ChristmasBan | ChristmasCelebration | MaldivesNews | ReligiousFreedom | Islam | WorldNews",
+          "channel": "Thanthi TV",
+          "published_at": "2026-12-26T07:43:31Z",
+          "views": 317541,
+          "age_days": 6,
+          "views_per_day": 52924,
+          "video_id": "8E_2WbwcaSk",
+          "url": "https://www.youtube.com/watch?v=8E_2WbwcaSk"
+        },
+        {
+          "title": "The Ritz-Carlton Maldives | Ultra-Luxury Resort with Stunning Overwater Villas",
+          "channel": "Luxury Travel Host",
+          "published_at": "2026-12-04T17:50:43Z",
+          "views": 526316,
+          "age_days": 27,
+          "views_per_day": 19493,
+          "video_id": "oQ4lpbA5pcs",
+          "url": "https://www.youtube.com/watch?v=oQ4lpbA5pcs"
+        }
+      ]
+    },
+    {
+      "topic": "government of jammu and kashmir",
+      "category": "Current Affairs",
+      "google_trend_traffic": "200+",
+      "google_traffic_number": 200,
+      "youtube_search_result_count": 447689,
+      "youtube_videos": [
+        {
+          "title": "ARTICLE 370 हटने से क्या बदला? | Satish Dua | Shubhankar Mishra | Kashmir | Omar Abdullah",
+          "channel": "Shubhankar Mishra ",
+          "published_at": "2026-12-24T09:00:02Z",
+          "views": 701707,
+          "age_days": 8,
+          "views_per_day": 87713,
+          "video_id": "ASSMgBroW04",
+          "url": "https://www.youtube.com/watch?v=ASSMgBroW04"
+        },
+        {
+          "title": "\"जम्मू-कश्मीर में कभी हिंदू CM नहीं बनेगा.. सवाल ही पैदा नहीं होता\" #abdulmajid #viralvideo",
+          "channel": "Sudarshan News",
+          "published_at": "2026-12-19T09:20:32Z",
+          "views": 631312,
+          "age_days": 13,
+          "views_per_day": 48562,
+          "video_id": "dzzDgwp7BdQ",
+          "url": "https://www.youtube.com/watch?v=dzzDgwp7BdQ"
+        },
+        {
+          "title": "Bharat Ki Khabar | Saurav Sharma : Omar Abdullah की सरकार को क्या खतरा? | National Conference Crisis",
+          "channel": "IndiaTV",
+          "published_at": "2026-12-16T15:38:01Z",
+          "views": 687288,
+          "age_days": 15,
+          "views_per_day": 45819,
+          "video_id": "nI6pqZJ7I2M",
+          "url": "https://www.youtube.com/watch?v=nI6pqZJ7I2M"
+        },
+        {
+          "title": "Pakistan के कब्जे वाले कश्मीर पर भारत का बड़ा ऐलान! मच गया हड़कंप | Jammu Kashmir",
+          "channel": "Aaj Tak",
+          "published_at": "2026-12-16T14:42:14Z",
+          "views": 662207,
+          "age_days": 15,
+          "views_per_day": 44147,
+          "video_id": "CDfjuDnlNYI",
+          "url": "https://www.youtube.com/watch?v=CDfjuDnlNYI"
+        },
+        {
+          "title": "Jammu & Kashmir Map Explained! LOC, LAC, POK, Aksai Chin & Siachen 🇮🇳",
+          "channel": "ACE IAS ",
+          "published_at": "2026-12-10T15:10:40Z",
+          "views": 540096,
+          "age_days": 21,
+          "views_per_day": 25719,
+          "video_id": "BzugysPvM3Y",
+          "url": "https://www.youtube.com/watch?v=BzugysPvM3Y"
+        }
+      ]
     }
   ],
   "category_candidates": {
     "Education": [
       {
         "title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
-        "views": 18294142,
-        "views_per_day": 871150,
+        "views": 18347856,
+        "views_per_day": 873707,
         "channel": "Meanwhilefact",
         "url": "https://www.youtube.com/watch?v=lKkkz6FYcko",
         "video_id": "lKkkz6FYcko"
       },
       {
         "title": "Why Do Volcanoes Erupt 😱",
-        "views": 8766075,
-        "views_per_day": 337157,
+        "views": 8798969,
+        "views_per_day": 338422,
         "channel": "FactoHolic",
         "url": "https://www.youtube.com/watch?v=98l25tGnExs",
         "video_id": "98l25tGnExs"
       },
       {
         "title": "How a Mechanical Watch Works Without a Battery | 3D Animation",
-        "views": 2644544,
-        "views_per_day": 330568,
+        "views": 2654271,
+        "views_per_day": 331784,
         "channel": "Shubham Rawat ",
         "url": "https://www.youtube.com/watch?v=DbqB6tTk96Q",
         "video_id": "DbqB6tTk96Q"
       },
       {
         "title": "How tower cranes climb and come down, explained in Hindi 🏗️ #shorts #science",
-        "views": 1612658,
-        "views_per_day": 230380,
+        "views": 1636412,
+        "views_per_day": 233773,
         "channel": "Math Motion Science",
         "url": "https://www.youtube.com/watch?v=87Oa5zhaPio",
         "video_id": "87Oa5zhaPio"
       },
       {
         "title": "Band Dabbe Ki Machhli Kaise Bani Zeher? #shorts #ytshorts #facts #science #documentary #factsinhindi",
-        "views": 1643138,
-        "views_per_day": 74688,
+        "views": 1644251,
+        "views_per_day": 74739,
         "channel": "Meanwhilefact",
         "url": "https://www.youtube.com/watch?v=KxmChf7mt4c",
         "video_id": "KxmChf7mt4c"
@@ -699,124 +903,166 @@
     "Science and Space": [
       {
         "title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
-        "views": 216417,
-        "views_per_day": 12023,
+        "views": 216423,
+        "views_per_day": 12024,
         "channel": "BBC News Hindi",
         "url": "https://www.youtube.com/watch?v=BVUoTYVZxhg",
         "video_id": "BVUoTYVZxhg"
       },
       {
         "title": "China ने जारी किया Asteroid से सैंपल इकट्ठा करते हुए Spacecraft का वीडियो | (BBC Hindi)",
-        "views": 248330,
-        "views_per_day": 10797,
+        "views": 248441,
+        "views_per_day": 10802,
         "channel": "BBC News Hindi",
         "url": "https://www.youtube.com/watch?v=XSwNsZc91Rg",
         "video_id": "XSwNsZc91Rg"
       },
       {
         "title": "Astronauts Saw Something Strange in Space!🤯",
-        "views": 166043,
-        "views_per_day": 9225,
+        "views": 166139,
+        "views_per_day": 8744,
         "channel": "Atharv Explains Why",
         "url": "https://www.youtube.com/watch?v=7m7-vFkjLQA",
         "video_id": "7m7-vFkjLQA"
       },
       {
         "title": "Scientists Found a Star That Mysteriously Disappeared!🤯",
-        "views": 188096,
-        "views_per_day": 6486,
+        "views": 188128,
+        "views_per_day": 6271,
         "channel": "Atharv Explains Why",
         "url": "https://www.youtube.com/watch?v=Gi0JNp4-FeQ",
         "video_id": "Gi0JNp4-FeQ"
       },
       {
         "title": "Scientists Found Something They Couldn't See!😱",
-        "views": 123025,
-        "views_per_day": 4921,
+        "views": 123042,
+        "views_per_day": 4732,
         "channel": "Atharv Explains Why",
         "url": "https://www.youtube.com/watch?v=-DpkTsg9ERU",
         "video_id": "-DpkTsg9ERU"
       }
     ],
+    "Technology": [
+      {
+        "title": "Meta Smart Glasses Mein Bina Screen Display Kaise? #Ravate",
+        "views": 9710,
+        "views_per_day": 539,
+        "channel": "Ravate",
+        "url": "https://www.youtube.com/watch?v=7O3l4oXgmFw",
+        "video_id": "7O3l4oXgmFw"
+      },
+      {
+        "title": "फ़ोन की छुट्टी? 🤯 Google + Samsung AI Smart Glasses Explained in Hindi",
+        "views": 396,
+        "views_per_day": 19,
+        "channel": "IRIDIC ",
+        "url": "https://www.youtube.com/watch?v=gBg9DK9HsrI",
+        "video_id": "gBg9DK9HsrI"
+      },
+      {
+        "title": "अब Smartphone आपकी शक्ल और आवाज़ में बात करेगा! 😱 Future of AI। क्या आपका Phone आपकी आवाज़ बोलेगा",
+        "views": 154,
+        "views_per_day": 14,
+        "channel": "Tric Tech",
+        "url": "https://www.youtube.com/watch?v=AnHfAPxDTDU",
+        "video_id": "AnHfAPxDTDU"
+      },
+      {
+        "title": "😱 स्मार्टफोन इतने महंगे क्यों हो रहे हैं? AI और टेक्नोलॉजी का असली खेल! | FINOVA FINANCE AI",
+        "views": 78,
+        "views_per_day": 11,
+        "channel": "FINOVA Finance Ai",
+        "url": "https://www.youtube.com/watch?v=LMg8VuUNQXY",
+        "video_id": "LMg8VuUNQXY"
+      },
+      {
+        "title": "2050 में मोबाइल खत्म हो जाएगा? 😱 भविष्य में इंसान क्या इस्तेमाल करेगा? | Future Technology 2050",
+        "views": 189,
+        "views_per_day": 9,
+        "channel": "Tech Minj 07  ",
+        "url": "https://www.youtube.com/watch?v=snFxjU45GkY",
+        "video_id": "snFxjU45GkY"
+      }
+    ],
     "Business and Money": [
       {
         "title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
-        "views": 1919170,
-        "views_per_day": 101009,
+        "views": 1921227,
+        "views_per_day": 101117,
         "channel": "Scaler School of Business",
         "url": "https://www.youtube.com/watch?v=E1r8M_q1p3o",
         "video_id": "E1r8M_q1p3o"
       },
       {
+        "title": "If You're in your 20's and Broke, WATCH THIS | 4 Founders on Making Your First ₹1 Crore!",
+        "views": 531846,
+        "views_per_day": 75978,
+        "channel": "Think School",
+        "url": "https://www.youtube.com/watch?v=LarhufNWGIc",
+        "video_id": "LarhufNWGIc"
+      },
+      {
         "title": "Kabad se... lakhon ka business!",
-        "views": 259282,
-        "views_per_day": 86427,
+        "views": 274398,
+        "views_per_day": 68600,
         "channel": "HarshOnAir",
         "url": "https://www.youtube.com/watch?v=X_zh5CqOt1Y",
         "video_id": "X_zh5CqOt1Y"
       },
       {
         "title": "The Business Lessons I Learned From Scaling Major Startups | Varun Jha | FO598 Raj Shamani",
-        "views": 1573792,
-        "views_per_day": 68426,
+        "views": 1574207,
+        "views_per_day": 68444,
         "channel": "Raj Shamani",
         "url": "https://www.youtube.com/watch?v=jrb8kR-Uw7c",
         "video_id": "jrb8kR-Uw7c"
       },
       {
         "title": "₹10,000 से कमाई का SYSTEM बनाओ! 🤑💵💰",
-        "views": 324345,
-        "views_per_day": 16217,
+        "views": 325449,
+        "views_per_day": 16272,
         "channel": "Karobar Factory",
         "url": "https://www.youtube.com/watch?v=NdoT-FZpHBY",
         "video_id": "NdoT-FZpHBY"
-      },
-      {
-        "title": "Top Earning Business💸🚀",
-        "views": 159182,
-        "views_per_day": 7959,
-        "channel": "Tabish Eqbal",
-        "url": "https://www.youtube.com/watch?v=4nca01rf1HA",
-        "video_id": "4nca01rf1HA"
       }
     ],
     "History and Documentary": [
       {
         "title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
-        "views": 14113783,
-        "views_per_day": 641536,
+        "views": 14124551,
+        "views_per_day": 614111,
         "channel": "Dhruv Rathee",
         "url": "https://www.youtube.com/watch?v=HWMCbNsEhBk",
         "video_id": "HWMCbNsEhBk"
       },
       {
         "title": "इंदिरा गांधी: एक ऐसा नाम जिसने भारतीय इतिहास बदल दिया | पूरी कहानी 1984 #documentary",
-        "views": 2535264,
-        "views_per_day": 211272,
+        "views": 2566068,
+        "views_per_day": 197390,
         "channel": "Aadit Uncover",
         "url": "https://www.youtube.com/watch?v=74CBkKIdr2o",
         "video_id": "74CBkKIdr2o"
       },
       {
         "title": "Eetha: The Real Story & Controversy | What Really Happened?#eetha #eethatrailer #teaser #shraddha",
-        "views": 4406821,
-        "views_per_day": 157386,
+        "views": 4412816,
+        "views_per_day": 157601,
         "channel": "Mangesh Ohol",
         "url": "https://www.youtube.com/watch?v=xHwaPQ3QC7Q",
         "video_id": "xHwaPQ3QC7Q"
       },
       {
         "title": "आदिमानव ने जंगली घास से चावल कैसे बनाया? | #Shorts #documentary  #history #facts",
-        "views": 2801194,
-        "views_per_day": 140060,
+        "views": 2803970,
+        "views_per_day": 140198,
         "channel": "GS Perspective 360 ",
         "url": "https://www.youtube.com/watch?v=zCwJXBVS4W0",
         "video_id": "zCwJXBVS4W0"
       },
       {
         "title": "Who is Amit Shah?",
-        "views": 2489864,
-        "views_per_day": 131045,
+        "views": 2492536,
+        "views_per_day": 131186,
         "channel": "Shyam Meera Singh ",
         "url": "https://www.youtube.com/watch?v=pk4B9KlVQHU",
         "video_id": "pk4B9KlVQHU"
@@ -825,133 +1071,497 @@
     "Psychology": [
       {
         "title": "Psychology Tricks That Can Help You",
-        "views": 2844787,
-        "views_per_day": 118533,
+        "views": 2847544,
+        "views_per_day": 118648,
         "channel": "Facts' Mine",
         "url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs",
         "video_id": "nMMRtDpn_Xs"
       },
       {
         "title": "कुछ लोग आपको आगे बढ़ते नहीं देख सकते | Human Behavior",
-        "views": 1217013,
-        "views_per_day": 101418,
+        "views": 1219243,
+        "views_per_day": 93788,
         "channel": "Deep Life Lessons – Psychology",
         "url": "https://www.youtube.com/watch?v=nl9aC8y9VcE",
         "video_id": "nl9aC8y9VcE"
       },
       {
         "title": "3 Things Girls Notice in Boys! 😳❤️ #PsychologyFacts #GirlsPsychology #Shorts",
-        "views": 1053951,
-        "views_per_day": 70263,
+        "views": 1054291,
+        "views_per_day": 70286,
         "channel": "Facto Yash",
         "url": "https://www.youtube.com/watch?v=TYTE78MpbJk",
         "video_id": "TYTE78MpbJk"
       },
       {
         "title": "Decode Their Eyes 👀 | Psychology of Eye Contact",
-        "views": 747434,
-        "views_per_day": 49829,
+        "views": 753911,
+        "views_per_day": 50261,
         "channel": "Focus Titans",
         "url": "https://www.youtube.com/watch?v=NVLj82opJio",
         "video_id": "NVLj82opJio"
       },
       {
         "title": "फितरत कभी नहीं बदलती #Psychology #DarkPsychology #HumanPsychology #HumanBehaviour #shorts",
-        "views": 648172,
+        "views": 648173,
         "views_per_day": 28181,
         "channel": "rexk",
         "url": "https://www.youtube.com/watch?v=9KVjSD2x7tE",
         "video_id": "9KVjSD2x7tE"
       }
     ],
+    "Mystery and Horror": [
+      {
+        "title": "Colaba Horror Story l Amaan Parkar ",
+        "views": 595951,
+        "views_per_day": 74494,
+        "channel": "Amaan parkar",
+        "url": "https://www.youtube.com/watch?v=i9LdzwOWJNY",
+        "video_id": "i9LdzwOWJNY"
+      },
+      {
+        "title": "The Hauntings of Zac Cas | A Real Paranormal Case of America",
+        "views": 345997,
+        "views_per_day": 20353,
+        "channel": "HORROR NIGHTS HINDI",
+        "url": "https://www.youtube.com/watch?v=IWj-rjeBpe4",
+        "video_id": "IWj-rjeBpe4"
+      },
+      {
+        "title": "2026 Korea's Top Freakiest Haunted Asylum - 402 Korean Haunted Hospital (2026) Explained In Hindi",
+        "views": 428378,
+        "views_per_day": 16476,
+        "channel": "Ghost Series",
+        "url": "https://www.youtube.com/watch?v=mahPvp0S66w",
+        "video_id": "mahPvp0S66w"
+      },
+      {
+        "title": "Aliens Shocking Mysteries:Antarctica,Sentinal Island, Devil Baal,Naaglok जाने का रास्ता|Abhishek kar",
+        "views": 470837,
+        "views_per_day": 16236,
+        "channel": "The Mystic Journey",
+        "url": "https://www.youtube.com/watch?v=f7K7aO-Jqlo",
+        "video_id": "f7K7aO-Jqlo"
+      },
+      {
+        "title": "5 SCARY GHOST Videos That Will Make You TERRIFIED To Look BEHIND YOU!",
+        "views": 322558,
+        "views_per_day": 15360,
+        "channel": "Depths of Despair ",
+        "url": "https://www.youtube.com/watch?v=8J3r74wxAfA",
+        "video_id": "8J3r74wxAfA"
+      }
+    ],
+    "Entertainment": [
+      {
+        "title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+        "views": 8774562,
+        "views_per_day": 1462427,
+        "channel": "RKD Studios",
+        "url": "https://www.youtube.com/watch?v=vf4cqBHHmzY",
+        "video_id": "vf4cqBHHmzY"
+      },
+      {
+        "title": "Raat 2 Baje, Highway Pe Gaadi Band: Utroge Ya Andar Baithoge? | Hindi Suspense Story",
+        "views": 8740150,
+        "views_per_day": 1456692,
+        "channel": "Kaagaz Lab",
+        "url": "https://www.youtube.com/watch?v=0gvPmf5UWaE",
+        "video_id": "0gvPmf5UWaE"
+      },
+      {
+        "title": "#nostalgia",
+        "views": 3063368,
+        "views_per_day": 510561,
+        "channel": "Apka Story Stationn",
+        "url": "https://www.youtube.com/watch?v=hbEsU3sIZ7w",
+        "video_id": "hbEsU3sIZ7w"
+      },
+      {
+        "title": "इस गाँव में कोई सिंदूर नहीं लगाता... 😨 | Hindi Horror Story #shorts",
+        "views": 3828880,
+        "views_per_day": 273491,
+        "channel": "Tiny Wild Tales",
+        "url": "https://www.youtube.com/watch?v=OGKDevOAiJ0",
+        "video_id": "OGKDevOAiJ0"
+      },
+      {
+        "title": "ACHERI | Hindi Horror Stories | Scary Pumpkin",
+        "views": 3950003,
+        "views_per_day": 146296,
+        "channel": "Scary Pumpkin",
+        "url": "https://www.youtube.com/watch?v=PYnuOX9N7cA",
+        "video_id": "PYnuOX9N7cA"
+      }
+    ],
+    "Animals and Nature": [
+      {
+        "title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+        "views": 7904687,
+        "views_per_day": 988086,
+        "channel": "HitOfself",
+        "url": "https://www.youtube.com/watch?v=OS1BEosUGhs",
+        "video_id": "OS1BEosUGhs"
+      },
+      {
+        "title": "1960s का अजीब साइंस एक्सपेरिमेंट: Beaver vs Speaker 🤯 #shorts #viral #fails #experiment #fyp #sheru",
+        "views": 4673227,
+        "views_per_day": 778871,
+        "channel": "HitOfself",
+        "url": "https://www.youtube.com/watch?v=Kr5CuR23-G0",
+        "video_id": "Kr5CuR23-G0"
+      },
+      {
+        "title": "4 महीने तक भूखे रहकर बच्चों की रक्षा करते हैं ये पिता! 😢🐧",
+        "views": 13179248,
+        "views_per_day": 693645,
+        "channel": "Ujjwal 3.0",
+        "url": "https://www.youtube.com/watch?v=FJaig6lspE0",
+        "video_id": "FJaig6lspE0"
+      },
+      {
+        "title": "Most shocking animal moments caught on camera. #shorts #hindi #animals",
+        "views": 3307839,
+        "views_per_day": 413480,
+        "channel": "Wildvora Fact",
+        "url": "https://www.youtube.com/watch?v=yozB87WK5mo",
+        "video_id": "yozB87WK5mo"
+      },
+      {
+        "title": "😲 160 फीट सीधी दीवार पर चढ़ने का असली राज़! 😱🐐",
+        "views": 3907985,
+        "views_per_day": 186095,
+        "channel": "Deep fact room",
+        "url": "https://www.youtube.com/watch?v=2xQoW_HWW6g",
+        "video_id": "2xQoW_HWW6g"
+      }
+    ],
+    "Motivation and Career": [
+      {
+        "title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
+        "views": 274093,
+        "views_per_day": 15227,
+        "channel": "FAIZAN ZAYDEN",
+        "url": "https://www.youtube.com/watch?v=FVF4PQoyGX4",
+        "video_id": "FVF4PQoyGX4"
+      },
+      {
+        "title": "🎯🔥 STUDENTS & SPEECHजाकर सुने 💯 | Powerful Success Motivational Video | Success Motivate",
+        "views": 334263,
+        "views_per_day": 11526,
+        "channel": "YT AK BOSS",
+        "url": "https://www.youtube.com/watch?v=uR2KlRDgu5s",
+        "video_id": "uR2KlRDgu5s"
+      },
+      {
+        "title": "Radha के रूप में मिली घर-घर में पहचान Mallika Singh की कहानी ❤️ #shorts #mallikasingh",
+        "views": 115957,
+        "views_per_day": 8920,
+        "channel": "FAIZAN ZAYDEN",
+        "url": "https://www.youtube.com/watch?v=r-J6NNWoLWo",
+        "video_id": "r-J6NNWoLWo"
+      },
+      {
+        "title": "How 3 Billionaires Started Their Journey! 🔥",
+        "views": 128399,
+        "views_per_day": 8560,
+        "channel": "Mind Explain",
+        "url": "https://www.youtube.com/watch?v=yjV8o2tI36s",
+        "video_id": "yjV8o2tI36s"
+      },
+      {
+        "title": "🎯🔥 STUDENTS & SPEECHजाकर सुने 💯 | Powerful Success Motivational Video | Success Motivate",
+        "views": 54132,
+        "views_per_day": 2461,
+        "channel": "YT AK BOSS",
+        "url": "https://www.youtube.com/watch?v=C7aakWfqQkc",
+        "video_id": "C7aakWfqQkc"
+      }
+    ],
     "Anime and Movies": [
       {
         "title": "King Movie Review",
-        "views": 1928440,
-        "views_per_day": 241055,
+        "views": 1930470,
+        "views_per_day": 241309,
         "channel": "BnfTV",
         "url": "https://www.youtube.com/watch?v=8WGCvcraJg4",
         "video_id": "8WGCvcraJg4"
       },
       {
-        "title": "Usne pyaar ki definition hi badal di 😂💘 Firefly Wedding 8 hindi",
-        "views": 1427992,
-        "views_per_day": 142799,
-        "channel": "MD XPLAIN ANIME",
-        "url": "https://www.youtube.com/watch?v=yU0OXVrZZKI",
-        "video_id": "yU0OXVrZZKI"
-      },
-      {
         "title": "सबने इसे गंदा राक्षस समझा,पर असलियत देखकर सब चौंक गए🤯 #shorts #anime #movieexplained",
-        "views": 1706642,
-        "views_per_day": 106665,
+        "views": 1706732,
+        "views_per_day": 106671,
         "channel": "az factz",
         "url": "https://www.youtube.com/watch?v=zDvGpeLwImw",
         "video_id": "zDvGpeLwImw"
       },
       {
         "title": "She Could See Ghosts, But Fell in Love With a Boy! 👻❤️",
-        "views": 1667629,
-        "views_per_day": 98096,
+        "views": 1670864,
+        "views_per_day": 98286,
         "channel": "Explain with Akku ",
         "url": "https://www.youtube.com/watch?v=1AaKS1O7lqo",
         "video_id": "1AaKS1O7lqo"
       },
       {
+        "title": "[Hindi Dub] That Time I Got Reincarnated as a Slime the Movie: Tears of the Azure Sea | Muse IN",
+        "views": 1283903,
+        "views_per_day": 71328,
+        "channel": "Muse India",
+        "url": "https://www.youtube.com/watch?v=erRM2JfV7fc",
+        "video_id": "erRM2JfV7fc"
+      },
+      {
         "title": "This DARKEST Anime of 2026 will BLOW your MIND | Fool Night Review",
-        "views": 1436035,
-        "views_per_day": 51287,
+        "views": 1437549,
+        "views_per_day": 51341,
         "channel": "EnterTuner Official",
         "url": "https://www.youtube.com/watch?v=qvOUzMEmodk",
         "video_id": "qvOUzMEmodk"
       }
     ],
-    "Technology": [],
-    "Mystery and Horror": [],
-    "Entertainment": [],
-    "Animals and Nature": [],
-    "Motivation and Career": [],
-    "Current Affairs": [],
+    "Current Affairs": [
+      {
+        "title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+        "views": 20881865,
+        "views_per_day": 696062,
+        "channel": "Dhruv Rathee",
+        "url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk",
+        "video_id": "4IjQ0kw1rdk"
+      },
+      {
+        "title": "Delimitation: Why the Fight Over Lok Sabha Seats & Women's Reservation? | Dr. Vikas Divyakirti",
+        "views": 6746063,
+        "views_per_day": 224869,
+        "channel": "Drishti IAS",
+        "url": "https://www.youtube.com/watch?v=16pbH34ceGE",
+        "video_id": "16pbH34ceGE"
+      },
+      {
+        "title": "Banking Reforms Bill Explained! 😱 #physicswallah #upsc #currentaffairs #banking #indianbank #shorts",
+        "views": 1050340,
+        "views_per_day": 105034,
+        "channel": "UPSC Wallah",
+        "url": "https://www.youtube.com/watch?v=MBl16f7jL8s",
+        "video_id": "MBl16f7jL8s"
+      },
+      {
+        "title": "ARTICLE 370 हटने से क्या बदला? | Satish Dua | Shubhankar Mishra | Kashmir | Omar Abdullah",
+        "views": 701707,
+        "views_per_day": 87713,
+        "channel": "Shubhankar Mishra ",
+        "url": "https://www.youtube.com/watch?v=ASSMgBroW04",
+        "video_id": "ASSMgBroW04"
+      },
+      {
+        "title": "परिसीमन बिल लोकसभा से पास | Delimitation Bill 2026 | सम्पूर्ण जानकारी | Kumar Gaurav Sir",
+        "views": 1712161,
+        "views_per_day": 57072,
+        "channel": "Utkarsh Classes",
+        "url": "https://www.youtube.com/watch?v=RTILrt5OJ5E",
+        "video_id": "RTILrt5OJ5E"
+      },
+      {
+        "title": "\"जम्मू-कश्मीर में कभी हिंदू CM नहीं बनेगा.. सवाल ही पैदा नहीं होता\" #abdulmajid #viralvideo",
+        "views": 631312,
+        "views_per_day": 48562,
+        "channel": "Sudarshan News",
+        "url": "https://www.youtube.com/watch?v=dzzDgwp7BdQ",
+        "video_id": "dzzDgwp7BdQ"
+      },
+      {
+        "title": "Bharat Ki Khabar | Saurav Sharma : Omar Abdullah की सरकार को क्या खतरा? | National Conference Crisis",
+        "views": 687288,
+        "views_per_day": 45819,
+        "channel": "IndiaTV",
+        "url": "https://www.youtube.com/watch?v=nI6pqZJ7I2M",
+        "video_id": "nI6pqZJ7I2M"
+      },
+      {
+        "title": "Pakistan के कब्जे वाले कश्मीर पर भारत का बड़ा ऐलान! मच गया हड़कंप | Jammu Kashmir",
+        "views": 662207,
+        "views_per_day": 44147,
+        "channel": "Aaj Tak",
+        "url": "https://www.youtube.com/watch?v=CDfjuDnlNYI",
+        "video_id": "CDfjuDnlNYI"
+      },
+      {
+        "title": "India's Important Positions | 3D Animation",
+        "views": 1184508,
+        "views_per_day": 43871,
+        "channel": "3D Eye",
+        "url": "https://www.youtube.com/watch?v=pSKU6HdHv6U",
+        "video_id": "pSKU6HdHv6U"
+      },
+      {
+        "title": "Jammu & Kashmir Map Explained! LOC, LAC, POK, Aksai Chin & Siachen 🇮🇳",
+        "views": 540096,
+        "views_per_day": 25719,
+        "channel": "ACE IAS ",
+        "url": "https://www.youtube.com/watch?v=BzugysPvM3Y",
+        "video_id": "BzugysPvM3Y"
+      },
+      {
+        "title": "ARTICLE 370 हटने से क्या बदला? | Satish Dua | Shubhankar Mishra | Kashmir | Omar Abdullah",
+        "views": 701707,
+        "views_per_day": 87713,
+        "channel": "Shubhankar Mishra ",
+        "url": "https://www.youtube.com/watch?v=ASSMgBroW04",
+        "video_id": "ASSMgBroW04"
+      },
+      {
+        "title": "\"जम्मू-कश्मीर में कभी हिंदू CM नहीं बनेगा.. सवाल ही पैदा नहीं होता\" #abdulmajid #viralvideo",
+        "views": 631312,
+        "views_per_day": 48562,
+        "channel": "Sudarshan News",
+        "url": "https://www.youtube.com/watch?v=dzzDgwp7BdQ",
+        "video_id": "dzzDgwp7BdQ"
+      },
+      {
+        "title": "Bharat Ki Khabar | Saurav Sharma : Omar Abdullah की सरकार को क्या खतरा? | National Conference Crisis",
+        "views": 687288,
+        "views_per_day": 45819,
+        "channel": "IndiaTV",
+        "url": "https://www.youtube.com/watch?v=nI6pqZJ7I2M",
+        "video_id": "nI6pqZJ7I2M"
+      },
+      {
+        "title": "Pakistan के कब्जे वाले कश्मीर पर भारत का बड़ा ऐलान! मच गया हड़कंप | Jammu Kashmir",
+        "views": 662207,
+        "views_per_day": 44147,
+        "channel": "Aaj Tak",
+        "url": "https://www.youtube.com/watch?v=CDfjuDnlNYI",
+        "video_id": "CDfjuDnlNYI"
+      },
+      {
+        "title": "Jammu & Kashmir Map Explained! LOC, LAC, POK, Aksai Chin & Siachen 🇮🇳",
+        "views": 540096,
+        "views_per_day": 25719,
+        "channel": "ACE IAS ",
+        "url": "https://www.youtube.com/watch?v=BzugysPvM3Y",
+        "video_id": "BzugysPvM3Y"
+      }
+    ],
     "Unclassified": [
       {
-        "title": "🔥 దాదా vs కాకా.. ఓటీటీ బిజినెస్‌లో దాదాదే పైచేయి! 😱💥",
-        "views": 101968,
-        "views_per_day": 4635,
-        "channel": "CINEFLASH TELUGU",
-        "url": "https://www.youtube.com/watch?v=2zTXogxHkvE",
-        "video_id": "2zTXogxHkvE"
+        "title": "जवळ जवळ झोपायची वेळ झाली आहे",
+        "views": 145303,
+        "views_per_day": 20758,
+        "channel": "राधिका जाधव",
+        "url": "https://www.youtube.com/watch?v=hKaynzjfLJQ",
+        "video_id": "hKaynzjfLJQ"
       },
       {
-        "title": "ఓటీటీ ని షేక్ చేస్తున్న వృషకర్మ!! 😍#Vrushakarma #NagaChaitanya #MeenakshiChaudhary #YTShorts #reels",
-        "views": 3644,
-        "views_per_day": 911,
-        "channel": "Trendy News Telugu",
-        "url": "https://www.youtube.com/watch?v=D6_IEmPs-GM",
-        "video_id": "D6_IEmPs-GM"
+        "title": "गाढ झोप हवीय? हे ५ उपाय करा! | 5 Top Tips for Sound & Deep Sleep #viralshorts",
+        "views": 277541,
+        "views_per_day": 9912,
+        "channel": "Dr. Suresh Patil (डॉ.सुरेश पाटील)",
+        "url": "https://www.youtube.com/watch?v=X2sp0rWf3DI",
+        "video_id": "X2sp0rWf3DI"
       },
       {
-        "title": "సినీ ప్రియులకు ఈ వారం వినోదాల విందు.. థియేటర్, ఓటీటీ రిలీజ్‌లు ఇవే! | #ottreleases #MovieReleases",
-        "views": 4137,
-        "views_per_day": 276,
-        "channel": "NYNA Media",
-        "url": "https://www.youtube.com/watch?v=CaimUhTvPss",
-        "video_id": "CaimUhTvPss"
+        "title": "WhiteLab Night Time 30 Gummies กัมมี่นอนหลับ #กัมมี่ #หลับสบาย  #gummy #นอนหลับสบาย #นอนหลับ",
+        "views": 1139,
+        "views_per_day": 570,
+        "channel": "Aitoon World",
+        "url": "https://www.youtube.com/watch?v=EKuXlGpSEns",
+        "video_id": "EKuXlGpSEns"
       },
       {
-        "title": "Tollywood Directors Turn to OTT | ఓటీటీ వైపు క్యూ కడుతున్న టాలీవుడ్ స్టార్ డైరెక్టర్లు - TV9",
-        "views": 2679,
-        "views_per_day": 191,
-        "channel": "TV9 Entertainment",
-        "url": "https://www.youtube.com/watch?v=NkjgAWfJ64w",
-        "video_id": "NkjgAWfJ64w"
+        "title": "आदिवासी वसतिगृहातील विद्यार्थ्यांचे हाल; घरून मीठ आणण्याची वेळ, तुटलेल्या बेडवर झोपण्याची वेळ!",
+        "views": 760,
+        "views_per_day": 190,
+        "channel": "ucnnewslive",
+        "url": "https://www.youtube.com/watch?v=NiPoYYH9lIU",
+        "video_id": "NiPoYYH9lIU"
       },
       {
-        "title": "🔥 టాక్సిక్ ఓటీటీ రిలీజ్‌పై క్రేజీ అప్‌డేట్!:#Yash #Toxic #ToxicOTT #KGF #YashFans #OTT",
-        "views": 4158,
-        "views_per_day": 181,
-        "channel": "All cinema ",
-        "url": "https://www.youtube.com/watch?v=SwdP2ei5zeg",
-        "video_id": "SwdP2ei5zeg"
+        "title": "जगासाठी ही झोपण्याची वेळ असेल, पण.. #momlife #momcare #omg #breastfeeding #agartumsathho  #momcares",
+        "views": 1080,
+        "views_per_day": 39,
+        "channel": "Amruta Korde",
+        "url": "https://www.youtube.com/watch?v=PnARMD1MZ34",
+        "video_id": "PnARMD1MZ34"
+      },
+      {
+        "title": "How Does a Helicopter Fly | 3D Eye",
+        "views": 19313161,
+        "views_per_day": 3218860,
+        "channel": "3D Eye",
+        "url": "https://www.youtube.com/watch?v=gPow_xzG8ZA",
+        "video_id": "gPow_xzG8ZA"
+      },
+      {
+        "title": "Ceiling Fan Se Helicopter Kaise Bana",
+        "views": 10687047,
+        "views_per_day": 1781174,
+        "channel": "Just Khushal",
+        "url": "https://www.youtube.com/watch?v=VVG_kswHm6M",
+        "video_id": "VVG_kswHm6M"
+      },
+      {
+        "title": "Helicopter Ulta Kyun Nahi Ghoomta? 🚁 How Helicopter Works",
+        "views": 10313390,
+        "views_per_day": 1289174,
+        "channel": "Learn with Dev",
+        "url": "https://www.youtube.com/watch?v=X4l0HHrP4B4",
+        "video_id": "X4l0HHrP4B4"
+      },
+      {
+        "title": "Helicopter ride 🚁 #funny #explore #comedy #fyp #fun",
+        "views": 7648229,
+        "views_per_day": 364201,
+        "channel": "BHANDE SIRI ",
+        "url": "https://www.youtube.com/watch?v=Z0dRUdymlDo",
+        "video_id": "Z0dRUdymlDo"
+      },
+      {
+        "title": "Why Helicopter Gunners Sat on Their Helmets",
+        "views": 8814258,
+        "views_per_day": 303940,
+        "channel": "Ranked In Arms",
+        "url": "https://www.youtube.com/watch?v=0iSRVdhIdFU",
+        "video_id": "0iSRVdhIdFU"
+      },
+      {
+        "title": "Brisbane Heat v Adelaide Strikers | Match 15 Highlights | #BBL16",
+        "views": 1099858,
+        "views_per_day": 366619,
+        "channel": "The Big Bash",
+        "url": "https://www.youtube.com/watch?v=JpXFC6nk2kc",
+        "video_id": "JpXFC6nk2kc"
+      },
+      {
+        "title": "Perth Scorchers v Melbourne Stars | Match 13 Highlights | #BBL16",
+        "views": 1695986,
+        "views_per_day": 339197,
+        "channel": "The Big Bash",
+        "url": "https://www.youtube.com/watch?v=yWAArbWqDhU",
+        "video_id": "yWAArbWqDhU"
+      },
+      {
+        "title": "Sydney Thunder v Adelaide Strikers | Match 3 Highlights | #BBL16",
+        "views": 4668786,
+        "views_per_day": 311252,
+        "channel": "The Big Bash",
+        "url": "https://www.youtube.com/watch?v=F8Vvi5tmmiY",
+        "video_id": "F8Vvi5tmmiY"
+      },
+      {
+        "title": "Melbourne Stars v Adelaide Strikers  | Match 5 Highlights | #BBL16",
+        "views": 2633579,
+        "views_per_day": 202583,
+        "channel": "The Big Bash",
+        "url": "https://www.youtube.com/watch?v=CQn_0oMC4EM",
+        "video_id": "CQn_0oMC4EM"
+      },
+      {
+        "title": "Adelaide Strikers v Sydney Thunder | Match 10 Highlights | #BBL16",
+        "views": 1477890,
+        "views_per_day": 184736,
+        "channel": "The Big Bash",
+        "url": "https://www.youtube.com/watch?v=Yu4ISEQNQM8",
+        "video_id": "Yu4ISEQNQM8"
       }
     ]
   },
@@ -966,9 +1576,9 @@
           "title": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
           "channel": "Meanwhilefact",
           "published_at": "2026-12-10T14:06:42Z",
-          "views": 18294142,
+          "views": 18347856,
           "age_days": 21,
-          "views_per_day": 871150,
+          "views_per_day": 873707,
           "video_id": "lKkkz6FYcko",
           "url": "https://www.youtube.com/watch?v=lKkkz6FYcko"
         },
@@ -976,9 +1586,9 @@
           "title": "Why Do Volcanoes Erupt 😱",
           "channel": "FactoHolic",
           "published_at": "2026-12-06T06:30:23Z",
-          "views": 8766075,
+          "views": 8798969,
           "age_days": 26,
-          "views_per_day": 337157,
+          "views_per_day": 338422,
           "video_id": "98l25tGnExs",
           "url": "https://www.youtube.com/watch?v=98l25tGnExs"
         },
@@ -986,9 +1596,9 @@
           "title": "How a Mechanical Watch Works Without a Battery | 3D Animation",
           "channel": "Shubham Rawat ",
           "published_at": "2026-12-24T00:24:18Z",
-          "views": 2644544,
+          "views": 2654271,
           "age_days": 8,
-          "views_per_day": 330568,
+          "views_per_day": 331784,
           "video_id": "DbqB6tTk96Q",
           "url": "https://www.youtube.com/watch?v=DbqB6tTk96Q"
         },
@@ -996,9 +1606,9 @@
           "title": "How tower cranes climb and come down, explained in Hindi 🏗️ #shorts #science",
           "channel": "Math Motion Science",
           "published_at": "2026-12-25T04:30:09Z",
-          "views": 1612658,
+          "views": 1636412,
           "age_days": 7,
-          "views_per_day": 230380,
+          "views_per_day": 233773,
           "video_id": "87Oa5zhaPio",
           "url": "https://www.youtube.com/watch?v=87Oa5zhaPio"
         },
@@ -1006,9 +1616,9 @@
           "title": "Band Dabbe Ki Machhli Kaise Bani Zeher? #shorts #ytshorts #facts #science #documentary #factsinhindi",
           "channel": "Meanwhilefact",
           "published_at": "2026-12-09T13:17:19Z",
-          "views": 1643138,
+          "views": 1644251,
           "age_days": 22,
-          "views_per_day": 74688,
+          "views_per_day": 74739,
           "video_id": "KxmChf7mt4c",
           "url": "https://www.youtube.com/watch?v=KxmChf7mt4c"
         }
@@ -1017,16 +1627,16 @@
     {
       "category": "Science and Space",
       "query": "science space discoveries Hindi",
-      "search_result_count": 875248,
+      "search_result_count": 872843,
       "competition_signal": "high",
       "videos": [
         {
           "title": "NASA ने Universe की ऐसी तस्वीरें दिखाईं कि कई लोग हैरत में पड़ गए (BBC Hindi)",
           "channel": "BBC News Hindi",
           "published_at": "2026-12-13T14:30:25Z",
-          "views": 216417,
+          "views": 216423,
           "age_days": 18,
-          "views_per_day": 12023,
+          "views_per_day": 12024,
           "video_id": "BVUoTYVZxhg",
           "url": "https://www.youtube.com/watch?v=BVUoTYVZxhg"
         },
@@ -1034,9 +1644,9 @@
           "title": "China ने जारी किया Asteroid से सैंपल इकट्ठा करते हुए Spacecraft का वीडियो | (BBC Hindi)",
           "channel": "BBC News Hindi",
           "published_at": "2026-12-09T05:57:54Z",
-          "views": 248330,
+          "views": 248441,
           "age_days": 23,
-          "views_per_day": 10797,
+          "views_per_day": 10802,
           "video_id": "XSwNsZc91Rg",
           "url": "https://www.youtube.com/watch?v=XSwNsZc91Rg"
         },
@@ -1044,9 +1654,9 @@
           "title": "Astronauts Saw Something Strange in Space!🤯",
           "channel": "Atharv Explains Why",
           "published_at": "2026-12-13T08:42:53Z",
-          "views": 166043,
-          "age_days": 18,
-          "views_per_day": 9225,
+          "views": 166139,
+          "age_days": 19,
+          "views_per_day": 8744,
           "video_id": "7m7-vFkjLQA",
           "url": "https://www.youtube.com/watch?v=7m7-vFkjLQA"
         },
@@ -1054,9 +1664,9 @@
           "title": "Scientists Found a Star That Mysteriously Disappeared!🤯",
           "channel": "Atharv Explains Why",
           "published_at": "2026-12-02T09:20:17Z",
-          "views": 188096,
-          "age_days": 29,
-          "views_per_day": 6486,
+          "views": 188128,
+          "age_days": 30,
+          "views_per_day": 6271,
           "video_id": "Gi0JNp4-FeQ",
           "url": "https://www.youtube.com/watch?v=Gi0JNp4-FeQ"
         },
@@ -1064,37 +1674,105 @@
           "title": "Scientists Found Something They Couldn't See!😱",
           "channel": "Atharv Explains Why",
           "published_at": "2026-12-06T09:44:27Z",
-          "views": 123025,
-          "age_days": 25,
-          "views_per_day": 4921,
+          "views": 123042,
+          "age_days": 26,
+          "views_per_day": 4732,
           "video_id": "-DpkTsg9ERU",
           "url": "https://www.youtube.com/watch?v=-DpkTsg9ERU"
         }
       ]
     },
     {
+      "category": "Technology",
+      "query": "technology gadgets AI explained Hindi",
+      "search_result_count": 458025,
+      "competition_signal": "high",
+      "videos": [
+        {
+          "title": "Meta Smart Glasses Mein Bina Screen Display Kaise? #Ravate",
+          "channel": "Ravate",
+          "published_at": "2026-12-14T06:30:22Z",
+          "views": 9710,
+          "age_days": 18,
+          "views_per_day": 539,
+          "video_id": "7O3l4oXgmFw",
+          "url": "https://www.youtube.com/watch?v=7O3l4oXgmFw"
+        },
+        {
+          "title": "फ़ोन की छुट्टी? 🤯 Google + Samsung AI Smart Glasses Explained in Hindi",
+          "channel": "IRIDIC ",
+          "published_at": "2026-12-11T12:02:34Z",
+          "views": 396,
+          "age_days": 21,
+          "views_per_day": 19,
+          "video_id": "gBg9DK9HsrI",
+          "url": "https://www.youtube.com/watch?v=gBg9DK9HsrI"
+        },
+        {
+          "title": "अब Smartphone आपकी शक्ल और आवाज़ में बात करेगा! 😱 Future of AI। क्या आपका Phone आपकी आवाज़ बोलेगा",
+          "channel": "Tric Tech",
+          "published_at": "2026-12-20T16:10:29Z",
+          "views": 154,
+          "age_days": 11,
+          "views_per_day": 14,
+          "video_id": "AnHfAPxDTDU",
+          "url": "https://www.youtube.com/watch?v=AnHfAPxDTDU"
+        },
+        {
+          "title": "😱 स्मार्टफोन इतने महंगे क्यों हो रहे हैं? AI और टेक्नोलॉजी का असली खेल! | FINOVA FINANCE AI",
+          "channel": "FINOVA Finance Ai",
+          "published_at": "2026-12-25T11:49:32Z",
+          "views": 78,
+          "age_days": 7,
+          "views_per_day": 11,
+          "video_id": "LMg8VuUNQXY",
+          "url": "https://www.youtube.com/watch?v=LMg8VuUNQXY"
+        },
+        {
+          "title": "2050 में मोबाइल खत्म हो जाएगा? 😱 भविष्य में इंसान क्या इस्तेमाल करेगा? | Future Technology 2050",
+          "channel": "Tech Minj 07  ",
+          "published_at": "2026-12-12T02:31:01Z",
+          "views": 189,
+          "age_days": 20,
+          "views_per_day": 9,
+          "video_id": "snFxjU45GkY",
+          "url": "https://www.youtube.com/watch?v=snFxjU45GkY"
+        }
+      ]
+    },
+    {
       "category": "Business and Money",
       "query": "business success startup money Hindi",
-      "search_result_count": 375538,
+      "search_result_count": 372801,
       "competition_signal": "high",
       "videos": [
         {
           "title": "How to Build a ₹100 Crore Dhanda From Scratch | ft. Ashneer Grover",
           "channel": "Scaler School of Business",
           "published_at": "2026-12-12T12:38:18Z",
-          "views": 1919170,
+          "views": 1921227,
           "age_days": 19,
-          "views_per_day": 101009,
+          "views_per_day": 101117,
           "video_id": "E1r8M_q1p3o",
           "url": "https://www.youtube.com/watch?v=E1r8M_q1p3o"
+        },
+        {
+          "title": "If You're in your 20's and Broke, WATCH THIS | 4 Founders on Making Your First ₹1 Crore!",
+          "channel": "Think School",
+          "published_at": "2026-12-24T15:15:44Z",
+          "views": 531846,
+          "age_days": 7,
+          "views_per_day": 75978,
+          "video_id": "LarhufNWGIc",
+          "url": "https://www.youtube.com/watch?v=LarhufNWGIc"
         },
         {
           "title": "Kabad se... lakhon ka business!",
           "channel": "HarshOnAir",
           "published_at": "2026-12-28T11:45:02Z",
-          "views": 259282,
-          "age_days": 3,
-          "views_per_day": 86427,
+          "views": 274398,
+          "age_days": 4,
+          "views_per_day": 68600,
           "video_id": "X_zh5CqOt1Y",
           "url": "https://www.youtube.com/watch?v=X_zh5CqOt1Y"
         },
@@ -1102,9 +1780,9 @@
           "title": "The Business Lessons I Learned From Scaling Major Startups | Varun Jha | FO598 Raj Shamani",
           "channel": "Raj Shamani",
           "published_at": "2026-12-08T15:39:28Z",
-          "views": 1573792,
+          "views": 1574207,
           "age_days": 23,
-          "views_per_day": 68426,
+          "views_per_day": 68444,
           "video_id": "jrb8kR-Uw7c",
           "url": "https://www.youtube.com/watch?v=jrb8kR-Uw7c"
         },
@@ -1112,21 +1790,11 @@
           "title": "₹10,000 से कमाई का SYSTEM बनाओ! 🤑💵💰",
           "channel": "Karobar Factory",
           "published_at": "2026-12-12T05:15:09Z",
-          "views": 324345,
+          "views": 325449,
           "age_days": 20,
-          "views_per_day": 16217,
+          "views_per_day": 16272,
           "video_id": "NdoT-FZpHBY",
           "url": "https://www.youtube.com/watch?v=NdoT-FZpHBY"
-        },
-        {
-          "title": "Top Earning Business💸🚀",
-          "channel": "Tabish Eqbal",
-          "published_at": "2026-12-11T08:46:40Z",
-          "views": 159182,
-          "age_days": 20,
-          "views_per_day": 7959,
-          "video_id": "4nca01rf1HA",
-          "url": "https://www.youtube.com/watch?v=4nca01rf1HA"
         }
       ]
     },
@@ -1140,9 +1808,9 @@
           "title": "How Hitler Became a DICTATOR? | Full Story | Dhruv Rathee",
           "channel": "Dhruv Rathee",
           "published_at": "2026-12-09T11:10:30Z",
-          "views": 14113783,
-          "age_days": 22,
-          "views_per_day": 641536,
+          "views": 14124551,
+          "age_days": 23,
+          "views_per_day": 614111,
           "video_id": "HWMCbNsEhBk",
           "url": "https://www.youtube.com/watch?v=HWMCbNsEhBk"
         },
@@ -1150,9 +1818,9 @@
           "title": "इंदिरा गांधी: एक ऐसा नाम जिसने भारतीय इतिहास बदल दिया | पूरी कहानी 1984 #documentary",
           "channel": "Aadit Uncover",
           "published_at": "2026-12-19T09:15:56Z",
-          "views": 2535264,
-          "age_days": 12,
-          "views_per_day": 211272,
+          "views": 2566068,
+          "age_days": 13,
+          "views_per_day": 197390,
           "video_id": "74CBkKIdr2o",
           "url": "https://www.youtube.com/watch?v=74CBkKIdr2o"
         },
@@ -1160,9 +1828,9 @@
           "title": "Eetha: The Real Story & Controversy | What Really Happened?#eetha #eethatrailer #teaser #shraddha",
           "channel": "Mangesh Ohol",
           "published_at": "2026-12-03T14:08:13Z",
-          "views": 4406821,
+          "views": 4412816,
           "age_days": 28,
-          "views_per_day": 157386,
+          "views_per_day": 157601,
           "video_id": "xHwaPQ3QC7Q",
           "url": "https://www.youtube.com/watch?v=xHwaPQ3QC7Q"
         },
@@ -1170,9 +1838,9 @@
           "title": "आदिमानव ने जंगली घास से चावल कैसे बनाया? | #Shorts #documentary  #history #facts",
           "channel": "GS Perspective 360 ",
           "published_at": "2026-12-11T12:30:27Z",
-          "views": 2801194,
+          "views": 2803970,
           "age_days": 20,
-          "views_per_day": 140060,
+          "views_per_day": 140198,
           "video_id": "zCwJXBVS4W0",
           "url": "https://www.youtube.com/watch?v=zCwJXBVS4W0"
         },
@@ -1180,9 +1848,9 @@
           "title": "Who is Amit Shah?",
           "channel": "Shyam Meera Singh ",
           "published_at": "2026-12-12T13:13:13Z",
-          "views": 2489864,
+          "views": 2492536,
           "age_days": 19,
-          "views_per_day": 131045,
+          "views_per_day": 131186,
           "video_id": "pk4B9KlVQHU",
           "url": "https://www.youtube.com/watch?v=pk4B9KlVQHU"
         }
@@ -1191,16 +1859,16 @@
     {
       "category": "Psychology",
       "query": "psychology human behaviour facts Hindi",
-      "search_result_count": 300721,
+      "search_result_count": 300706,
       "competition_signal": "high",
       "videos": [
         {
           "title": "Psychology Tricks That Can Help You",
           "channel": "Facts' Mine",
           "published_at": "2026-12-07T12:30:35Z",
-          "views": 2844787,
+          "views": 2847544,
           "age_days": 24,
-          "views_per_day": 118533,
+          "views_per_day": 118648,
           "video_id": "nMMRtDpn_Xs",
           "url": "https://www.youtube.com/watch?v=nMMRtDpn_Xs"
         },
@@ -1208,9 +1876,9 @@
           "title": "कुछ लोग आपको आगे बढ़ते नहीं देख सकते | Human Behavior",
           "channel": "Deep Life Lessons – Psychology",
           "published_at": "2026-12-19T07:53:53Z",
-          "views": 1217013,
-          "age_days": 12,
-          "views_per_day": 101418,
+          "views": 1219243,
+          "age_days": 13,
+          "views_per_day": 93788,
           "video_id": "nl9aC8y9VcE",
           "url": "https://www.youtube.com/watch?v=nl9aC8y9VcE"
         },
@@ -1218,9 +1886,9 @@
           "title": "3 Things Girls Notice in Boys! 😳❤️ #PsychologyFacts #GirlsPsychology #Shorts",
           "channel": "Facto Yash",
           "published_at": "2026-12-16T12:30:19Z",
-          "views": 1053951,
+          "views": 1054291,
           "age_days": 15,
-          "views_per_day": 70263,
+          "views_per_day": 70286,
           "video_id": "TYTE78MpbJk",
           "url": "https://www.youtube.com/watch?v=TYTE78MpbJk"
         },
@@ -1228,9 +1896,9 @@
           "title": "Decode Their Eyes 👀 | Psychology of Eye Contact",
           "channel": "Focus Titans",
           "published_at": "2026-12-17T06:24:47Z",
-          "views": 747434,
+          "views": 753911,
           "age_days": 15,
-          "views_per_day": 49829,
+          "views_per_day": 50261,
           "video_id": "NVLj82opJio",
           "url": "https://www.youtube.com/watch?v=NVLj82opJio"
         },
@@ -1238,11 +1906,243 @@
           "title": "फितरत कभी नहीं बदलती #Psychology #DarkPsychology #HumanPsychology #HumanBehaviour #shorts",
           "channel": "rexk",
           "published_at": "2026-12-08T13:10:40Z",
-          "views": 648172,
+          "views": 648173,
           "age_days": 23,
           "views_per_day": 28181,
           "video_id": "9KVjSD2x7tE",
           "url": "https://www.youtube.com/watch?v=9KVjSD2x7tE"
+        }
+      ]
+    },
+    {
+      "category": "Mystery and Horror",
+      "query": "mystery horror unexplained stories Hindi",
+      "search_result_count": 170449,
+      "competition_signal": "high",
+      "videos": [
+        {
+          "title": "Colaba Horror Story l Amaan Parkar ",
+          "channel": "Amaan parkar",
+          "published_at": "2026-12-23T12:30:36Z",
+          "views": 595951,
+          "age_days": 8,
+          "views_per_day": 74494,
+          "video_id": "i9LdzwOWJNY",
+          "url": "https://www.youtube.com/watch?v=i9LdzwOWJNY"
+        },
+        {
+          "title": "The Hauntings of Zac Cas | A Real Paranormal Case of America",
+          "channel": "HORROR NIGHTS HINDI",
+          "published_at": "2026-12-15T06:45:07Z",
+          "views": 345997,
+          "age_days": 17,
+          "views_per_day": 20353,
+          "video_id": "IWj-rjeBpe4",
+          "url": "https://www.youtube.com/watch?v=IWj-rjeBpe4"
+        },
+        {
+          "title": "2026 Korea's Top Freakiest Haunted Asylum - 402 Korean Haunted Hospital (2026) Explained In Hindi",
+          "channel": "Ghost Series",
+          "published_at": "2026-12-06T08:21:40Z",
+          "views": 428378,
+          "age_days": 26,
+          "views_per_day": 16476,
+          "video_id": "mahPvp0S66w",
+          "url": "https://www.youtube.com/watch?v=mahPvp0S66w"
+        },
+        {
+          "title": "Aliens Shocking Mysteries:Antarctica,Sentinal Island, Devil Baal,Naaglok जाने का रास्ता|Abhishek kar",
+          "channel": "The Mystic Journey",
+          "published_at": "2026-12-02T16:58:32Z",
+          "views": 470837,
+          "age_days": 29,
+          "views_per_day": 16236,
+          "video_id": "f7K7aO-Jqlo",
+          "url": "https://www.youtube.com/watch?v=f7K7aO-Jqlo"
+        },
+        {
+          "title": "5 SCARY GHOST Videos That Will Make You TERRIFIED To Look BEHIND YOU!",
+          "channel": "Depths of Despair ",
+          "published_at": "2026-12-11T00:07:03Z",
+          "views": 322558,
+          "age_days": 21,
+          "views_per_day": 15360,
+          "video_id": "8J3r74wxAfA",
+          "url": "https://www.youtube.com/watch?v=8J3r74wxAfA"
+        }
+      ]
+    },
+    {
+      "category": "Entertainment",
+      "query": "entertainment interesting stories Hindi",
+      "search_result_count": 1000000,
+      "competition_signal": "high",
+      "videos": [
+        {
+          "title": "The Big Bull Crime Suspense Hindi Movie | Abhishek Bachchan, Ileana D'Cruz, Nikita, Mahesh Manjrekar",
+          "channel": "RKD Studios",
+          "published_at": "2026-12-25T13:30:08Z",
+          "views": 8774562,
+          "age_days": 6,
+          "views_per_day": 1462427,
+          "video_id": "vf4cqBHHmzY",
+          "url": "https://www.youtube.com/watch?v=vf4cqBHHmzY"
+        },
+        {
+          "title": "Raat 2 Baje, Highway Pe Gaadi Band: Utroge Ya Andar Baithoge? | Hindi Suspense Story",
+          "channel": "Kaagaz Lab",
+          "published_at": "2026-12-26T04:30:20Z",
+          "views": 8740150,
+          "age_days": 6,
+          "views_per_day": 1456692,
+          "video_id": "0gvPmf5UWaE",
+          "url": "https://www.youtube.com/watch?v=0gvPmf5UWaE"
+        },
+        {
+          "title": "#nostalgia",
+          "channel": "Apka Story Stationn",
+          "published_at": "2026-12-26T01:00:18Z",
+          "views": 3063368,
+          "age_days": 6,
+          "views_per_day": 510561,
+          "video_id": "hbEsU3sIZ7w",
+          "url": "https://www.youtube.com/watch?v=hbEsU3sIZ7w"
+        },
+        {
+          "title": "इस गाँव में कोई सिंदूर नहीं लगाता... 😨 | Hindi Horror Story #shorts",
+          "channel": "Tiny Wild Tales",
+          "published_at": "2026-12-17T17:10:13Z",
+          "views": 3828880,
+          "age_days": 14,
+          "views_per_day": 273491,
+          "video_id": "OGKDevOAiJ0",
+          "url": "https://www.youtube.com/watch?v=OGKDevOAiJ0"
+        },
+        {
+          "title": "ACHERI | Hindi Horror Stories | Scary Pumpkin",
+          "channel": "Scary Pumpkin",
+          "published_at": "2026-12-05T06:30:35Z",
+          "views": 3950003,
+          "age_days": 27,
+          "views_per_day": 146296,
+          "video_id": "PYnuOX9N7cA",
+          "url": "https://www.youtube.com/watch?v=PYnuOX9N7cA"
+        }
+      ]
+    },
+    {
+      "category": "Animals and Nature",
+      "query": "animals wildlife nature facts Hindi",
+      "search_result_count": 945833,
+      "competition_signal": "high",
+      "videos": [
+        {
+          "title": "माँ ख़रगोश लोमड़ी से अपने बच्चों को ऐसे बचाती है! 🐰🦊😱 #shorts #facts #fyp #fails #3danimation #sher",
+          "channel": "HitOfself",
+          "published_at": "2026-12-23T13:10:03Z",
+          "views": 7904687,
+          "age_days": 8,
+          "views_per_day": 988086,
+          "video_id": "OS1BEosUGhs",
+          "url": "https://www.youtube.com/watch?v=OS1BEosUGhs"
+        },
+        {
+          "title": "1960s का अजीब साइंस एक्सपेरिमेंट: Beaver vs Speaker 🤯 #shorts #viral #fails #experiment #fyp #sheru",
+          "channel": "HitOfself",
+          "published_at": "2026-12-26T04:48:07Z",
+          "views": 4673227,
+          "age_days": 6,
+          "views_per_day": 778871,
+          "video_id": "Kr5CuR23-G0",
+          "url": "https://www.youtube.com/watch?v=Kr5CuR23-G0"
+        },
+        {
+          "title": "4 महीने तक भूखे रहकर बच्चों की रक्षा करते हैं ये पिता! 😢🐧",
+          "channel": "Ujjwal 3.0",
+          "published_at": "2026-12-12T12:30:12Z",
+          "views": 13179248,
+          "age_days": 19,
+          "views_per_day": 693645,
+          "video_id": "FJaig6lspE0",
+          "url": "https://www.youtube.com/watch?v=FJaig6lspE0"
+        },
+        {
+          "title": "Most shocking animal moments caught on camera. #shorts #hindi #animals",
+          "channel": "Wildvora Fact",
+          "published_at": "2026-12-23T15:41:55Z",
+          "views": 3307839,
+          "age_days": 8,
+          "views_per_day": 413480,
+          "video_id": "yozB87WK5mo",
+          "url": "https://www.youtube.com/watch?v=yozB87WK5mo"
+        },
+        {
+          "title": "😲 160 फीट सीधी दीवार पर चढ़ने का असली राज़! 😱🐐",
+          "channel": "Deep fact room",
+          "published_at": "2026-12-11T03:56:01Z",
+          "views": 3907985,
+          "age_days": 21,
+          "views_per_day": 186095,
+          "video_id": "2xQoW_HWW6g",
+          "url": "https://www.youtube.com/watch?v=2xQoW_HWW6g"
+        }
+      ]
+    },
+    {
+      "category": "Motivation and Career",
+      "query": "success motivation career stories Hindi",
+      "search_result_count": 307269,
+      "competition_signal": "high",
+      "videos": [
+        {
+          "title": "balveer से मिली पहचान, dev joshi की कहानी 😱❤️ #shorts #devjoshi",
+          "channel": "FAIZAN ZAYDEN",
+          "published_at": "2026-12-13T14:37:30Z",
+          "views": 274093,
+          "age_days": 18,
+          "views_per_day": 15227,
+          "video_id": "FVF4PQoyGX4",
+          "url": "https://www.youtube.com/watch?v=FVF4PQoyGX4"
+        },
+        {
+          "title": "🎯🔥 STUDENTS & SPEECHजाकर सुने 💯 | Powerful Success Motivational Video | Success Motivate",
+          "channel": "YT AK BOSS",
+          "published_at": "2026-12-03T01:48:41Z",
+          "views": 334263,
+          "age_days": 29,
+          "views_per_day": 11526,
+          "video_id": "uR2KlRDgu5s",
+          "url": "https://www.youtube.com/watch?v=uR2KlRDgu5s"
+        },
+        {
+          "title": "Radha के रूप में मिली घर-घर में पहचान Mallika Singh की कहानी ❤️ #shorts #mallikasingh",
+          "channel": "FAIZAN ZAYDEN",
+          "published_at": "2026-12-18T14:37:23Z",
+          "views": 115957,
+          "age_days": 13,
+          "views_per_day": 8920,
+          "video_id": "r-J6NNWoLWo",
+          "url": "https://www.youtube.com/watch?v=r-J6NNWoLWo"
+        },
+        {
+          "title": "How 3 Billionaires Started Their Journey! 🔥",
+          "channel": "Mind Explain",
+          "published_at": "2026-12-16T15:50:17Z",
+          "views": 128399,
+          "age_days": 15,
+          "views_per_day": 8560,
+          "video_id": "yjV8o2tI36s",
+          "url": "https://www.youtube.com/watch?v=yjV8o2tI36s"
+        },
+        {
+          "title": "🎯🔥 STUDENTS & SPEECHजाकर सुने 💯 | Powerful Success Motivational Video | Success Motivate",
+          "channel": "YT AK BOSS",
+          "published_at": "2026-12-10T00:20:55Z",
+          "views": 54132,
+          "age_days": 22,
+          "views_per_day": 2461,
+          "video_id": "C7aakWfqQkc",
+          "url": "https://www.youtube.com/watch?v=C7aakWfqQkc"
         }
       ]
     },
@@ -1256,29 +2156,19 @@
           "title": "King Movie Review",
           "channel": "BnfTV",
           "published_at": "2026-12-24T07:45:36Z",
-          "views": 1928440,
+          "views": 1930470,
           "age_days": 8,
-          "views_per_day": 241055,
+          "views_per_day": 241309,
           "video_id": "8WGCvcraJg4",
           "url": "https://www.youtube.com/watch?v=8WGCvcraJg4"
-        },
-        {
-          "title": "Usne pyaar ki definition hi badal di 😂💘 Firefly Wedding 8 hindi",
-          "channel": "MD XPLAIN ANIME",
-          "published_at": "2026-12-21T12:30:07Z",
-          "views": 1427992,
-          "age_days": 10,
-          "views_per_day": 142799,
-          "video_id": "yU0OXVrZZKI",
-          "url": "https://www.youtube.com/watch?v=yU0OXVrZZKI"
         },
         {
           "title": "सबने इसे गंदा राक्षस समझा,पर असलियत देखकर सब चौंक गए🤯 #shorts #anime #movieexplained",
           "channel": "az factz",
           "published_at": "2026-12-16T01:00:39Z",
-          "views": 1706642,
+          "views": 1706732,
           "age_days": 16,
-          "views_per_day": 106665,
+          "views_per_day": 106671,
           "video_id": "zDvGpeLwImw",
           "url": "https://www.youtube.com/watch?v=zDvGpeLwImw"
         },
@@ -1286,51 +2176,94 @@
           "title": "She Could See Ghosts, But Fell in Love With a Boy! 👻❤️",
           "channel": "Explain with Akku ",
           "published_at": "2026-12-15T04:30:11Z",
-          "views": 1667629,
+          "views": 1670864,
           "age_days": 17,
-          "views_per_day": 98096,
+          "views_per_day": 98286,
           "video_id": "1AaKS1O7lqo",
           "url": "https://www.youtube.com/watch?v=1AaKS1O7lqo"
+        },
+        {
+          "title": "[Hindi Dub] That Time I Got Reincarnated as a Slime the Movie: Tears of the Azure Sea | Muse IN",
+          "channel": "Muse India",
+          "published_at": "2026-12-13T15:30:08Z",
+          "views": 1283903,
+          "age_days": 18,
+          "views_per_day": 71328,
+          "video_id": "erRM2JfV7fc",
+          "url": "https://www.youtube.com/watch?v=erRM2JfV7fc"
         },
         {
           "title": "This DARKEST Anime of 2026 will BLOW your MIND | Fool Night Review",
           "channel": "EnterTuner Official",
           "published_at": "2026-12-03T13:55:36Z",
-          "views": 1436035,
+          "views": 1437549,
           "age_days": 28,
-          "views_per_day": 51287,
+          "views_per_day": 51341,
           "video_id": "qvOUzMEmodk",
           "url": "https://www.youtube.com/watch?v=qvOUzMEmodk"
         }
       ]
-    }
-  ],
-  "research_errors": [
-    {
-      "category": "Technology",
-      "error": "Request failed: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "category": "Mystery and Horror",
-      "error": "Request failed: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "category": "Entertainment",
-      "error": "Request failed: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "category": "Animals and Nature",
-      "error": "Request failed: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "category": "Motivation and Career",
-      "error": "Request failed: HTTP Error 429: Too Many Requests"
     },
     {
       "category": "Current Affairs",
-      "error": "Request failed: HTTP Error 429: Too Many Requests"
+      "query": "India current affairs explained Hindi",
+      "search_result_count": 1000000,
+      "competition_signal": "high",
+      "videos": [
+        {
+          "title": "Delimitation FRAUD | Why Modi Wants To Redraw India | Dhruv Rathee",
+          "channel": "Dhruv Rathee",
+          "published_at": "2026-12-01T12:29:55Z",
+          "views": 20881865,
+          "age_days": 30,
+          "views_per_day": 696062,
+          "video_id": "4IjQ0kw1rdk",
+          "url": "https://www.youtube.com/watch?v=4IjQ0kw1rdk"
+        },
+        {
+          "title": "Delimitation: Why the Fight Over Lok Sabha Seats & Women's Reservation? | Dr. Vikas Divyakirti",
+          "channel": "Drishti IAS",
+          "published_at": "2026-12-02T08:17:53Z",
+          "views": 6746063,
+          "age_days": 30,
+          "views_per_day": 224869,
+          "video_id": "16pbH34ceGE",
+          "url": "https://www.youtube.com/watch?v=16pbH34ceGE"
+        },
+        {
+          "title": "Banking Reforms Bill Explained! 😱 #physicswallah #upsc #currentaffairs #banking #indianbank #shorts",
+          "channel": "UPSC Wallah",
+          "published_at": "2026-12-21T18:18:10Z",
+          "views": 1050340,
+          "age_days": 10,
+          "views_per_day": 105034,
+          "video_id": "MBl16f7jL8s",
+          "url": "https://www.youtube.com/watch?v=MBl16f7jL8s"
+        },
+        {
+          "title": "परिसीमन बिल लोकसभा से पास | Delimitation Bill 2026 | सम्पूर्ण जानकारी | Kumar Gaurav Sir",
+          "channel": "Utkarsh Classes",
+          "published_at": "2026-12-02T06:10:38Z",
+          "views": 1712161,
+          "age_days": 30,
+          "views_per_day": 57072,
+          "video_id": "RTILrt5OJ5E",
+          "url": "https://www.youtube.com/watch?v=RTILrt5OJ5E"
+        },
+        {
+          "title": "India's Important Positions | 3D Animation",
+          "channel": "3D Eye",
+          "published_at": "2026-12-05T01:30:30Z",
+          "views": 1184508,
+          "age_days": 27,
+          "views_per_day": 43871,
+          "video_id": "pSKU6HdHv6U",
+          "url": "https://www.youtube.com/watch?v=pSKU6HdHv6U"
+        }
+      ]
     }
   ],
+  "research_errors": [],
   "scoring_notes": [
     "Views per day are calculated from public video views and upload age.",
     "Momentum scores are relative comparisons within this research run.",
