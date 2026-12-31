@@ -547,28 +547,21 @@ function CinematicLighting({ video }) {
 // ==================================================
 
 function getSceneOpacity(frame, duration, isFirst, isLast) {
-  const fadeIn = isFirst
-    ? 1
-    : interpolate(
-        frame,
-        [0, TRANSITION_FRAMES],
-        [0, 1],
-        CLAMP
-      );
+function getScenes(props) {
+  const scenes = Array.isArray(props.scenes)
+    ? props.scenes
+    : [];
 
-  const fadeOut = isLast
-    ? 1
-    : interpolate(
-        frame,
-        [
-          Math.max(0, duration - TRANSITION_FRAMES),
-          duration,
-        ],
-        [1, 0],
-        CLAMP
-      );
+  if (scenes.length === 0) {
+    return DEMO_SCENES;
+  }
 
-  return Math.min(fadeIn, fadeOut);
+  // Keep original indexes aligned with sceneDurations.
+  return scenes.map((scene) => {
+    return scene && typeof scene === "object"
+      ? scene
+      : {};
+  });
 }
 
 // ==================================================
