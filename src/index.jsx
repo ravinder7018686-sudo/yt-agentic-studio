@@ -5,6 +5,7 @@ import {
   AbsoluteFill,
   Composition,
   Sequence,
+  Loop,
   Img,
   OffthreadVideo,
   interpolate,
@@ -300,12 +301,21 @@ function SceneMedia({ source, video, scene, duration }) {
           background: theme.background,
         }}
       >
-        <OffthreadVideo
-          src={source.src}
-          muted
-          playbackRate={1}
-          style={mediaStyle}
-        />
+        {/* Loop short clips instead of freezing on their last frame */}
+        <Loop
+          durationInFrames={
+            Number(scene?.clip_seconds) > 0.5
+              ? Math.floor(Number(scene.clip_seconds) * FPS) - 1
+              : Math.max(1, duration)
+          }
+        >
+          <OffthreadVideo
+            src={source.src}
+            muted
+            playbackRate={1}
+            style={mediaStyle}
+          />
+        </Loop>
       </AbsoluteFill>
     );
   }
@@ -559,7 +569,7 @@ function CinematicLighting({ video }) {
 // SCENE TRANSITIONS
 // ==================================================
 
-function getSceneOpacity(frame, duration, isFirst, isLast) {
+function getSceneOpacity(frame, isFirst) {
   const fadeIn = isFirst
     ? 1
     : interpolate(
@@ -569,19 +579,8 @@ function getSceneOpacity(frame, duration, isFirst, isLast) {
         CLAMP
       );
 
-  const fadeOut = isLast
-    ? 1
-    : interpolate(
-        frame,
-        [
-          Math.max(0, duration - TRANSITION_FRAMES),
-          duration,
-        ],
-        [1, 0],
-        CLAMP
-      );
-
-  return Math.min(fadeIn, fadeOut);
+  // No fade-out: the next scene fades in on top, so the picture never dips dark.
+  return fadeIn;
 }
 
 // ==================================================
@@ -664,17 +663,11 @@ function CinematicScene({
   scene,
   duration,
   isFirst,
-  isLast,
 }) {
   const frame = useCurrentFrame();
   const source = getMediaSource(scene);
 
-  const opacity = getSceneOpacity(
-    frame,
-    duration,
-    isFirst,
-    isLast
-  );
+  const opacity = getSceneOpacity(frame, isFirst);
 
   return (
     <AbsoluteFill
@@ -752,7 +745,6 @@ function DynamicVideo({
               scene={scene}
               duration={duration}
               isFirst={isFirst}
-              isLast={isLast}
             />
           </Sequence>
         );
