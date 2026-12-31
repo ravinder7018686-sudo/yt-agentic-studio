@@ -773,14 +773,14 @@ def get_audio(kind, style, date, number):
             style,
             MUSIC_QUERIES["general"]
         )
-        minimum, maximum = 20, 180
+        minimum, maximum = 10, 240
 
     elif kind in ("effect", "sfx"):
         queries = EFFECT_QUERIES.get(
             style,
             EFFECT_QUERIES["general"]
         )
-        minimum, maximum = 0.15, 20
+        minimum, maximum = 0.1, 30
 
     else:
         print("Unknown audio kind:", kind)
@@ -788,15 +788,12 @@ def get_audio(kind, style, date, number):
 
     used_sources = get_used_sources(date)
 
+    # Relax source restrictions if no fresh source is found.
     for query in queries:
-
         print(
-            "\nSearching",
-            kind,
-            "| style:",
-            style,
-            "| query:",
-            query
+            "\nSearching", kind,
+            "| style:", style,
+            "| query:", query
         )
 
         path, credit = search_audio(
@@ -807,7 +804,6 @@ def get_audio(kind, style, date, number):
         )
 
         if path and credit:
-
             credit.update({
                 "kind": kind,
                 "style": style,
@@ -816,20 +812,39 @@ def get_audio(kind, style, date, number):
                 "search_query": query
             })
 
-            # Reserve immediately, before the next search.
             RESERVED_SOURCES.setdefault(
                 str(date), set()
             ).add(credit["source"])
 
             return path, credit
 
-    print(
-        "No suitable licensed",
-        kind,
-        "found for style:",
-        style
-    )
+    # Second attempt: allow previously used sources.
+    print("Retrying audio search with relaxed duplicate filter.")
 
+    for query in queries:
+        path, credit = search_audio(
+            query,
+            minimum,
+            maximum,
+            set()
+        )
+
+        if path and credit:
+            credit.update({
+                "kind": kind,
+                "style": style,
+                "date": str(date),
+                "video_number": number,
+                "search_query": query
+            })
+
+            RESERVED_SOURCES.setdefault(
+                str(date), set()
+            ).add(credit["source"])
+
+            return path, credit
+
+    print("No suitable licensed", kind, "found.")
     return None, None
 
 
