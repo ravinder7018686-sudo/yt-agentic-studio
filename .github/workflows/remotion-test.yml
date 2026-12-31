@@ -27,6 +27,13 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+          ffprobe -version
+
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
@@ -128,9 +135,12 @@ jobs:
 
           for file in out/main-test.mp4 out/short-test.mp4 out/long-test.mp4; do
             test -s "$file"
+
             ffprobe -v error -select_streams v:0 \
               -show_entries stream=width,height \
               -of csv=p=0 "$file"
+
+            ffmpeg -v error -i "$file" -f null -
           done
 
           echo "REAL ASSET INTEGRATION TEST PASSED"
