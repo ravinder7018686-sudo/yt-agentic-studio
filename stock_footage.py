@@ -8,6 +8,7 @@ import urllib.parse
 import urllib.request
 
 from pathlib import Path
+from statistics import pstdev
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).parent
@@ -116,6 +117,13 @@ def has_subject_conflict(scene_words, tag_words):
 
 
 def make_queries(video, scene):
+    wanted = tokens(scene.get("stock_query", ""))
+
+    if wanted:
+        return list(dict.fromkeys(
+            [" ".join(wanted[:3]), " ".join(wanted[:2]), wanted[0]]
+        ))
+
     visual = tokens(scene.get("visual", ""))
     action = tokens(scene.get("action", ""))
     topic = tokens(video.get("topic", ""))
@@ -145,7 +153,8 @@ def search_pixabay(query):
     params = {
         "key": API_KEY,
         "q": query,
-        "video_type": "all",
+        # real camera footage only: cartoon silhouettes rarely fit narration
+        "video_type": "film",
         "per_page": MAX_RESULTS,
         "safesearch": "true",
         "order": "popular",
@@ -190,6 +199,11 @@ def score_hit(hit, video, scene, is_short):
     if not tag_words or not visual_words:
         return 0
 
+    wanted = tokens(scene.get("stock_query", ""))
+
+    if wanted and not normalize(wanted[:1]) & tag_words:
+        return 0
+
     if has_subject_conflict(visual_words | action_words, tag_words):
         return 0
 
@@ -197,14 +211,17 @@ def score_hit(hit, video, scene, is_short):
     action_matches = action_words & tag_words
     topic_matches = topic_words & tag_words
 
-    if not visual_matches:
-        return 0
+    if not wanted:
+        if not visual_matches:
+            return 0
 
-    # Stronger matching: require multiple subject terms when possible.
-    if len(visual_words) >= 3 and len(visual_matches) < 2:
-        return 0
+        # Stronger matching: require multiple subject terms when possible.
+        if len(visual_words) >= 3 and len(visual_matches) < 2:
+            return 0
 
     score = len(visual_matches) * 10
+    if wanted:
+        score += 30 + 10 * len(normalize(wanted[1:]) & tag_words)
     score += min(len(action_matches), 3) * 4
     score += min(len(topic_matches), 2) * 2
 
@@ -333,6 +350,41 @@ def clip_seconds(path):
         return 0
 
 
+def has_blank_frames(path):
+    """True if the opening seconds contain an empty (single colour) picture."""
+    for second in (0.1, 1.0, 2.0):
+        frame = subprocess.run(
+            ["ffmpeg", "-v", "error", "-ss", str(second), "-i", str(path),
+             "-frames:v", "1", "-vf", "scale=64:64", "-pix_fmt", "gray",
+             "-f", "rawvideo", "-"],
+            capture_output=True, timeout=30,
+        ).stdout
+
+        if frame and pstdev(frame) < 8:
+            return True
+
+    return False
+
+
+def fill_gaps(video_number, scenes, credits):
+    """Give unmatched scenes the nearest clip of the same video."""
+    matched = [i for i, s in enumerate(scenes) if s.get("video_clip")]
+
+    for index, scene in enumerate(scenes):
+        if scene.get("video_clip") or not matched:
+            continue
+
+        nearest = min(matched, key=lambda i: abs(i - index))
+        scene["video_clip"] = scenes[nearest]["video_clip"]
+        scene["clip_seconds"] = scenes[nearest].get("clip_seconds", 0)
+
+        for item in list(credits):
+            if (item["video_number"] == video_number
+                    and item["scene_number"] == nearest + 1):
+                credits.append(dict(item, scene_number=index + 1))
+                break
+
+
 def download_variant(variant, destination):
     url = variant.get("url")
 
@@ -364,7 +416,7 @@ def download_variant(variant, destination):
         temporary.write_bytes(data)
         temporary.replace(destination)
 
-        if not verify_mp4(destination):
+        if not verify_mp4(destination) or has_blank_frames(destination):
             destination.unlink(missing_ok=True)
             return False
 
@@ -524,6 +576,8 @@ def attach_stock_footage(videos, date):
             )
 
             time.sleep(0.3)
+
+        fill_gaps(video_number, scenes, credits)
 
     records = ROOT / "output" / date
     records.mkdir(parents=True, exist_ok=True)
