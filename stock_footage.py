@@ -8,6 +8,7 @@ import urllib.parse
 import urllib.request
 
 from pathlib import Path
+from datetime import datetime, timezone
 
 ROOT = Path(__file__).parent
 PUBLIC = ROOT / "public"
@@ -320,6 +321,18 @@ def verify_mp4(path):
         return False
 
 
+def clip_seconds(path):
+    result = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        capture_output=True, text=True, timeout=20,
+    )
+    try:
+        return round(float(result.stdout.strip()), 3)
+    except ValueError:
+        return 0
+
+
 def download_variant(variant, destination):
     url = variant.get("url")
 
@@ -413,6 +426,7 @@ def attach_stock_footage(videos, date):
                 existing_path = PUBLIC / existing_clip
 
                 if verify_mp4(existing_path):
+                    scene["clip_seconds"] = clip_seconds(existing_path)
                     print("Valid existing scene clip.")
                     continue
 
@@ -481,6 +495,7 @@ def attach_stock_footage(videos, date):
             ).as_posix()
 
             scene["video_clip"] = relative_path
+            scene["clip_seconds"] = clip_seconds(destination)
             used_ids.add(clip_id)
             downloaded += 1
 
@@ -488,6 +503,10 @@ def attach_stock_footage(videos, date):
                 "video_number": video_number,
                 "scene_number": scene_number,
                 "pixabay_id": clip_id,
+                "license": "Pixabay Content License",
+                "license_url": "https://pixabay.com/service/license-summary/",
+                "attribution_required": False,
+                "downloaded_at": datetime.now(timezone.utc).isoformat(),
                 "creator": selected["user"],
                 "source_page": selected["page"],
                 "tags": selected["tags"],
@@ -506,7 +525,10 @@ def attach_stock_footage(videos, date):
 
             time.sleep(0.3)
 
-    with open(folder / "stock_credits.json", "w", encoding="utf-8") as file:
+    records = ROOT / "output" / date
+    records.mkdir(parents=True, exist_ok=True)
+
+    with open(records / "stock_credits.json", "w", encoding="utf-8") as file:
         json.dump(credits, file, ensure_ascii=False, indent=2)
 
     with open(folder / "stock_failures.json", "w", encoding="utf-8") as file:
@@ -516,7 +538,7 @@ def attach_stock_footage(videos, date):
     print("Downloaded:", downloaded)
     print("Unmatched scenes:", len(failures))
     print("Unique clips:", len(used_ids))
-    print("Credits:", folder / "stock_credits.json")
+    print("Credits:", records / "stock_credits.json")
     print("Failures:", folder / "stock_failures.json")
 
     return videos
