@@ -1,5 +1,5 @@
 
-name: Remotion Animation Test
+name: Remotion Real Asset Integration Test
 
 on:
   workflow_dispatch:
@@ -16,44 +16,128 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
 
-      - name: Install exact dependencies
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Node dependencies
         run: npm ci
 
       - name: Install Remotion browser
         run: npx remotion browser ensure
 
-      - name: Check available compositions
-        run: npx remotion compositions src/index.jsx
-
-      - name: Render Main composition
+      - name: Create real image test assets
         run: |
-          mkdir -p out
-          npx remotion render src/index.jsx Main out/main-test.mp4 --codec=h264
+          mkdir -p public/test-assets out
 
-      - name: Render ShortVideo composition
+          python - <<'PY'
+          from PIL import Image, ImageDraw
+
+          for number, color in [
+              (1, (20, 65, 105)),
+              (2, (105, 55, 25))
+          ]:
+              image = Image.new("RGB", (1920, 1080), color)
+              draw = ImageDraw.Draw(image)
+
+              draw.ellipse(
+                  (500, 180, 1400, 1080),
+                  fill=(190, 150, 85)
+              )
+              draw.rectangle(
+                  (0, 850, 1920, 1080),
+                  fill=(25, 30, 35)
+              )
+
+              draw.text(
+                  (80, 80),
+                  f"INTEGRATION TEST SCENE {number}",
+                  fill="white"
+              )
+
+              image.save(
+                  f"public/test-assets/scene-{number}.jpg",
+                  quality=92
+              )
+          PY
+
+      - name: Create Remotion test props
         run: |
-          npx remotion render src/index.jsx ShortVideo out/short-test.mp4 --codec=h264
+          cat > out/test-props.json <<'JSON'
+          {
+            "video": {
+              "title": "Integration Test",
+              "category": "documentary",
+              "topic": "history",
+              "visual_style": "cinematic documentary",
+              "type": "short"
+            },
+            "scenes": [
+              {
+                "narration": "First test scene",
+                "visual": "Cinematic historical landscape",
+                "action": "Slow camera movement",
+                "camera": "zoom in",
+                "image": "test-assets/scene-1.jpg",
+                "video_clip": "",
+                "duration_seconds": 6
+              },
+              {
+                "narration": "Second test scene",
+                "visual": "Historical environment",
+                "action": "Camera moves right",
+                "camera": "pan right",
+                "image": "test-assets/scene-2.jpg",
+                "video_clip": "",
+                "duration_seconds": 6
+              }
+            ],
+            "sceneDurations": [180, 180]
+          }
+          JSON
 
-      - name: Render LongVideo composition
+      - name: Render Main
         run: |
-          npx remotion render src/index.jsx LongVideo out/long-test.mp4 --codec=h264
+          npx remotion render src/index.jsx Main out/main-test.mp4 \
+            --props=out/test-props.json --codec=h264
 
-      - name: Validate rendered files
+      - name: Render ShortVideo
         run: |
-          test -s out/main-test.mp4
-          test -s out/short-test.mp4
-          test -s out/long-test.mp4
-          echo "All three Remotion renders exist and are non-empty."
+          npx remotion render src/index.jsx ShortVideo out/short-test.mp4 \
+            --props=out/test-props.json --codec=h264
 
-      - name: Upload test videos
+      - name: Render LongVideo
+        run: |
+          npx remotion render src/index.jsx LongVideo out/long-test.mp4 \
+            --props=out/test-props.json --codec=h264
+
+      - name: Validate videos and assets
+        run: |
+          test -s public/test-assets/scene-1.jpg
+          test -s public/test-assets/scene-2.jpg
+
+          for file in out/main-test.mp4 out/short-test.mp4 out/long-test.mp4; do
+            test -s "$file"
+            ffprobe -v error -select_streams v:0 \
+              -show_entries stream=width,height \
+              -of csv=p=0 "$file"
+          done
+
+          echo "REAL ASSET INTEGRATION TEST PASSED"
+
+      - name: Upload integration test videos
         uses: actions/upload-artifact@v4
         with:
-          name: remotion-three-format-tests
+          name: remotion-real-asset-tests
           path: out/*.mp4
           retention-days: 7
