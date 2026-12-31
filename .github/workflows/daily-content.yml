@@ -93,7 +93,7 @@ jobs:
       - name: Install Remotion dependencies
         working-directory: project
         run: |
-          npm install
+          npm ci
           npx remotion browser ensure
 
       # 10. CLEAN OLD VIDEO OUTPUTS
