@@ -110,7 +110,7 @@ jobs:
         working-directory: project
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_TTS_MODEL: gemini-2.5-flash-preview-tts
+          GEMINI_TTS_MODEL: gemini-2.5-flash-tts
           GEMINI_TTS_VOICE: Kore
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PYTHONUNBUFFERED: "1"
