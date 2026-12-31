@@ -1,22 +1,14 @@
 
 import json
-import re
 import subprocess
-from io import BytesIO
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from PIL import (
-    Image,
-    ImageDraw,
-    ImageFont,
-    ImageFilter,
-    ImageEnhance,
-)
+from PIL import Image, ImageDraw, ImageFont, ImageStat, ImageFilter, ImageEnhance
+
 
 ROOT = Path(__file__).resolve().parent
-PUBLIC = ROOT / "public"
 OUTPUT = ROOT / "videos"
 
 LANDSCAPE_SIZE = (1280, 720)
@@ -24,10 +16,6 @@ SHORT_SIZE = (1080, 1920)
 
 FONT_PATH = None
 
-
-# --------------------------------------------------
-# FONT SUPPORT
-# --------------------------------------------------
 
 def find_font():
     global FONT_PATH
@@ -40,30 +28,24 @@ def find_font():
 
     for candidate in candidates:
         path = Path(candidate)
-
-        if path.exists():
-            FONT_PATH = path
-            print("Font:", path)
-            return path
-
-    try:
-        result = subprocess.run(
-            ["fc-match", "-f", "%{file}", "sans-serif:style=Bold"],
-            capture_output=True,
-            text=True,
-            timeout=15,
-        )
-
-        path = Path(result.stdout.strip())
-
         if path.is_file():
             FONT_PATH = path
             return path
 
-    except Exception as error:
-        print("Font lookup:", str(error)[:150])
+    result = subprocess.run(
+        ["fc-match", "-f", "%{file}", "sans-serif:style=Bold"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
 
-    raise RuntimeError("No usable thumbnail font found.")
+    path = Path(result.stdout.strip())
+
+    if path.is_file():
+        FONT_PATH = path
+        return path
+
+    raise RuntimeError("No usable font found.")
 
 
 def get_font(size):
@@ -77,189 +59,156 @@ def get_font(size):
     )
 
 
-# --------------------------------------------------
-# TEXT CLEANING
-# --------------------------------------------------
+def clean_text(value):
+    import re
 
-def clean(value):
     value = str(value or "")
-
     value = re.sub(r"<[^>]*>", " ", value)
     value = re.sub(r"https?://\S+", "", value)
-    value = re.sub(r"[\[\]{}<>|*_`~]", " ", value)
     value = re.sub(r"\s+", " ", value)
 
     return value.strip()
 
 
-def text_language(text):
-    if re.search(r"[\u0900-\u097F]", text):
-        return "hi"
+def extract_frame(video_path, seconds, destination):
+    command = [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel", "error",
+        "-y",
+        "-ss", str(seconds),
+        "-i", str(video_path),
+        "-frames:v", "1",
+        "-vf", "scale=1000:-2",
+        "-q:v", "2",
+        str(destination),
+    ]
 
-    return "en"
-
-
-def text_width(draw, text, font):
-    box = draw.textbbox(
-        (0, 0),
-        text,
-        font=font,
-        direction="ltr",
+    result = subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        timeout=45,
     )
 
-    return box[2] - box[0]
-
-
-def wrap_text(draw, text, font, max_width):
-    words = clean(text).split()
-
-    lines = []
-    current = ""
-
-    for word in words:
-        candidate = (current + " " + word).strip()
-
-        if text_width(draw, candidate, font) <= max_width:
-            current = candidate
-            continue
-
-        if current:
-            lines.append(current)
-
-        # Handle unusually long individual words.
-        if text_width(draw, word, font) > max_width:
-            part = ""
-
-            for character in word:
-                test = part + character
-
-                if text_width(draw, test, font) <= max_width:
-                    part = test
-                else:
-                    if part:
-                        lines.append(part)
-                    part = character
-
-            current = part
-        else:
-            current = word
-
-    if current:
-        lines.append(current)
-
-    return lines
-
-
-# --------------------------------------------------
-# SAFE MEDIA PATHS
-# --------------------------------------------------
-
-def public_file(relative_path):
-    if not relative_path:
+    if result.returncode != 0 or not destination.is_file():
         return None
-
-    candidate = (PUBLIC / str(relative_path)).resolve()
 
     try:
-        candidate.relative_to(PUBLIC.resolve())
-    except ValueError:
+        image = Image.open(destination).convert("RGB")
+
+        if image.width < 300 or image.height < 200:
+            return None
+
+        return image
+
+    except Exception:
         return None
 
-    if candidate.is_file():
-        return candidate
 
-    return None
-
-
-# --------------------------------------------------
-# BACKGROUND IMAGE
-# --------------------------------------------------
-
-def extract_video_frame(path):
-    for seek in ("1", "0.5", "0"):
-        try:
-            result = subprocess.run(
-                [
-                    "ffmpeg",
-                    "-hide_banner",
-                    "-loglevel", "error",
-                    "-y",
-                    "-ss", seek,
-                    "-i", str(path),
-                    "-frames:v", "1",
-                    "-vf", "scale=1600:-1",
-                    "-f", "image2pipe",
-                    "-vcodec", "mjpeg",
-                    "pipe:1",
-                ],
-                capture_output=True,
-                timeout=25,
-            )
-
-            if result.returncode != 0 or not result.stdout:
-                continue
-
-            image = Image.open(
-                BytesIO(result.stdout)
-            ).convert("RGB")
-
-            if image.width >= 500 and image.height >= 300:
-                return image
-
-        except Exception as error:
-            print("Frame extraction:", str(error)[:120])
-
-    return None
-
-
-def get_background(video):
-    scenes = video.get("scene_plan", [])
-
-    if not isinstance(scenes, list):
-        scenes = []
-
-    # First preference: actual video footage.
-    for scene in scenes:
-        if not isinstance(scene, dict):
-            continue
-
-        path = public_file(scene.get("video_clip"))
-
-        if path:
-            image = extract_video_frame(path)
-
-            if image is not None:
-                print("Thumbnail background: video footage")
-                return image
-
-    # Second preference: actual scene image.
-    for scene in scenes:
-        if not isinstance(scene, dict):
-            continue
-
-        path = public_file(scene.get("image"))
-
-        if not path:
-            continue
-
-        try:
-            image = Image.open(path).convert("RGB")
-
-            if image.width >= 500 and image.height >= 300:
-                print("Thumbnail background: scene image")
-                return image
-
-        except Exception as error:
-            print("Image loading:", str(error)[:120])
-
-    # Final fallback.
-    print("WARNING: No usable scene image; using fallback background.")
-
-    return Image.new(
-        "RGB",
-        LANDSCAPE_SIZE,
-        (18, 23, 38),
+def get_duration(video_path):
+    result = subprocess.run(
+        [
+            "ffprobe",
+            "-v", "error",
+            "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
     )
+
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"Could not read video duration: {video_path.name}"
+        )
+
+    duration = float(result.stdout.strip())
+
+    if duration <= 0:
+        raise RuntimeError("Invalid video duration.")
+
+    return duration
+
+
+def score_frame(image):
+    small = image.resize((240, 240)).convert("L")
+
+    stat = ImageStat.Stat(small)
+    brightness = stat.mean[0]
+    contrast = stat.stddev[0]
+
+    edges = small.filter(
+        ImageFilter.FIND_EDGES
+    )
+
+    edge_strength = ImageStat.Stat(edges).mean[0]
+
+    # Reject very dark and nearly blank frames.
+    if brightness < 22 or brightness > 238:
+        return -1000
+
+    if contrast < 12:
+        return -1000
+
+    score = (
+        contrast * 1.4
+        + edge_strength * 0.8
+        - abs(brightness - 120) * 0.15
+    )
+
+    return score
+
+
+def get_best_frame(video_path, temporary_folder):
+    duration = get_duration(video_path)
+
+    # Avoid the first and final moments, where transitions
+    # or fade-outs are more likely.
+    percentages = [0.12, 0.24, 0.36, 0.48, 0.60, 0.72, 0.84]
+
+    candidates = []
+
+    for index, percentage in enumerate(percentages):
+        seconds = max(
+            0.2,
+            min(duration - 0.2, duration * percentage)
+        )
+
+        frame_path = temporary_folder / f"frame_{index}.jpg"
+
+        image = extract_frame(
+            video_path,
+            seconds,
+            frame_path,
+        )
+
+        if image is None:
+            continue
+
+        score = score_frame(image)
+
+        if score > -1000:
+            candidates.append((score, image.copy()))
+
+    if not candidates:
+        raise RuntimeError(
+            f"No usable thumbnail frame found in {video_path.name}"
+        )
+
+    candidates.sort(
+        key=lambda item: item[0],
+        reverse=True,
+    )
+
+    print(
+        "Selected frame score:",
+        round(candidates[0][0], 2)
+    )
+
+    return candidates[0][1]
 
 
 def crop_cover(image, size):
@@ -270,16 +219,18 @@ def crop_cover(image, size):
         target_h / image.height,
     )
 
-    new_w = max(target_w, int(image.width * scale))
-    new_h = max(target_h, int(image.height * scale))
+    new_size = (
+        int(image.width * scale),
+        int(image.height * scale),
+    )
 
     image = image.resize(
-        (new_w, new_h),
+        new_size,
         Image.Resampling.LANCZOS,
     )
 
-    left = (new_w - target_w) // 2
-    top = (new_h - target_h) // 2
+    left = (image.width - target_w) // 2
+    top = (image.height - target_h) // 2
 
     return image.crop((
         left,
@@ -289,21 +240,18 @@ def crop_cover(image, size):
     ))
 
 
-# --------------------------------------------------
-# CINEMATIC COLOR TREATMENT
-# --------------------------------------------------
-
 def prepare_background(image, size):
     image = crop_cover(image, size)
 
-    image = ImageEnhance.Contrast(image).enhance(1.16)
-    image = ImageEnhance.Color(image).enhance(1.10)
+    image = ImageEnhance.Contrast(image).enhance(1.15)
+    image = ImageEnhance.Color(image).enhance(1.12)
+    image = ImageEnhance.Sharpness(image).enhance(1.12)
     image = ImageEnhance.Brightness(image).enhance(0.90)
 
     return image.convert("RGBA")
 
 
-def add_text_gradient(image, is_short):
+def add_gradient(image, is_short):
     width, height = image.size
 
     overlay = Image.new(
@@ -319,7 +267,7 @@ def add_text_gradient(image, is_short):
             position = y / height
 
             alpha = int(
-                max(0, min(210, (position - 0.34) * 350))
+                max(0, min(210, (position - 0.35) * 350))
             )
 
             for x in range(width):
@@ -339,30 +287,56 @@ def add_text_gradient(image, is_short):
     return Image.alpha_composite(image, overlay)
 
 
-# --------------------------------------------------
-# TITLE LAYOUT
-# --------------------------------------------------
+def text_width(draw, text, font):
+    box = draw.textbbox(
+        (0, 0),
+        text,
+        font=font,
+        direction="ltr",
+    )
 
-def calculate_title_layout(draw, title, size, is_short):
-    width, height = size
+    return box[2] - box[0]
 
-    if is_short:
-        max_width = width - 120
-        max_lines = 5
-        starting_size = 88
-        minimum_size = 46
-    else:
-        max_width = int(width * 0.66)
-        max_lines = 4
-        starting_size = 78
-        minimum_size = 40
 
-    for font_size in range(
-        starting_size,
-        minimum_size - 1,
-        -2,
-    ):
-        font = get_font(font_size)
+def wrap_text(draw, text, font, max_width):
+    words = clean_text(text).split()
+
+    lines = []
+    current = ""
+
+    for word in words:
+        candidate = (current + " " + word).strip()
+
+        if text_width(draw, candidate, font) <= max_width:
+            current = candidate
+        else:
+            if current:
+                lines.append(current)
+
+            current = word
+
+    if current:
+        lines.append(current)
+
+    return lines
+
+
+def make_title(image, title, is_short):
+    draw = ImageDraw.Draw(image)
+
+    width, height = image.size
+
+    max_width = width - 120 if is_short else int(width * 0.66)
+
+    max_lines = 5 if is_short else 4
+
+    start_size = 88 if is_short else 78
+    min_size = 46 if is_short else 40
+
+    chosen = None
+
+    for size in range(start_size, min_size - 1, -2):
+        font = get_font(size)
 
         lines = wrap_text(
             draw,
@@ -372,66 +346,43 @@ def calculate_title_layout(draw, title, size, is_short):
         )
 
         if 1 <= len(lines) <= max_lines:
-            return font, lines, font_size
+            chosen = (font, lines, size)
+            break
 
-    font = get_font(minimum_size)
-
-    lines = wrap_text(
-        draw,
-        title,
-        font,
-        max_width,
-    )
-
-    if len(lines) > max_lines:
+    if chosen is None:
+        font = get_font(min_size)
+        lines = wrap_text(draw, title, font, max_width)
         lines = lines[:max_lines]
 
-        last = lines[-1]
+        if lines:
+            last = lines[-1]
 
-        while last and text_width(
-            draw, last + "...", font
-        ) > max_width:
-            last = last[:-1].rstrip()
+            while last and text_width(
+                draw, last + "...", font
+            ) > max_width:
+                last = last[:-1]
 
-        lines[-1] = last + "..."
+            lines[-1] = last.rstrip() + "..."
 
-    return font, lines, minimum_size
+        chosen = (font, lines, min_size)
 
-
-def draw_title(image, title, is_short):
-    draw = ImageDraw.Draw(image)
-
-    width, height = image.size
-
-    font, lines, font_size = calculate_title_layout(
-        draw,
-        title,
-        image.size,
-        is_short,
-    )
+    font, lines, font_size = chosen
 
     line_height = int(font_size * 1.28)
     total_height = line_height * len(lines)
 
     if is_short:
         x = 60
-
-        # Keep title away from the very bottom edge.
-        y = int(height * 0.57)
+        y = max(180, int(height * 0.57))
 
         if y + total_height > height - 180:
             y = height - total_height - 190
-
-        y = max(180, y)
-
     else:
         x = 65
-        y = max(
-            70,
-            (height - total_height) // 2,
-        )
+        y = max(70, (height - total_height) // 2)
 
-    language = text_language(title)
+    import re
+    language = "hi" if re.search(r"[\u0900-\u097F]", title) else "en"
 
     for line in lines:
         draw.text(
@@ -459,106 +410,100 @@ def draw_title(image, title, is_short):
         y += line_height
 
 
-# --------------------------------------------------
-# THUMBNAIL GENERATION
-# --------------------------------------------------
+def create_thumbnail(video, video_path, output_path, is_short):
+    if not video_path.is_file():
+        raise FileNotFoundError(
+            f"Rendered video missing: {video_path}"
+        )
 
-def make_thumbnail(video, date, number):
-    is_short = video.get("type") == "short"
-
-    size = SHORT_SIZE if is_short else LANDSCAPE_SIZE
-
-    title = clean(
+    title = clean_text(
         video.get("thumbnail_text")
         or video.get("title")
         or "DISCOVER THE STORY"
     )
 
-    if not title:
-        title = "DISCOVER THE STORY"
-
     if len(title) > 110:
         title = title[:107].rsplit(" ", 1)[0] + "..."
 
-    print("--------------------------------")
-    print("Creating:", title)
-    print("Format:", "Short" if is_short else "Long")
-    print("--------------------------------")
+    size = SHORT_SIZE if is_short else LANDSCAPE_SIZE
 
-    background = get_background(video)
+    print("Creating thumbnail:", title)
+    print("Using final video:", video_path.name)
 
-    image = prepare_background(
-        background,
-        size,
-    )
+    temporary_folder = output_path.parent / "_thumbnail_frames"
+    temporary_folder.mkdir(parents=True, exist_ok=True)
 
-    image = add_text_gradient(
-        image,
-        is_short,
-    )
+    try:
+        background = get_best_frame(
+            video_path,
+            temporary_folder,
+        )
+    finally:
+        for item in temporary_folder.glob("*"):
+            if item.is_file():
+                item.unlink()
 
-    draw_title(
+        try:
+            temporary_folder.rmdir()
+        except OSError:
+            pass
+
+    image = prepare_background(background, size)
+    image = add_gradient(image, is_short)
+
+    make_title(
         image,
         title,
         is_short,
     )
 
-    folder = OUTPUT / date
-    folder.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    kind = "short" if is_short else "long"
-
-    output_path = folder / f"thumbnail_{kind}_{number}.jpg"
-
     image.convert("RGB").save(
         output_path,
         "JPEG",
-        quality=94,
+        quality=95,
         optimize=True,
         progressive=True,
     )
 
-    # Verify saved image.
     with Image.open(output_path) as check:
         check.verify()
 
     with Image.open(output_path) as check:
-        if check.size != size:
+        expected = size
+
+        if check.size != expected:
             raise RuntimeError(
-                f"Incorrect thumbnail dimensions: {check.size}"
+                f"Wrong thumbnail dimensions: {check.size}"
             )
 
         if check.format != "JPEG":
-            raise RuntimeError("Thumbnail is not JPEG.")
+            raise RuntimeError("Thumbnail must be JPEG.")
+
+    if output_path.stat().st_size < 10000:
+        raise RuntimeError("Thumbnail file is too small.")
 
     print("THUMBNAIL VERIFIED:", output_path)
 
-    return output_path
-
-
-# --------------------------------------------------
-# MAIN
-# --------------------------------------------------
 
 def main():
     find_font()
 
-    date = datetime.now(
+    today = datetime.now(
         ZoneInfo("Asia/Kolkata")
     ).strftime("%Y-%m-%d")
 
-    content_file = ROOT / "output" / f"content_{date}.json"
+    folder = OUTPUT / today
+
+    content_file = (
+        ROOT / "output" / f"content_{today}.json"
+    )
 
     if not content_file.is_file():
         raise FileNotFoundError(
-            "Content file missing: " + str(content_file)
+            f"Content JSON missing: {content_file}"
         )
 
-    with open(
-        content_file,
+    with content_file.open(
         "r",
         encoding="utf-8",
     ) as file:
@@ -567,48 +512,72 @@ def main():
     videos = data.get("videos", [])
 
     if not isinstance(videos, list):
-        raise ValueError("Invalid videos data.")
+        raise ValueError("Invalid videos list.")
 
     shorts = [
-        video for video in videos
-        if isinstance(video, dict)
-        and video.get("type") == "short"
+        item for item in videos
+        if isinstance(item, dict)
+        and item.get("type") == "short"
     ]
 
     longs = [
-        video for video in videos
-        if isinstance(video, dict)
-        and video.get("type") == "long"
+        item for item in videos
+        if isinstance(item, dict)
+        and item.get("type") == "long"
     ]
 
     if len(shorts) != 2 or len(longs) != 1:
         raise ValueError(
-            "Expected exactly 2 Shorts and 1 Long video."
+            "Expected exactly 2 Shorts and 1 Long."
         )
 
-    print("CINEMATIC THUMBNAIL ENGINE")
-    print("Title only: enabled")
-    print("Decorative boxes: disabled")
-    print("Category labels: disabled")
-    print("Footer labels: disabled")
+    if not folder.is_dir():
+        raise FileNotFoundError(
+            f"Rendered video folder missing: {folder}"
+        )
+
+    jobs = [
+        (
+            shorts[0],
+            folder / "short_1.mp4",
+            folder / "thumbnail_short_1.jpg",
+            True,
+        ),
+        (
+            shorts[1],
+            folder / "short_2.mp4",
+            folder / "thumbnail_short_2.jpg",
+            True,
+        ),
+        (
+            longs[0],
+            folder / "long_1.mp4",
+            folder / "thumbnail_long_1.jpg",
+            False,
+        ),
+    ]
 
     created = []
 
-    for index, video in enumerate(shorts, start=1):
-        created.append(
-            make_thumbnail(video, date, index)
+    for video, source, destination, is_short in jobs:
+        create_thumbnail(
+            video,
+            source,
+            destination,
+            is_short,
         )
 
-    created.append(
-        make_thumbnail(longs[0], date, 1)
-    )
+        created.append(destination)
 
     if len(created) != 3:
         raise RuntimeError("Thumbnail count validation failed.")
 
     print("--------------------------------")
-    print("ALL THREE THUMBNAILS CREATED AND VERIFIED")
+    print("ALL THREE VIDEO-MATCHED THUMBNAILS CREATED")
     print("--------------------------------")
+
+    for path in created:
+        print(path)
 
 
 if __name__ == "__main__":
