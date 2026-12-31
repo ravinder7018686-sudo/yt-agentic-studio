@@ -650,7 +650,12 @@ def search_audio(
             key=lambda item: item["score"],
             reverse=True
         )
-
+        
+        candidates = [
+    item for item in candidates
+    if item["score"] >= 0.15
+        ]
+        
         AUDIO_DIR.mkdir(
             parents=True,
             exist_ok=True
