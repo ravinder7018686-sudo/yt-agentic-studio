@@ -583,7 +583,8 @@ def validate_content(data):
         "action",
         "camera",
         "sound_effect",
-        "mood"
+        "mood",
+        "stock_query"
     ]
 
     for video_number, video in enumerate(
@@ -650,9 +651,9 @@ def validate_content(data):
                     "Long requires 8-12 scenes."
                 )
 
-            if not 500 <= words <= 1000:
+            if not 350 <= words <= 900:
                 raise ValueError(
-                    "Long script must contain 500-1000 words."
+                    "Long script must contain 350-900 words."
                 )
 
         for scene_number, scene in enumerate(
@@ -673,6 +674,13 @@ def validate_content(data):
                         f"Video {video_number}, scene "
                         f"{scene_number}: missing {field}."
                     )
+
+            # Stops filler being dumped into the last scenes.
+            if video["type"] == "long" and word_count(scene["narration"]) > 70:
+                raise ValueError(
+                    f"Long scene {scene_number} exceeds 70 words. "
+                    "Cut repetition; do not pad."
+                )
 
             if word_count(scene["narration"]) < 3:
                 raise ValueError(
@@ -779,6 +787,12 @@ def validate_seo(data):
             )
         if len(video["title"]) > 100:
             raise ValueError(f"Video {number}: title exceeds 100 characters.")
+        if video["type"] == "long" and (
+            len(video.get("chapter_titles") or []) != len(video["scene_plan"])
+        ):
+            raise ValueError(
+                f"Video {number}: give exactly one chapter_title per scene."
+            )
         options = video.get("title_options")
         if not isinstance(options, list) or len(options) < 2:
             raise ValueError(f"Video {number}: give at least 2 title_options.")
@@ -857,8 +871,9 @@ SHORTS:
 - Satisfying ending.
 
 LONG:
-- 500-1000 words.
-- Prefer 650-900 words.
+- 350-900 words. Stop when the story is told.
+- At most 70 words in any one scene.
+- Say each idea once. No recap of earlier sentences, no "today we will discuss".
 - 8-12 scenes.
 - Complete beginning, middle and ending.
 - Meaningful final payoff.
@@ -976,6 +991,10 @@ Every scene must contain:
 - on_screen_text
 - sound_effect
 - mood
+- stock_query: 2-3 plain English words to search free stock video,
+  most important noun FIRST (for example "rice field farmer",
+  "crane construction", "crab bucket"). Only things a camera has
+  commonly filmed: no prehistoric people, diagrams or imagined scenes.
 
 on_screen_text must always be an empty string.
 
@@ -1020,6 +1039,9 @@ FACTUAL SAFETY
 
 - Never present an invented story as a real event or real animal behaviour.
 - List every factual statement in claims_to_verify; it is checked by a human.
+- Do not exaggerate for drama (for example calling a plant poisonous).
+- For machines and processes, name exactly which part does what.
+- A popular metaphor is not a psychology theory; call it a metaphor.
 - No fake statistics.
 - No invented studies.
 - No unsupported claims.
@@ -1063,7 +1085,8 @@ Required structure:
           "camera": "Framing and camera movement",
           "on_screen_text": "",
           "sound_effect": "Suitable sound or silence",
-          "mood": "text"
+          "mood": "text",
+          "stock_query": "main noun first"
         }}
       ],
       "description": "text",
@@ -1122,7 +1145,7 @@ CRITICAL:
 LIMITS:
 - Exactly 2 Shorts and 1 Long.
 - Each Short: 70-110 words, 4-6 scenes.
-- Long: 500-1000 words, 8-12 scenes.
+- Long: 350-900 words, 8-12 scenes, at most 70 words per scene.
 - Every required video field must be present.
 - Every required scene field must be present.
 - on_screen_text must be an empty string.
