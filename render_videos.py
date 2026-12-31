@@ -13,13 +13,12 @@ import urllib.error
 
 from io import BytesIO
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from PIL import Image
 
 from stock_footage import attach_stock_footage
-from audio_assets import get_audio, save_credits
+from audio_assets import get_audio, save_credits, make_original_audio, license_allowed
+from common import run_date, has_term
 
 
 # =========================================================
@@ -34,10 +33,13 @@ FPS = 30
 AUDIO_RATE = 48000
 TRANSITION_FRAMES = 18
 
-GEMINI_TTS_MODEL = os.getenv(
-    "GEMINI_TTS_MODEL",
-    "gemini-2.5-flash-tts"
-)
+# The 2.5 and 3.1 preview TTS models are deprecated; 3.8 is the replacement.
+GEMINI_TTS_MODELS = [
+    name.strip() for name in os.getenv(
+        "GEMINI_TTS_MODEL",
+        "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts"
+    ).split(",") if name.strip()
+]
 
 GEMINI_TTS_VOICE = os.getenv(
     "GEMINI_TTS_VOICE",
@@ -164,7 +166,7 @@ def category_type(video):
     }
 
     for category, words in categories.items():
-        if any(word in text for word in words):
+        if has_term(text, words):
             return category
 
     return "general"
@@ -222,39 +224,32 @@ def split_tts_text(text):
 # GEMINI TEXT TO SPEECH
 # =========================================================
 
-def gemini_tts_chunk(text, api_key):
-    url = (
-        "https://generativelanguage.googleapis.com/"
-        f"v1beta/models/{GEMINI_TTS_MODEL}:generateContent"
-    )
-
-    instruction = (
-        "Read this narration exactly as written. "
-        "Use a natural, warm, expressive Indian documentary "
-        "narrator voice. Speak clearly with natural pauses, "
-        "conversational rhythm and controlled emotion. "
-        "Pronounce Hindi and English words naturally. "
-        "Do not add or remove words.\n\n"
-        + text
-    )
-
-    payload = {
+def tts_payload(text):
+    # Gemini 3.8 TTS reads "text" verbatim, so delivery notes go in speech_metadata.
+    return {
         "contents": [{
+            "role": "user",
             "parts": [{
-                "text": instruction
+                "text": text,
+                "speech_metadata": {
+                    "style": "warm, expressive Hindi documentary narration"
+                }
             }]
         }],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "voiceConfig": {
-                    "prebuiltVoiceConfig": {
-                        "voiceName": GEMINI_TTS_VOICE
-                    }
-                }
-            }
+            "speechConfig": {"voiceConfig": {"voice": GEMINI_TTS_VOICE}}
         }
     }
+
+
+def gemini_tts_chunk(text, api_key, model):
+    url = (
+        "https://generativelanguage.googleapis.com/"
+        f"v1beta/models/{model}:generateContent"
+    )
+
+    payload = tts_payload(text)
 
     last_error = None
 
@@ -415,23 +410,30 @@ def create_voice(script, audio_path):
     audio_path.parent.mkdir(parents=True, exist_ok=True)
 
     print("Generating Gemini narration...")
-    print("Model:", GEMINI_TTS_MODEL)
+    print("Models:", GEMINI_TTS_MODELS)
     print("Voice:", GEMINI_TTS_VOICE)
     print("Chunks:", len(chunks))
 
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
-        normalized = []
+        last_error = None
 
-        for index, chunk in enumerate(chunks, start=1):
-            print(f"Voice chunk {index}/{len(chunks)}")
-
-            raw, mime = gemini_tts_chunk(chunk, api_key)
-
-            destination = folder / f"chunk_{index:03d}.wav"
-
-            convert_tts_chunk(raw, mime, destination)
-            normalized.append(destination)
+        # One model must voice the whole video, so a fallback restarts from chunk 1.
+        for model in GEMINI_TTS_MODELS:
+            normalized = []
+            try:
+                for index, chunk in enumerate(chunks, start=1):
+                    print(f"Voice chunk {index}/{len(chunks)} ({model})")
+                    raw, mime = gemini_tts_chunk(chunk, api_key, model)
+                    destination = folder / f"chunk_{index:03d}.wav"
+                    convert_tts_chunk(raw, mime, destination)
+                    normalized.append(destination)
+                break
+            except RuntimeError as error:
+                last_error = error
+                print("TTS model failed:", model, str(error)[:200])
+        else:
+            raise RuntimeError("All TTS models failed: " + str(last_error))
 
         concat_file = folder / "concat.txt"
 
@@ -502,25 +504,6 @@ def metadata_text(metadata, key):
     return clean_text(value, 500)
 
 
-def license_allowed(name):
-    value = str(name or "").lower()
-
-    if any(term in value for term in (
-        "non-commercial", "noncommercial",
-        "no derivatives", "all rights reserved",
-        "cc by-nc", "cc-by-nc", "cc by-nd", "cc-by-nd"
-    )):
-        return False
-
-    return (
-        "cc0" in value
-        or "public domain" in value
-        or value.startswith("pd")
-        or "cc by" in value
-        or "cc-by" in value
-    )
-
-
 def scene_query(scene):
     visual = clean_text(scene.get("visual", ""), 300)
     action = clean_text(scene.get("action", ""), 120)
@@ -537,17 +520,18 @@ def download_scene_image(scene, date, video_number, scene_number):
         return None
 
     try:
-        data = commons_search(query)
+        words = query.split()
+        candidates = []
 
-        pages = (
-            data.get("query", {})
-            .get("pages", {})
-        )
-
-        candidates = sorted(
-            pages.values(),
-            key=lambda item: item.get("index", 999)
-        )
+        for size in (6, 4, 2):
+            data = commons_search(" ".join(words[:size]))
+            pages = data.get("query", {}).get("pages", {})
+            candidates = sorted(
+                pages.values(),
+                key=lambda item: item.get("index", 999)
+            )
+            if candidates:
+                break
 
         for page in candidates:
             image_info = page.get("imageinfo", [])
@@ -606,9 +590,7 @@ def download_scene_image(scene, date, video_number, scene_number):
             folder = PUBLIC / "media" / date
             folder.mkdir(parents=True, exist_ok=True)
 
-            filename = (
-                f"video_{video_number}_scene_{scene_number}.jpg"
-            )
+            filename = f"{video_number}_scene_{scene_number}.jpg"
 
             destination = folder / filename
 
@@ -624,19 +606,17 @@ def download_scene_image(scene, date, video_number, scene_number):
                 optimize=True
             )
 
-            attribution = (
-                f"File: {page.get('title', '')}\n"
-                f"Creator: {creator}\n"
-                f"License: {license_name}\n"
-                f"License URL: {license_url}\n"
-                f"Source: {info.get('descriptionurl', '')}\n"
-            )
-
-            credits_file = OUTPUT / date / "media_credits.txt"
-            credits_file.parent.mkdir(parents=True, exist_ok=True)
-
-            with credits_file.open("a", encoding="utf-8") as file:
-                file.write(attribution + "\n")
+            save_credits(date, [{
+                "kind": "image",
+                "video": str(video_number),
+                "video_number": video_number,
+                "scene_number": scene_number,
+                "title": page.get("title", ""),
+                "creator": creator,
+                "license": license_name,
+                "license_url": license_url,
+                "source": info.get("descriptionurl", ""),
+            }])
 
             return f"media/{date}/{filename}"
 
@@ -801,87 +781,43 @@ def allocate_scene_frames(scenes, duration):
 # LICENSED AUDIO
 # =========================================================
 
-def prepare_audio(video, date, number, scenes, scene_frames):
+def prepare_audio(video, date, key, scenes, scene_frames, workdir):
     style = category_type(video)
-
-    music = None
-    effects = []
     credits = []
+    effects = []
 
-    # 1. Background music
-    try:
-        music_path, music_credit = get_audio(
-            "music",
-            style,
-            date,
-            number
-        )
+    def fetch(kind, hint=None):
+        try:
+            path, credit = get_audio(kind, style, date, key, query_hint=hint)
+        except Exception as error:
+            print(kind, "search failed:", str(error)[:200])
+            path, credit = None, None
 
-        if music_path and Path(music_path).is_file():
-            music = Path(music_path)
+        if not (path and Path(path).is_file()):
+            # Synthesised here from scratch: no third-party rights involved.
+            path, credit = make_original_audio(kind, workdir, len(credits))
 
-            if music_credit:
-                credits.append(music_credit)
+        credit = dict(credit, video=key)
+        return Path(path), credit
 
-    except Exception as error:
-        print("Music unavailable:", str(error)[:200])
+    music, music_credit = fetch("music")
+    credits.append(music_credit)
 
-    # 2. Scene-by-scene sound effects
     current_frame = 0
 
     for index, scene in enumerate(scenes):
-        cue = clean_text(
-            scene.get("sound_effect", ""),
-            200
-        )
+        cue = clean_text(scene.get("sound_effect", ""), 200)
 
-        if cue:
-            try:
-                print(
-                    f"Searching sound effect for scene {index + 1}:",
-                    cue
-                )
+        if cue and cue.lower().strip(" .") not in ("silence", "none", "no sound"):
+            path, credit = fetch("effect", cue)
+            effects.append((path, current_frame / FPS))
+            credits.append(dict(credit, scene_number=index + 1))
 
-                effect_path, effect_credit = get_audio(
-                    "effect",
-                    style,
-                    date,
-                    number,
-                    query_hint=cue
-                )
-
-                if (
-                    effect_path
-                    and Path(effect_path).is_file()
-                ):
-                    offset = max(0, current_frame / FPS)
-
-                    effects.append((
-                        Path(effect_path),
-                        offset
-                    ))
-
-                    if effect_credit:
-                        effect_credit["scene_number"] = index + 1
-                        credits.append(effect_credit)
-
-            except Exception as error:
-                print(
-                    f"Scene {index + 1} sound effect unavailable:",
-                    str(error)[:200]
-                )
-
-        # Account for overlapping scene transitions.
         current_frame += scene_frames[index]
-
         if index < len(scenes) - 1:
             current_frame -= TRANSITION_FRAMES
 
-    # 3. Save audio credits
-    if credits:
-        save_credits(date, credits)
-
-    print("Background music:", bool(music))
+    save_credits(date, credits)
     print("Scene sound effects:", len(effects))
 
     return music, effects
@@ -945,89 +881,62 @@ def render_remotion(video, scenes, scene_frames, output_path, is_short):
 # =========================================================
 
 def mix_final(visual, voice, music, effects, output, duration):
-    inputs = [
-        "-i", str(visual),
-        "-i", str(voice)
-    ]
+    inputs = ["-i", str(visual), "-i", str(voice)]
+    stereo = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
 
-    filters = [
-        "[1:a]"
-        "aresample=48000,"
-        "aformat=sample_fmts=fltp:"
-        "sample_rates=48000:channel_layouts=stereo,"
-        "loudnorm=I=-16:TP=-1.5:LRA=11"
-        "[voice]"
-    ]
-
-    labels = ["[voice]"]
+    filters = [f"[1:a]{stereo},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[voice]"]
+    labels = []
     next_input = 2
 
-    # Background music
+    # Background music, ducked under the narration
     if music and Path(music).is_file():
-        inputs.extend([
-            "-stream_loop", "-1",
-            "-i", str(music)
-        ])
-
-        fade_duration = min(2.0, duration)
-        fade_start = max(0, duration - fade_duration)
-
+        inputs.extend(["-stream_loop", "-1", "-i", str(music)])
+        fade = min(2.0, duration / 3)
+        filters.append("[voice]asplit=2[voicemix][key]")
         filters.append(
-            f"[{next_input}:a]"
-            f"atrim=duration={duration:.3f},"
-            "asetpts=PTS-STARTPTS,"
-            "aresample=48000,"
-            "volume=0.065,"
-            f"afade=t=out:st={fade_start:.3f}:d={fade_duration:.3f}"
-            "[music]"
+            f"[{next_input}:a]atrim=duration={duration:.3f},asetpts=PTS-STARTPTS,"
+            f"{stereo},volume=0.14,afade=t=in:d={fade:.3f},"
+            f"afade=t=out:st={duration - fade:.3f}:d={fade:.3f}[bed]"
         )
-
-        labels.append("[music]")
+        filters.append(
+            "[bed][key]sidechaincompress=threshold=0.03:ratio=6:"
+            "attack=20:release=400[music]"
+        )
+        labels = ["[voicemix]", "[music]"]
         next_input += 1
+    else:
+        labels = ["[voice]"]
 
     # Scene sound effects
     for index, (effect_path, offset) in enumerate(effects):
-        if not Path(effect_path).is_file():
-            continue
-
         offset = max(0.0, float(offset))
         remaining = duration - offset
 
-        if remaining <= 0.05:
+        if remaining <= 0.05 or not Path(effect_path).is_file():
             continue
 
         inputs.extend(["-i", str(effect_path)])
-
         delay = int(offset * 1000)
-        fade_duration = min(0.5, remaining)
-        fade_start = max(0, remaining - fade_duration)
-
+        fade = min(0.5, remaining)
         filters.append(
-            f"[{next_input}:a]"
-            f"atrim=duration={remaining:.3f},"
-            "asetpts=PTS-STARTPTS,"
-            "aresample=48000,"
-            "volume=0.12,"
-            f"afade=t=out:st={fade_start:.3f}:d={fade_duration:.3f},"
-            f"adelay={delay}|{delay}"
-            f"[sfx{index}]"
+            f"[{next_input}:a]atrim=duration={min(remaining, 4.0):.3f},"
+            f"asetpts=PTS-STARTPTS,{stereo},volume=0.18,"
+            f"afade=t=out:st={max(0, min(remaining, 4.0) - fade):.3f}:d={fade:.3f},"
+            f"adelay={delay}|{delay}[sfx{index}]"
         )
-
         labels.append(f"[sfx{index}]")
         next_input += 1
 
-    # Final audio mix
+    # normalize=0: otherwise amix divides every input, including the voice,
+    # by the number of inputs.
     if len(labels) > 1:
         filters.append(
             "".join(labels)
-            + f"amix=inputs={len(labels)}:"
-            "duration=first:dropout_transition=2,"
-            "alimiter=limit=0.95[a]"
+            + f"amix=inputs={len(labels)}:duration=first:normalize=0,"
+            "alimiter=limit=0.84:level=false,aresample=48000[a]"
         )
     else:
-        filters.append(
-            "[voice]alimiter=limit=0.95[a]"
-        )
+        filters.append(labels[0] + "alimiter=limit=0.84:level=false,aresample=48000[a]")
 
     run([
         "ffmpeg", "-y",
@@ -1041,6 +950,7 @@ def mix_final(visual, voice, music, effects, output, duration):
         "-pix_fmt", "yuv420p",
         "-c:a", "aac",
         "-b:a", "192k",
+        "-ar", "48000",
         "-shortest",
         "-movflags", "+faststart",
         str(output)
@@ -1179,7 +1089,8 @@ def render_video(video, date, number):
     print("SCENES:", len(scenes))
     print("================================")
 
-    scenes = prepare_scene_images(video, date, number)
+    key = f"{kind}_{number}"
+    scenes = prepare_scene_images(video, date, key)
 
     with tempfile.TemporaryDirectory() as temporary:
         temp = Path(temporary)
@@ -1215,10 +1126,13 @@ def render_video(video, date, number):
         music, effects = prepare_audio(
             video,
             date,
-            number,
+            key,
             scenes,
-            scene_frames
+            scene_frames,
+            temp
         )
+
+        video["scene_seconds"] = [round(n / FPS, 2) for n in scene_frames]
 
         mix_final(
             visual,
@@ -1241,9 +1155,7 @@ def render_video(video, date, number):
 # =========================================================
 
 def main():
-    today = datetime.now(
-        ZoneInfo("Asia/Kolkata")
-    ).strftime("%Y-%m-%d")
+    today = run_date()
 
     content_file = ROOT / "output" / f"content_{today}.json"
 
@@ -1283,7 +1195,7 @@ def main():
     print("\n================================")
     print("AI VIDEO PRODUCTION")
     print("================================")
-    print("TTS:", GEMINI_TTS_MODEL)
+    print("TTS:", GEMINI_TTS_MODELS)
     print("Voice:", GEMINI_TTS_VOICE)
     print("Footage: Pixabay")
     print("Image fallback: Wikimedia Commons")
@@ -1296,6 +1208,11 @@ def main():
         created.append(render_video(video, today, index))
 
     created.append(render_video(longs[0], today, 1))
+
+    # Keep real scene timings for chapters.
+    content_file.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     if len(created) != 3:
         raise RuntimeError("Production did not create three videos.")
