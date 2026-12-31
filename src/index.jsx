@@ -114,18 +114,21 @@ function getTheme(video = {}) {
 // ==================================================
 
 function getVisualFilter(style, theme) {
-  const value = String(style || "cinematic").toLowerCase();
+  const value = String(
+    style || "cinematic"
+  ).toLowerCase();
+
+  // 3D style must be checked before cartoon.
+  if (/3d/.test(value)) {
+    return "saturate(1.20) contrast(1.16) brightness(1.02)";
+  }
 
   if (/anime/.test(value)) {
     return "saturate(1.38) contrast(1.13) brightness(1.03)";
   }
 
   if (/cartoon|2d/.test(value)) {
-    return "saturate(1.42) contrast(1.24)";
-  }
-
-  if (/3d/.test(value)) {
-    return "saturate(1.20) contrast(1.16) brightness(1.02)";
+    return "saturate(1.42) contrast(1.24) brightness(1.04)";
   }
 
   if (/realistic|photoreal/.test(value)) {
