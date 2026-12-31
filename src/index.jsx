@@ -746,6 +746,9 @@ function RemotionRoot() {
         fps={FPS}
         width={1080}
         height={1920}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: calculateDuration(props),
+        })}
       />
 
       <Composition
