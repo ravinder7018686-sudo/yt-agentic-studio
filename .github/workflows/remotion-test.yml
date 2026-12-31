@@ -1,3 +1,4 @@
+
 name: Remotion Animation Test
 
 on:
@@ -9,6 +10,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -17,22 +19,41 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
+          cache: npm
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install exact dependencies
+        run: npm ci
 
       - name: Install Remotion browser
         run: npx remotion browser ensure
 
-      - name: Render animation
+      - name: Check available compositions
+        run: npx remotion compositions src/index.jsx
+
+      - name: Render Main composition
         run: |
           mkdir -p out
-          npx remotion render src/index.jsx Main out/remotion-test.mp4 --codec=h264
+          npx remotion render src/index.jsx Main out/main-test.mp4 --codec=h264
 
-      - name: Upload test video
+      - name: Render ShortVideo composition
+        run: |
+          npx remotion render src/index.jsx ShortVideo out/short-test.mp4 --codec=h264
+
+      - name: Render LongVideo composition
+        run: |
+          npx remotion render src/index.jsx LongVideo out/long-test.mp4 --codec=h264
+
+      - name: Validate rendered files
+        run: |
+          test -s out/main-test.mp4
+          test -s out/short-test.mp4
+          test -s out/long-test.mp4
+          echo "All three Remotion renders exist and are non-empty."
+
+      - name: Upload test videos
         uses: actions/upload-artifact@v4
         with:
-          name: remotion-animation-test
-          path: out/remotion-test.mp4
+          name: remotion-three-format-tests
+          path: out/*.mp4
           retention-days: 7
