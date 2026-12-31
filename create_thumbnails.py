@@ -1,11 +1,13 @@
 
 import json
+import re
 import subprocess
+from functools import lru_cache
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw, ImageFont, ImageStat, ImageFilter, ImageEnhance
+
+from common import run_date
 
 
 ROOT = Path(__file__).resolve().parent
@@ -14,49 +16,42 @@ OUTPUT = ROOT / "videos"
 LANDSCAPE_SIZE = (1280, 720)
 SHORT_SIZE = (1080, 1920)
 
-FONT_PATH = None
+FONT_DIRS = ["/usr/share/fonts", "/usr/local/share/fonts"]
+# Hindi and Latin words are drawn with their own font, so neither shows boxes.
+FONT_NAMES = {
+    "hi": ["NotoSansDevanagari-Bold.ttf", "NotoSansDevanagari[wdth,wght].ttf",
+           "Lohit-Devanagari.ttf", "FreeSansBold.ttf"],
+    "latin": ["NotoSans-Bold.ttf", "DejaVuSans-Bold.ttf"],
+}
+DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 
 
-def find_font():
-    global FONT_PATH
-
-    candidates = [
-        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    ]
-
-    for candidate in candidates:
-        path = Path(candidate)
-        if path.is_file():
-            FONT_PATH = path
-            return path
-
-    result = subprocess.run(
-        ["fc-match", "-f", "%{file}", "sans-serif:style=Bold"],
-        capture_output=True,
-        text=True,
-        timeout=15,
-    )
-
-    path = Path(result.stdout.strip())
-
-    if path.is_file():
-        FONT_PATH = path
-        return path
-
-    raise RuntimeError("No usable font found.")
+def find_font(script="latin"):
+    for name in FONT_NAMES[script]:
+        for folder in FONT_DIRS:
+            for path in Path(folder).rglob("*"):
+                if path.name == name:
+                    return path
+    raise RuntimeError(f"No {script} font installed (install fonts-noto-core).")
 
 
-def get_font(size):
-    if FONT_PATH is None:
-        find_font()
-
+@lru_cache(maxsize=None)
+def get_font(size, script="latin"):
     return ImageFont.truetype(
-        str(FONT_PATH),
+        str(find_font(script)),
         size=size,
         layout_engine=ImageFont.Layout.RAQM,
     )
+
+
+def word_font(word, size):
+    return get_font(size, "hi" if DEVANAGARI.search(word) else "latin")
+
+
+def line_width(line, size):
+    words = line.split()
+    gap = get_font(size).getlength(" ")
+    return sum(word_font(w, size).getlength(w) for w in words) + gap * max(0, len(words) - 1)
 
 
 def clean_text(value):
@@ -65,6 +60,9 @@ def clean_text(value):
     value = str(value or "")
     value = re.sub(r"<[^>]*>", " ", value)
     value = re.sub(r"https?://\S+", "", value)
+    value = re.sub(r"#\S+", "", value)
+    # emoji and symbols have no glyph in the title font
+    value = re.sub(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]", "", value)
     value = re.sub(r"\s+", " ", value)
 
     return value.strip()
@@ -79,7 +77,7 @@ def extract_frame(video_path, seconds, destination):
         "-ss", str(seconds),
         "-i", str(video_path),
         "-frames:v", "1",
-        "-vf", "scale=1000:-2",
+
         "-q:v", "2",
         str(destination),
     ]
@@ -251,6 +249,14 @@ def prepare_background(image, size):
     return image.convert("RGBA")
 
 
+# One accent per slot so the day's three thumbnails do not look identical.
+ACCENTS = {
+    "short_1": (255, 214, 10),
+    "short_2": (0, 224, 255),
+    "long_1": (255, 92, 92),
+}
+
+
 def add_gradient(image, is_short):
     width, height = image.size
 
@@ -287,32 +293,16 @@ def add_gradient(image, is_short):
     return Image.alpha_composite(image, overlay)
 
 
-def text_width(draw, text, font):
-    box = draw.textbbox(
-        (0, 0),
-        text,
-        font=font,
-        direction="ltr",
-    )
+def wrap_text(text, size, max_width):
+    lines, current = [], ""
 
-    return box[2] - box[0]
-
-
-def wrap_text(draw, text, font, max_width):
-    words = clean_text(text).split()
-
-    lines = []
-    current = ""
-
-    for word in words:
+    for word in clean_text(text).split():
         candidate = (current + " " + word).strip()
 
-        if text_width(draw, candidate, font) <= max_width:
+        if not current or line_width(candidate, size) <= max_width:
             current = candidate
         else:
-            if current:
-                lines.append(current)
-
+            lines.append(current)
             current = word
 
     if current:
@@ -321,91 +311,47 @@ def wrap_text(draw, text, font, max_width):
     return lines
 
 
-def make_title(image, title, is_short):
+def make_title(image, title, is_short, accent=(255, 255, 255)):
     draw = ImageDraw.Draw(image)
-
     width, height = image.size
 
     max_width = width - 120 if is_short else int(width * 0.66)
-
-    max_lines = 5 if is_short else 4
-
-    start_size = 88 if is_short else 78
-    min_size = 46 if is_short else 40
-
-    chosen = None
+    max_lines = 4 if is_short else 3
+    start_size, min_size = (170, 64) if is_short else (130, 56)
 
     for size in range(start_size, min_size - 1, -2):
-        font = get_font(size)
-
-        lines = wrap_text(
-            draw,
-            title,
-            font,
-            max_width,
-        )
-
-        if 1 <= len(lines) <= max_lines:
-            chosen = (font, lines, size)
+        lines = wrap_text(title, size, max_width)
+        if len(lines) <= max_lines and all(
+            line_width(line, size) <= max_width for line in lines
+        ):
             break
-
-    if chosen is None:
-        font = get_font(min_size)
-        lines = wrap_text(draw, title, font, max_width)
+    else:
         lines = lines[:max_lines]
 
-        if lines:
-            last = lines[-1]
-
-            while last and text_width(
-                draw, last + "...", font
-            ) > max_width:
-                last = last[:-1]
-
-            lines[-1] = last.rstrip() + "..."
-
-        chosen = (font, lines, min_size)
-
-    font, lines, font_size = chosen
-
-    line_height = int(font_size * 1.28)
+    line_height = int(size * 1.35)
     total_height = line_height * len(lines)
 
     if is_short:
         x = 60
-        y = max(180, int(height * 0.57))
-
-        if y + total_height > height - 180:
-            y = height - total_height - 190
+        y = min(int(height * 0.57), height - total_height - 190)
     else:
         x = 65
         y = max(70, (height - total_height) // 2)
 
-    import re
-    language = "hi" if re.search(r"[\u0900-\u097F]", title) else "en"
+    draw.rectangle((x, y - 34, x + 190, y - 18), fill=accent)
 
-    for line in lines:
-        draw.text(
-            (x + 4, y + 5),
-            line,
-            font=font,
-            fill=(0, 0, 0, 230),
-            stroke_width=5,
-            stroke_fill=(0, 0, 0, 230),
-            direction="ltr",
-            language=language,
-        )
+    for number, line in enumerate(lines):
+        cursor = x
+        baseline = y + size
 
-        draw.text(
-            (x, y),
-            line,
-            font=font,
-            fill=(255, 255, 255),
-            stroke_width=1,
-            stroke_fill=(20, 20, 20),
-            direction="ltr",
-            language=language,
-        )
+        for word in line.split():
+            font = word_font(word, size)
+            colour = accent if number == len(lines) - 1 else (255, 255, 255)
+            draw.text(
+                (cursor, baseline), word, font=font, fill=colour, anchor="ls",
+                stroke_width=max(4, size // 18), stroke_fill=(0, 0, 0),
+            )
+            cursor += font.getlength(word) + get_font(size).getlength(" ")
 
         y += line_height
 
@@ -455,6 +401,7 @@ def create_thumbnail(video, video_path, output_path, is_short):
         image,
         title,
         is_short,
+        ACCENTS.get(output_path.stem.replace("thumbnail_", ""), (255, 255, 255)),
     )
 
     image.convert("RGB").save(
@@ -486,11 +433,7 @@ def create_thumbnail(video, video_path, output_path, is_short):
 
 
 def main():
-    find_font()
-
-    today = datetime.now(
-        ZoneInfo("Asia/Kolkata")
-    ).strftime("%Y-%m-%d")
+    today = run_date()
 
     folder = OUTPUT / today
 
