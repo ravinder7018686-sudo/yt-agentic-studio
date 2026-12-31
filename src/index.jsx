@@ -146,27 +146,14 @@ function getVisualFilter(style, theme) {
 // SAFE MEDIA PATH
 // ==================================================
 
-function getSafeMediaPath(value) {
-  if (typeof value !== "string" || !value.trim()) {
-    return null;
-  }
-
-  const path = value.trim().replace(/\\/g, "/");
-
-  if (
-    path.startsWith("/") ||
-    /^[a-zA-Z]:/.test(path) ||
-    path.split("/").some((part) => part === "..") ||
-    path.includes("\0")
-  ) {
-    return null;
-  }
-
-  return path;
-}
-
 function getMediaSource(scene) {
-  const videoPath = getSafeMediaPath(scene?.video_clip);
+  if (!scene || typeof scene !== "object") {
+    return null;
+  }
+
+  const videoPath = getSafeMediaPath(scene.video_clip);
+
+  const imagePath = getSafeMediaPath(scene.image);
 
   if (videoPath) {
     return {
@@ -174,8 +161,6 @@ function getMediaSource(scene) {
       src: staticFile(videoPath),
     };
   }
-
-  const imagePath = getSafeMediaPath(scene?.image);
 
   if (imagePath) {
     return {
@@ -192,9 +177,19 @@ function getMediaSource(scene) {
 // ==================================================
 
 function cameraTransform(camera, frame, duration) {
+  const safeDuration =
+    Number.isFinite(duration) && duration > 1
+      ? duration
+      : FPS * 3;
+
+  const safeFrame = Math.max(
+    0,
+    Math.min(frame, safeDuration - 1)
+  );
+
   const progress = interpolate(
-    frame,
-    [0, Math.max(1, duration - 1)],
+    safeFrame,
+    [0, safeDuration - 1],
     [0, 1],
     CLAMP
   );
@@ -220,11 +215,12 @@ function cameraTransform(camera, frame, duration) {
   if (/zoom out|pull back/.test(type)) {
     startScale = 1.13;
     endScale = 1.035;
-  }
-
-  if (/static|locked/.test(type)) {
+  } else if (/static|locked/.test(type)) {
     startScale = 1.045;
     endScale = 1.045;
+  } else if (/zoom in|push in/.test(type)) {
+    startScale = 1.02;
+    endScale = 1.16;
   }
 
   const scale = interpolate(
@@ -616,28 +612,27 @@ function CinematicScene({
 // SCENE HELPERS
 // ==================================================
 
-function getScenes(props) {
-  return (
-    Array.isArray(props.scenes) && props.scenes.length > 0
-      ? props.scenes.filter(
-          (scene) => scene && typeof scene === "object"
-        )
-      : DEMO_SCENES
-  );
-}
-
 function getSceneDuration(props, scene, index) {
-  const supplied = Number(
-    props.sceneDurations?.[index]
+  const durations = Array.isArray(props.sceneDurations)
+    ? props.sceneDurations
+    : [];
+
+  const supplied = Number(durations[index]);
+
+  const fallbackSeconds = Number(
+    scene?.duration_seconds
   );
 
-  const fallback =
-    Number(scene?.duration_seconds || 3) * FPS;
+  const safeFallback =
+    Number.isFinite(fallbackSeconds) &&
+    fallbackSeconds > 0
+      ? fallbackSeconds
+      : 3;
 
   const duration =
     Number.isFinite(supplied) && supplied > 0
       ? supplied
-      : fallback;
+      : safeFallback * FPS;
 
   return Math.max(
     MIN_SCENE_FRAMES,
