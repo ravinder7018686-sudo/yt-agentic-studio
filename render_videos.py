@@ -962,6 +962,7 @@ def mix_final(visual, voice, music, effects, output, duration):
     labels = ["[voice]"]
     next_input = 2
 
+    # Background music
     if music and Path(music).is_file():
         inputs.extend([
             "-stream_loop", "-1",
@@ -974,6 +975,7 @@ def mix_final(visual, voice, music, effects, output, duration):
         filters.append(
             f"[{next_input}:a]"
             f"atrim=duration={duration:.3f},"
+            "asetpts=PTS-STARTPTS,"
             "aresample=48000,"
             "volume=0.065,"
             f"afade=t=out:st={fade_start:.3f}:d={fade_duration:.3f}"
@@ -983,26 +985,38 @@ def mix_final(visual, voice, music, effects, output, duration):
         labels.append("[music]")
         next_input += 1
 
+    # Scene sound effects
     for index, (effect_path, offset) in enumerate(effects):
         if not Path(effect_path).is_file():
             continue
 
+        offset = max(0.0, float(offset))
+        remaining = duration - offset
+
+        if remaining <= 0.05:
+            continue
+
         inputs.extend(["-i", str(effect_path)])
 
-        delay = int(max(0, offset) * 1000)
+        delay = int(offset * 1000)
+        fade_duration = min(0.5, remaining)
+        fade_start = max(0, remaining - fade_duration)
 
         filters.append(
             f"[{next_input}:a]"
+            f"atrim=duration={remaining:.3f},"
+            "asetpts=PTS-STARTPTS,"
             "aresample=48000,"
-            f"adelay={delay}|{delay},"
             "volume=0.12,"
-            "afade=t=out:st=1:d=0.5"
+            f"afade=t=out:st={fade_start:.3f}:d={fade_duration:.3f},"
+            f"adelay={delay}|{delay}"
             f"[sfx{index}]"
         )
 
         labels.append(f"[sfx{index}]")
         next_input += 1
 
+    # Final audio mix
     if len(labels) > 1:
         filters.append(
             "".join(labels)
@@ -1011,7 +1025,9 @@ def mix_final(visual, voice, music, effects, output, duration):
             "alimiter=limit=0.95[a]"
         )
     else:
-        filters.append("[voice]alimiter=limit=0.95[a]")
+        filters.append(
+            "[voice]alimiter=limit=0.95[a]"
+        )
 
     run([
         "ffmpeg", "-y",
