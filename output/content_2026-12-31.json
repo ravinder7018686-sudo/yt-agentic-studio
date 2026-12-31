@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-31",
+  "recommended_niche": "Education, History and Psychology",
+  "reason": "Top-performing categories based on actual audience engagement metrics such as Education and History and Documentary.",
+  "videos": [
+    {
+      "type": "short",
+      "topic": "How tower cranes climb and come down",
+      "category": "education",
+      "title": "Tower Crane Kaise Upar Chadhta Hai? 🏗️",
+      "hook": "Itna bada tower crane aakhir khud-b-khud building ke upar kaise chadh jata hai?",
+      "script": "Itna bada tower crane aakhir khud-b-khud building ke upar kaise chadh jata hai? Ye koi crane upar nahi uthata, balki crane khud apne aap ko upar kheenchta hai! Iske beech mein ek hydraulic climbing frame hota hai. Wo frame poore mast ko upar uthata hai aur beech mein ek naya steel section jod diya jata hai. Is tarah crane apne hi wajan aur hydraulic power se building ke sath upar chalta jata hai!",
+      "visual_style": "cinematic documentary",
+      "character_design": "Industrial construction elements and heavy machinery parts.",
+      "environment_design": "Skyscraper under construction in a bustling metropolitan city.",
+      "scene_plan": [
+        {
+          "narration": "Itna bada tower crane aakhir khud-b-khud building ke upar kaise chadh jata hai?",
+          "visual": "Yellow tower crane standing beside a half-built concrete skyscraper, sunny sky overhead, close-up of the metal lattice mast.",
+          "action": "Camera panning up the vertical structure of the tall tower crane.",
+          "camera": "Low angle tracking shot moving upward along the crane mast.",
+          "on_screen_text": "",
+          "sound_effect": "Heavy construction ambient noise and distant wind.",
+          "mood": "Curious"
+        },
+        {
+          "narration": "Ye koi crane upar nahi uthata, balki crane khud apne aap ko upar kheenchta hai!",
+          "visual": "Hydraulic climbing frame attached around the middle section of the tower crane mast, urban concrete floors visible around it.",
+          "action": "Hydraulic pistons pushing against the steel frame with mechanical force.",
+          "camera": "Medium eye-level shot focused on the climbing mechanism.",
+          "on_screen_text": "",
+          "sound_effect": "Hydraulic hiss and metal clanking.",
+          "mood": "Informative"
+        },
+        {
+          "narration": "Iske beech mein ek hydraulic climbing frame hota hai.",
+          "visual": "Workers in safety helmets standing near the control panel on a concrete building floor, large steel beam hanging from the crane hook.",
+          "action": "Workers securing safety pins into the hydraulic frame structure.",
+          "camera": "Wide shot showing the scale of the building floor and crane core.",
+          "on_screen_text": "",
+          "sound_effect": "Clang of metal bolts and wind blowing.",
+          "mood": "Engaging"
+        },
+        {
+          "narration": "Wo frame poore mast ko upar uthata hai aur beech mein ek naya steel section jod diya jata hai.",
+          "visual": "New square steel lattice section suspended in the air by a secondary pulley system, empty gap in the crane mast below the cab.",
+          "action": "Crane operator guiding the new steel section smoothly into the center gap.",
+          "camera": "Close-up shot of the steel joint alignment.",
+          "on_screen_text": "",
+          "sound_effect": "Mechanical winch humming and metal sliding into place.",
+          "mood": "Tense"
+        },
+        {
+          "narration": "Is tarah crane apne hi wajan aur hydraulic power se building ke sath upar chalta jata hai!",
+          "visual": "Fully assembled tall tower crane towering above the completed skyscraper roof, city skyline in the background during golden hour.",
+          "action": "The crane jib rotating slowly to lift another pallet of construction materials.",
+          "camera": "High-angle drone shot looking down at the entire construction site.",
+          "on_screen_text": "",
+          "sound_effect": "Satisfying mechanical click and subtle wind sound.",
+          "mood": "Awe-inspiring"
+        }
+      ],
+      "description": "Kya aapne kabhi socha hai ki itne unche tower cranes buildings ke sath upar kaise pahunch jaate hain? Jaaniye iska aasan aur rochak jawab is video mein.",
+      "hashtags": [
+        "#shorts",
+        "#science",
+        "#engineering",
+        "#towercrane",
+        "#facts"
+      ],
+      "thumbnail_concept": "Massive yellow tower crane lifting a steel beam next to a skyscraper under construction with bold text.",
+      "thumbnail_text": "Tower Crane Kaise Chadhta Hai",
+      "title_options": [
+        "Tower Crane Kaise Upar Chadhta Hai? 🏗️",
+        "The Secret of How Tower Cranes Climb",
+        "Building ke Upar Crane Kaise Jaati Hai?"
+      ],
+      "keywords": [
+        "tower crane",
+        "how cranes work",
+        "engineering facts",
+        "construction technology",
+        "science in hindi"
+      ],
+      "tags": [
+        "tower crane",
+        "engineering",
+        "construction",
+        "science shorts",
+        "facts in hindi"
+      ],
+      "search_intent": "educational curiosity about heavy machinery and construction",
+      "target_audience": "Hindi and Hinglish viewers interested in science and how things work",
+      "youtube_category": "Education",
+      "language": "hi",
+      "pinned_comment": "Aapne kaunsi sabse unchi building dekhi hai? Comments mein batao! 👇",
+      "chapter_titles": [],
+      "disclosure": "No synthetic media disclosure needed; uses standard 3D documentary style visuals.",
+      "claims_to_verify": [
+        "Tower cranes use hydraulic climbing frames to lift themselves and insert new mast sections."
+      ]
+    },
+    {
+      "type": "short",
+      "topic": "The human psychology of why people try to pull you down",
+      "category": "psychology",
+      "title": "Kuch Log Aapko Aage Badhte Kyun Nahi Dekh Sakte? 🧠",
+      "hook": "Jab bhi aap zindagi mein aage badhte hain, kuch apne hi aapko peeche khinchne ki koshish kyun karte hain?",
+      "script": "Jab bhi aap zindagi mein aage badhte hain, kuch apne hi aapko peeche khinchne ki koshish kyun karte hain? Psychology kehti hai ki iske peeche 'Crab Mentality' hoti hai. Jab ek kekda baalti se bahar nikalne ki koshish karta hai, toh doosre kekde use taang se pakad kar neeche khinch lete hain. Yahi haal insaani samaj ka hota hai. Jab aap unke comfort zone ko todkar aage nikalte hain, toh aapki safalta unhe unki apni kamzoriyan yaad dila deti hai!",
+      "visual_style": "cinematic documentary",
+      "character_design": "Dark cinematic lighting with silhouettes representing human behavior.",
+      "environment_design": "Moody abstract studio setting with dramatic shadows.",
+      "scene_plan": [
+        {
+          "narration": "Jab bhi aap zindagi mein aage badhte hain, kuch apne hi aapko peeche khinchne ki koshish kyun karte hain?",
+          "visual": "Person walking up a well-lit staircase in a dark corridor, shadows cast on the walls behind them.",
+          "action": "Person stepping upward with determination while looking ahead.",
+          "camera": "Low angle tracking shot following the walker's feet and legs.",
+          "on_screen_text": "",
+          "sound_effect": "Subtle footstep echoes and dramatic ambient hum.",
+          "mood": "Thoughtful"
+        },
+        {
+          "narration": "Psychology kehti hai ki iske peeche 'Crab Mentality' hoti hai.",
+          "visual": "Multiple dark crabs moving inside a rustic wooden bucket close-up, dim lighting casting sharp shadows.",
+          "action": "Crabs crawling over each other inside the restricted space.",
+          "camera": "Macro close-up shot focusing on the claws and shell texture.",
+          "on_screen_text": "",
+          "sound_effect": "Dry scuttling sound and low bass drop.",
+          "mood": "Intriguing"
+        },
+        {
+          "narration": "Jab ek kekda baalti se bahar nikalne ki koshish karta hai, toh doosre kekde use taang se pakad kar neeche khinch lete hain.",
+          "visual": "Single crab reaching over the rim of a metal bucket, another crab's claw pulling its leg back down.",
+          "action": "Claw gripping the escaping crab and dragging it back into the cluster.",
+          "camera": "Close-up action shot with shallow depth of field.",
+          "on_screen_text": "",
+          "sound_effect": "Subtle scrape and sharp tension chord.",
+          "mood": "Tense"
+        },
+        {
+          "narration": "Yahi haal insaani samaj ka hota hai.",
+          "visual": "Silhouettes of people whispering and pointing fingers in a dark room, center figure standing apart in bright light.",
+          "action": "Silhouettes turning heads and gesturing critically toward the lit figure.",
+          "camera": "Wide angle silhouette shot with high contrast.",
+          "on_screen_text": "",
+          "sound_effect": "Muffled murmuring and ambient wind.",
+          "mood": "Reflective"
+        },
+        {
+          "narration": "Jab aap unke comfort zone ko todkar aage nikalte hain, toh aapki safalta unhe unki apni kamzoriyan yaad dila deti hai!",
+          "visual": "Close-up of a person's face lit by glowing smartphone screen reflecting ambition and focus, dark background.",
+          "action": "Person smiling calmly despite background shadows fading away.",
+          "camera": "Tight facial close-up with cinematic bokeh.",
+          "on_screen_text": "",
+          "sound_effect": "Inspiring uplifting musical swell.",
+          "mood": "Empowering"
+        }
+      ],
+      "description": "Kyun kuch log aapki safalta se jalte hain aur aapko peeche khinchna chahte hain? Jaaniye Crab Mentality aur human psychology ka sach is video mein.",
+      "hashtags": [
+        "#psychology",
+        "#humanbehaviour",
+        "#motivation",
+        "#shorts",
+        "#mindset"
+      ],
+      "thumbnail_concept": "Dark bucket with silhouettes and a bright glowing path upward with bold text.",
+      "thumbnail_text": "Crab Mentality Psychology",
+      "title_options": [
+        "Kuch Log Aapko Aage Badhte Kyun Nahi Dekh Sakte? 🧠",
+        "The Dark Psychology of Crab Mentality",
+        "Kyun Log Aapki Safalta Se Jalte Hain?"
+      ],
+      "keywords": [
+        "human psychology",
+        "crab mentality",
+        "toxic people psychology",
+        "mindset facts",
+        "psychology in hindi"
+      ],
+      "tags": [
+        "psychology",
+        "human behavior",
+        "motivation",
+        "mindset",
+        "shorts"
+      ],
+      "search_intent": "understanding toxic human behavior and psychological self-defense",
+      "target_audience": "Hindi viewers interested in personal growth and human psychology",
+      "youtube_category": "Education",
+      "language": "hi",
+      "pinned_comment": "Aapne kabhi is 'Crab Mentality' ka samna kiya hai? Apne vichar share karein.",
+      "chapter_titles": [],
+      "disclosure": "No synthetic media disclosure needed; standard cinematic documentary style.",
+      "claims_to_verify": [
+        "Crab mentality is a behavioral concept used metaphorically in psychology to describe competitive pull-down behavior."
+      ]
+    },
+    {
+      "type": "long",
+      "topic": "The real story of how wild grass was turned into modern rice by early humans",
+      "category": "history and documentary",
+      "title": "Adimanav Ne Jangli Ghas Se Chawal Kaise Banaya? | The Origin of Rice",
+      "hook": "Aaj jo chawal ki thali hum roz khate hain, wo shuruat mein ek zaharili aur bekaar jangli ghas hua karti thi.",
+      "script": "Aaj jo chawal ki thali hum roz khate hain, wo shuruat mein ek zaharili aur bekaar jangli ghas hua karti thi. Aaj se hazaron saal pehle, Yangtze river valley ke adimanavon ne ek aisi khoj ki jisne poori human history ka rukh badal diya. Jangli ghas ke seedheads aasani se toot kar zameen par gir jate the taaki beej fail sakein. Lekin insaanon ne samajhdari dikhayi aur unhi paudho ko chuna jinke beej daane pakne ke baad bhi baith par tikey rehte the. Hazaaron saalon tak ki selective breeding ke baad, us jangli ghas ne aakhirkar aisi fasal ka roop le liya jise aaj hum chawal kehte hain. Yeh sirf ek fasal ki shuruat nahi thi, balki ghante bhar ki ghumi-firni nomadic life chhodkar ek jagah basne ki shuruat thi. Jab khana milne ki guarantee mili, tabhi bade-bade nagar, sabhyataayein aur human civilization ka janm hua. Jangli ghas se shuru hua ye safar is baat ka saboot hai ki insaan ki soch kitni taqatwar ho sakti hai. Agli baar jab aap chawal ki thali dekhein, toh yaad rakhiyega ki iske peeche hazaron saal ki mehnat aur evolution chhipa hai. Yeh kahani sirf ek anaj ki nahi hai, balki us soch ki hai jisne pathar ke zamaane ke insaan ko modern duniya ka malik bana diya. Jab pehli baar kisi adimanav ne ye socha hoga ki is ghas ko ugana kaise hai, tab use andaza bhi nahi hoga ki uska ye chhota sa kadm aane wali hazaron peedhiyon ka itihaas likh dega. Aaj jab hum supercomputers aur spaceships ki baat karte hain, toh lagta hai ki humne kitni tarakki kar li hai, lekin sach toh ye hai ki hamari saari safalta ki neev usi ek jangli ghas ko kaabu karne par tikee hui thi. Khet, fasal aur kisaani ke bina na toh bade bade samrajya bante aur na hi itihaas ki kitaabein likhi jaati. Chawal ke daane daane mein ek poori sabhyata ki kahani bastee hai jo hamesha hamein yaad dilati hai ki dhairya aur lagan se kya kuch hasil nahi kiya ja sakta. Toh agli baar jab bhi aap apne ghar mein khana khayein, toh ek pal ke liye rukiye aur sochiye ki kitni ladiyon aur sangharshon ke baad ye thali aap tak pahunchi hai. Yeh itihaas sirf purani kitaabon mein dafan nahi hai, balki hamari har ek plate mein zinda hai. Insaan ki yahi khoj, yahi jigyasa aur yahi koshish use dharti par sabse alag aur shaktishali banati hai, aur yahi asli kahani hai hamare anaj aur hamari sabhyata ki. Aaj hum is rochak itihas par gehraai se charcha karenge ki kaise ek mamooli ghas ne poori dharti ka naksha badal kar rakh diya. Puratatva vibhag aur historians ki maane toh is kranti ke bina aaj modern world ka wajood hi sambhav nahi hota. Shuruaat mein adimanav sirf kachhe phal aur shikar par nirbhar the, lekin jab unhone beejon ko boya aur fasal katne ki kala seekhi, tab unki zindagi mein ek sthirta aayi. Is sthirta ne unhe naye avishkar karne aur kala, bhasha tatha samajik sanrachnaon ka vikas karne ka avsar diya. Yahi wo daur tha jab pehli baar sanskriti aur parivaron ki neev padi. Isliye jab bhi hum apne bhojan ki taraf dekhte hain, hum darasal hazaaron saal purane un purvajo ko yaad kar rahe hote hain jinhone apni door-drishti aur mehnat se is dharti par manav sabhyata ki sabse badi neev rakhi thi.",
+      "visual_style": "cinematic documentary",
+      "character_design": "Ancient early human hunter-gatherers dressed in primitive animal hide garments with authentic mud and earth textures.",
+      "environment_design": "Prehistoric river valleys, dense wild grasslands, and early Neolithic settlement huts near the Yangtze river.",
+      "scene_plan": [
+        {
+          "narration": "Aaj jo chawal ki thali hum roz khate hain, wo shuruat mein ek zaharili aur bekaar jangli ghas hua karti thi.",
+          "visual": "Steaming bowl of white cooked rice sitting on a rustic wooden table, cinematic soft morning window light.",
+          "action": "Camera slowly zooming in toward individual grains of cooked white rice.",
+          "camera": "Macro cinematic close-up shot with shallow depth of field.",
+          "on_screen_text": "",
+          "sound_effect": "Warm ambient kitchen sound and soft wind chime.",
+          "mood": "Curious"
+        },
+        {
+          "narration": "Aaj se hazaron saal pehle, Yangtze river valley ke adimanavon ne ek aisi khoj ki jisne poori human history ka rukh badal diya.",
+          "visual": "Prehistoric river valley in China, wide misty river flowing past lush green hills during sunrise, primitive huts on the riverbank.",
+          "action": "Early humans walking along the muddy riverbank carrying wooden gathering baskets.",
+          "camera": "Wide drone-style cinematic pan across the prehistoric river landscape.",
+          "on_screen_text": "",
+          "sound_effect": "Flowing river water and distant bird calls.",
+          "mood": "Historical"
+        },
+        {
+          "narration": "Jangli ghas ke seedheads aasani se toot kar zameen par gir jate the taaki beej fail sakein.",
+          "visual": "Wild grass stalks swaying in the breeze on a dry hill slope, small rice-like grains dropping off instantly into the dry soil.",
+          "action": "Wind shaking the wild grass stalk, causing grains to shatter and scatter away.",
+          "camera": "Close-up slow-motion shot of seeds falling to the ground.",
+          "on_screen_text": "",
+          "sound_effect": "Rustling dry grass and soft wind gusts.",
+          "mood": "Reflective"
+        },
+        {
+          "narration": "Lekin insaanon ne samajhdari dikhayi aur unhi paudho ko chuna jinke beej daane pakne ke baad bhi baith par tikey rehte the.",
+          "visual": "Primitive human standing in a wild grass field holding a plant stalk, closely inspecting the grains with curious eyes.",
+          "action": "Human hand gently testing the toughness of grain attachment to the stem.",
+          "camera": "Medium over-the-shoulder tracking shot focusing on the plant interaction.",
+          "on_screen_text": "",
+          "sound_effect": "Subtle rustling and soft acoustic string pluck.",
+          "mood": "Intriguing"
+        },
+        {
+          "narration": "Hazaaron saalon tak ki selective breeding ke baad, us jangli ghas ne aakhirkar aisi fasal ka roop le liya jise aaj hum chawal kehte hain.",
+          "visual": "Vibrant green paddy fields flooded with water, neat rows of cultivated rice plants growing under bright daylight.",
+          "action": "Sunlight shimmering across the water surface of the flooded terrace fields.",
+          "camera": "High-angle expansive shot of terraced paddy fields.",
+          "on_screen_text": "",
+          "sound_effect": "Water trickling gently and chirping crickets.",
+          "mood": "Transformative"
+        },
+        {
+          "narration": "Yeh sirf ek fasal ki shuruat nahi thi, balki ghante bhar ki ghumi-firni nomadic life chhodkar ek jagah basne ki shuruat thi.",
+          "visual": "Neolithic village settlement with small mud-brick huts, smoke rising from clay fire pits, people sitting together weaving baskets.",
+          "action": "Settled villagers interacting calmly outside their huts, children playing near grain storage jars.",
+          "camera": "Medium panning shot moving past community activity.",
+          "on_screen_text": "",
+          "sound_effect": "Crackling campfire and distant community murmurs.",
+          "mood": "Warm"
+        },
+        {
+          "narration": "Jab khana milne ki guarantee mili, tabhi bade-bade nagar, sabhyataayein aur human civilization ka janm hua.",
+          "visual": "Ancient stone and mud brick settlement expanding into a structured town near a major river bend, sunrise casting golden light.",
+          "action": "Crowds of people trading agricultural goods in an open courtyard.",
+          "camera": "Wide cinematic crane shot rising above the growing settlement.",
+          "on_screen_text": "",
+          "sound_effect": "Majestic orchestral swell with traditional flutes.",
+          "mood": "Monumental"
+        },
+        {
+          "narration": "Jangli ghas se shuru hua ye safar is baat ka saboot hai ki insaan ki soch kitni taqatwar ho sakti hai. Agli baar jab aap chawal ki thali dekhein, toh yaad rakhiyega ki iske peeche hazaron saal ki mehnat aur evolution chhipa hai.",
+          "visual": "Close-up of a modern farmer holding a handful of golden ripe rice grains, sunlight glinting off the polished husks.",
+          "action": "Farmer letting the rice grains slip slowly through open fingers back into a basket.",
+          "camera": "Close-up macro shot with cinematic warm lighting.",
+          "on_screen_text": "",
+          "sound_effect": "Soft rustling of grain and gentle ambient wind.",
+          "mood": "Inspiring"
+        },
+        {
+          "narration": "Yeh kahani sirf ek anaj ki nahi hai, balki us soch ki hai jisne pathar ke zamaane ke insaan ko modern duniya ka malik bana diya. Jab pehli baar kisi adimanav ne ye socha hoga ki is ghas ko ugana kaise hai, tab use andaza bhi nahi hoga ki uska ye chhota sa kadm aane wali hazaron peedhiyon ka itihaas likh dega.",
+          "visual": "Ancient stone tools resting next to primitive clay pottery filled with early rice grains inside a dimly lit shelter.",
+          "action": "A hand gently touching the ancient stone sickle resting on the mat.",
+          "camera": "Medium static shot focusing on archaeological artifacts.",
+          "on_screen_text": "",
+          "sound_effect": "Subtle low frequency drone and gentle wind sound.",
+          "mood": "Historical"
+        },
+        {
+          "narration": "Aaj jab hum supercomputers aur spaceships ki baat karte hain, toh lagta hai ki humne kitni tarakki kar li hai, lekin sach toh ye hai ki hamari saari safalta ki neev usi ek jangli ghas ko kaabu karne par tikee hui thi. Khet, fasal aur kisaani ke bina na toh bade bade samrajya bante aur na hi itihaas ki kitaabein likhi jaati.",
+          "visual": "Split cinematic frame showcasing futuristic data streams on one side and golden rice stalks blowing in the wind on the other.",
+          "action": "Lighting shifting smoothly across both contrasting visual elements.",
+          "camera": "Wide cinematic shot bridging ancient and modern eras.",
+          "on_screen_text": "",
+          "sound_effect": "Ambient synth mixed with natural outdoor sounds.",
+          "mood": "Thoughtful"
+        },
+        {
+          "narration": "Chawal ke daane daane mein ek poori sabhyata ki kahani bastee hai jo hamesha hamein yaad dilati hai ki dhairya aur lagan se kya kuch hasil nahi kiya ja sakta. Toh agli baar jab bhi aap apne ghar mein khana khayein, toh ek pal ke liye rukiye aur sochiye ki kitni ladiyon aur sangharshon ke baad ye thali aap tak pahunchi hai.",
+          "visual": "Family sitting around a warm dining table sharing a meal together under soft pendant lighting, smiling and talking.",
+          "action": "Passing a serving bowl of rice across the table during dinner.",
+          "camera": "Medium warm interior tracking shot.",
+          "on_screen_text": "",
+          "sound_effect": "Gentle chatter and warm acoustic guitar strum.",
+          "mood": "Heartwarming"
+        },
+        {
+          "narration": "Yeh itihaas sirf purani kitaabon mein dafan nahi hai, balki hamari har ek plate mein zinda hai. Insaan ki yahi khoj, yahi jigyasa aur yahi koshish use dharti par sabse alag aur shaktishali banati hai, aur yahi asli kahani hai hamare anaj aur hamari sabhyata ki. Aaj hum is rochak itihas par gehraai se charcha karenge ki kaise ek mamooli ghas ne poori dharti ka naksha badal kar rakh diya. Puratatva vibhag aur historians ki maane toh is kranti ke bina aaj modern world ka wajood hi sambhav nahi hota. Shuruaat mein adimanav sirf kachhe phal aur shikar par nirbhar the, lekin jab unhone beejon ko boya aur fasal katne ki kala seekhi, tab unki zindagi mein ek sthirta aayi. Is sthirta ne unhe naye avishkar karne aur kala, bhasha tatha samajik sanrachnaon ka vikas karne ka avsar diya. Yahi wo daur tha jab pehli baar sanskriti aur parivaron ki neev padi. Isliye jab bhi hum apne bhojan ki taraf dekhte hain, hum darasal hazaaron saal purane un purvajo ko yaad kar rahe hote hain jinhone apni door-drishti aur mehnat se is dharti par manav sabhyata ki sabse badi neev rakhi thi.",
+          "visual": "Cinematic wide shot of the sun setting over endless green and golden rice fields, glowing horizon with soft amber clouds.",
+          "action": "Birds flying across the glowing sunset sky above the horizon.",
+          "camera": "Wide angle cinematic drone shot ascending into the sunset.",
+          "on_screen_text": "",
+          "sound_effect": "Inspiring orchestral peak blending into serene nature sound.",
+          "mood": "Awe-inspiring"
+        }
+      ],
+      "description": "Kaise ek zehrila jangli ghas duniya ki sabse badi fasal yaani chawal bana? Jaaniye adimanav aur agriculture ki shuruat ki ye rochak kahani.",
+      "hashtags": [
+        "#documentary",
+        "#history",
+        "#agriculture",
+        "#rice",
+        "#historyinhindi"
+      ],
+      "thumbnail_concept": "Wild grass transforming into glowing golden rice grains with ancient Yangtze river valley background.",
+      "thumbnail_text": "Jangli Ghas Se Chawal Tak",
+      "title_options": [
+        "Adimanav Ne Jangli Ghas Se Chawal Kaise Banaya?",
+        "How Wild Grass Became Modern Rice | History Documentary",
+        "Chawal Ka Itihas: Kaise Badli Human Civilization?"
+      ],
+      "keywords": [
+        "origin of rice",
+        "history of agriculture",
+        "neolithic revolution",
+        "documentary in hindi",
+        "adimanav history"
+      ],
+      "tags": [
+        "history",
+        "documentary",
+        "agriculture",
+        "evolution",
+        "hindi"
+      ],
+      "search_intent": "historical and anthropological curiosity about the origins of farming and rice",
+      "target_audience": "Hindi and Hinglish viewers who love history, documentaries, and origin stories",
+      "youtube_category": "Education",
+      "language": "hi",
+      "pinned_comment": "Aapko kya lagta hai, agriculture ki khoj insaan ki sabse badi safalta thi? Comments mein batao!",
+      "chapter_titles": [
+        "Chawal Ki Thali Ka Safar",
+        "Yangtze River Ki Wadi",
+        "Jangli Ghas Ka Sach",
+        "Insaan Ki Pehli Chayan",
+        "Selective Breeding Ka Jaadu",
+        "Nomadic Life Se Settled Life",
+        "Civilization Ka Janm",
+        "Insaan Ki Soch Ki Taqat"
+      ],
+      "disclosure": "No synthetic media disclosure needed; cinematic documentary aesthetic.",
+      "claims_to_verify": [
+        "Rice was domesticated from wild grass ancestors in the Yangtze River valley of China thousands of years ago."
+      ]
+    }
+  ]
+}
