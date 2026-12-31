@@ -18,7 +18,7 @@ import {
 // ==================================================
 
 const FPS = 30;
-const TRANSITION_FRAMES = 12;
+const TRANSITION_FRAMES = 18;
 const MIN_SCENE_FRAMES = 30;
 
 const CLAMP = {
@@ -50,7 +50,7 @@ const DEFAULT_PROPS = {
 };
 
 // ==================================================
-// THEME
+// THEME ENGINE
 // ==================================================
 
 function getTheme(video = {}) {
@@ -58,54 +58,59 @@ function getTheme(video = {}) {
     video.category,
     video.topic,
     video.visual_style,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
+  ].filter(Boolean).join(" ").toLowerCase();
 
   if (/horror|ghost|mystery|thriller/.test(value)) {
     return {
       background: "#09070d",
-      secondary: "#24101f",
-      filter: "contrast(1.12) saturate(0.88)",
+      secondary: "#321326",
+      glow: "rgba(170,35,90,0.18)",
+      filter: "contrast(1.12) saturate(.88)",
+      atmosphere: "horror",
     };
   }
 
   if (/science|space|technology|future/.test(value)) {
     return {
       background: "#06101c",
-      secondary: "#17334b",
+      secondary: "#173b58",
+      glow: "rgba(40,155,255,0.20)",
       filter: "contrast(1.08) saturate(1.18)",
+      atmosphere: "space",
     };
   }
 
   if (/history|documentary|ancient/.test(value)) {
     return {
       background: "#15100b",
-      secondary: "#38291b",
-      filter: "contrast(1.08) saturate(0.90)",
+      secondary: "#49331e",
+      glow: "rgba(230,160,75,0.15)",
+      filter: "contrast(1.08) saturate(.90)",
+      atmosphere: "documentary",
     };
   }
 
   if (/nature|travel|wildlife/.test(value)) {
     return {
       background: "#07140e",
-      secondary: "#1e3828",
+      secondary: "#244b32",
+      glow: "rgba(80,190,110,0.16)",
       filter: "saturate(1.12) contrast(1.06)",
+      atmosphere: "nature",
     };
   }
 
   return {
     background: "#080d16",
     secondary: "#1b2a40",
+    glow: "rgba(90,145,220,0.16)",
     filter: "saturate(1.08) contrast(1.08)",
+    atmosphere: "general",
   };
 }
 
 // ==================================================
 // VISUAL STYLE TREATMENT
-// Note: CSS treatment enhances footage.
-// It does not generate actual 2D/3D animation.
 // ==================================================
 
 function getVisualFilter(style, theme) {
@@ -128,7 +133,7 @@ function getVisualFilter(style, theme) {
   }
 
   if (/documentary/.test(value)) {
-    return "saturate(0.94) contrast(1.10)";
+    return "saturate(.94) contrast(1.10)";
   }
 
   return theme.filter;
@@ -197,20 +202,20 @@ function cameraTransform(camera, frame, duration) {
   let y = 0;
 
   if (/pan left|move left/.test(type)) {
-    x = interpolate(progress, [0, 1], [1.2, -1.2]);
+    x = interpolate(progress, [0, 1], [1.5, -1.5]);
   } else if (/pan right|move right/.test(type)) {
-    x = interpolate(progress, [0, 1], [-1.2, 1.2]);
+    x = interpolate(progress, [0, 1], [-1.5, 1.5]);
   } else if (/pan up|tilt up/.test(type)) {
-    y = interpolate(progress, [0, 1], [1.0, -1.0]);
+    y = interpolate(progress, [0, 1], [1.2, -1.2]);
   } else if (/pan down|tilt down/.test(type)) {
-    y = interpolate(progress, [0, 1], [-1.0, 1.0]);
+    y = interpolate(progress, [0, 1], [-1.2, 1.2]);
   }
 
   let startScale = 1.035;
-  let endScale = 1.12;
+  let endScale = 1.13;
 
   if (/zoom out|pull back/.test(type)) {
-    startScale = 1.12;
+    startScale = 1.13;
     endScale = 1.035;
   }
 
@@ -257,32 +262,17 @@ function SceneMedia({ source, video, scene, duration }) {
     filter,
   };
 
-  // Fallback when no media exists.
   if (!source) {
     return (
       <AbsoluteFill
         style={{
           overflow: "hidden",
-          background: `
-            radial-gradient(
-              ellipse at 50% 40%,
-              ${theme.secondary},
-              ${theme.background}
-            )
-          `,
+          background: `radial-gradient(ellipse at 50% 40%, ${theme.secondary}, ${theme.background})`,
         }}
-      >
-        <AbsoluteFill
-          style={{
-            background:
-              "radial-gradient(ellipse at center, transparent 15%, rgba(0,0,0,.48) 100%)",
-          }}
-        />
-      </AbsoluteFill>
+      />
     );
   }
 
-  // Video footage.
   if (source.type === "video") {
     return (
       <AbsoluteFill
@@ -301,7 +291,6 @@ function SceneMedia({ source, video, scene, duration }) {
     );
   }
 
-  // Image with blurred background fill.
   return (
     <AbsoluteFill
       style={{
@@ -316,18 +305,194 @@ function SceneMedia({ source, video, scene, duration }) {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            transform: "scale(1.20)",
+            transform: "scale(1.2)",
             filter: "blur(28px) brightness(.38)",
           }}
         />
       </AbsoluteFill>
 
       <AbsoluteFill>
-        <Img
-          src={source.src}
-          style={mediaStyle}
-        />
+        <Img src={source.src} style={mediaStyle} />
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+}
+
+// ==================================================
+// ANIMATED ATMOSPHERE
+// ==================================================
+
+function MotionAtmosphere({ video, scene, duration }) {
+  const frame = useCurrentFrame();
+  const theme = getTheme(video);
+
+  const progress = frame / Math.max(1, duration);
+
+  const sceneText = [
+    scene?.visual,
+    scene?.action,
+    scene?.camera,
+  ].filter(Boolean).join(" ").toLowerCase();
+
+  const isSpace = theme.atmosphere === "space";
+  const isNature = theme.atmosphere === "nature";
+  const isHorror = theme.atmosphere === "horror";
+  const isDocumentary = theme.atmosphere === "documentary";
+
+  const particleCount = isSpace ? 28 : 18;
+
+  const particles = Array.from(
+    { length: particleCount },
+    (_, index) => {
+      const x = ((index * 47 + 13) % 97) + 1;
+      const y = ((index * 31 + 19) % 95) + 2;
+      const size = isSpace
+        ? 2 + (index % 3)
+        : 3 + (index % 4);
+
+      const speed = 0.25 + (index % 5) * 0.12;
+      const direction = index % 2 === 0 ? 1 : -1;
+
+      const drift = frame * speed * direction;
+
+      const left = (x + drift * 0.12 + 100) % 100;
+      const top = (y - drift * 0.10 + 100) % 100;
+
+      const opacity = 0.15 + (
+        (Math.sin(frame * 0.035 + index) + 1) * 0.16
+      );
+
+      return {
+        left: `${left}%`,
+        top: `${top}%`,
+        width: size,
+        height: size,
+        opacity,
+      };
+    }
+  );
+
+  const glowX = 50 + Math.sin(frame * 0.009) * 15;
+  const glowY = 45 + Math.cos(frame * 0.012) * 12;
+
+  const glowScale = 1 + Math.sin(frame * 0.018) * 0.08;
+
+  const lightColor = isHorror
+    ? "rgba(155,25,80,0.13)"
+    : isSpace
+      ? "rgba(30,140,255,0.17)"
+      : isNature
+        ? "rgba(90,190,110,0.12)"
+        : isDocumentary
+          ? "rgba(220,155,75,0.12)"
+          : "rgba(100,150,220,0.12)";
+
+  return (
+    <AbsoluteFill
+      style={{
+        overflow: "hidden",
+        pointerEvents: "none",
+      }}
+    >
+      {/* Moving ambient glow */}
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse at ${glowX}% ${glowY}%, ${lightColor}, transparent 58%)`,
+          transform: `scale(${glowScale})`,
+          opacity: 0.9,
+        }}
+      />
+
+      {/* Animated atmosphere particles */}
+      {particles.map((particle, index) => (
+        <div
+          key={`particle-${index}`}
+          style={{
+            position: "absolute",
+            left: particle.left,
+            top: particle.top,
+            width: particle.width,
+            height: particle.height,
+            borderRadius: "50%",
+            background: isHorror
+              ? "#d17a9b"
+              : isSpace
+                ? "#a9d8ff"
+                : isNature
+                  ? "#c1e9a9"
+                  : "#f4d6a2",
+            opacity: particle.opacity,
+            boxShadow: isSpace
+              ? "0 0 8px rgba(130,200,255,.7)"
+              : "0 0 7px rgba(255,220,170,.35)",
+          }}
+        />
+      ))}
+
+      {/* Slow cinematic light beam */}
+      <div
+        style={{
+          position: "absolute",
+          top: "-30%",
+          left: `${-35 + progress * 50}%`,
+          width: "28%",
+          height: "170%",
+          transform: "rotate(18deg)",
+          background:
+            "linear-gradient(90deg, transparent, rgba(255,255,255,.035), transparent)",
+          filter: "blur(18px)",
+        }}
+      />
+
+      {/* Atmospheric vignette */}
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,.28) 100%)",
+        }}
+      />
+
+      {/* Scene-specific visual accent */}
+      {isSpace && (
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(135deg, transparent 35%, rgba(50,130,220,.035) 50%, transparent 65%)",
+            transform: `translateX(${Math.sin(frame * 0.012) * 4}%)`,
+          }}
+        />
+      )}
+
+      {isNature && (
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(150,210,140,.035), transparent 35%, rgba(0,0,0,.05))",
+            transform: `translateY(${Math.sin(frame * 0.01) * 1.5}%)`,
+          }}
+        />
+      )}
+
+      {isHorror && (
+        <AbsoluteFill
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 80%, rgba(100,15,55,.12), transparent 60%)",
+            opacity: 0.7 + Math.sin(frame * 0.025) * 0.12,
+          }}
+        />
+      )}
+
+      {/* Subtle motion accents for action scenes */}
+      {/action|battle|running|chase|explosion|fast/.test(sceneText) && (
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(110deg, transparent 40%, rgba(255,255,255,.035) 50%, transparent 60%)",
+            transform: `translateX(${Math.sin(frame * 0.06) * 3}%)`,
+          }}
+        />
+      )}
     </AbsoluteFill>
   );
 }
@@ -360,13 +525,7 @@ function CinematicLighting({ video }) {
       <AbsoluteFill
         style={{
           pointerEvents: "none",
-          background: `
-            linear-gradient(
-              135deg,
-              ${theme.secondary}12,
-              transparent 55%
-            )
-          `,
+          background: `linear-gradient(135deg, ${theme.glow}, transparent 55%)`,
         }}
       />
 
@@ -422,7 +581,6 @@ function CinematicScene({
 }) {
   const frame = useCurrentFrame();
 
-  const theme = getTheme(video);
   const source = getMediaSource(scene);
 
   const opacity = getSceneOpacity(
@@ -442,6 +600,12 @@ function CinematicScene({
     >
       <SceneMedia
         source={source}
+        video={video}
+        scene={scene}
+        duration={duration}
+      />
+
+      <MotionAtmosphere
         video={video}
         scene={scene}
         duration={duration}
