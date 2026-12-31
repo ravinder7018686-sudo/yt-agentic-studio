@@ -10,6 +10,9 @@ import urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from collections import defaultdict
+from statistics import median
+
+from common import run_date, has_term
 
 
 # =========================================
@@ -249,7 +252,7 @@ def classify_trend(topic):
 
     for category, words in keywords.items():
 
-        if any(word in value for word in words):
+        if has_term(value, words):
             return category
 
     return "Unclassified"
@@ -427,15 +430,83 @@ def unique_videos(videos):
     return result
 
 
+# Editorial judgements (0-100), NOT measurements. Edit to taste.
+# (evergreen, production feasibility, advertiser suitability)
+EDITORIAL = {
+    "Education": (85, 85, 90),
+    "Science and Space": (80, 70, 85),
+    "Technology": (50, 70, 85),
+    "Business and Money": (65, 75, 90),
+    "History and Documentary": (90, 70, 70),
+    "Psychology": (85, 80, 75),
+    "Mystery and Horror": (70, 65, 45),
+    "Entertainment": (30, 35, 55),
+    "Animals and Nature": (80, 75, 80),
+    "Motivation and Career": (70, 80, 75),
+    "Anime and Movies": (35, 20, 45),
+    "Current Affairs": (20, 45, 35),
+}
+
+
+def previous_medians(today):
+    """Median views/day per category from the latest earlier report."""
+    reports = sorted(
+        p for p in OUTPUT_DIR.glob("trend_research_*.json")
+        if p.stem.rsplit("_", 1)[-1] < today
+    )
+    if not reports:
+        return {}
+    try:
+        summary = json.loads(reports[-1].read_text(encoding="utf-8"))["category_summary"]
+        return {
+            name: item["median_views_per_day"]
+            for name, item in summary.items()
+            if item.get("median_views_per_day")
+        }
+    except Exception:
+        return {}
+
+
+def score_category(category, summary, maximum, previous_median):
+    evergreen, feasibility, advertiser = EDITORIAL.get(category, (50, 50, 50))
+    typical = summary["median_views_per_day"]
+    demand = normalize_score(typical, maximum)
+    parts = {
+        "demand_measured": demand,
+        "channel_spread_measured": (
+            round(100 * summary["distinct_channels"] / summary["videos_analyzed"])
+            if summary["videos_analyzed"] else 0
+        ),
+        "evergreen_editorial": evergreen,
+        "feasibility_editorial": feasibility,
+        "advertiser_editorial": advertiser,
+    }
+    weights = (0.40, 0.10, 0.20, 0.15, 0.15)
+    score = round(sum(v * w for v, w in zip(parts.values(), weights)), 1) if typical else 0
+    growth = (
+        round(100 * (typical - previous_median) / previous_median, 1)
+        if typical and previous_median else None
+    )
+    return {
+        "score": score,
+        "momentum_score": demand,
+        "growth_vs_previous_run_percent": growth,
+        "score_parts": parts,
+        "explanation": (
+            f"Median {typical} views/day in this sample; "
+            f"growth {'unknown (no earlier run)' if growth is None else f'{growth}%'}; "
+            "evergreen, feasibility and advertiser values are editorial estimates."
+        ),
+    }
+
+
 # =========================================
 # MAIN RESEARCH
 # =========================================
 
 def research_trends():
 
-    today = datetime.now(
-        timezone.utc
-    ).strftime("%Y-%m-%d")
+    today = run_date()
 
     print("================================")
     print("INTELLIGENT TREND RESEARCH")
@@ -590,6 +661,8 @@ def research_trends():
 
     category_summary_ranked = []
 
+    previous = previous_medians(today)
+
     for category in CATEGORIES:
 
         videos = category_videos.get(
@@ -622,51 +695,30 @@ def research_trends():
             best_video = {}
             total_views = 0
 
-        score = normalize_score(
-            average_momentum,
-            maximum_momentum
-        )
-
         summary = {
-
             "category": category,
-
             "videos_analyzed": len(videos),
-
             "total_views": total_views,
-
             "average_views_per_day": average_momentum,
-
             "avg_views_per_day": average_momentum,
-
-            "best_observed_views_per_day": (
-                best_video.get("views_per_day", 0)
+            "median_views_per_day": (
+                round(median(v["views_per_day"] for v in videos)) if videos else 0
             ),
-
-            "best_video_title": (
-                best_video.get("title", "")
-            ),
-
-            "best_video_url": (
-                best_video.get("url", "")
-            ),
-
-            "momentum_score": score,
-
-            "score": score,
-
-            "competition_signal": (
-                "based on search result supply only"
-            )
-
+            "distinct_channels": len({v.get("channel") for v in videos}),
+            "best_observed_views_per_day": best_video.get("views_per_day", 0),
+            "best_video_title": best_video.get("title", ""),
+            "best_video_url": best_video.get("url", ""),
         }
+        summary.update(score_category(
+            category, summary, maximum_momentum, previous.get(category)
+        ))
 
         category_summary[category] = summary
 
         category_summary_ranked.append(summary)
 
     category_summary_ranked.sort(
-        key=lambda item: item["momentum_score"],
+        key=lambda item: item["score"],
         reverse=True
     )
 
@@ -847,7 +899,7 @@ def research_trends():
         print(
             item["category"],
             "| Score:",
-            item["momentum_score"],
+            item["score"],
             "| Average views/day:",
             item["average_views_per_day"]
         )
