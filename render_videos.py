@@ -808,6 +808,7 @@ def prepare_audio(video, date, number, scenes, scene_frames):
     effects = []
     credits = []
 
+    # 1. Background music
     try:
         music_path, music_credit = get_audio(
             "music",
@@ -825,43 +826,63 @@ def prepare_audio(video, date, number, scenes, scene_frames):
     except Exception as error:
         print("Music unavailable:", str(error)[:200])
 
-    try:
-        cue_index = next(
-            (
-                index for index, scene in enumerate(scenes)
-                if clean_text(scene.get("sound_effect", ""), 200)
-            ),
-            None
+    # 2. Scene-by-scene sound effects
+    current_frame = 0
+
+    for index, scene in enumerate(scenes):
+        cue = clean_text(
+            scene.get("sound_effect", ""),
+            200
         )
 
-        if cue_index is not None:
-            cue = clean_text(
-                scenes[cue_index].get("sound_effect", ""),
-                200
-            )
+        if cue:
+            try:
+                print(
+                    f"Searching sound effect for scene {index + 1}:",
+                    cue
+                )
 
-            effect_path, effect_credit = get_audio(
-                "effect",
-                style + " " + cue,
-                date,
-                number
-            )
+                effect_path, effect_credit = get_audio(
+                    "effect",
+                    style,
+                    date,
+                    number,
+                    query_hint=cue
+                )
 
-            if effect_path and Path(effect_path).is_file():
-                offset_frames = sum(scene_frames[:cue_index])
-                offset_frames -= cue_index * TRANSITION_FRAMES
-                offset = max(0, offset_frames / FPS)
+                if (
+                    effect_path
+                    and Path(effect_path).is_file()
+                ):
+                    offset = max(0, current_frame / FPS)
 
-                effects.append((Path(effect_path), offset))
+                    effects.append((
+                        Path(effect_path),
+                        offset
+                    ))
 
-                if effect_credit:
-                    credits.append(effect_credit)
+                    if effect_credit:
+                        effect_credit["scene_number"] = index + 1
+                        credits.append(effect_credit)
 
-    except Exception as error:
-        print("Sound effect unavailable:", str(error)[:200])
+            except Exception as error:
+                print(
+                    f"Scene {index + 1} sound effect unavailable:",
+                    str(error)[:200]
+                )
 
+        # Account for overlapping scene transitions.
+        current_frame += scene_frames[index]
+
+        if index < len(scenes) - 1:
+            current_frame -= TRANSITION_FRAMES
+
+    # 3. Save audio credits
     if credits:
         save_credits(date, credits)
+
+    print("Background music:", bool(music))
+    print("Scene sound effects:", len(effects))
 
     return music, effects
 
