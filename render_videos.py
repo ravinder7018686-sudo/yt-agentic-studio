@@ -646,17 +646,27 @@ def download_scene_image(scene, date, video_number, scene_number):
     return None
 
 
+
 def prepare_scene_images(video, date, number):
     scenes = video.get("scene_plan", [])
 
-    if not isinstance(scenes, list):
-        raise ValueError("Invalid scene plan.")
+    if not isinstance(scenes, list) or not scenes:
+        raise ValueError("Invalid or empty scene plan.")
+
+    missing_scenes = []
 
     for index, scene in enumerate(scenes, start=1):
         if not isinstance(scene, dict):
             raise ValueError(f"Invalid scene {index}.")
 
+        # First, validate existing stock footage.
         clip = valid_public_asset(scene.get("video_clip", ""))
+
+        if clip:
+            clip_path = PUBLIC / clip
+
+            if not clip_path.is_file():
+                clip = None
 
         if clip:
             scene["video_clip"] = clip
@@ -665,11 +675,35 @@ def prepare_scene_images(video, date, number):
 
         scene["video_clip"] = ""
 
-        existing_image = valid_public_asset(scene.get("image", ""))
+        # Next, validate an existing image.
+        existing_image = valid_public_asset(
+            scene.get("image", "")
+        )
+
+        image_valid = False
 
         if existing_image:
+            try:
+                image_path = PUBLIC / existing_image
+
+                with Image.open(image_path) as img:
+                    img.verify()
+
+                with Image.open(image_path) as img:
+                    image_valid = (
+                        img.width >= 500
+                        and img.height >= 300
+                    )
+
+            except Exception:
+                image_valid = False
+
+        if image_valid:
             scene["image"] = existing_image
             continue
+
+        # Search Wikimedia Commons for a fallback image.
+        scene["image"] = ""
 
         image_path = download_scene_image(
             scene,
@@ -678,9 +712,38 @@ def prepare_scene_images(video, date, number):
             index
         )
 
-        scene["image"] = image_path or ""
+        if image_path:
+            verified_path = valid_public_asset(image_path)
+
+            if verified_path:
+                try:
+                    with Image.open(PUBLIC / verified_path) as img:
+                        img.verify()
+
+                    scene["image"] = verified_path
+                    continue
+
+                except Exception:
+                    pass
+
+        missing_scenes.append(index)
+
+    if missing_scenes:
+        raise RuntimeError(
+            "MEDIA QUALITY GATE FAILED. "
+            "No valid video or image for scene(s): "
+            + ", ".join(map(str, missing_scenes))
+            + ". Production stopped to prevent blank visuals."
+        )
+
+    print(
+        "MEDIA QUALITY GATE PASSED:",
+        len(scenes),
+        "scenes have valid visual assets."
+    )
 
     return scenes
+
 
 
 # =========================================================
