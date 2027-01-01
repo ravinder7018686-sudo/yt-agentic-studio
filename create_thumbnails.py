@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageStat, ImageFilter, ImageEnhance
 
-from common import run_date
+from common import run_date, video_names
 
 
 ROOT = Path(__file__).resolve().parent
@@ -311,7 +311,7 @@ def wrap_text(text, size, max_width):
     return lines
 
 
-def make_title(image, title, is_short, accent=(255, 255, 255)):
+def make_title(image, title, is_short, accent=(255, 255, 255), top=False):
     draw = ImageDraw.Draw(image)
     width, height = image.size
 
@@ -333,7 +333,7 @@ def make_title(image, title, is_short, accent=(255, 255, 255)):
 
     if is_short:
         x = 60
-        y = min(int(height * 0.57), height - total_height - 190)
+        y = 190 if top else min(int(height * 0.57), height - total_height - 190)
     else:
         x = 65
         y = max(70, (height - total_height) // 2)
@@ -395,13 +395,21 @@ def create_thumbnail(video, video_path, output_path, is_short):
             pass
 
     image = prepare_background(background, size)
-    image = add_gradient(image, is_short)
+    # Animated Shorts keep the character low in the frame: put the text on top.
+    top = is_short and bool(video.get("animation"))
+
+    if top:
+        flip = Image.Transpose.FLIP_TOP_BOTTOM
+        image = add_gradient(image.transpose(flip), is_short).transpose(flip)
+    else:
+        image = add_gradient(image, is_short)
 
     make_title(
         image,
         title,
         is_short,
         ACCENTS.get(output_path.stem.replace("thumbnail_", ""), (255, 255, 255)),
+        top=top,
     )
 
     image.convert("RGB").save(
@@ -457,66 +465,30 @@ def main():
     if not isinstance(videos, list):
         raise ValueError("Invalid videos list.")
 
-    shorts = [
-        item for item in videos
-        if isinstance(item, dict)
-        and item.get("type") == "short"
-    ]
+    names = video_names(videos)
 
-    longs = [
-        item for item in videos
-        if isinstance(item, dict)
-        and item.get("type") == "long"
-    ]
-
-    if len(shorts) != 2 or len(longs) != 1:
-        raise ValueError(
-            "Expected exactly 2 Shorts and 1 Long."
-        )
+    if not names:
+        raise ValueError("No videos found in today's content.")
 
     if not folder.is_dir():
         raise FileNotFoundError(
             f"Rendered video folder missing: {folder}"
         )
 
-    jobs = [
-        (
-            shorts[0],
-            folder / "short_1.mp4",
-            folder / "thumbnail_short_1.jpg",
-            True,
-        ),
-        (
-            shorts[1],
-            folder / "short_2.mp4",
-            folder / "thumbnail_short_2.jpg",
-            True,
-        ),
-        (
-            longs[0],
-            folder / "long_1.mp4",
-            folder / "thumbnail_long_1.jpg",
-            False,
-        ),
-    ]
-
     created = []
 
-    for video, source, destination, is_short in jobs:
+    for name, video in names:
+        destination = folder / f"thumbnail_{name}.jpg"
         create_thumbnail(
             video,
-            source,
+            folder / f"{name}.mp4",
             destination,
-            is_short,
+            name.startswith("short"),
         )
-
         created.append(destination)
 
-    if len(created) != 3:
-        raise RuntimeError("Thumbnail count validation failed.")
-
     print("--------------------------------")
-    print("ALL THREE VIDEO-MATCHED THUMBNAILS CREATED")
+    print("VIDEO-MATCHED THUMBNAILS CREATED:", len(created))
     print("--------------------------------")
 
     for path in created:
