@@ -10,10 +10,9 @@ from pathlib import Path
 
 from PIL import Image
 
-from common import run_date
+from common import run_date, video_names
 
 ROOT = Path(__file__).resolve().parent
-NAMES = ["short_1", "short_2", "long_1"]
 
 
 def read_json(path, default):
@@ -59,6 +58,11 @@ def check_video(path, is_short):
     )
     if (facts["width"], facts["height"]) != expected:
         problems.append(f"resolution is not {expected[0]}x{expected[1]}")
+
+    if is_short and not 15 <= facts["duration_seconds"] <= 180:
+        problems.append("Short must be 15-180 seconds")
+    if not is_short and facts["duration_seconds"] < 120:
+        problems.append("Long video is shorter than 120 seconds")
 
     code, log = ffmpeg_log(
         path,
@@ -154,9 +158,7 @@ def build(date):
         raise FileNotFoundError(f"No content file for {date}")
 
     videos = content["videos"]
-    shorts = [v for v in videos if v.get("type") == "short"]
-    longs = [v for v in videos if v.get("type") == "long"]
-    ordered = dict(zip(NAMES, shorts + longs))
+    ordered = dict(video_names(videos))
     # stock_footage numbers videos by their position in the content file
     names_by_number = {
         videos.index(video) + 1: name for name, video in ordered.items()
@@ -216,7 +218,7 @@ def build(date):
 
     report = {
         "date": date,
-        "passed": all(item["passed"] for item in quality.values()),
+        "passed": bool(quality) and all(item["passed"] for item in quality.values()),
         "needs_human_review": [
             "facts listed in claims_to_verify (not checked automatically)",
             "visuals match the narration",
