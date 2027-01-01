@@ -460,6 +460,9 @@ def attach_stock_footage(videos, date):
     downloaded = 0
 
     for video_number, video in enumerate(videos, start=1):
+        if video.get("animation"):
+            continue
+
         scenes = video.get("scene_plan", [])
         is_short = video.get("type") == "short"
 
