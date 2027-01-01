@@ -9,7 +9,10 @@ import urllib.error
 
 from pathlib import Path
 
-from common import run_date, similarity
+from common import (
+    run_date, similarity, video_plan,
+    STICK_ACTIONS, STICK_PLACES, STICK_MOODS,
+)
 
 
 # ==================================================
@@ -31,6 +34,10 @@ MODELS = list(dict.fromkeys(
     for model in MODEL_LIST.split(",")
     if model.strip()
 ))
+
+CHANNEL_NICHE = os.getenv("CHANNEL_NICHE", "").strip() or (
+    "psychology, self-improvement and motivation"
+)
 
 MAX_MODEL_RETRIES = 3
 MAX_REPAIR_ATTEMPTS = 3
@@ -527,7 +534,55 @@ def validate_exact_scene_narration(script, scenes):
 # CONTENT VALIDATION
 # ==================================================
 
-def validate_content(data):
+def prepare_short(video):
+    """Fill the fields a stickman Short does not ask the model for."""
+    video["animation"] = "stickman"
+    video["visual_style"] = "2d stickman animation"
+    video.setdefault("character_design", "Original stickman with an orange scarf")
+    video.setdefault("environment_design", "Flat 2D backgrounds")
+    video.setdefault("thumbnail_concept", "Stickman from the video with a short title")
+    video.setdefault("claims_to_verify", [])
+
+    for scene in video.get("scene_plan") or []:
+        if not isinstance(scene, dict):
+            continue
+        scene["action"] = clean_text(scene.get("action")).lower()
+        scene["place"] = clean_text(scene.get("place")).lower()
+        scene["mood"] = clean_text(scene.get("mood")).lower()
+        scene.setdefault("sound_effect", "silence")
+        scene["on_screen_text"] = ""
+
+
+def validate_short_scenes(video_number, scenes):
+    previous = None
+
+    for scene_number, scene in enumerate(scenes, start=1):
+        where = f"Video {video_number}, scene {scene_number}"
+
+        if not isinstance(scene, dict):
+            raise ValueError(f"{where} is invalid.")
+
+        if word_count(scene.get("narration")) < 3:
+            raise ValueError(f"{where}: narration is too short.")
+
+        for field, allowed in (
+            ("action", STICK_ACTIONS),
+            ("place", STICK_PLACES),
+            ("mood", STICK_MOODS),
+        ):
+            if scene.get(field) not in allowed:
+                raise ValueError(
+                    f"{where}: {field} must be one of {', '.join(allowed)}."
+                )
+
+        if scene["action"] == previous:
+            raise ValueError(
+                f"{where}: do not use the same action twice in a row."
+            )
+        previous = scene["action"]
+
+
+def validate_content(data, plan=("short", "long")):
 
     if not isinstance(data, dict):
         raise ValueError(
@@ -541,9 +596,9 @@ def validate_content(data):
             "videos must be a list."
         )
 
-    if len(videos) != 3:
+    if len(videos) != len(plan):
         raise ValueError(
-            "Exactly three videos are required."
+            f"Exactly {len(plan)} video(s) are required: {', '.join(plan)}."
         )
 
     shorts = [
@@ -558,10 +613,13 @@ def validate_content(data):
         and item.get("type") == "long"
     ]
 
-    if len(shorts) != 2 or len(longs) != 1:
+    if len(shorts) != plan.count("short") or len(longs) != plan.count("long"):
         raise ValueError(
-            "Expected exactly two Shorts and one Long."
+            f"Expected video types: {', '.join(plan)}."
         )
+
+    for video in shorts:
+        prepare_short(video)
 
     required_video_fields = [
         "type",
@@ -634,15 +692,19 @@ def validate_content(data):
 
         if video["type"] == "short":
 
-            if not 4 <= len(scenes) <= 6:
+            if not 5 <= len(scenes) <= 8:
                 raise ValueError(
-                    "Short requires 4-6 scenes."
+                    "Short requires 5-8 scenes."
                 )
 
-            if not 70 <= words <= 110:
+            if not 65 <= words <= 105:
                 raise ValueError(
-                    "Short script must contain 70-110 words."
+                    "Short script must contain 65-105 words."
                 )
+
+            validate_short_scenes(video_number, scenes)
+            validate_exact_scene_narration(script, scenes)
+            continue
 
         else:
 
@@ -803,74 +865,9 @@ def validate_seo(data):
 # AI DIRECTOR PROMPT
 # ==================================================
 
-def build_prompt(today):
-
-    return f"""
-You are a professional YouTube creative director,
-Hindi storyteller, visual researcher, documentary writer
-and animation director.
-
-DATE: {today}
-
-TARGET AUDIENCE:
-Hindi and Hinglish viewers in India.
-
-MISSION:
-Create exactly three original, engaging videos:
-two Shorts and one Long.
-
-Avoid generic AI filler and copied content.
-
-========================================
-TOPIC SELECTION
-========================================
-
-Research categories:
-
-- History and forgotten stories
-- Science and space
-- Technology and AI
-- Psychology and human behaviour
-- Education and practical learning
-- Business and careers
-- Animals and nature
-- Travel and culture
-- Mythology and folklore
-- Mystery and horror
-- Crime and investigation explainers
-- Animation and original cartoon stories
-- Entertainment and comedy
-- Practical tutorials
-- Current affairs explainers
-- Interesting facts
-- Motivation with practical value
-
-Use the research data at the end.
-
-Never invent views, search volume, CTR or retention.
-Do not claim a topic is trending without evidence.
-Choose original angles and unanswered questions.
-
-Avoid choosing all three videos from the same category.
-
-========================================
-EXACT VIDEO REQUIREMENTS
-========================================
-
-Create exactly:
-
-- Two Shorts.
-- One Long.
-
-SHORTS:
-- 70-110 words each.
-- 4-6 scenes each.
-- Strong opening.
-- One clear idea.
-- Quick storytelling.
-- Satisfying ending.
-
-LONG:
+LONG_RULES = """
+LONG (one video):
+- A practical "How to ..." or "Why we ..." video on the channel niche.
 - 350-900 words. Stop when the story is told.
 - At most 70 words in any one scene.
 - Say each idea once. No recap of earlier sentences, no "today we will discuss".
@@ -879,129 +876,106 @@ LONG:
 - Meaningful final payoff.
 - No filler.
 
-Use conversational Hindi or Hinglish.
-Narration must sound natural when spoken aloud.
+For the LONG video, each scene visual must directly match its narration.
+Visual, action and camera must be English and name the exact subject,
+place, visible movement and framing. visual_style is "cinematic documentary".
 
+LONG scene fields: narration, visual, action, camera, on_screen_text,
+sound_effect, mood, and stock_query: 2-3 plain English words to search free
+stock video, most important noun FIRST (for example "student studying desk").
+Only things a camera has commonly filmed: no diagrams or imagined scenes.
+"""
+
+LONG_EXAMPLE = {
+    "type": "long",
+    "visual_style": "cinematic documentary",
+    "character_design": "text",
+    "environment_design": "text",
+    "thumbnail_concept": "text",
+    "chapter_titles": ["one short label per scene"],
+    "scene_plan": [{
+        "narration": "exact consecutive script segment",
+        "visual": "Specific English subject and environment",
+        "action": "Specific visible movement",
+        "camera": "Framing and camera movement",
+        "on_screen_text": "",
+        "sound_effect": "Suitable sound or silence",
+        "mood": "text",
+        "stock_query": "main noun first"
+    }]
+}
+
+
+def build_prompt(today):
+
+    plan = video_plan(today)
+    has_long = "long" in plan
+    actions = "\n".join(f"- {name}: {what}" for name, what in STICK_ACTIONS.items())
+    long_rules = LONG_RULES if has_long else ""
+    long_example = (
+        "\nFor the long video use the common fields above plus:\n"
+        + json.dumps(LONG_EXAMPLE, indent=2)
+    ) if has_long else ""
+    total = "one Short and one Long" if has_long else "one Short only"
+
+    return f"""
+You are a professional YouTube creative director,
+Hindi storyteller and animation director.
+
+DATE: {today}
+
+TARGET AUDIENCE:
+Hindi and Hinglish viewers in India.
+
+CHANNEL NICHE:
+{CHANNEL_NICHE}
+
+MISSION:
+Create exactly {len(plan)} original video(s): {total}.
+Avoid generic AI filler and copied content.
+
+========================================
+TOPIC SELECTION
+========================================
+
+Stay inside the channel niche. One clear, useful idea per video.
+Use the research data at the end.
+Never invent views, search volume, CTR or retention.
+Do not claim a topic is trending without evidence.
+Choose original angles. No medical, looks, height or hair advice.
+
+========================================
+VIDEO REQUIREMENTS
+========================================
+
+SHORT (one video): an animated motivation story told with a stickman.
+- 65-105 words, 5-8 scenes, about 30-45 seconds.
+- The first sentence must stop the viewer: a sharp question or surprising truth.
+- One hero, one small story: problem, turning point, action, payoff.
+- Speak to the viewer as "tum". Simple spoken Hindi or Hinglish.
+- End with one clear line the viewer will remember.
+
+Each SHORT scene picks an animation. Fields: narration, action, place, mood.
+
+action is exactly one of:
+{actions}
+
+place is exactly one of: {", ".join(STICK_PLACES)}
+mood is exactly one of: {", ".join(STICK_MOODS)}
+
+The action must show what that narration says.
+Never use the same action in two scenes in a row.
+
+{long_rules}
 ========================================
 CRITICAL SCRIPT / SCENE RULE
 ========================================
 
-THIS IS THE MOST IMPORTANT REQUIREMENT.
-
-First write the complete narration script.
-
-Then divide that exact script into consecutive scene segments.
-
-The scene narration must be copied word-for-word
-from the complete script.
-
-Do not paraphrase.
-Do not summarize.
-Do not add new words.
-Do not remove words.
-Do not repeat words.
-Do not rearrange sentences.
-
-When all scene narration values are joined in order
-with one space between them, the result must equal
-the complete script, with only whitespace differences.
-
-Every scene narration must be a continuous section
-of the original script.
-
-Do not write the complete script separately in a way
-that differs from the scene narration.
-
-========================================
-VISUAL DIRECTOR
-========================================
-
-Each scene visual must directly match its narration.
-
-Visual, action and camera descriptions must be English.
-Narration must be Hindi or Hinglish.
-
-Every visual must identify:
-
-1. Exact primary subject.
-2. Specific location or environment.
-3. Visible action.
-4. Important objects.
-5. Useful framing.
-
-Start with the actual subject, not generic cinematic words.
-
-BAD:
-"Cinematic atmosphere with beautiful lighting."
-
-GOOD:
-"Cricket batsman standing on a cricket pitch,
-wooden wickets behind him, red cricket ball
-approaching the bat, green stadium outfield."
-
-GOOD:
-"Smartphone displaying an incoming fake police
-video call, worried victim holding the phone,
-small apartment interior, close-up of the screen."
-
-GOOD:
-"Red fox approaching a rabbit burrow,
-wild rabbit beside the entrance, forest floor
-covered with leaves and dry grass."
-
-Do not use unrelated stock footage descriptions.
-Name the exact animal, device, location or object.
-Do not replace cricket with football.
-Do not portray fictional footage as a real event.
-
-========================================
-VISUAL STYLES
-========================================
-
-Select an appropriate style:
-
-- Cinematic documentary
-- 2D cartoon animation
-- 3D cartoon animation
-- Original anime-inspired artwork
-- 2D motion graphics
-- 3D cinematic scenes
-- Infographic animation
-- Whiteboard explainer
-- Comic-book animation
-- Horror atmosphere
-- Screen-recording tutorial
-- Mixed animation and real footage
-
-Do not imitate copyrighted characters.
-
-Keep character appearance, clothing, colours
-and environment consistent across scenes.
-
-========================================
-SCENE FIELDS
-========================================
-
-Every scene must contain:
-
-- narration
-- visual
-- action
-- camera
-- on_screen_text
-- sound_effect
-- mood
-- stock_query: 2-3 plain English words to search free stock video,
-  most important noun FIRST (for example "rice field farmer",
-  "crane construction", "crab bucket"). Only things a camera has
-  commonly filmed: no prehistoric people, diagrams or imagined scenes.
+First write the complete narration script, then cut it into consecutive
+scene segments, copied word-for-word. Joined with single spaces, the scene
+narrations must equal the script. Do not paraphrase, add, remove or reorder.
 
 on_screen_text must always be an empty string.
-
-Sound effects should suit the actual action.
-Use "silence" when no effect is needed.
-
-Every scene must have a distinct visual purpose.
 
 ========================================
 STORYTELLING
@@ -1060,7 +1034,7 @@ Return valid JSON only.
 No Markdown fences.
 No explanation outside JSON.
 
-Required structure:
+Required structure (every video has all these common fields):
 
 {{
   "date": "{today}",
@@ -1070,28 +1044,16 @@ Required structure:
     {{
       "type": "short",
       "topic": "text",
-      "category": "education",
+      "category": "psychology",
       "title": "text",
       "hook": "text",
       "script": "complete narration script",
-      "visual_style": "cinematic documentary",
-      "character_design": "text",
-      "environment_design": "text",
       "scene_plan": [
-        {{
-          "narration": "exact consecutive script segment",
-          "visual": "Specific English subject and environment",
-          "action": "Specific visible movement",
-          "camera": "Framing and camera movement",
-          "on_screen_text": "",
-          "sound_effect": "Suitable sound or silence",
-          "mood": "text",
-          "stock_query": "main noun first"
-        }}
+        {{"narration": "exact consecutive script segment",
+          "action": "phone", "place": "room", "mood": "sad"}}
       ],
       "description": "text",
       "hashtags": ["tag1", "tag2"],
-      "thumbnail_concept": "text",
       "thumbnail_text": "short text",
       "title_options": ["title", "title", "title"],
       "keywords": ["keyword"],
@@ -1101,15 +1063,14 @@ Required structure:
       "youtube_category": "Education",
       "language": "hi",
       "pinned_comment": "text",
-      "chapter_titles": [],
       "disclosure": "text",
       "claims_to_verify": []
     }}
   ]
 }}
+{long_example}
 
-Return exactly two Shorts and one Long.
-Follow all word and scene limits.
+Return {total}. Follow all word and scene limits.
 Scene narration must exactly cover the complete script.
 """
 
@@ -1118,7 +1079,12 @@ Scene narration must exactly cover the complete script.
 # REPAIR PROMPT
 # ==================================================
 
-def build_repair_prompt(response, error):
+def build_repair_prompt(response, error, plan=("short", "long")):
+
+    long_limits = (
+        "- Long: 350-900 words, 8-12 scenes, at most 70 words per scene.\n"
+        "- Long visual, action and camera must be in English."
+    ) if "long" in plan else ""
 
     return f"""
 The previous JSON response failed validation.
@@ -1143,13 +1109,15 @@ CRITICAL:
 - Return valid JSON only.
 
 LIMITS:
-- Exactly 2 Shorts and 1 Long.
-- Each Short: 70-110 words, 4-6 scenes.
-- Long: 350-900 words, 8-12 scenes, at most 70 words per scene.
+- Videos required, in this order: {", ".join(plan)}.
+- Short: 65-105 words, 5-8 scenes; each scene needs narration, action, place, mood.
+- Short action is one of: {", ".join(STICK_ACTIONS)}; never the same twice in a row.
+- Short place is one of: {", ".join(STICK_PLACES)}.
+- Short mood is one of: {", ".join(STICK_MOODS)}.
+{long_limits}
 - Every required video field must be present.
 - Every required scene field must be present.
 - on_screen_text must be an empty string.
-- Visual, action and camera must be in English.
 - Narration must be Hindi or Hinglish.
 - No invented facts or statistics.
 - No unrelated visuals.
@@ -1176,10 +1144,20 @@ def generate_content():
     print("Models:", MODELS)
 
     existing = Path("output") / f"content_{today}.json"
+    plan = video_plan(today)
+    print("Plan:", ", ".join(plan))
 
     if existing.is_file() and os.getenv("FORCE_REGENERATE") != "1":
-        print("Content for today already exists; not producing duplicates.")
-        return json.loads(existing.read_text(encoding="utf-8"))
+        saved = json.loads(existing.read_text(encoding="utf-8"))
+        kinds = [v.get("type") for v in saved.get("videos", [])]
+        shorts_animated = all(
+            v.get("animation") == "stickman"
+            for v in saved.get("videos", []) if v.get("type") == "short"
+        )
+        if sorted(kinds) == sorted(plan) and shorts_animated:
+            print("Content for today already exists; not producing duplicates.")
+            return saved
+        print("Saved content does not match today's plan; writing new scripts.")
 
     history = previous_videos(today)
     competitor_titles = observed_titles(today)
@@ -1213,7 +1191,7 @@ def generate_content():
 
             data = parse_json(response)
 
-            validate_content(data)
+            validate_content(data, plan)
             validate_originality(data, history, competitor_titles)
             validate_seo(data)
 
@@ -1242,7 +1220,8 @@ def generate_content():
             response = call_gemini(
                 build_repair_prompt(
                     response,
-                    error
+                    error,
+                    plan
                 ),
                 temperature=0.2
             )
@@ -1253,7 +1232,7 @@ def generate_content():
         )
 
     try:
-        validate_content(data)
+        validate_content(data, plan)
         validate_originality(data, history, competitor_titles)
         validate_seo(data)
     except Exception as error:
@@ -1329,7 +1308,7 @@ def generate_content():
                 "SCENE",
                 scene_number,
                 "|",
-                scene["visual"][:150]
+                str(scene.get("visual") or scene.get("action"))[:150]
             )
 
     print("\nSaved:", filename)
