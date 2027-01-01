@@ -14,6 +14,8 @@ import {
   registerRoot,
 } from "remotion";
 
+import { StickScene } from "./Stickman.jsx";
+
 // ==================================================
 // CONFIGURATION
 // ==================================================
@@ -655,6 +657,29 @@ function calculateDuration(props) {
 }
 
 // ==================================================
+// STICKMAN ANIMATION SCENE
+// ==================================================
+
+function StickmanScene({ scene, duration, index, isFirst }) {
+  const frame = useCurrentFrame();
+
+  return (
+    <AbsoluteFill
+      style={{ overflow: "hidden", opacity: getSceneOpacity(frame, isFirst) }}
+    >
+      <StickScene
+        frame={frame}
+        duration={duration}
+        action={scene.action}
+        place={scene.place}
+        mood={scene.mood}
+        index={index}
+      />
+    </AbsoluteFill>
+  );
+}
+
+// ==================================================
 // CINEMATIC SCENE
 // ==================================================
 
@@ -740,12 +765,21 @@ function DynamicVideo({
             from={from}
             durationInFrames={duration}
           >
-            <CinematicScene
-              video={video}
-              scene={scene}
-              duration={duration}
-              isFirst={isFirst}
-            />
+            {video.animation === "stickman" ? (
+              <StickmanScene
+                scene={scene}
+                duration={duration}
+                index={index}
+                isFirst={isFirst}
+              />
+            ) : (
+              <CinematicScene
+                video={video}
+                scene={scene}
+                duration={duration}
+                isFirst={isFirst}
+              />
+            )}
           </Sequence>
         );
       })}
