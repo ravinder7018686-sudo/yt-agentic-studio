@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -11,9 +12,11 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import agent
+import common
 import audio_assets
 import package_run
 import render_videos
+import stick_audio
 import trend_research
 from common import has_term, similarity
 
@@ -130,6 +133,72 @@ class Packaging(unittest.TestCase):
             self.assertEqual(meta["status"], "PENDING_APPROVAL")
             self.assertIn("Song by Asha", meta["videos"]["long_1"]["description"])
             self.assertEqual(meta["videos"]["long_1"]["chapters"][0], "00:00 a")
+
+
+def short_video(actions=("phone", "sad", "think", "plant", "relax")):
+    scenes = [{"narration": f"scene number {i} bolta hai ek nayi chhoti si baat jo kaam aati hai tumhare",
+               "action": a, "place": "park", "mood": "happy"} for i, a in enumerate(actions, 1)]
+    return {"type": "short", "topic": "t", "category": "psychology", "title": "t", "hook": "h",
+            "script": " ".join(s["narration"] for s in scenes), "scene_plan": scenes,
+            "description": "d", "hashtags": ["a"]}
+
+
+class StickAudio(unittest.TestCase):
+    def test_every_action_has_audible_effects(self):
+        self.assertEqual(sorted(stick_audio.EFFECTS), sorted(common.STICK_ACTIONS))
+        for action, effect in stick_audio.EFFECTS.items():
+            track = stick_audio.Track(5)
+            effect(track, 0.0, 5.0)
+            self.assertGreater(max(map(abs, track.data)), 0.05, action)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required")
+    def test_effects_stay_audible_after_the_first_seconds(self):
+        with tempfile.TemporaryDirectory() as folder:
+            d = Path(folder)
+            ffmpeg("-f", "lavfi", "-i", "anullsrc=r=48000:d=12", "-t", "12", d / "voice.wav")
+            ffmpeg("-f", "lavfi", "-i", "color=c=blue:s=320x240:d=12:r=30",
+                   "-c:v", "libx264", d / "visual.mp4")
+            sfx = stick_audio.render_effects(
+                d / "sfx.wav", 12, [(0, 6, "walk"), (6, 6, "phone")])
+            with mock.patch.object(render_videos, "verify_file"):
+                render_videos.mix_final(d / "visual.mp4", d / "voice.wav", None,
+                                        [(sfx, 0.0, 12.0, 0.45)], d / "out.mp4", 12.0)
+            self.assertGreater(mean_volume(d / "out.mp4", 7, 4), -45)
+
+
+class Schedule(unittest.TestCase):
+    def test_long_only_on_mon_wed_fri(self):
+        self.assertEqual(common.video_plan("2027-01-01"), ["short", "long"])  # Friday
+        self.assertEqual(common.video_plan("2027-01-02"), ["short"])          # Saturday
+        week = [common.video_plan(f"2027-01-{d:02d}") for d in range(4, 11)]
+        self.assertEqual(sum("long" in plan for plan in week), 3)
+        self.assertEqual(sum(plan.count("short") for plan in week), 7)
+
+
+class Stickman(unittest.TestCase):
+    def test_python_and_animation_names_match(self):
+        code = (Path(__file__).resolve().parents[1] / "src" / "Stickman.jsx").read_text()
+        block = code[code.index("const ACTION_DRAW"):code.index("export const ACTIONS")]
+        drawn = re.findall(r"^  (\w+)\(\{", block, re.M)
+        self.assertEqual(sorted(drawn), sorted(common.STICK_ACTIONS))
+        places = re.search(r"export const PLACES = (\[.*?\]);", code).group(1)
+        self.assertEqual(json.loads(places), common.STICK_PLACES)
+
+    def test_valid_short_accepted(self):
+        data = {"videos": [short_video()]}
+        agent.validate_content(data, ["short"])
+        self.assertEqual(data["videos"][0]["animation"], "stickman")
+
+    def test_bad_actions_rejected(self):
+        for actions in (("phone", "fly", "think", "plant", "relax"),
+                        ("phone", "phone", "think", "plant", "relax")):
+            with self.assertRaises(ValueError):
+                agent.validate_content({"videos": [short_video(actions)]}, ["short"])
+
+    def test_prompt_follows_the_day(self):
+        with mock.patch.dict(os.environ, {"LONG_DAYS": "4"}):
+            self.assertIn("LONG (one video)", agent.build_prompt("2027-01-01"))
+            self.assertNotIn("LONG (one video)", agent.build_prompt("2027-01-02"))
 
 
 if __name__ == "__main__":
