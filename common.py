@@ -34,3 +34,55 @@ def similarity(a, b):
     if not a or not b:
         return 0.0
     return len(a & b) / len(a | b)
+
+
+# ---------------------------------------------------------------
+# Production plan: one stickman Short every day, a Long 3 days a week
+# ---------------------------------------------------------------
+
+def long_days():
+    """Weekdays that also get a Long video (0=Mon). Default Mon, Wed, Fri."""
+    value = os.getenv("LONG_DAYS", "0,2,4")
+    return {int(part) for part in value.split(",") if part.strip()}
+
+
+def video_plan(date):
+    """The video types to produce on a given YYYY-MM-DD date."""
+    weekday = datetime.strptime(date, "%Y-%m-%d").weekday()
+    return ["short", "long"] if weekday in long_days() else ["short"]
+
+
+def video_names(videos):
+    """File names in content order: shorts first, then longs."""
+    pairs = []
+    for kind in ("short", "long"):
+        matching = [v for v in videos if isinstance(v, dict) and v.get("type") == kind]
+        pairs += [(f"{kind}_{n}", v) for n, v in enumerate(matching, start=1)]
+    return pairs
+
+
+# Animation actions drawn by src/Stickman.jsx (a test keeps the two in step)
+STICK_ACTIONS = {
+    "phone": "sitting and scrolling a phone, notifications flying",
+    "sleep": "sleeping in bed",
+    "wake": "alarm rings at sunrise, gets up and stretches",
+    "walk": "walking forward",
+    "run": "running hard",
+    "sad": "sitting alone under a rain cloud",
+    "think": "thinking, a question turns into a light bulb",
+    "idea": "a big light bulb switches on above",
+    "read": "sitting and reading a book",
+    "work": "working at a desk on a laptop, progress blocks grow",
+    "exercise": "lifting dumbbells",
+    "climb": "climbing stairs up to a flag",
+    "push": "pushing a huge boulder uphill",
+    "fall": "walks, trips, falls, gets up and continues",
+    "plant": "plants a seed, waters it, a plant grows",
+    "compare": "looks at someone else on a podium, then refocuses",
+    "crowd": "walks the opposite way to a crowd",
+    "talk": "two people talking",
+    "celebrate": "jumping with joy, confetti",
+    "relax": "resting under a big tree",
+}
+STICK_PLACES = ["room", "study", "park", "city", "mountain"]
+STICK_MOODS = ["sad", "neutral", "happy", "determined"]
