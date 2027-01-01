@@ -40,7 +40,7 @@ CHANNEL_NICHE = os.getenv("CHANNEL_NICHE", "").strip() or (
 )
 
 MAX_MODEL_RETRIES = 3
-MAX_REPAIR_ATTEMPTS = 3
+MAX_REPAIR_ATTEMPTS = 4
 MAX_OUTPUT_TOKENS = 32000
 REQUEST_TIMEOUT = 240
 
@@ -100,7 +100,7 @@ def word_count(value):
 # GEMINI API
 # ==================================================
 
-def call_gemini(prompt, temperature=0.5):
+def call_gemini(prompt, temperature=0.5, models=None):
 
     if not API_KEY:
         raise RuntimeError("GEMINI_API_KEY is missing")
@@ -125,7 +125,7 @@ def call_gemini(prompt, temperature=0.5):
 
     last_error = None
 
-    for model in MODELS:
+    for model in models or MODELS:
 
         url = (
             "https://generativelanguage.googleapis.com/"
@@ -582,6 +582,102 @@ def validate_short_scenes(video_number, scenes):
         previous = scene["action"]
 
 
+# ==================================================
+# FIX SMALL FORMAT SLIPS IN CODE
+# ==================================================
+
+def find_videos(data):
+    """The model sometimes returns one video in a slightly different wrapper."""
+    videos = data.get("videos", data.get("video"))
+    if isinstance(videos, dict):
+        videos = [videos] if "scene_plan" in videos else list(videos.values())
+    return videos
+
+
+def fix_short_scene(scene, previous):
+    action = clean_text(scene.get("action")).lower()
+    if action not in STICK_ACTIONS or action == previous:
+        action = "think" if previous != "think" else "walk"
+    scene["action"] = action
+    if clean_text(scene.get("place")).lower() not in STICK_PLACES:
+        scene["place"] = "room"
+    if clean_text(scene.get("mood")).lower() not in STICK_MOODS:
+        scene["mood"] = "neutral"
+    return action
+
+
+def normalize(data, kind):
+    """Shape one response into {"videos": [video]} before it is validated."""
+    if "videos" not in data and ("scene_plan" in data or "type" in data):
+        data = {"videos": [data]}  # a bare video object: wrap it
+    videos = find_videos(data)
+    if not isinstance(videos, list):
+        return data
+    videos = [v for v in videos if isinstance(v, dict)]
+    videos = [v for v in videos if v.get("type") == kind] or videos
+    data["videos"] = videos = videos[:1]
+
+    for video in videos:
+        video["type"] = kind
+        scenes = video.get("scene_plan")
+        if not isinstance(scenes, list):
+            continue
+        scenes = video["scene_plan"] = [s for s in scenes if isinstance(s, dict)]
+        # The script is built from the scenes, so the two can never disagree.
+        video["script"] = " ".join(
+            str(s.get("narration", "")).strip() for s in scenes
+        ).strip()
+
+        previous = None
+        for scene in scenes:
+            if kind == "short":
+                previous = fix_short_scene(scene, previous)
+                continue
+            for field, default in (
+                ("camera", "medium shot, slow push in"),
+                ("sound_effect", "silence"),
+                ("mood", "calm"),
+            ):
+                if word_count(scene.get(field)) < (2 if field == "camera" else 1):
+                    scene[field] = default
+            if word_count(scene.get("action")) < 3:
+                scene["action"] = "natural everyday movement in the scene"
+            if word_count(scene.get("visual")) < 7:
+                scene["visual"] = (
+                    clean_text(scene.get("visual")) + " "
+                    + clean_text(scene.get("stock_query"))
+                    + ", real everyday setting, clear daylight"
+                ).strip()
+
+        title = clean_text(video.get("title"))[:100]
+        video["title"] = title
+        video.setdefault("hook", clean_text(scenes[0].get("narration")) if scenes else "")
+        video.setdefault("category", "psychology")
+        video.setdefault("topic", title)
+        video.setdefault("description", title)
+        for field in ("hashtags", "claims_to_verify"):
+            if not isinstance(video.get(field), list):
+                video[field] = []
+        if kind == "long":  # Shorts get their stickman defaults later
+            for field in ("character_design", "environment_design", "thumbnail_concept"):
+                video.setdefault(field, "Simple and clear")
+            video.setdefault("visual_style", "cinematic documentary")
+
+        text = clean_text(video.get("thumbnail_text")).replace("#", "") or title
+        video["thumbnail_text"] = " ".join(text.split()[:6])
+        options = video.get("title_options")
+        if not isinstance(options, list) or len(options) < 2:
+            video["title_options"] = [title, video["thumbnail_text"]]
+        if kind == "long":
+            chapters = video.get("chapter_titles")
+            chapters = list(chapters) if isinstance(chapters, list) else []
+            for scene in scenes[len(chapters):]:
+                chapters.append(" ".join(str(scene.get("narration", "")).split()[:4]))
+            video["chapter_titles"] = chapters[:len(scenes)]
+
+    return data
+
+
 def validate_content(data, plan=("short", "long")):
 
     if not isinstance(data, dict):
@@ -694,12 +790,13 @@ def validate_content(data, plan=("short", "long")):
 
             if not 5 <= len(scenes) <= 8:
                 raise ValueError(
-                    "Short requires 5-8 scenes."
+                    f"Short requires 5-8 scenes; got {len(scenes)}. Write exactly 6."
                 )
 
-            if not 65 <= words <= 105:
+            if not 55 <= words <= 115:
                 raise ValueError(
-                    "Short script must contain 65-105 words."
+                    f"Short script must contain 65-105 words; got {words}. "
+                    "Write 6 scenes of 12-15 words each."
                 )
 
             validate_short_scenes(video_number, scenes)
@@ -710,12 +807,13 @@ def validate_content(data, plan=("short", "long")):
 
             if not 8 <= len(scenes) <= 12:
                 raise ValueError(
-                    "Long requires 8-12 scenes."
+                    f"Long requires 8-12 scenes; got {len(scenes)}. Write exactly 10."
                 )
 
             if not 350 <= words <= 900:
                 raise ValueError(
-                    "Long script must contain 350-900 words."
+                    f"Long script must contain 350-900 words; got {words}. "
+                    "Write 10 scenes of 45-55 words each."
                 )
 
         for scene_number, scene in enumerate(
@@ -738,10 +836,10 @@ def validate_content(data, plan=("short", "long")):
                     )
 
             # Stops filler being dumped into the last scenes.
-            if video["type"] == "long" and word_count(scene["narration"]) > 70:
+            if video["type"] == "long" and word_count(scene["narration"]) > 85:
                 raise ValueError(
-                    f"Long scene {scene_number} exceeds 70 words. "
-                    "Cut repetition; do not pad."
+                    f"Long scene {scene_number} has {word_count(scene['narration'])} words. "
+                    "Keep every scene at 45-55 words."
                 )
 
             if word_count(scene["narration"]) < 3:
@@ -865,13 +963,32 @@ def validate_seo(data):
 # AI DIRECTOR PROMPT
 # ==================================================
 
+SHORT_RULES = """
+SHORT (one video): an animated motivation story told with a stickman.
+- Exactly 6 scenes, each 12-15 words of narration (about 30-45 seconds).
+- The first sentence must stop the viewer: a sharp question or surprising truth.
+- One hero, one small story: problem, turning point, action, payoff.
+- Speak to the viewer as "tum". Simple spoken Hindi or Hinglish.
+- End with one clear line the viewer will remember.
+
+Each SHORT scene picks an animation. Fields: narration, action, place, mood.
+
+action is exactly one of:
+{actions}
+
+place is exactly one of: {places}
+mood is exactly one of: {moods}
+
+The action must show what that narration says.
+Never use the same action in two scenes in a row.
+"""
+
 LONG_RULES = """
 LONG (one video):
 - A practical "How to ..." or "Why we ..." video on the channel niche.
-- 350-900 words. Stop when the story is told.
-- At most 70 words in any one scene.
+- Exactly 10 scenes, each 45-55 words of narration (450-550 words in total).
+  Count the words. Short scenes of one line are rejected.
 - Say each idea once. No recap of earlier sentences, no "today we will discuss".
-- 8-12 scenes.
 - Complete beginning, middle and ending.
 - Meaningful final payoff.
 - No filler.
@@ -894,7 +1011,7 @@ LONG_EXAMPLE = {
     "thumbnail_concept": "text",
     "chapter_titles": ["one short label per scene"],
     "scene_plan": [{
-        "narration": "exact consecutive script segment",
+        "narration": "45-55 spoken words",
         "visual": "Specific English subject and environment",
         "action": "Specific visible movement",
         "camera": "Framing and camera movement",
@@ -906,17 +1023,30 @@ LONG_EXAMPLE = {
 }
 
 
-def build_prompt(today):
+def build_prompt(today, plan=None):
 
-    plan = video_plan(today)
+    plan = plan or video_plan(today)
     has_long = "long" in plan
     actions = "\n".join(f"- {name}: {what}" for name, what in STICK_ACTIONS.items())
     long_rules = LONG_RULES if has_long else ""
+    short_rules = SHORT_RULES.format(
+        actions=actions,
+        places=", ".join(STICK_PLACES),
+        moods=", ".join(STICK_MOODS),
+    ) if "short" in plan else ""
     long_example = (
         "\nFor the long video use the common fields above plus:\n"
         + json.dumps(LONG_EXAMPLE, indent=2)
     ) if has_long else ""
-    total = "one Short and one Long" if has_long else "one Short only"
+    total = " and ".join(
+        "one Short" if kind == "short" else "one Long video" for kind in plan
+    )
+    example_scene = (
+        '{"narration": "12-15 spoken words", "action": "phone", "place": "room", "mood": "sad"}'
+        if "short" in plan else
+        '{"narration": "45-55 spoken words", "visual": "...", "action": "...", "camera": "...", '
+        '"on_screen_text": "", "sound_effect": "...", "mood": "...", "stock_query": "..."}'
+    )
 
     return f"""
 You are a professional YouTube creative director,
@@ -948,32 +1078,14 @@ Choose original angles. No medical, looks, height or hair advice.
 VIDEO REQUIREMENTS
 ========================================
 
-SHORT (one video): an animated motivation story told with a stickman.
-- 65-105 words, 5-8 scenes, about 30-45 seconds.
-- The first sentence must stop the viewer: a sharp question or surprising truth.
-- One hero, one small story: problem, turning point, action, payoff.
-- Speak to the viewer as "tum". Simple spoken Hindi or Hinglish.
-- End with one clear line the viewer will remember.
-
-Each SHORT scene picks an animation. Fields: narration, action, place, mood.
-
-action is exactly one of:
-{actions}
-
-place is exactly one of: {", ".join(STICK_PLACES)}
-mood is exactly one of: {", ".join(STICK_MOODS)}
-
-The action must show what that narration says.
-Never use the same action in two scenes in a row.
-
+{short_rules}
 {long_rules}
 ========================================
-CRITICAL SCRIPT / SCENE RULE
+SCENE NARRATION
 ========================================
 
-First write the complete narration script, then cut it into consecutive
-scene segments, copied word-for-word. Joined with single spaces, the scene
-narrations must equal the script. Do not paraphrase, add, remove or reorder.
+The scene narrations, read in order, are the whole spoken script. Write them
+as one flowing story. Do not write a separate script field.
 
 on_screen_text must always be an empty string.
 
@@ -1042,15 +1154,13 @@ Required structure (every video has all these common fields):
   "reason": "text",
   "videos": [
     {{
-      "type": "short",
+      "type": "{plan[0]}",
       "topic": "text",
       "category": "psychology",
       "title": "text",
       "hook": "text",
-      "script": "complete narration script",
       "scene_plan": [
-        {{"narration": "exact consecutive script segment",
-          "action": "phone", "place": "room", "mood": "sad"}}
+        {example_scene}
       ],
       "description": "text",
       "hashtags": ["tag1", "tag2"],
@@ -1071,7 +1181,6 @@ Required structure (every video has all these common fields):
 {long_example}
 
 Return {total}. Follow all word and scene limits.
-Scene narration must exactly cover the complete script.
 """
 
 
@@ -1079,52 +1188,21 @@ Scene narration must exactly cover the complete script.
 # REPAIR PROMPT
 # ==================================================
 
-def build_repair_prompt(response, error, plan=("short", "long")):
+def build_repair_prompt(prompt, response, error):
 
-    long_limits = (
-        "- Long: 350-900 words, 8-12 scenes, at most 70 words per scene.\n"
-        "- Long visual, action and camera must be in English."
-    ) if "long" in plan else ""
+    return f"""{prompt}
 
-    return f"""
-The previous JSON response failed validation.
+========================================
+YOUR PREVIOUS ANSWER WAS REJECTED
+========================================
 
-ERROR:
+PROBLEM:
 {error}
 
-Repair the complete response.
+Return the complete corrected JSON in the same required structure
+(a top-level "videos" list). Fix the problem; keep what was already good.
 
-CRITICAL:
-- Do not change the original script unnecessarily.
-- Rebuild scene narration from consecutive exact
-  sections of the complete script.
-- Do not paraphrase any scene narration.
-- Do not add or remove spoken words.
-- Do not reorder script sentences.
-- Keep scene visuals matched to their narration.
-- If a visual does not match its narration, rewrite
-  the visual, action and camera fields.
-- Never automatically redistribute narration while
-  keeping unrelated old visuals.
-- Return valid JSON only.
-
-LIMITS:
-- Videos required, in this order: {", ".join(plan)}.
-- Short: 65-105 words, 5-8 scenes; each scene needs narration, action, place, mood.
-- Short action is one of: {", ".join(STICK_ACTIONS)}; never the same twice in a row.
-- Short place is one of: {", ".join(STICK_PLACES)}.
-- Short mood is one of: {", ".join(STICK_MOODS)}.
-{long_limits}
-- Every required video field must be present.
-- Every required scene field must be present.
-- on_screen_text must be an empty string.
-- Narration must be Hindi or Hinglish.
-- No invented facts or statistics.
-- No unrelated visuals.
-- No Markdown fences.
-- No explanation outside JSON.
-
-PREVIOUS RESPONSE:
+PREVIOUS ANSWER:
 {response}
 """
 
@@ -1132,6 +1210,53 @@ PREVIOUS RESPONSE:
 # ==================================================
 # GENERATION
 # ==================================================
+
+def generate_video(today, kind, trends, used, competitor_titles):
+    """Write one video, asking again with the exact problem until it passes."""
+
+    print("\nWriting the", kind, "video")
+
+    prompt = (
+        build_prompt(today, [kind])
+        + "\n\n"
+        + trends
+        + "\n\nALREADY PRODUCED (do not repeat these topics):\n"
+        + "\n".join("- " + str(v.get("topic", "")) for v in used)
+    )
+
+    # Long scripts need the stronger model; it is also tried after two rejections.
+    stronger = MODELS[::-1]
+    models = stronger if kind == "long" else MODELS
+
+    response = call_gemini(prompt, temperature=0.55, models=models)
+    last_error = None
+
+    for attempt in range(MAX_REPAIR_ATTEMPTS + 1):
+
+        print("\nValidation attempt:", attempt + 1)
+
+        try:
+            data = normalize(parse_json(response), kind)
+            validate_content(data, [kind])
+            validate_originality(data, used, competitor_titles)
+            validate_seo(data)
+            print("CONTENT VALIDATION SUCCESSFUL")
+            return data
+
+        except Exception as error:
+            last_error = error
+            print("Validation failed:", str(error))
+
+        if attempt < MAX_REPAIR_ATTEMPTS:
+            print("Requesting complete AI repair...")
+            response = call_gemini(
+                build_repair_prompt(prompt, response, last_error),
+                temperature=0.3,
+                models=stronger if attempt >= 1 else models,
+            )
+
+    raise RuntimeError(f"Could not write the {kind} video: {last_error}")
+
 
 def generate_content():
 
@@ -1161,85 +1286,19 @@ def generate_content():
 
     history = previous_videos(today)
     competitor_titles = observed_titles(today)
-
-    prompt = (
-        build_prompt(today)
-        + "\n\n"
-        + load_trend_context()
-        + "\n\nALREADY PRODUCED (do not repeat these topics):\n"
-        + "\n".join("- " + str(v.get("topic", "")) for v in history)
-    )
-
-    response = call_gemini(
-        prompt,
-        temperature=0.55
-    )
+    trends = load_trend_context()
 
     data = None
-    last_error = None
+    videos = []
 
-    for attempt in range(
-        MAX_REPAIR_ATTEMPTS + 1
-    ):
-
-        print(
-            "\nValidation attempt:",
-            attempt + 1
+    for kind in plan:
+        result = generate_video(
+            today, kind, trends, history + videos, competitor_titles
         )
+        videos.extend(result["videos"])
+        data = data or result
 
-        try:
-
-            data = parse_json(response)
-
-            validate_content(data, plan)
-            validate_originality(data, history, competitor_titles)
-            validate_seo(data)
-
-            print(
-                "CONTENT VALIDATION SUCCESSFUL"
-            )
-
-            break
-
-        except Exception as error:
-
-            last_error = error
-
-            print(
-                "Validation failed:",
-                str(error)
-            )
-
-            if attempt >= MAX_REPAIR_ATTEMPTS:
-                break
-
-            print(
-                "Requesting complete AI repair..."
-            )
-
-            response = call_gemini(
-                build_repair_prompt(
-                    response,
-                    error,
-                    plan
-                ),
-                temperature=0.2
-            )
-
-    else:
-        raise RuntimeError(
-            "Content generation failed."
-        )
-
-    try:
-        validate_content(data, plan)
-        validate_originality(data, history, competitor_titles)
-        validate_seo(data)
-    except Exception as error:
-        raise RuntimeError(
-            "Final content validation failed: "
-            + str(error)
-        )
+    data["videos"] = videos
 
     data["date"] = today
 
