@@ -201,5 +201,63 @@ class Stickman(unittest.TestCase):
             self.assertNotIn("LONG (one video)", agent.build_prompt("2027-01-02"))
 
 
+def reply(kind, words, **extra):
+    """A Gemini-like answer: no script field, loose field names and values."""
+    count = 6 if kind == "short" else 10
+    tag = "kahani" if kind == "short" else "tarika"
+    scenes = [{"narration": " ".join(f"{tag}{i}x{n}" for n in range(words)),
+               "action": "fly" if kind == "short" else "move",
+               "place": "moon", "mood": "excited",
+               "visual": "student desk", "stock_query": "student desk"}
+              for i in range(count)]
+    return dict({"type": kind, "title": f"{tag} wala title", "topic": f"{tag} topic",
+                 "scene_plan": scenes}, **extra)
+
+
+class ScriptWriting(unittest.TestCase):
+    def run_agent(self, answers):
+        calls = []
+
+        def fake(prompt, temperature=0.5, models=None):
+            calls.append((prompt, models or agent.MODELS))
+            return json.dumps(answers[len(calls) - 1])
+
+        with tempfile.TemporaryDirectory() as folder:
+            before = os.getcwd()
+            os.chdir(folder)
+            try:
+                with mock.patch.object(agent, "call_gemini", fake), \
+                        mock.patch.object(agent, "get_today", lambda: "2027-01-01"):
+                    return agent.generate_content(), calls
+            finally:
+                os.chdir(before)
+
+    def test_loose_answers_are_accepted(self):
+        data, calls = self.run_agent([
+            {"videos": {"short": reply("short", 13)}},   # dict instead of list
+            reply("long", 48),                           # bare video object
+        ])
+        short, long = data["videos"]
+        self.assertEqual(len(calls), 2)
+        self.assertEqual([short["type"], long["type"]], ["short", "long"])
+        self.assertEqual(short["script"].split()[:1], ["kahani0x0"])
+        actions = [s["action"] for s in short["scene_plan"]]
+        self.assertTrue(all(a != b for a, b in zip(actions, actions[1:])))
+        self.assertEqual(len(long["chapter_titles"]), 10)
+
+    def test_short_long_script_is_asked_again_with_stronger_model(self):
+        data, calls = self.run_agent([
+            {"videos": [reply("short", 13)]},
+            {"videos": [reply("long", 20)]},
+            {"videos": [reply("long", 20)]},
+            {"videos": [reply("long", 48)]},
+        ])
+        self.assertEqual(len(calls), 4)
+        self.assertIn("got 200", calls[2][0])
+        self.assertIn("LONG (one video)", calls[2][0])
+        self.assertEqual(calls[1][1], agent.MODELS[::-1])
+        self.assertEqual(len(data["videos"][1]["script"].split()), 480)
+
+
 if __name__ == "__main__":
     unittest.main()
