@@ -1,0 +1,267 @@
+{
+  "date": "2027-01-01",
+  "recommended_niche": "psychology",
+  "reason": "Psychology and self-improvement content consistently performs strongly with high daily average views in the Indian market, and framing a sticky animated short around human behavior resonates deeply with viewers.",
+  "videos": [
+    {
+      "type": "short",
+      "topic": "Why scrolling your phone when stressed actually drains your energy faster",
+      "category": "psychology",
+      "title": "Tumhe lagta hai phone relax karta hai? Asli sach suno!",
+      "hook": "Tumhe lagta hai phone chalane se stress kam hota hai?",
+      "scene_plan": [
+        {
+          "narration": "Tumhe lagta hai phone chalane se stress kam hota hai? Asli sach kuch aur hai.",
+          "action": "phone",
+          "place": "room",
+          "mood": "sad",
+          "sound_effect": "silence",
+          "on_screen_text": ""
+        },
+        {
+          "narration": "Jab tum thake hue hote ho, tab tumara dimag sirf aaram nahi chahta.",
+          "action": "think",
+          "place": "study",
+          "mood": "neutral",
+          "sound_effect": "silence",
+          "on_screen_text": ""
+        },
+        {
+          "narration": "Lekin tum ghanto screen par anjaan logo ki zindagi scroll karte rehte ho.",
+          "action": "compare",
+          "place": "room",
+          "mood": "neutral",
+          "sound_effect": "silence",
+          "on_screen_text": ""
+        },
+        {
+          "narration": "Isse dimag ko lagataar naye signals milte hain, aur thakawat aur zyada badh jati hai.",
+          "action": "fall",
+          "place": "room",
+          "mood": "sad",
+          "sound_effect": "silence",
+          "on_screen_text": ""
+        },
+        {
+          "narration": "Kal se thakne par phone uthane ki jagah, bas aankh band karke paanch minute baitho.",
+          "action": "relax",
+          "place": "park",
+          "mood": "determined",
+          "sound_effect": "silence",
+          "on_screen_text": ""
+        },
+        {
+          "narration": "Asli sukun kabhi screen ke andar nahi milta, woh hamesha andar se aata hai.",
+          "action": "idea",
+          "place": "park",
+          "mood": "happy",
+          "sound_effect": "silence",
+          "on_screen_text": ""
+        }
+      ],
+      "description": "Are you scrolling your phone to relax after a long day? Discover why digital exhaustion is actually draining your mental energy faster and how simple pauses can change your mindset.",
+      "hashtags": [
+        "shorts",
+        "psychology",
+        "motivation",
+        "mentalhealth",
+        "selfimprovement",
+        "hindistory"
+      ],
+      "thumbnail_text": "Phone Relax Karta Hai?",
+      "title_options": [
+        "Tumhe lagta hai phone relax karta hai? Asli sach suno!",
+        "Stop Doing This When You Are Tired! #shorts",
+        "The Hidden Danger of Scrolling When Stressed"
+      ],
+      "keywords": [
+        "phone addiction psychology",
+        "mental fatigue hindi",
+        "digital exhaustion motivation",
+        "self improvement shorts"
+      ],
+      "tags": [
+        "psychology facts",
+        "hindi motivation",
+        "stickman animation",
+        "stress relief",
+        "brain fatigue"
+      ],
+      "search_intent": "Understand why phone use increases fatigue and how to genuinely relax.",
+      "target_audience": "Hindi and Hinglish speaking youth and working professionals in India.",
+      "youtube_category": "Education",
+      "language": "hi",
+      "pinned_comment": "Aap din me kitne ghante phone scroll karte ho? Comment me batao!",
+      "disclosure": "Contains stickman animation created with automated tools.",
+      "claims_to_verify": [
+        "Excessive digital scrolling during fatigue prevents the brain from entering restorative recovery states."
+      ],
+      "script": "Tumhe lagta hai phone chalane se stress kam hota hai? Asli sach kuch aur hai. Jab tum thake hue hote ho, tab tumara dimag sirf aaram nahi chahta. Lekin tum ghanto screen par anjaan logo ki zindagi scroll karte rehte ho. Isse dimag ko lagataar naye signals milte hain, aur thakawat aur zyada badh jati hai. Kal se thakne par phone uthane ki jagah, bas aankh band karke paanch minute baitho. Asli sukun kabhi screen ke andar nahi milta, woh hamesha andar se aata hai.",
+      "animation": "stickman",
+      "visual_style": "2d stickman animation",
+      "character_design": "Original stickman with an orange scarf",
+      "environment_design": "Flat 2D backgrounds",
+      "thumbnail_concept": "Stickman from the video with a short title"
+    },
+    {
+      "type": "long",
+      "topic": "Why we feel guilty when we rest and how to fix it",
+      "category": "psychology",
+      "title": "Why You Feel Guilty When Relaxing (And How to Stop)",
+      "hook": "कभी ऐसा महसूस हुआ है कि जब आप कुछ नहीं कर रहे होते, तो अंदर से कोई आवाज़ आपको बेचैन कर देती है?",
+      "visual_style": "cinematic documentary",
+      "character_design": "A young Indian professional in a dimly lit apartment, looking at a laptop screen.",
+      "environment_design": "Modern urban apartment in Delhi with soft ambient lighting and desk clutter.",
+      "thumbnail_concept": "A stressed person sitting on a comfortable sofa staring blankly at a glowing phone screen while dark shadows loom over them.",
+      "chapter_titles": [
+        "The Rest Trap",
+        "Productivity Obsession",
+        "Childhood Conditioning",
+        "The Dopamine Loop",
+        "Burnout Mirage",
+        "Society's Stopwatch",
+        "Redefining Worth",
+        "The Silence Test",
+        "Embracing Stillness",
+        "The True Reward"
+      ],
+      "scene_plan": [
+        {
+          "narration": "जब भी आप काम रोककर आराम करने बैठते हैं, तो मन में एक अजीब सी बेचैनी शुरू हो जाती है। यह गिल्ट उस गहरी सोच से पैदा होता है जो मानती है कि हमारी कीमत सिर्फ हमारे काम से है। हम लगातार भागने की आदत डाल चुके हैं।",
+          "visual": "Young Indian man sitting on a sofa in a living room, staring blankly at the wall.",
+          "action": "Man slowly rubs his forehead, looking exhausted and restless while sitting completely still.",
+          "camera": "Medium close-up static shot focused on the subject's face and subtle expressions.",
+          "on_screen_text": "",
+          "sound_effect": "Soft ticking clock echoing in a quiet room",
+          "mood": "Anxious",
+          "stock_query": "man sitting sofa"
+        },
+        {
+          "narration": "आधुनिक समाज ने इंसान को एक मशीन समझ लिया है जो हर सेकंड आउटपुट देना चाहती है। सोशल मीडिया पर दूसरों की तरक्की देखकर यह डर और बढ़ जाता है कि अगर हम रुके, तो पीछे छूट जाएंगे। यह डर हमारी मानसिक शांति को धीरे-धीरे खा जाता है।",
+          "visual": "Modern office desk with a glowing laptop and smartphone in a dark room.",
+          "action": "Hands scrolling rapidly through notifications on a smartphone screen in the dark.",
+          "camera": "Close-up tracking shot moving from the phone screen to the person's anxious eyes.",
+          "on_screen_text": "",
+          "sound_effect": "Digital notification chimes repeating rapidly",
+          "mood": "Overwhelmed",
+          "stock_query": "smartphone screen dark"
+        },
+        {
+          "narration": "इस आदत की जड़ें हमारे बचपन में होती हैं जहाँ शाबाशी हमेशा अच्छे नंबर लाने पर मिलती थी। दिमाग यह सीख लेता है कि प्यार और स्वीकृति तभी मिलेगी जब हम कुछ उत्पादक करेंगे। आराम करना एक इनाम नहीं, बल्कि एक अपराध लगने लगता है।",
+          "visual": "Empty wooden study desk with a single notebook and a pen under a warm desk lamp.",
+          "action": "A hand turning the pages of an old notebook slowly in a quiet room.",
+          "camera": "Overhead flat lay shot slowly zooming in toward the open notebook.",
+          "on_screen_text": "",
+          "sound_effect": "Page turning sound in a quiet environment",
+          "mood": "Reflective",
+          "stock_query": "study desk lamp"
+        },
+        {
+          "narration": "नतीजतन, हम कभी पूरी तरह से रिलैक्स नहीं हो पाते क्योंकि मस्तिष्क हर पल अधूरे कामों की गिनती करता रहता है। जब हम पार्क में टहलने जाते हैं या किताब खोलते हैं, तब भी दिमाग ईमेल और मीटिंग्स के बारे में ही सोच रहा होता है।",
+          "visual": "Green public park with tall trees blurred in the soft background daylight.",
+          "action": "A person walking slowly on a paved pathway while looking down at the ground.",
+          "camera": "Wide angle tracking shot following the person from the side.",
+          "on_screen_text": "",
+          "sound_effect": "Gentle wind blowing through tree leaves",
+          "mood": "Distracted",
+          "stock_query": "person walking park"
+        },
+        {
+          "narration": "यह लगातार बनी रहने वाली मानसिक थकान अंततः burnout यानी पूर्ण मानसिक और शारीरिक थकावट में बदल जाती है। शरीर काम करना बंद कर देता है लेकिन दिमाग फिर भी खुद को कोसता रहता है कि वह काफी तेज़ी से आगे नहीं बढ़ रहा है।",
+          "visual": "Man sitting at a wooden dining table with a cup of cold tea untouched.",
+          "action": "Man staring blankly into the empty teacup, resting his head on his palms.",
+          "camera": "Low angle medium shot focusing on the tired posture of the man.",
+          "on_screen_text": "",
+          "sound_effect": "Low ambient drone sound representing fatigue",
+          "mood": "Gloomy",
+          "stock_query": "tired man table"
+        },
+        {
+          "narration": "इस चक्र से बाहर निकलने के लिए सबसे पहले यह समझना जरूरी है कि आराम कोई विलासिता नहीं बल्कि एक जीववैज्ञानिक जरूरत है। जिस तरह फोन को चार्ज करना जरूरी है, उसी तरह हमारे न्यूरॉन्स को भी शांत होने के लिए समय चाहिए होता है।",
+          "visual": "Modern kitchen counter with a ceramic mug of warm water releasing steam.",
+          "action": "Steam rising gently from the warm mug in the morning sunlight.",
+          "camera": "Macro close-up shot focusing on the rising steam against a dark background.",
+          "on_screen_text": "",
+          "sound_effect": "Soft ambient acoustic guitar chord",
+          "mood": "Calming",
+          "stock_query": "steaming mug kitchen"
+        },
+        {
+          "narration": "जब आप बिना किसी अपराध बोध के बैठते हैं, तो आप अपनी ऊर्जा को फिर से इकट्ठा कर रहे होते हैं। यह प्रक्रिया आपके निर्णय लेने की क्षमता और रचनात्मकता दोनों को मजबूत बनाती है। असली उत्पादकता कभी अंधाधुंध भागदौड़ से नहीं आती।",
+          "visual": "Sunlit balcony of an apartment with green potted plants placed on the floor.",
+          "action": "Sunlight moving slowly across the balcony floor tiles during afternoon hours.",
+          "camera": "Wide cinematic panning shot across the peaceful balcony space.",
+          "on_screen_text": "",
+          "sound_effect": "Distant birds chirping softly outdoors",
+          "mood": "Peaceful",
+          "stock_query": "sunlit balcony plants"
+        },
+        {
+          "narration": "अपने दिन में कुछ ऐसे पल जरूर रखें जहां फोन और लैपटॉप आपके आस-पास भी न हों। शुरुआत में यह खालीपन डरा सकता है क्योंकि यह आपको आपके अपने विचारों से रूबरू कराता है। यही वह जगह है जहाँ वास्तविक मानसिक हीलिंग शुरू होती है।",
+          "visual": "Comfortable reading armchair placed near a large glass window in a room.",
+          "action": "An empty armchair bathed in soft natural window light with no distractions around.",
+          "camera": "Eye-level medium shot framing the calm and empty chair.",
+          "on_screen_text": "",
+          "sound_effect": "Soft rustling of indoor curtains",
+          "mood": "Serene",
+          "stock_query": "empty armchair window"
+        },
+        {
+          "narration": "खुद को यह याद दिलाना बंद करें कि आप हमेशा व्यस्त रहने के लिए ही पैदा हुए हैं। आपकी कीमत आपके द्वारा किए गए कामों की संख्या से तय नहीं होती। आप इंसान हैं, कोई मशीन नहीं जिसे हर सेकंड चलते रहना जरूरी हो।",
+          "visual": "Person standing near a large glass window looking out at the city skyline at dusk.",
+          "action": "Person taking a deep, slow breath and relaxing their shoulders.",
+          "camera": "Medium profile shot showing the silhouette against the twilight sky.",
+          "on_screen_text": "",
+          "sound_effect": "Deep calming breath sound effect",
+          "mood": "Reassuring",
+          "stock_query": "person window sunset"
+        },
+        {
+          "narration": "अगली बार जब आप बिना कुछ किए बैठें और अंदर गिल्ट उठे, तो मुस्कुराकर खुद से कहें कि आराम करना भी काम का हिस्सा है। यही वह छोटी सी मानसिक क्रांति है जो आपकी जिंदगी को हमेशा के लिए बदल सकती है।",
+          "visual": "A person sitting peacefully on a wooden bench in a quiet garden smiling faintly.",
+          "action": "Person looking up at the open sky with a calm and relaxed facial expression.",
+          "camera": "Close-up cinematic shot ending on a warm, positive note.",
+          "on_screen_text": "",
+          "sound_effect": "Soft uplifting ambient piano melody ending",
+          "mood": "Inspiring",
+          "stock_query": "person smiling garden"
+        }
+      ],
+      "description": "क्या आपको भी आराम करते वक्त गिल्ट महसूस होता है? जानिए इसके पीछे का साइकोलॉजिकल कारण और इससे बाहर निकलने का आसान तरीका। इस वीडियो में हम समझेंगे कि क्यों इंसान खुद को मशीन समझ बैठा है और मेंटल पीस कैसे हासिल करें।",
+      "hashtags": [
+        "psychology",
+        "selfimprovement",
+        "mentalhealth",
+        "motivation"
+      ],
+      "thumbnail_text": "आराम करते वक्त गिल्ट क्यों होता",
+      "title_options": [
+        "Why You Feel Guilty When Relaxing (And How to Stop)",
+        "आराम करते वक्त गिल्ट क्यों होता है? | The Psychology of Rest",
+        "Why Doing Nothing Feels So Stressful in Modern Life"
+      ],
+      "keywords": [
+        "productivity guilt",
+        "why we feel guilty for resting",
+        "psychology of relaxation",
+        "mental burnout recovery",
+        "self improvement hindi"
+      ],
+      "tags": [
+        "psychology facts",
+        "mental health hindi",
+        "productivity guilt",
+        "self improvement",
+        "burnout recovery"
+      ],
+      "search_intent": "informational",
+      "target_audience": "Hindi and Hinglish speakers seeking mental peace, productivity balance, and personal growth.",
+      "youtube_category": "Education",
+      "language": "hi",
+      "pinned_comment": "क्या आपके साथ भी ऐसा होता है कि खाली बैठने पर बेचैनी होने लगती है? हमें कमेंट्स में जरूर बताएं।",
+      "disclosure": "No realistic synthetic media or altered persons requiring disclosure are used in this video.",
+      "script": "जब भी आप काम रोककर आराम करने बैठते हैं, तो मन में एक अजीब सी बेचैनी शुरू हो जाती है। यह गिल्ट उस गहरी सोच से पैदा होता है जो मानती है कि हमारी कीमत सिर्फ हमारे काम से है। हम लगातार भागने की आदत डाल चुके हैं। आधुनिक समाज ने इंसान को एक मशीन समझ लिया है जो हर सेकंड आउटपुट देना चाहती है। सोशल मीडिया पर दूसरों की तरक्की देखकर यह डर और बढ़ जाता है कि अगर हम रुके, तो पीछे छूट जाएंगे। यह डर हमारी मानसिक शांति को धीरे-धीरे खा जाता है। इस आदत की जड़ें हमारे बचपन में होती हैं जहाँ शाबाशी हमेशा अच्छे नंबर लाने पर मिलती थी। दिमाग यह सीख लेता है कि प्यार और स्वीकृति तभी मिलेगी जब हम कुछ उत्पादक करेंगे। आराम करना एक इनाम नहीं, बल्कि एक अपराध लगने लगता है। नतीजतन, हम कभी पूरी तरह से रिलैक्स नहीं हो पाते क्योंकि मस्तिष्क हर पल अधूरे कामों की गिनती करता रहता है। जब हम पार्क में टहलने जाते हैं या किताब खोलते हैं, तब भी दिमाग ईमेल और मीटिंग्स के बारे में ही सोच रहा होता है। यह लगातार बनी रहने वाली मानसिक थकान अंततः burnout यानी पूर्ण मानसिक और शारीरिक थकावट में बदल जाती है। शरीर काम करना बंद कर देता है लेकिन दिमाग फिर भी खुद को कोसता रहता है कि वह काफी तेज़ी से आगे नहीं बढ़ रहा है। इस चक्र से बाहर निकलने के लिए सबसे पहले यह समझना जरूरी है कि आराम कोई विलासिता नहीं बल्कि एक जीववैज्ञानिक जरूरत है। जिस तरह फोन को चार्ज करना जरूरी है, उसी तरह हमारे न्यूरॉन्स को भी शांत होने के लिए समय चाहिए होता है। जब आप बिना किसी अपराध बोध के बैठते हैं, तो आप अपनी ऊर्जा को फिर से इकट्ठा कर रहे होते हैं। यह प्रक्रिया आपके निर्णय लेने की क्षमता और रचनात्मकता दोनों को मजबूत बनाती है। असली उत्पादकता कभी अंधाधुंध भागदौड़ से नहीं आती। अपने दिन में कुछ ऐसे पल जरूर रखें जहां फोन और लैपटॉप आपके आस-पास भी न हों। शुरुआत में यह खालीपन डरा सकता है क्योंकि यह आपको आपके अपने विचारों से रूबरू कराता है। यही वह जगह है जहाँ वास्तविक मानसिक हीलिंग शुरू होती है। खुद को यह याद दिलाना बंद करें कि आप हमेशा व्यस्त रहने के लिए ही पैदा हुए हैं। आपकी कीमत आपके द्वारा किए गए कामों की संख्या से तय नहीं होती। आप इंसान हैं, कोई मशीन नहीं जिसे हर सेकंड चलते रहना जरूरी हो। अगली बार जब आप बिना कुछ किए बैठें और अंदर गिल्ट उठे, तो मुस्कुराकर खुद से कहें कि आराम करना भी काम का हिस्सा है। यही वह छोटी सी मानसिक क्रांति है जो आपकी जिंदगी को हमेशा के लिए बदल सकती है।",
+      "claims_to_verify": []
+    }
+  ]
+}
